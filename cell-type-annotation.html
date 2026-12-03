@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>细胞类型注释 | OSCA 中文社区译本</title>
+<meta content="Chapter 7 Cell type annotation | Basics of Single-Cell Analysis with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="细胞类型注释 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.basic" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="细胞类型注释 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="marker-detection.html" rel="prev"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.basic/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="basics.html">OSCA Basics</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="basics.html"><a href="basics.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="chapter" data-level="1" data-path="quality-control.html"><a href="quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a><ul>
+<li class="chapter" data-level="1.1" data-path="quality-control.html"><a href="quality-control.html#quality-control-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="quality-control.html"><a href="quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="quality-control.html"><a href="quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a><ul>
+<li class="chapter" data-level="1.3.1" data-path="quality-control.html"><a href="quality-control.html#fixed-qc"><i class="fa fa-check"></i><b>1.3.1</b> 使用固定阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="quality-control.html"><a href="quality-control.html#quality-control-outlier"><i class="fa fa-check"></i><b>1.3.2</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.3" data-path="quality-control.html"><a href="quality-control.html#other-approaches"><i class="fa fa-check"></i><b>1.3.3</b> 其他方法</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="quality-control.html"><a href="quality-control.html#quality-control-plots"><i class="fa fa-check"></i><b>1.4</b> 检查诊断图</a></li>
+<li class="chapter" data-level="1.5" data-path="quality-control.html"><a href="quality-control.html#quality-control-discarded"><i class="fa fa-check"></i><b>1.5</b> 去除低质量细胞</a></li>
+<li class="chapter" data-level="" data-path="quality-control.html"><a href="quality-control.html#session-info"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="normalization.html"><a href="normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a><ul>
+<li class="chapter" data-level="2.1" data-path="normalization.html"><a href="normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 背景</a></li>
+<li class="chapter" data-level="2.2" data-path="normalization.html"><a href="normalization.html#library-size-normalization"><i class="fa fa-check"></i><b>2.2</b> 文库大小归一化</a></li>
+<li class="chapter" data-level="2.3" data-path="normalization.html"><a href="normalization.html#normalization-by-deconvolution"><i class="fa fa-check"></i><b>2.3</b> 基于解卷积的归一化</a></li>
+<li class="chapter" data-level="2.4" data-path="normalization.html"><a href="normalization.html#spike-norm"><i class="fa fa-check"></i><b>2.4</b> 基于外源加标的归一化</a></li>
+<li class="chapter" data-level="2.5" data-path="normalization.html"><a href="normalization.html#normalization-transformation"><i class="fa fa-check"></i><b>2.5</b> 缩放与对数变换</a></li>
+<li class="chapter" data-level="" data-path="normalization.html"><a href="normalization.html#session-info-1"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="feature-selection.html"><a href="feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a><ul>
+<li class="chapter" data-level="3.1" data-path="feature-selection.html"><a href="feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 背景</a></li>
+<li class="chapter" data-level="3.2" data-path="feature-selection.html"><a href="feature-selection.html#quantifying-per-gene-variation"><i class="fa fa-check"></i><b>3.2</b> 量化各基因的表达变异</a></li>
+<li class="chapter" data-level="3.3" data-path="feature-selection.html"><a href="feature-selection.html#sec:spikeins"><i class="fa fa-check"></i><b>3.3</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="3.4" data-path="feature-selection.html"><a href="feature-selection.html#variance-batch"><i class="fa fa-check"></i><b>3.4</b> 处理批次效应</a></li>
+<li class="chapter" data-level="3.5" data-path="feature-selection.html"><a href="feature-selection.html#hvg-selection"><i class="fa fa-check"></i><b>3.5</b> 选择高变基因</a></li>
+<li class="chapter" data-level="3.6" data-path="feature-selection.html"><a href="feature-selection.html#feature-selection-subsetting"><i class="fa fa-check"></i><b>3.6</b> 将特征选择用于后续分析</a></li>
+<li class="chapter" data-level="" data-path="feature-selection.html"><a href="feature-selection.html#session-info-2"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html"><i class="fa fa-check"></i><b>4</b> 降维</a><ul>
+<li class="chapter" data-level="4.1" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#overview"><i class="fa fa-check"></i><b>4.1</b> 概览</a></li>
+<li class="chapter" data-level="4.2" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#principal-components-analysis"><i class="fa fa-check"></i><b>4.2</b> 主成分分析</a></li>
+<li class="chapter" data-level="4.3" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#choosing-the-number-of-pcs"><i class="fa fa-check"></i><b>4.3</b> 选择主成分的数量</a></li>
+<li class="chapter" data-level="4.4" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.4</b> 对主成分作可视化</a></li>
+<li class="chapter" data-level="4.5" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#non-linear-methods-for-visualization"><i class="fa fa-check"></i><b>4.5</b> 用于可视化的非线性方法</a><ul>
+<li class="chapter" data-level="4.5.1" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>4.5.1</b> t 分布随机邻域嵌入</a></li>
+<li class="chapter" data-level="4.5.2" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>4.5.2</b> 统一流形近似与投影</a></li>
+<li class="chapter" data-level="4.5.3" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#visualization-interpretation"><i class="fa fa-check"></i><b>4.5.3</b> 如何解读可视化图</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="dimensionality-reduction.html"><a href="dimensionality-reduction.html#session-info-3"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="clustering.html"><a href="clustering.html"><i class="fa fa-check"></i><b>5</b> 聚类</a><ul>
+<li class="chapter" data-level="5.1" data-path="clustering.html"><a href="clustering.html#overview-1"><i class="fa fa-check"></i><b>5.1</b> 概览</a></li>
+<li class="chapter" data-level="5.2" data-path="clustering.html"><a href="clustering.html#clustering-graph"><i class="fa fa-check"></i><b>5.2</b> 基于图的聚类</a><ul>
+<li class="chapter" data-level="5.2.1" data-path="clustering.html"><a href="clustering.html#background"><i class="fa fa-check"></i><b>5.2.1</b> 背景</a></li>
+<li class="chapter" data-level="5.2.2" data-path="clustering.html"><a href="clustering.html#implementation"><i class="fa fa-check"></i><b>5.2.2</b> 实现</a></li>
+<li class="chapter" data-level="5.2.3" data-path="clustering.html"><a href="clustering.html#adjusting-the-parameters"><i class="fa fa-check"></i><b>5.2.3</b> 调整参数</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="clustering.html"><a href="clustering.html#vector-quantization-with-k-means"><i class="fa fa-check"></i><b>5.3</b> 用 \(k\) 均值聚类做向量量化</a><ul>
+<li class="chapter" data-level="5.3.1" data-path="clustering.html"><a href="clustering.html#background-1"><i class="fa fa-check"></i><b>5.3.1</b> 背景</a></li>
+<li class="chapter" data-level="5.3.2" data-path="clustering.html"><a href="clustering.html#implementation-1"><i class="fa fa-check"></i><b>5.3.2</b> 实现</a></li>
+<li class="chapter" data-level="5.3.3" data-path="clustering.html"><a href="clustering.html#in-two-step-procedures"><i class="fa fa-check"></i><b>5.3.3</b> 用于两步聚类</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="clustering.html"><a href="clustering.html#hierarchical-clustering"><i class="fa fa-check"></i><b>5.4</b> 层次聚类</a><ul>
+<li class="chapter" data-level="5.4.1" data-path="clustering.html"><a href="clustering.html#background-2"><i class="fa fa-check"></i><b>5.4.1</b> 背景</a></li>
+<li class="chapter" data-level="5.4.2" data-path="clustering.html"><a href="clustering.html#implementation-2"><i class="fa fa-check"></i><b>5.4.2</b> 实现</a></li>
+<li class="chapter" data-level="5.4.3" data-path="clustering.html"><a href="clustering.html#in-two-step-procedures-again"><i class="fa fa-check"></i><b>5.4.3</b> 再看两步聚类</a></li>
+</ul></li>
+<li class="chapter" data-level="5.5" data-path="clustering.html"><a href="clustering.html#subclustering"><i class="fa fa-check"></i><b>5.5</b> 亚群聚类</a></li>
+<li class="chapter" data-level="" data-path="clustering.html"><a href="clustering.html#session-info-4"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="marker-detection.html"><a href="marker-detection.html"><i class="fa fa-check"></i><b>6</b> 标记基因检测</a><ul>
+<li class="chapter" data-level="6.1" data-path="marker-detection.html"><a href="marker-detection.html#motivation-2"><i class="fa fa-check"></i><b>6.1</b> 背景</a></li>
+<li class="chapter" data-level="6.2" data-path="marker-detection.html"><a href="marker-detection.html#scoring-markers-by-pairwise-comparisons"><i class="fa fa-check"></i><b>6.2</b> 通过两两比较为标记基因打分</a></li>
+<li class="chapter" data-level="6.3" data-path="marker-detection.html"><a href="marker-detection.html#effect-sizes-for-pairwise-comparisons"><i class="fa fa-check"></i><b>6.3</b> 两两比较的效应量</a></li>
+<li class="chapter" data-level="6.4" data-path="marker-detection.html"><a href="marker-detection.html#summarizing-pairwise-effects"><i class="fa fa-check"></i><b>6.4</b> 汇总两两比较的效应量</a></li>
+<li class="chapter" data-level="6.5" data-path="marker-detection.html"><a href="marker-detection.html#obtaining-the-full-effects"><i class="fa fa-check"></i><b>6.5</b> 获取完整的效应量</a></li>
+<li class="chapter" data-level="6.6" data-path="marker-detection.html"><a href="marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>6.6</b> 设定对数倍数变化阈值</a></li>
+<li class="chapter" data-level="6.7" data-path="marker-detection.html"><a href="marker-detection.html#marker-batch"><i class="fa fa-check"></i><b>6.7</b> 处理分块因子</a></li>
+<li class="chapter" data-level="" data-path="marker-detection.html"><a href="marker-detection.html#session-info-5"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html"><i class="fa fa-check"></i><b>7</b> 细胞类型注释</a><ul>
+<li class="chapter" data-level="7.1" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#motivation-3"><i class="fa fa-check"></i><b>7.1</b> 背景</a></li>
+<li class="chapter" data-level="7.2" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#assigning-cell-labels-from-reference-data"><i class="fa fa-check"></i><b>7.2</b> 利用参考数据为细胞分配标签</a><ul>
+<li class="chapter" data-level="7.2.1" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#overview-2"><i class="fa fa-check"></i><b>7.2.1</b> 概览</a></li>
+<li class="chapter" data-level="7.2.2" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#using-existing-references"><i class="fa fa-check"></i><b>7.2.2</b> 使用现有参考数据</a></li>
+<li class="chapter" data-level="7.2.3" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#using-custom-references"><i class="fa fa-check"></i><b>7.2.3</b> 使用自定义参考数据</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#assigning-cell-labels-from-gene-sets"><i class="fa fa-check"></i><b>7.3</b> 利用基因集为细胞分配标签</a></li>
+<li class="chapter" data-level="7.4" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#assigning-cluster-labels-from-markers"><i class="fa fa-check"></i><b>7.4</b> 利用标记基因为细胞群分配标签</a></li>
+<li class="chapter" data-level="7.5" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#computing-gene-set-activities"><i class="fa fa-check"></i><b>7.5</b> 计算基因集活性</a></li>
+<li class="chapter" data-level="" data-path="cell-type-annotation.html"><a href="cell-type-annotation.html#session-info-6"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.basic/cell-type-annotation.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="basics.html">Basics of Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="cell-type-annotation">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 7</span> Cell type annotation<a aria-label="Anchor link to header" class="anchor-section" href="#cell-type-annotation"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 7 章</span> 细胞类型注释</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="motivation-3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-3"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.1</span> 背景</span></h2>
+<p class="parallel"><span class="english" lang="en">The most challenging task in scRNA-seq data analysis is arguably the interpretation of the results.
+Obtaining clusters of cells is fairly straightforward, but it is more difficult to determine what biological state is represented by each of those clusters.
+Doing so requires us to bridge the gap between the current dataset and prior biological knowledge, and the latter is not always available in a consistent and quantitative manner.
+Indeed, even the concept of a “cell type” is <a href="https://doi.org/10.1016/j.cels.2017.03.006">not clearly defined</a>, with most practitioners possessing a “I’ll know it when I see it” intuition that is not amenable to computational analysis.
+As such, interpretation of scRNA-seq data is often manual and a common bottleneck in the analysis workflow.</span><span class="chinese" lang="zh-Hans">结果解读大概是单细胞 RNA-seq 分析中最难的一步。将细胞分群相对容易，但判定各群代表什么生物学状态更为困难。这需要将当前数据与已有生物学知识联系起来，而这些知识的表述不一定一致，也不总能量化。甚至连「细胞类型」这一概念本身都<a href="https://doi.org/10.1016/j.cels.2017.03.006">没有明确统一的定义</a>。研究者常凭「看到就知道」的直觉来判断，计算方法很难使用这种直觉。因此，单细胞 RNA-seq 数据的解读往往依赖人工，成为常见的流程瓶颈。</span></p>
+<p class="parallel"><span class="english" lang="en">To expedite this step, we can use various computational approaches that exploit prior information to assign meaning to an uncharacterized scRNA-seq dataset.
+The most obvious sources of prior information are the curated gene sets associated with particular biological processes, e.g., from the Gene Ontology (GO) or the Kyoto Encyclopedia of Genes and Genomes (KEGG) collections.
+Alternatively, we can directly compare our expression profiles to published reference datasets where each sample or cell has already been annotated with its putative biological state by domain experts.
+Here, we will demonstrate both approaches with several different scRNA-seq datasets.</span><span class="chinese" lang="zh-Hans">可利用各种计算方法加快解读，依据先验信息解释尚未表征的单细胞 RNA-seq 数据。其中最直观的一类信息是与特定生物学过程相关的人工整理基因集，例如基因本体（GO）或京都基因与基因组百科全书（KEGG）中的基因集。还可以把表达谱直接与已发表的参考数据集比较。参考数据中的每个样本或细胞，已经由领域专家根据其推定的生物学状态进行了注释。本章用几个不同的单细胞 RNA-seq 数据集演示这两类方法。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="assigning-cell-labels-from-reference-data">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2</span> Assigning cell labels from reference data<a aria-label="Anchor link to header" class="anchor-section" href="#assigning-cell-labels-from-reference-data"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2</span> 利用参考数据为细胞分配标签</span></h2>
+<div class="section level3 hasAnchor" id="overview-2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2.1</span> Overview<a aria-label="Anchor link to header" class="anchor-section" href="#overview-2"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2.1</span> 概览</span></h3>
+<p class="parallel"><span class="english" lang="en">A conceptually straightforward annotation approach is to compare the single-cell expression profiles with previously annotated reference datasets.
+Labels can then be assigned to each cell in our uncharacterized test dataset based on the most similar reference sample(s), for some definition of “similar”.
+This is a standard classification challenge that can be tackled by standard machine learning techniques such as random forests and support vector machines.
+Any published and labelled RNA-seq dataset (bulk or single-cell) can be used as a reference, though its reliability depends greatly on the expertise of the original authors who assigned the labels in the first place.</span><span class="chinese" lang="zh-Hans">一种直观的注释方法是把单细胞表达谱与已注释的参考数据集比较。选定相似性度量后，根据表达谱最相似的一个或多个参考样本，为待注释数据集中的每个细胞分配标签。这是一个标准的分类问题，可用随机森林、支持向量机等机器学习方法求解。任何已发表且带标签的 RNA-seq 数据集（群体或单细胞数据）都可作参考，其可靠性很大程度上取决于原作者分配标签时的专业判断。</span></p>
+<p class="parallel"><span class="english" lang="en">In this section, we will demonstrate the use of the <em><a href="https://bioconductor.org/packages/3.23/SingleR">SingleR</a></em> method <span class="citation">(Aran et al. <a href="#ref-aran2019reference" role="doc-biblioref">2019</a>)</span> for cell type annotation.
+This method assigns labels to cells based on the reference samples with the highest Spearman rank correlations, using only the marker genes between pairs of labels to focus on the relevant differences between cell types.
+It also performs a fine-tuning step for each cell where the correlations are recomputed with just the marker genes for the top-scoring labels.
+This aims to resolve any ambiguity between those labels by removing noise from irrelevant markers for other labels.
+Further details can be found in the <a href="https://bioconductor.org/books/release/SingleRBook/"><em>SingleR</em> book</a> from which most of the examples here are derived.</span><span class="chinese" lang="zh-Hans">本节演示用 <em><a href="https://bioconductor.org/packages/3.23/SingleR">SingleR</a></em> 方法<span class="citation">（Aran 等，<a href="#ref-aran2019reference" role="doc-biblioref">2019</a>）</span>注释细胞类型。它先计算待注释细胞与参考样本之间的 Spearman 秩相关系数，只用各对标签之间的标记基因。接着按标签汇总参考样本的相关系数，以指定分位数（默认第 80 百分位数）作为该标签的得分。细化判定时，只用得分接近最高分的标签之间的标记基因重算，从而更好地区分相近标签。这里的大部分示例来自 <a href="https://bioconductor.org/books/release/SingleRBook/"><em>SingleR</em> 手册</a>。</span></p><p class="translator-note"><strong>译注</strong>　英文底稿简述为寻找相关性最高的参考样本。默认流程按标签计算相关系数的分位数，再根据标签得分做判定。<a href="https://bioconductor.org/books/3.23/SingleRBook/introduction.html#method-description">SingleR 3.23 手册的方法说明</a>。</p>
+</div>
+<div class="section level3 hasAnchor" id="using-existing-references">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2.2</span> Using existing references<a aria-label="Anchor link to header" class="anchor-section" href="#using-existing-references"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2.2</span> 使用现有参考数据</span></h3>
+<p class="parallel"><span class="english" lang="en">For demonstration purposes, we will use one of the 10X PBMC datasets as our test.
+While we have already applied quality control, normalization and clustering for this dataset, this is not strictly necessary.
+It is entirely possible to run <code>SingleR()</code> on the raw counts without any <em>a priori</em> quality control
+and filter on the annotation results at one’s leisure - see the book for an explanation.</span><span class="chinese" lang="zh-Hans">这里用一个 10X PBMC 数据集作为待注释数据来演示。我们已经对该数据集做了质量控制、归一化和聚类，但对使用 SingleR 而言，这些步骤并非必需。可以不做<em>预先</em>的质控，直接在原始计数上运行 <code>SingleR()</code>，再根据注释结果决定如何过滤。详见相应手册。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="unfiltered-human-pbmcs-10x-genomics.html#unfiltered-human-pbmcs-10x-genomics">Workflow Chapter 3</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="unfiltered-human-pbmcs-10x-genomics.html#unfiltered-human-pbmcs-10x-genomics">工作流程第 3 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb198"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb198-1"><a href="#cb198-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb198-2"><a href="#cb198-2"></a><span class="kw">library</span>(DropletTestFiles)</span>
+<span id="cb198-3"><a href="#cb198-3"></a>raw.path &lt;-<span class="st"> </span><span class="kw">getTestFile</span>(<span class="st">"tenx-2.1.0-pbmc4k/1.0.0/raw.tar.gz"</span>)</span>
+<span id="cb198-4"><a href="#cb198-4"></a>out.path &lt;-<span class="st"> </span><span class="kw">file.path</span>(<span class="kw">tempdir</span>(), <span class="st">"pbmc4k"</span>)</span>
+<span id="cb198-5"><a href="#cb198-5"></a><span class="kw">untar</span>(raw.path, <span class="dt">exdir=</span>out.path)</span>
+<span id="cb198-6"><a href="#cb198-6"></a></span>
+<span id="cb198-7"><a href="#cb198-7"></a><span class="kw">library</span>(DropletUtils)</span>
+<span id="cb198-8"><a href="#cb198-8"></a>fname &lt;-<span class="st"> </span><span class="kw">file.path</span>(out.path, <span class="st">"raw_gene_bc_matrices/GRCh38"</span>)</span>
+<span id="cb198-9"><a href="#cb198-9"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">read10xCounts</span>(fname, <span class="dt">col.names=</span><span class="ot">TRUE</span>)</span>
+<span id="cb198-10"><a href="#cb198-10"></a></span>
+<span id="cb198-11"><a href="#cb198-11"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb198-12"><a href="#cb198-12"></a><span class="kw">library</span>(scater)</span>
+<span id="cb198-13"><a href="#cb198-13"></a><span class="kw">rownames</span>(sce.pbmc) &lt;-<span class="st"> </span><span class="kw">uniquifyFeatureNames</span>(</span>
+<span id="cb198-14"><a href="#cb198-14"></a>    <span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>ID, <span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>Symbol)</span>
+<span id="cb198-15"><a href="#cb198-15"></a></span>
+<span id="cb198-16"><a href="#cb198-16"></a><span class="kw">library</span>(EnsDb.Hsapiens.v86)</span>
+<span id="cb198-17"><a href="#cb198-17"></a>location &lt;-<span class="st"> </span><span class="kw">mapIds</span>(EnsDb.Hsapiens.v86, <span class="dt">keys=</span><span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>ID, </span>
+<span id="cb198-18"><a href="#cb198-18"></a>    <span class="dt">column=</span><span class="st">"SEQNAME"</span>, <span class="dt">keytype=</span><span class="st">"GENEID"</span>)</span>
+<span id="cb198-19"><a href="#cb198-19"></a></span>
+<span id="cb198-20"><a href="#cb198-20"></a><span class="co">#--- cell-detection ---#</span></span>
+<span id="cb198-21"><a href="#cb198-21"></a><span class="kw">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb198-22"><a href="#cb198-22"></a>e.out &lt;-<span class="st"> </span><span class="kw">emptyDrops</span>(<span class="kw">counts</span>(sce.pbmc))</span>
+<span id="cb198-23"><a href="#cb198-23"></a>sce.pbmc &lt;-<span class="st"> </span>sce.pbmc[,<span class="kw">which</span>(e.out<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span>)]</span>
+<span id="cb198-24"><a href="#cb198-24"></a></span>
+<span id="cb198-25"><a href="#cb198-25"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb198-26"><a href="#cb198-26"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.pbmc, <span class="dt">subsets=</span><span class="kw">list</span>(<span class="dt">Mito=</span><span class="kw">which</span>(location<span class="op">==</span><span class="st">"MT"</span>)))</span>
+<span id="cb198-27"><a href="#cb198-27"></a>high.mito &lt;-<span class="st"> </span><span class="kw">isOutlier</span>(stats<span class="op">$</span>subsets_Mito_percent, <span class="dt">type=</span><span class="st">"higher"</span>)</span>
+<span id="cb198-28"><a href="#cb198-28"></a>sce.pbmc &lt;-<span class="st"> </span>sce.pbmc[,<span class="op">!</span>high.mito]</span>
+<span id="cb198-29"><a href="#cb198-29"></a></span>
+<span id="cb198-30"><a href="#cb198-30"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb198-31"><a href="#cb198-31"></a><span class="kw">library</span>(scran)</span>
+<span id="cb198-32"><a href="#cb198-32"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb198-33"><a href="#cb198-33"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.pbmc)</span>
+<span id="cb198-34"><a href="#cb198-34"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.pbmc, <span class="dt">cluster=</span>clusters)</span>
+<span id="cb198-35"><a href="#cb198-35"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.pbmc)</span>
+<span id="cb198-36"><a href="#cb198-36"></a></span>
+<span id="cb198-37"><a href="#cb198-37"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb198-38"><a href="#cb198-38"></a><span class="kw">set.seed</span>(<span class="dv">1001</span>)</span>
+<span id="cb198-39"><a href="#cb198-39"></a>dec.pbmc &lt;-<span class="st"> </span><span class="kw">modelGeneVarByPoisson</span>(sce.pbmc)</span>
+<span id="cb198-40"><a href="#cb198-40"></a>top.pbmc &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.pbmc, <span class="dt">prop=</span><span class="fl">0.1</span>)</span>
+<span id="cb198-41"><a href="#cb198-41"></a></span>
+<span id="cb198-42"><a href="#cb198-42"></a><span class="co">#--- dimensionality-reduction ---#</span></span>
+<span id="cb198-43"><a href="#cb198-43"></a><span class="kw">set.seed</span>(<span class="dv">10000</span>)</span>
+<span id="cb198-44"><a href="#cb198-44"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">denoisePCA</span>(sce.pbmc, <span class="dt">subset.row=</span>top.pbmc, <span class="dt">technical=</span>dec.pbmc)</span>
+<span id="cb198-45"><a href="#cb198-45"></a></span>
+<span id="cb198-46"><a href="#cb198-46"></a><span class="kw">set.seed</span>(<span class="dv">100000</span>)</span>
+<span id="cb198-47"><a href="#cb198-47"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(sce.pbmc, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb198-48"><a href="#cb198-48"></a></span>
+<span id="cb198-49"><a href="#cb198-49"></a><span class="kw">set.seed</span>(<span class="dv">1000000</span>)</span>
+<span id="cb198-50"><a href="#cb198-50"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">runUMAP</span>(sce.pbmc, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb198-51"><a href="#cb198-51"></a></span>
+<span id="cb198-52"><a href="#cb198-52"></a><span class="co">#--- clustering ---#</span></span>
+<span id="cb198-53"><a href="#cb198-53"></a>g &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(sce.pbmc, <span class="dt">k=</span><span class="dv">10</span>, <span class="dt">use.dimred =</span> <span class="st">'PCA'</span>)</span>
+<span id="cb198-54"><a href="#cb198-54"></a>clust &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(g)<span class="op">$</span>membership</span>
+<span id="cb198-55"><a href="#cb198-55"></a><span class="kw">colLabels</span>(sce.pbmc) &lt;-<span class="st"> </span><span class="kw">factor</span>(clust)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb199"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb199-1"><a href="#cb199-1"></a>sce.pbmc</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 33694 4080 
+## metadata(1): Samples
+## assays(2): counts logcounts
+## rownames(33694): RP11-34P13.3 FAM138A ... AC213203.1 FAM231B
+## rowData names(2): ID Symbol
+## colnames(4080): AAACCTGAGAAGGCCT-1 AAACCTGAGACAGACC-1 ...
+##   TTTGTCAGTTAAGACA-1 TTTGTCATCCCAAGAT-1
+## colData names(4): Sample Barcode sizeFactor label
+## reducedDimNames(3): PCA TSNE UMAP
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">The <em><a href="https://bioconductor.org/packages/3.23/celldex">celldex</a></em> contains a number of curated reference datasets, mostly assembled from bulk RNA-seq or microarray data of sorted cell types.
+These references are often good enough for most applications provided that they contain the cell types that are expected in the test population.
+Here, we will use a reference constructed from Blueprint and ENCODE data <span class="citation">(Martens and Stunnenberg <a href="#ref-martens2013blueprint" role="doc-biblioref">2013</a>; The ENCODE Project Consortium <a href="#ref-encode2012integrated" role="doc-biblioref">2012</a>)</span>;
+this is obtained by calling the <code>BlueprintEncode()</code> function to construct a <code>SummarizedExperiment</code> containing log-expression values with curated labels for each sample.</span><span class="chinese" lang="zh-Hans"><em><a href="https://bioconductor.org/packages/3.23/celldex">celldex</a></em> 收录了多个经人工整理的参考数据集，大多来自分选细胞类型的群体 RNA-seq 或微阵列数据。只要包含待注释群体中预期出现的细胞类型，这些参考数据通常能满足大多数需要。这里使用基于 Blueprint 与 ENCODE 数据构建的参考数据<span class="citation">（Martens 和 Stunnenberg，<a href="#ref-martens2013blueprint" role="doc-biblioref">2013</a>；ENCODE 项目联盟，<a href="#ref-encode2012integrated" role="doc-biblioref">2012</a>）</span>。通过调用 <code>BlueprintEncode()</code> 构造 <code>SummarizedExperiment</code> 对象，其中包含对数表达值，以及每个样本经整理的标签。</span></p>
+<div class="sourceCode" id="cb201"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb201-1"><a href="#cb201-1"></a><span class="kw">library</span>(celldex)</span>
+<span id="cb201-2"><a href="#cb201-2"></a>ref &lt;-<span class="st"> </span><span class="kw">BlueprintEncodeData</span>()</span>
+<span id="cb201-3"><a href="#cb201-3"></a>ref</span></code></pre></div>
+<pre><code>## class: SummarizedExperiment 
+## dim: 19859 259 
+## metadata(0):
+## assays(1): logcounts
+## rownames(19859): TSPAN6 TNMD ... LINC00550 GIMAP1-GIMAP5
+## rowData names(0):
+## colnames(259): mature.neutrophil
+##   CD14.positive..CD16.negative.classical.monocyte ...
+##   epithelial.cell.of.umbilical.artery.1
+##   dermis.lymphatic.vessel.endothelial.cell.1
+## colData names(3): label.main label.fine label.ont</code></pre>
+<p class="parallel"><span class="english" lang="en">We call the <code>SingleR()</code> function to annotate each of our PBMCs with the main cell type labels from the Blueprint/ENCODE reference.
+This returns a <code>DataFrame</code> where each row corresponds to a cell in the test dataset and contains its label assignments.
+Alternatively, we could use the labels in <code>ref$label.fine</code>, which provide more resolution at the cost of speed and increased ambiguity in the assignments.</span><span class="chinese" lang="zh-Hans">我们调用 <code>SingleR()</code>，用 Blueprint/ENCODE 参考数据中的主要细胞类型标签为每个 PBMC 做注释。它返回一个 <code>DataFrame</code>，每行对应待注释数据集中的一个细胞，记录为该细胞所分配的标签。也可改用 <code>ref$label.fine</code> 中的标签，分辨率更高，运行更慢，且标签之间更可能出现歧义。</span></p>
+<div class="sourceCode" id="cb203"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb203-1"><a href="#cb203-1"></a><span class="kw">library</span>(SingleR)</span>
+<span id="cb203-2"><a href="#cb203-2"></a>pred &lt;-<span class="st"> </span><span class="kw">SingleR</span>(<span class="dt">test=</span>sce.pbmc, <span class="dt">ref=</span>ref, <span class="dt">labels=</span>ref<span class="op">$</span>label.main)</span>
+<span id="cb203-3"><a href="#cb203-3"></a><span class="kw">table</span>(pred<span class="op">$</span>labels)</span></code></pre></div>
+<pre><code>## 
+##      B-cells CD4+ T-cells CD8+ T-cells           DC  Eosinophils Erythrocytes 
+##          566          781         1284            1            1            7 
+##          HSC    Monocytes     NK cells 
+##           15         1173          252</code></pre>
+<p class="parallel"><span class="english" lang="en">We inspect the results using a heatmap of the per-cell and label scores (Figure <a href="#fig:singler-heat-pbmc">7.1</a>).
+Ideally, each cell should exhibit a high score in one label relative to all of the others, indicating that the assignment to that label was unambiguous.
+This is largely the case for monocytes and B cells, whereas we see more ambiguity between CD4<sup>+</sup> and CD8<sup>+</sup> T cells (and to a lesser extent, NK cells).</span><span class="chinese" lang="zh-Hans">用每个细胞对各标签的得分热图来检查结果（图 <a href="#fig:singler-heat-pbmc">7.1</a>）。理想情况下，每个细胞对某个标签的得分应远高于其他标签，表明该标签归属明确。单核细胞和 B 细胞大多符合这一情况。CD4<sup>+</sup> 与 CD8<sup>+</sup> T 细胞之间的标签更难区分，NK 细胞也有这种现象但程度较轻。</span></p>
+<div class="sourceCode" id="cb205"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb205-1"><a href="#cb205-1"></a><span class="kw">plotScoreHeatmap</span>(pred)</span></code></pre></div>
+<div class="figure"><span id="fig:singler-heat-pbmc" style="display:block;"></span>
+<img alt="Heatmap of the assignment score for each cell (column) and label (row). Scores are shown before any fine-tuning and are normalized to [0, 1] within each cell." src="assets/OSCA.basic/cell-annotation_files/figure-html/singler-heat-pbmc-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.1: Heatmap of the assignment score for each cell (column) and label (row). Scores are shown before any fine-tuning and are normalized to [0, 1] within each cell.
+</span><span class="chinese" lang="zh-Hans">图 7.1　各细胞（列）对各标签（行）的分配得分热图。图中用的是细化判定前的得分，并在每个细胞内将各标签得分归一化到 [0, 1]。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We compare the assignments with the clustering results to determine the identity of each cluster.
+Here, several clusters are nested within the monocyte and B cell labels (Figure <a href="#fig:singler-cluster">7.2</a>), indicating that the clustering represents finer subdivisions within the cell types.
+Interestingly, our clustering does not effectively distinguish between CD4<sup>+</sup> and CD8<sup>+</sup> T cell labels.
+This is probably due to the presence of other factors of heterogeneity within the T cell subpopulation (e.g., activation) that have a stronger influence on unsupervised methods than the <em>a priori</em> expected CD4<sup>+</sup>/CD8<sup>+</sup> distinction.</span><span class="chinese" lang="zh-Hans">将标签分配结果与聚类结果比较，以判定各群的身份。这里，单核细胞和 B 细胞各自包含几个聚类得到的细胞群（图 <a href="#fig:singler-cluster">7.2</a>），表明聚类在这些细胞类型内部作了更细的划分。聚类未能很好地区分 CD4<sup>+</sup> 和 CD8<sup>+</sup> T 细胞标签。这可能是因为 T 细胞亚群还有其他异质性来源（例如活化程度），对无监督方法的影响比<em>预先</em>预期的 CD4<sup>+</sup>/CD8<sup>+</sup> 区别更大。</span></p>
+<div class="sourceCode" id="cb206"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb206-1"><a href="#cb206-1"></a><span class="kw">library</span>(SingleCellExperiment)</span>
+<span id="cb206-2"><a href="#cb206-2"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(<span class="dt">Assigned=</span>pred<span class="op">$</span>pruned.labels, <span class="dt">Cluster=</span><span class="kw">colLabels</span>(sce.pbmc))</span>
+<span id="cb206-3"><a href="#cb206-3"></a></span>
+<span id="cb206-4"><a href="#cb206-4"></a><span class="co"># Adding a pseudo-count of 10 to avoid strong color jumps with just 1 cell.</span></span>
+<span id="cb206-5"><a href="#cb206-5"></a><span class="kw">library</span>(pheatmap)</span>
+<span id="cb206-6"><a href="#cb206-6"></a><span class="kw">pheatmap</span>(<span class="kw">log2</span>(tab<span class="op">+</span><span class="dv">10</span>), <span class="dt">color=</span><span class="kw">colorRampPalette</span>(<span class="kw">c</span>(<span class="st">"white"</span>, <span class="st">"blue"</span>))(<span class="dv">101</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:singler-cluster" style="display:block;"></span>
+<img alt="Heatmap of the distribution of cells across labels and clusters in the 10X PBMC dataset. Color scale is reported in the log~10~-number of cells for each cluster-label combination." src="assets/OSCA.basic/cell-annotation_files/figure-html/singler-cluster-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.2: Heatmap of the distribution of cells across labels and clusters in the 10X PBMC dataset. Color scale is reported in the log<sub>10</sub>-number of cells for each cluster-label combination.
+</span><span class="chinese" lang="zh-Hans">图 7.2　10X PBMC 数据集中，各标签与细胞群组合所含细胞数的热图。颜色标度为各组合细胞数的 log<sub>10</sub> 值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">This episode highlights some of the differences between reference-based annotation and unsupervised clustering.
+The former explicitly focuses on aspects of the data that are known to be interesting, simplifying the process of biological interpretation.
+However, the cost is that the downstream analysis is restricted by the diversity and resolution of the available labels, a problem that is largely avoided by <em>de novo</em> identification of clusters.
+We suggest applying both strategies to examine the agreement (or lack thereof) between reference label and cluster assignments.
+Any inconsistencies are not necessarily problematic due to the conceptual differences between the two approaches;
+indeed, one could use those discrepancies as the basis for further investigation to discover novel factors of variation in the data.</span><span class="chinese" lang="zh-Hans">这一示例体现了基于参考的注释与无监督聚类之间的区别。前者明确关注已知值得研究的数据特征，便于进行生物学解读，但后续分析受限于已有标签的多样性和粒度。<em>从头</em>识别细胞群在很大程度上可以避开这一局限。可并用两种策略，检查参考标签与聚类结果在何处一致或不一致。由于两者基本原理不同，不一致之处也可以作为线索，进一步寻找新的变异来源。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="using-custom-references">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2.3</span> Using custom references<a aria-label="Anchor link to header" class="anchor-section" href="#using-custom-references"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2.3</span> 使用自定义参考数据</span></h3>
+<p class="parallel"><span class="english" lang="en">We can also apply <em><a href="https://bioconductor.org/packages/3.23/SingleR">SingleR</a></em> to single-cell reference datasets that are curated and supplied by the user.
+This is most obviously useful when we have an existing dataset that was previously (manually) annotated
+and we want to use that knowledge to annotate a new dataset in an automated manner.
+To illustrate, we will use the <span class="citation">Muraro et al. (<a href="#ref-muraro2016singlecell" role="doc-biblioref">2016</a>)</span> human pancreas dataset as our reference.</span><span class="chinese" lang="zh-Hans">也可以将 <em><a href="https://bioconductor.org/packages/3.23/SingleR">SingleR</a></em> 应用于用户提供的、经整理的单细胞参考数据集。例如，已有一个之前做过人工注释的数据集，现在想利用这些知识自动注释新数据时，这尤其有用。下文用 <span class="citation">Muraro 等人（<a href="#ref-muraro2016singlecell" role="doc-biblioref">2016</a>）</span>的人胰腺数据作参考。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="muraro-human-pancreas-cel-seq.html#muraro-human-pancreas-cel-seq">Workflow Chapter 6</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="muraro-human-pancreas-cel-seq.html#muraro-human-pancreas-cel-seq">工作流程第 6 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb207"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb207-1"><a href="#cb207-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb207-2"><a href="#cb207-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb207-3"><a href="#cb207-3"></a>sce.muraro &lt;-<span class="st"> </span><span class="kw">MuraroPancreasData</span>()</span>
+<span id="cb207-4"><a href="#cb207-4"></a></span>
+<span id="cb207-5"><a href="#cb207-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb207-6"><a href="#cb207-6"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb207-7"><a href="#cb207-7"></a>edb &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb207-8"><a href="#cb207-8"></a>gene.symb &lt;-<span class="st"> </span><span class="kw">sub</span>(<span class="st">"__chr.*$"</span>, <span class="st">""</span>, <span class="kw">rownames</span>(sce.muraro))</span>
+<span id="cb207-9"><a href="#cb207-9"></a>gene.ids &lt;-<span class="st"> </span><span class="kw">mapIds</span>(edb, <span class="dt">keys=</span>gene.symb, </span>
+<span id="cb207-10"><a href="#cb207-10"></a>    <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"GENEID"</span>)</span>
+<span id="cb207-11"><a href="#cb207-11"></a></span>
+<span id="cb207-12"><a href="#cb207-12"></a><span class="co"># Removing duplicated genes or genes without Ensembl IDs.</span></span>
+<span id="cb207-13"><a href="#cb207-13"></a>keep &lt;-<span class="st"> </span><span class="op">!</span><span class="kw">is.na</span>(gene.ids) <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span><span class="kw">duplicated</span>(gene.ids)</span>
+<span id="cb207-14"><a href="#cb207-14"></a>sce.muraro &lt;-<span class="st"> </span>sce.muraro[keep,]</span>
+<span id="cb207-15"><a href="#cb207-15"></a><span class="kw">rownames</span>(sce.muraro) &lt;-<span class="st"> </span>gene.ids[keep]</span>
+<span id="cb207-16"><a href="#cb207-16"></a></span>
+<span id="cb207-17"><a href="#cb207-17"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb207-18"><a href="#cb207-18"></a><span class="kw">library</span>(scater)</span>
+<span id="cb207-19"><a href="#cb207-19"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.muraro)</span>
+<span id="cb207-20"><a href="#cb207-20"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"altexps_ERCC_percent"</span>,</span>
+<span id="cb207-21"><a href="#cb207-21"></a>    <span class="dt">batch=</span>sce.muraro<span class="op">$</span>donor, <span class="dt">subset=</span>sce.muraro<span class="op">$</span>donor<span class="op">!=</span><span class="st">"D28"</span>)</span>
+<span id="cb207-22"><a href="#cb207-22"></a>sce.muraro &lt;-<span class="st"> </span>sce.muraro[,<span class="op">!</span>qc<span class="op">$</span>discard]</span>
+<span id="cb207-23"><a href="#cb207-23"></a></span>
+<span id="cb207-24"><a href="#cb207-24"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb207-25"><a href="#cb207-25"></a><span class="kw">library</span>(scran)</span>
+<span id="cb207-26"><a href="#cb207-26"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb207-27"><a href="#cb207-27"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.muraro)</span>
+<span id="cb207-28"><a href="#cb207-28"></a>sce.muraro &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.muraro, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb207-29"><a href="#cb207-29"></a>sce.muraro &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.muraro)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb208"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb208-1"><a href="#cb208-1"></a>sce.muraro</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 16940 2299 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(16940): ENSG00000268895 ENSG00000121410 ... ENSG00000159840
+##   ENSG00000074755
+## rowData names(2): symbol chr
+## colnames(2299): D28-1_1 D28-1_2 ... D30-8_93 D30-8_94
+## colData names(4): label donor plate sizeFactor
+## reducedDimNames(0):
+## mainExpName: endogenous
+## altExpNames(1): ERCC</code></pre>
+<div class="sourceCode" id="cb210"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb210-1"><a href="#cb210-1"></a><span class="co"># Pruning out unknown or unclear labels.</span></span>
+<span id="cb210-2"><a href="#cb210-2"></a>sce.muraro &lt;-<span class="st"> </span>sce.muraro[,<span class="op">!</span><span class="kw">is.na</span>(sce.muraro<span class="op">$</span>label) <span class="op">&amp;</span><span class="st"> </span></span>
+<span id="cb210-3"><a href="#cb210-3"></a><span class="st">    </span>sce.muraro<span class="op">$</span>label<span class="op">!=</span><span class="st">"unclear"</span>]</span>
+<span id="cb210-4"><a href="#cb210-4"></a><span class="kw">table</span>(sce.muraro<span class="op">$</span>label)</span></code></pre></div>
+<pre><code>## 
+##      acinar       alpha        beta       delta        duct endothelial 
+##         217         795         442         189         239          18 
+##     epsilon mesenchymal          pp 
+##           3          80          96</code></pre>
+<p class="parallel"><span class="english" lang="en">Our aim is to assign labels to our test dataset from <span class="citation">Segerstolpe et al. (<a href="#ref-segerstolpe2016singlecell" role="doc-biblioref">2016</a>)</span>.
+We use the same call to <code>SingleR()</code> but with <code>de.method="wilcox"</code> to identify markers via pairwise Wilcoxon ranked sum tests between labels in the reference Muraro dataset.
+This re-uses the same machinery from Chapter <a href="marker-detection.html#marker-detection">6</a>; further options to fine-tune the test procedure can be passed via the <code>de.args</code> argument.</span><span class="chinese" lang="zh-Hans">本例的目的是为 <span class="citation">Segerstolpe 等人（<a href="#ref-segerstolpe2016singlecell" role="doc-biblioref">2016</a>）</span>的待注释数据集分配标签。仍调用 <code>SingleR()</code>，但设置 <code>de.method="wilcox"</code>，对 Muraro 参考数据中的标签做两两 Wilcoxon 秩和检验，以识别标记基因。其底层方法与第 <a href="marker-detection.html#marker-detection">6</a> 章相同，还可通过 <code>de.args</code> 参数传入其他选项以调整检验。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-human-pancreas-smart-seq2">Workflow Chapter 8</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-human-pancreas-smart-seq2">工作流程第 8 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb212"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb212-1"><a href="#cb212-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb212-2"><a href="#cb212-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb212-3"><a href="#cb212-3"></a>sce.seger &lt;-<span class="st"> </span><span class="kw">SegerstolpePancreasData</span>()</span>
+<span id="cb212-4"><a href="#cb212-4"></a></span>
+<span id="cb212-5"><a href="#cb212-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb212-6"><a href="#cb212-6"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb212-7"><a href="#cb212-7"></a>edb &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb212-8"><a href="#cb212-8"></a>symbols &lt;-<span class="st"> </span><span class="kw">rowData</span>(sce.seger)<span class="op">$</span>symbol</span>
+<span id="cb212-9"><a href="#cb212-9"></a>ens.id &lt;-<span class="st"> </span><span class="kw">mapIds</span>(edb, <span class="dt">keys=</span>symbols, <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"GENEID"</span>)</span>
+<span id="cb212-10"><a href="#cb212-10"></a>ens.id &lt;-<span class="st"> </span><span class="kw">ifelse</span>(<span class="kw">is.na</span>(ens.id), symbols, ens.id)</span>
+<span id="cb212-11"><a href="#cb212-11"></a></span>
+<span id="cb212-12"><a href="#cb212-12"></a><span class="co"># Removing duplicated rows.</span></span>
+<span id="cb212-13"><a href="#cb212-13"></a>keep &lt;-<span class="st"> </span><span class="op">!</span><span class="kw">duplicated</span>(ens.id)</span>
+<span id="cb212-14"><a href="#cb212-14"></a>sce.seger &lt;-<span class="st"> </span>sce.seger[keep,]</span>
+<span id="cb212-15"><a href="#cb212-15"></a><span class="kw">rownames</span>(sce.seger) &lt;-<span class="st"> </span>ens.id[keep]</span>
+<span id="cb212-16"><a href="#cb212-16"></a></span>
+<span id="cb212-17"><a href="#cb212-17"></a><span class="co">#--- sample-annotation ---#</span></span>
+<span id="cb212-18"><a href="#cb212-18"></a>emtab.meta &lt;-<span class="st"> </span><span class="kw">colData</span>(sce.seger)[,<span class="kw">c</span>(<span class="st">"cell type"</span>, <span class="st">"disease"</span>,</span>
+<span id="cb212-19"><a href="#cb212-19"></a>    <span class="st">"individual"</span>, <span class="st">"single cell well quality"</span>)]</span>
+<span id="cb212-20"><a href="#cb212-20"></a><span class="kw">colnames</span>(emtab.meta) &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="st">"CellType"</span>, <span class="st">"Disease"</span>, <span class="st">"Donor"</span>, <span class="st">"Quality"</span>)</span>
+<span id="cb212-21"><a href="#cb212-21"></a><span class="kw">colData</span>(sce.seger) &lt;-<span class="st"> </span>emtab.meta</span>
+<span id="cb212-22"><a href="#cb212-22"></a></span>
+<span id="cb212-23"><a href="#cb212-23"></a>sce.seger<span class="op">$</span>CellType &lt;-<span class="st"> </span><span class="kw">gsub</span>(<span class="st">" cell"</span>, <span class="st">""</span>, sce.seger<span class="op">$</span>CellType)</span>
+<span id="cb212-24"><a href="#cb212-24"></a>sce.seger<span class="op">$</span>CellType &lt;-<span class="st"> </span><span class="kw">paste0</span>(</span>
+<span id="cb212-25"><a href="#cb212-25"></a>    <span class="kw">toupper</span>(<span class="kw">substr</span>(sce.seger<span class="op">$</span>CellType, <span class="dv">1</span>, <span class="dv">1</span>)),</span>
+<span id="cb212-26"><a href="#cb212-26"></a>    <span class="kw">substring</span>(sce.seger<span class="op">$</span>CellType, <span class="dv">2</span>))</span>
+<span id="cb212-27"><a href="#cb212-27"></a></span>
+<span id="cb212-28"><a href="#cb212-28"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb212-29"><a href="#cb212-29"></a>low.qual &lt;-<span class="st"> </span>sce.seger<span class="op">$</span>Quality <span class="op">==</span><span class="st"> "OK, filtered"</span></span>
+<span id="cb212-30"><a href="#cb212-30"></a></span>
+<span id="cb212-31"><a href="#cb212-31"></a><span class="kw">library</span>(scater)</span>
+<span id="cb212-32"><a href="#cb212-32"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.seger)</span>
+<span id="cb212-33"><a href="#cb212-33"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"altexps_ERCC_percent"</span>,</span>
+<span id="cb212-34"><a href="#cb212-34"></a>    <span class="dt">batch=</span>sce.seger<span class="op">$</span>Donor,</span>
+<span id="cb212-35"><a href="#cb212-35"></a>    <span class="dt">subset=</span><span class="op">!</span>sce.seger<span class="op">$</span>Donor <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">"H6"</span>, <span class="st">"H5"</span>))</span>
+<span id="cb212-36"><a href="#cb212-36"></a></span>
+<span id="cb212-37"><a href="#cb212-37"></a>sce.seger &lt;-<span class="st"> </span>sce.seger[,<span class="op">!</span>(qc<span class="op">$</span>discard <span class="op">|</span><span class="st"> </span>low.qual)]</span>
+<span id="cb212-38"><a href="#cb212-38"></a></span>
+<span id="cb212-39"><a href="#cb212-39"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb212-40"><a href="#cb212-40"></a><span class="kw">library</span>(scran)</span>
+<span id="cb212-41"><a href="#cb212-41"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.seger)</span>
+<span id="cb212-42"><a href="#cb212-42"></a>sce.seger &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.seger, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb212-43"><a href="#cb212-43"></a>sce.seger &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.seger) </span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb213"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb213-1"><a href="#cb213-1"></a><span class="co"># Converting to FPKM for a more like-for-like comparison to UMI counts.</span></span>
+<span id="cb213-2"><a href="#cb213-2"></a><span class="co"># However, results are often still good even when this step is skipped.</span></span>
+<span id="cb213-3"><a href="#cb213-3"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb213-4"><a href="#cb213-4"></a>hs.db &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb213-5"><a href="#cb213-5"></a>hs.exons &lt;-<span class="st"> </span><span class="kw">exonsBy</span>(hs.db, <span class="dt">by=</span><span class="st">"gene"</span>)</span>
+<span id="cb213-6"><a href="#cb213-6"></a>hs.exons &lt;-<span class="st"> </span><span class="kw">reduce</span>(hs.exons)</span>
+<span id="cb213-7"><a href="#cb213-7"></a>hs.len &lt;-<span class="st"> </span><span class="kw">sum</span>(<span class="kw">width</span>(hs.exons))</span>
+<span id="cb213-8"><a href="#cb213-8"></a></span>
+<span id="cb213-9"><a href="#cb213-9"></a><span class="kw">library</span>(scuttle)</span>
+<span id="cb213-10"><a href="#cb213-10"></a>available &lt;-<span class="st"> </span><span class="kw">intersect</span>(<span class="kw">rownames</span>(sce.seger), <span class="kw">names</span>(hs.len))</span>
+<span id="cb213-11"><a href="#cb213-11"></a>fpkm.seger &lt;-<span class="st"> </span><span class="kw">calculateFPKM</span>(sce.seger[available,], hs.len[available])</span>
+<span id="cb213-12"><a href="#cb213-12"></a></span>
+<span id="cb213-13"><a href="#cb213-13"></a>pred.seger &lt;-<span class="st"> </span><span class="kw">SingleR</span>(<span class="dt">test=</span>fpkm.seger, <span class="dt">ref=</span>sce.muraro, </span>
+<span id="cb213-14"><a href="#cb213-14"></a>    <span class="dt">labels=</span>sce.muraro<span class="op">$</span>label, <span class="dt">de.method=</span><span class="st">"wilcox"</span>)</span>
+<span id="cb213-15"><a href="#cb213-15"></a><span class="kw">table</span>(pred.seger<span class="op">$</span>labels)</span></code></pre></div>
+<pre><code>## 
+##      acinar       alpha        beta       delta        duct endothelial 
+##         192         879         272         107         383          17 
+##     epsilon mesenchymal          pp 
+##           6          54         180</code></pre>
+<p class="parallel"><span class="english" lang="en">As it so happens, we are in the fortunate position where our test dataset also contains independently defined labels.
+We see strong consistency between the two sets of labels (Figure <a href="#fig:singler-comp-pancreas">7.3</a>), indicating that our automatic annotation is comparable to that generated manually by domain experts.</span><span class="chinese" lang="zh-Hans">恰好这个待注释数据集也带有独立定义的标签。两套标签高度一致（图 <a href="#fig:singler-comp-pancreas">7.3</a>），说明本例的自动注释结果与领域专家的人工注释相近。</span></p>
+<div class="sourceCode" id="cb215"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb215-1"><a href="#cb215-1"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(pred.seger<span class="op">$</span>pruned.labels, sce.seger<span class="op">$</span>CellType)</span>
+<span id="cb215-2"><a href="#cb215-2"></a><span class="kw">library</span>(pheatmap)</span>
+<span id="cb215-3"><a href="#cb215-3"></a><span class="kw">pheatmap</span>(<span class="kw">log2</span>(tab<span class="op">+</span><span class="dv">10</span>), <span class="dt">color=</span><span class="kw">colorRampPalette</span>(<span class="kw">c</span>(<span class="st">"white"</span>, <span class="st">"blue"</span>))(<span class="dv">101</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:singler-comp-pancreas" style="display:block;"></span>
+<img alt="Heatmap of the confusion matrix between the predicted labels (rows) and the independently defined labels (columns) in the Segerstolpe dataset. The color is proportinal to the log-transformed number of cells with a given combination of labels from each set." src="assets/OSCA.basic/cell-annotation_files/figure-html/singler-comp-pancreas-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.3: Heatmap of the confusion matrix between the predicted labels (rows) and the independently defined labels (columns) in the Segerstolpe dataset. The color is proportinal to the log-transformed number of cells with a given combination of labels from each set.
+</span><span class="chinese" lang="zh-Hans">图 7.3　Segerstolpe 数据集中预测标签（行）与独立定义的标签（列）的混淆矩阵热图。颜色与每种标签组合对应的细胞数经对数变换后的值成比例。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">An interesting question is - given a single-cell reference dataset, is it better to use it directly or convert it to pseudo-bulk values?
+A single-cell reference preserves the “shape” of the subpopulation in high-dimensional expression space, potentially yielding more accurate predictions when the differences between labels are subtle (or at least capturing ambiguity more accurately to avoid grossly incorrect predictions).
+However, it also requires more computational work to assign each cell in the test dataset.
+We refer to the <a href="https://ltla.github.io/SingleRBook/using-single-cell-references.html#pseudo-bulk-aggregation">other book</a> for more details on how to achieve a compromise between these two concerns.</span><span class="chinese" lang="zh-Hans">有了单细胞参考数据，是直接用每个细胞的表达谱，还是先做伪汇总（pseudo-bulk）？逐细胞的参考保留了亚群在高维表达空间中的分布。标签之间差异细微时，它有望提高预测准确性，或更准确地反映不确定性，从而避免严重误判。不过，为每个待注释细胞分配标签时，逐细胞比较的计算量也更大。如何对参考表达值取平均并在两者之间取舍，详见<a href="https://ltla.github.io/SingleRBook/using-single-cell-references.html#pseudo-bulk-aggregation">相关手册</a>。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="assigning-cell-labels-from-gene-sets">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.3</span> Assigning cell labels from gene sets<a aria-label="Anchor link to header" class="anchor-section" href="#assigning-cell-labels-from-gene-sets"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.3</span> 利用基因集为细胞分配标签</span></h2>
+<p class="parallel"><span class="english" lang="en">A related strategy is to explicitly identify sets of marker genes that are highly expressed in each individual cell.
+This does not require matching of individual cells to the expression values of the reference dataset, which is faster and more convenient when only the identities of the markers are available.
+We demonstrate this approach using neuronal cell type markers derived from the <span class="citation">Zeisel et al. (<a href="#ref-zeisel2015brain" role="doc-biblioref">2015</a>)</span> study.</span><span class="chinese" lang="zh-Hans">另一种相关策略是直接找出在每个细胞中高表达的标记基因集。这种方法无需将各细胞匹配到参考数据集的表达值，因此只知道标记基因的身份时更快也更方便。这里用从 <span class="citation">Zeisel 等人（<a href="#ref-zeisel2015brain" role="doc-biblioref">2015</a>）</span>的研究中得到的神经元细胞类型标记基因演示。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="zeisel-mouse-brain-strt-seq.html#zeisel-mouse-brain-strt-seq">Workflow Chapter 2</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="zeisel-mouse-brain-strt-seq.html#zeisel-mouse-brain-strt-seq">工作流程第 2 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb216"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb216-1"><a href="#cb216-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb216-2"><a href="#cb216-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb216-3"><a href="#cb216-3"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">ZeiselBrainData</span>()</span>
+<span id="cb216-4"><a href="#cb216-4"></a></span>
+<span id="cb216-5"><a href="#cb216-5"></a><span class="kw">library</span>(scater)</span>
+<span id="cb216-6"><a href="#cb216-6"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">aggregateAcrossFeatures</span>(sce.zeisel, </span>
+<span id="cb216-7"><a href="#cb216-7"></a>    <span class="dt">id=</span><span class="kw">sub</span>(<span class="st">"_loc[0-9]+$"</span>, <span class="st">""</span>, <span class="kw">rownames</span>(sce.zeisel)))</span>
+<span id="cb216-8"><a href="#cb216-8"></a></span>
+<span id="cb216-9"><a href="#cb216-9"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb216-10"><a href="#cb216-10"></a><span class="kw">library</span>(org.Mm.eg.db)</span>
+<span id="cb216-11"><a href="#cb216-11"></a><span class="kw">rowData</span>(sce.zeisel)<span class="op">$</span>Ensembl &lt;-<span class="st"> </span><span class="kw">mapIds</span>(org.Mm.eg.db, </span>
+<span id="cb216-12"><a href="#cb216-12"></a>    <span class="dt">keys=</span><span class="kw">rownames</span>(sce.zeisel), <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"ENSEMBL"</span>)</span>
+<span id="cb216-13"><a href="#cb216-13"></a></span>
+<span id="cb216-14"><a href="#cb216-14"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb216-15"><a href="#cb216-15"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.zeisel, <span class="dt">subsets=</span><span class="kw">list</span>(</span>
+<span id="cb216-16"><a href="#cb216-16"></a>    <span class="dt">Mt=</span><span class="kw">rowData</span>(sce.zeisel)<span class="op">$</span>featureType<span class="op">==</span><span class="st">"mito"</span>))</span>
+<span id="cb216-17"><a href="#cb216-17"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="kw">c</span>(<span class="st">"altexps_ERCC_percent"</span>, </span>
+<span id="cb216-18"><a href="#cb216-18"></a>    <span class="st">"subsets_Mt_percent"</span>))</span>
+<span id="cb216-19"><a href="#cb216-19"></a>sce.zeisel &lt;-<span class="st"> </span>sce.zeisel[,<span class="op">!</span>qc<span class="op">$</span>discard]</span>
+<span id="cb216-20"><a href="#cb216-20"></a></span>
+<span id="cb216-21"><a href="#cb216-21"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb216-22"><a href="#cb216-22"></a><span class="kw">library</span>(scran)</span>
+<span id="cb216-23"><a href="#cb216-23"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb216-24"><a href="#cb216-24"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.zeisel)</span>
+<span id="cb216-25"><a href="#cb216-25"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.zeisel, <span class="dt">cluster=</span>clusters) </span>
+<span id="cb216-26"><a href="#cb216-26"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.zeisel)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb217"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb217-1"><a href="#cb217-1"></a><span class="kw">library</span>(scran)</span>
+<span id="cb217-2"><a href="#cb217-2"></a>wilcox.z &lt;-<span class="st"> </span><span class="kw">pairwiseWilcox</span>(sce.zeisel, sce.zeisel<span class="op">$</span>level1class, </span>
+<span id="cb217-3"><a href="#cb217-3"></a>    <span class="dt">lfc=</span><span class="dv">1</span>, <span class="dt">direction=</span><span class="st">"up"</span>)</span>
+<span id="cb217-4"><a href="#cb217-4"></a>markers.z &lt;-<span class="st"> </span><span class="kw">getTopMarkers</span>(wilcox.z<span class="op">$</span>statistics, wilcox.z<span class="op">$</span>pairs,</span>
+<span id="cb217-5"><a href="#cb217-5"></a>    <span class="dt">pairwise=</span><span class="ot">FALSE</span>, <span class="dt">n=</span><span class="dv">50</span>)</span>
+<span id="cb217-6"><a href="#cb217-6"></a><span class="kw">lengths</span>(markers.z)</span></code></pre></div>
+<pre><code>## astrocytes_ependymal    endothelial-mural         interneurons 
+##                   79                   83                  118 
+##            microglia     oligodendrocytes        pyramidal CA1 
+##                   69                   81                  125 
+##         pyramidal SS 
+##                  149</code></pre>
+<p class="parallel"><span class="english" lang="en">Our test dataset will be another brain scRNA-seq experiment from <span class="citation">Tasic et al. (<a href="#ref-tasic2016adult" role="doc-biblioref">2016</a>)</span>.</span><span class="chinese" lang="zh-Hans">待注释数据采用 <span class="citation">Tasic 等人（<a href="#ref-tasic2016adult" role="doc-biblioref">2016</a>）</span>的另一项脑组织单细胞 RNA-seq 实验。</span></p>
+<div class="sourceCode" id="cb219"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb219-1"><a href="#cb219-1"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb219-2"><a href="#cb219-2"></a>sce.tasic &lt;-<span class="st"> </span><span class="kw">TasicBrainData</span>()</span>
+<span id="cb219-3"><a href="#cb219-3"></a>sce.tasic</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 24058 1809 
+## metadata(0):
+## assays(1): counts
+## rownames(24058): 0610005C13Rik 0610007C21Rik ... mt_X57780 tdTomato
+## rowData names(0):
+## colnames(1809): Calb2_tdTpositive_cell_1 Calb2_tdTpositive_cell_2 ...
+##   Rbp4_CTX_250ng_2 Trib2_CTX_250ng_1
+## colData names(12): mouse_line cre_driver_1 ... secondary_type
+##   aibs_vignette_id
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(1): ERCC</code></pre>
+<p class="parallel"><span class="english" lang="en">We use the <em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> package to identify marker sets that are highly expressed in each cell.
+This method ranks genes by their expression values within each cell and constructs a response curve of the number of genes from each marker set that are present with increasing rank.
+It then computes the area under the curve (AUC) for each marker set, quantifying the enrichment of those markers among the most highly expressed genes in that cell.
+This is roughly similar to performing a Wilcoxon rank sum test between genes in and outside of the set, but involving only the top ranking genes by expression in each cell.</span><span class="chinese" lang="zh-Hans">我们使用 <em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> 包识别每个细胞中高表达的标记基因集。该方法在每个细胞内按表达值为基因排名，并随排序阈值逐步放宽，绘制各标记基因集中被纳入的基因数的累积曲线。然后计算每个标记基因集的曲线下面积（AUC），量化该基因集的标记基因在细胞最高表达基因中的富集程度。这大致类似于对基因集内外的基因作 Wilcoxon 秩和检验，但只考察各细胞中表达排名最靠前的基因。</span></p>
+<div class="sourceCode" id="cb221"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb221-1"><a href="#cb221-1"></a><span class="kw">library</span>(GSEABase)</span>
+<span id="cb221-2"><a href="#cb221-2"></a>all.sets &lt;-<span class="st"> </span><span class="kw">lapply</span>(<span class="kw">names</span>(markers.z), <span class="cf">function</span>(x) {</span>
+<span id="cb221-3"><a href="#cb221-3"></a>    <span class="kw">GeneSet</span>(markers.z[[x]], <span class="dt">setName=</span>x)        </span>
+<span id="cb221-4"><a href="#cb221-4"></a>})</span>
+<span id="cb221-5"><a href="#cb221-5"></a>all.sets &lt;-<span class="st"> </span><span class="kw">GeneSetCollection</span>(all.sets)</span>
+<span id="cb221-6"><a href="#cb221-6"></a></span>
+<span id="cb221-7"><a href="#cb221-7"></a><span class="kw">library</span>(AUCell)</span>
+<span id="cb221-8"><a href="#cb221-8"></a>rankings &lt;-<span class="st"> </span><span class="kw">AUCell_buildRankings</span>(<span class="kw">counts</span>(sce.tasic),</span>
+<span id="cb221-9"><a href="#cb221-9"></a>    <span class="dt">plotStats=</span><span class="ot">FALSE</span>, <span class="dt">verbose=</span><span class="ot">FALSE</span>)</span>
+<span id="cb221-10"><a href="#cb221-10"></a>cell.aucs &lt;-<span class="st"> </span><span class="kw">AUCell_calcAUC</span>(all.sets, rankings)</span>
+<span id="cb221-11"><a href="#cb221-11"></a>results &lt;-<span class="st"> </span><span class="kw">t</span>(<span class="kw">assay</span>(cell.aucs))</span>
+<span id="cb221-12"><a href="#cb221-12"></a><span class="kw">head</span>(results)</span></code></pre></div>
+<pre><code>##                           gene sets
+## cells                      astrocytes_ependymal endothelial-mural interneurons
+##   Calb2_tdTpositive_cell_1               0.1387           0.04264       0.5306
+##   Calb2_tdTpositive_cell_2               0.1366           0.04885       0.4538
+##   Calb2_tdTpositive_cell_3               0.1087           0.07269       0.3459
+##   Calb2_tdTpositive_cell_4               0.1322           0.04993       0.5113
+##   Calb2_tdTpositive_cell_5               0.1513           0.07161       0.4930
+##   Calb2_tdTpositive_cell_6               0.1342           0.09161       0.3378
+##                           gene sets
+## cells                      microglia oligodendrocytes pyramidal CA1
+##   Calb2_tdTpositive_cell_1   0.04845           0.1318        0.2318
+##   Calb2_tdTpositive_cell_2   0.02683           0.1211        0.2063
+##   Calb2_tdTpositive_cell_3   0.03582           0.1567        0.3219
+##   Calb2_tdTpositive_cell_4   0.05388           0.1481        0.2547
+##   Calb2_tdTpositive_cell_5   0.06656           0.1386        0.2088
+##   Calb2_tdTpositive_cell_6   0.03201           0.1553        0.4011
+##                           gene sets
+## cells                      pyramidal SS
+##   Calb2_tdTpositive_cell_1       0.3477
+##   Calb2_tdTpositive_cell_2       0.2762
+##   Calb2_tdTpositive_cell_3       0.5244
+##   Calb2_tdTpositive_cell_4       0.3506
+##   Calb2_tdTpositive_cell_5       0.3010
+##   Calb2_tdTpositive_cell_6       0.5393</code></pre>
+<p class="parallel"><span class="english" lang="en">We assign cell type identity to each cell in the test dataset by taking the marker set with the top AUC as the label for that cell.
+Our new labels mostly agree with the original annotation from <span class="citation">Tasic et al. (<a href="#ref-tasic2016adult" role="doc-biblioref">2016</a>)</span>, which is encouraging.
+The only exception involves misassignment of oligodendrocyte precursors to astrocytes, which may be understandable given that they are derived from a common lineage.
+In the absence of prior annotation, a more general diagnostic check is to compare the assigned labels to cluster identities, under the expectation that most cells of a single cluster would have the same label (or, if multiple labels are present, they should at least represent closely related cell states).</span><span class="chinese" lang="zh-Hans">对待注释数据集中的每个细胞，取 AUC 最高的标记基因集所对应的标签，作为其细胞类型。新的标签大多与 <span class="citation">Tasic 等人（<a href="#ref-tasic2016adult" role="doc-biblioref">2016</a>）</span>的原始注释一致。唯一的例外是部分少突胶质细胞前体被误分为星形胶质细胞。两者来自同一谱系，这种误分并不难理解。没有先前注释时，一种更通用的检查方法是把分配的标签与聚类结果比较，预期同一群的大部分细胞具有相同标签，或者至少各标签对应的细胞状态较为相近。</span></p>
+<div class="sourceCode" id="cb223"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb223-1"><a href="#cb223-1"></a>new.labels &lt;-<span class="st"> </span><span class="kw">colnames</span>(results)[<span class="kw">max.col</span>(results)]</span>
+<span id="cb223-2"><a href="#cb223-2"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(new.labels, sce.tasic<span class="op">$</span>broad_type)</span>
+<span id="cb223-3"><a href="#cb223-3"></a>tab</span></code></pre></div>
+<pre><code>##                       
+## new.labels             Astrocyte Endothelial Cell GABA-ergic Neuron
+##   astrocytes_ependymal        43                2                 0
+##   endothelial-mural            0               27                 0
+##   interneurons                 0                0               759
+##   microglia                    0                0                 0
+##   oligodendrocytes             0                0                 1
+##   pyramidal SS                 0                0                 1
+##                       
+## new.labels             Glutamatergic Neuron Microglia Oligodendrocyte
+##   astrocytes_ependymal                    0         0               0
+##   endothelial-mural                       0         0               0
+##   interneurons                            2         0               0
+##   microglia                               0        22               0
+##   oligodendrocytes                        0         0              38
+##   pyramidal SS                          810         0               0
+##                       
+## new.labels             Oligodendrocyte Precursor Cell Unclassified
+##   astrocytes_ependymal                             20            4
+##   endothelial-mural                                 0            2
+##   interneurons                                      0           15
+##   microglia                                         0            1
+##   oligodendrocytes                                  2            0
+##   pyramidal SS                                      0           60</code></pre>
+<p class="parallel"><span class="english" lang="en">As a diagnostic measure, we examine the distribution of AUCs across cells for each label (Figure <a href="#fig:auc-dist">7.4</a>).
+In heterogeneous populations, the distribution for each label should be bimodal with one high-scoring peak containing cells of that cell type and a low-scoring peak containing cells of other types.
+The gap between these two peaks can be used to derive a threshold for whether a label is “active” for a particular cell.
+(In this case, we simply take the single highest-scoring label per cell as the labels should be mutually exclusive.)
+In populations where a particular cell type is expected, lack of clear bimodality for the corresponding label may indicate that its gene set is not sufficiently informative.</span><span class="chinese" lang="zh-Hans">作为诊断，我们考察各标签在细胞间的 AUC 分布（图 <a href="#fig:auc-dist">7.4</a>）。在异质性群体中，各标签的分布预期呈双峰。高分峰对应这一细胞类型，低分峰对应其他类型。两峰之间的间隔可用于设定阈值，判断某标签在某个细胞中是否「激活」。本例的标签理应互斥，因此只给每个细胞选取得分最高的一个。如果群体预期含有某种细胞类型，而对应标签缺少明显的双峰，可能说明这一基因集的信息不足。</span></p>
+<div class="sourceCode" id="cb225"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb225-1"><a href="#cb225-1"></a><span class="kw">par</span>(<span class="dt">mfrow=</span><span class="kw">c</span>(<span class="dv">3</span>,<span class="dv">3</span>))</span>
+<span id="cb225-2"><a href="#cb225-2"></a><span class="kw">AUCell_exploreThresholds</span>(cell.aucs, <span class="dt">plotHist=</span><span class="ot">TRUE</span>, <span class="dt">assign=</span><span class="ot">TRUE</span>) </span></code></pre></div>
+<div class="figure"><span id="fig:auc-dist" style="display:block;"></span>
+<img alt="Distribution of AUCs in the Tasic brain dataset for each label in the Zeisel dataset. The blue curve represents the density estimate, the red curve represents a fitted two-component mixture of normals, the pink curve represents a fitted three-component mixture, and the grey curve represents a fitted normal distribution. Vertical lines represent threshold estimates corresponding to each estimate of the distribution." src="assets/OSCA.basic/cell-annotation_files/figure-html/auc-dist-1.png" width="768"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.4: Distribution of AUCs in the Tasic brain dataset for each label in the Zeisel dataset. The blue curve represents the density estimate, the red curve represents a fitted two-component mixture of normals, the pink curve represents a fitted three-component mixture, and the grey curve represents a fitted normal distribution. Vertical lines represent threshold estimates corresponding to each estimate of the distribution.
+</span><span class="chinese" lang="zh-Hans">图 7.4　对 Zeisel 数据集中的各标签，分别展示 Tasic 脑数据集中每个细胞的 AUC 分布。蓝线为密度估计，红线为拟合的两成分正态混合分布，粉色线为拟合的三成分混合分布，灰线为拟合的正态分布。竖线表示各分布估计对应的阈值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Interpretation of the <em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> results is most straightforward when the marker sets are mutually exclusive, as shown above for the cell type markers.
+In other applications, one might consider computing AUCs for gene sets associated with signalling or metabolic pathways.
+It is likely that multiple pathways will be active in any given cell, and it is tempting to use the AUCs to quantify this activity for comparison across cells.
+However, such comparisons must be interpreted with much caution as the AUCs are competitive values - any increase in one pathway’s activity will naturally reduce the AUCs for all other pathways, potentially resulting in spurious differences across the population.</span><span class="chinese" lang="zh-Hans">当标记基因集对应互斥的标签时，<em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> 的结果最容易解释，上面的细胞类型标记就是一例。其他应用也可能希望计算信号传导或代谢通路相关基因集的 AUC。一个细胞往往有多条活跃的通路，直觉上可以用 AUC 量化它们的活性并跨细胞比较。不过，AUC 基于相对排名，具有竞争性。一个通路的活性升高会影响其他通路基因的相对排名，可能压低这些通路的 AUC，从而在细胞群体中产生虚假的差异。解释这类跨细胞比较时需要留意这种效应。</span></p>
+<p class="parallel"><span class="english" lang="en">As we mentioned previously, the advantage of the <em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> approach is that it does not require reference expression values.
+This is particularly useful when dealing with gene sets derived from the literature or other qualitative forms of biological knowledge.
+For example, we might instead use single-cell signatures defined from MSigDB, obtained as shown below.</span><span class="chinese" lang="zh-Hans">如前所述，<em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> 的优势是无需参考表达值。这对来自文献等定性生物学知识的基因集尤其有用。例如，也可以采用 MSigDB 收录的单细胞特征基因集，获取方法见下文。</span></p>
+<div class="sourceCode" id="cb226"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb226-1"><a href="#cb226-1"></a><span class="co"># Downloading the signatures and caching them locally.</span></span>
+<span id="cb226-2"><a href="#cb226-2"></a><span class="kw">library</span>(BiocFileCache)</span>
+<span id="cb226-3"><a href="#cb226-3"></a>bfc &lt;-<span class="st"> </span><span class="kw">BiocFileCache</span>(<span class="dt">ask=</span><span class="ot">FALSE</span>)</span>
+<span id="cb226-4"><a href="#cb226-4"></a>scsig.path &lt;-<span class="st"> </span><span class="kw">bfcrpath</span>(bfc, <span class="kw">file.path</span>(<span class="st">"http://software.broadinstitute.org"</span>,</span>
+<span id="cb226-5"><a href="#cb226-5"></a>    <span class="st">"gsea/msigdb/supplemental/scsig.all.v1.0.symbols.gmt"</span>))</span>
+<span id="cb226-6"><a href="#cb226-6"></a>scsigs &lt;-<span class="st"> </span><span class="kw">getGmt</span>(scsig.path)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">The flipside is that information on relative expression is lost when only the marker identities are used.
+The net effect of ignoring expression values is difficult to predict; for example, it may reduce performance for resolving more subtle cell types, but may also improve performance if the per-cell expression was too noisy to be useful.
+Performance is also highly dependent on the gene sets themselves, which may not be defined in the same context in which they are used.
+For example, applying all of the MSigDB signatures on the Muraro dataset is rather disappointing (Figure <a href="#fig:aucell-muraro-heat">7.5</a>), while restricting to the subset of pancreas signatures is more promising.</span><span class="chinese" lang="zh-Hans">只使用标记基因身份也会丢失相对表达信息，其影响难以预先判断。例如，可能削弱区分相近细胞类型的能力，但如果单个细胞的表达值噪声过大，也可能改善结果。方法表现还高度依赖基因集本身，因为基因集定义时的条件和应用时不一定相同。例如，将所有 MSigDB 特征基因集应用到 Muraro 数据时，效果不太理想（图 <a href="#fig:aucell-muraro-heat">7.5</a>），仅保留胰腺相关基因集则表现更好。</span></p>
+<div class="sourceCode" id="cb227"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb227-1"><a href="#cb227-1"></a>muraro.mat &lt;-<span class="st"> </span><span class="kw">counts</span>(sce.muraro)</span>
+<span id="cb227-2"><a href="#cb227-2"></a><span class="kw">rownames</span>(muraro.mat) &lt;-<span class="st"> </span><span class="kw">rowData</span>(sce.muraro)<span class="op">$</span>symbol</span>
+<span id="cb227-3"><a href="#cb227-3"></a><span class="co"># Explicitly coerce count matrix to a dense matrix to avoid issues with </span></span>
+<span id="cb227-4"><a href="#cb227-4"></a><span class="co"># support for sparse matrices in AUCell.</span></span>
+<span id="cb227-5"><a href="#cb227-5"></a>muraro.rankings &lt;-<span class="st"> </span><span class="kw">AUCell_buildRankings</span>(<span class="kw">as.matrix</span>(muraro.mat),</span>
+<span id="cb227-6"><a href="#cb227-6"></a>    <span class="dt">plotStats=</span><span class="ot">FALSE</span>, <span class="dt">verbose=</span><span class="ot">FALSE</span>)</span>
+<span id="cb227-7"><a href="#cb227-7"></a></span>
+<span id="cb227-8"><a href="#cb227-8"></a><span class="co"># Applying MsigDB to the Muraro dataset, because it's human:</span></span>
+<span id="cb227-9"><a href="#cb227-9"></a>scsig.aucs &lt;-<span class="st"> </span><span class="kw">AUCell_calcAUC</span>(scsigs, muraro.rankings)</span>
+<span id="cb227-10"><a href="#cb227-10"></a>scsig.results &lt;-<span class="st"> </span><span class="kw">t</span>(<span class="kw">assay</span>(scsig.aucs))</span>
+<span id="cb227-11"><a href="#cb227-11"></a>full.labels &lt;-<span class="st"> </span><span class="kw">colnames</span>(scsig.results)[<span class="kw">max.col</span>(scsig.results)]</span>
+<span id="cb227-12"><a href="#cb227-12"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(full.labels, sce.muraro<span class="op">$</span>label)</span>
+<span id="cb227-13"><a href="#cb227-13"></a>fullheat &lt;-<span class="st"> </span><span class="kw">pheatmap</span>(<span class="kw">log10</span>(tab<span class="op">+</span><span class="dv">10</span>), <span class="dt">color=</span>viridis<span class="op">::</span><span class="kw">viridis</span>(<span class="dv">100</span>), <span class="dt">silent=</span><span class="ot">TRUE</span>)</span>
+<span id="cb227-14"><a href="#cb227-14"></a></span>
+<span id="cb227-15"><a href="#cb227-15"></a><span class="co"># Restricting to the subset of Muraro-derived gene sets:</span></span>
+<span id="cb227-16"><a href="#cb227-16"></a>scsigs.sub &lt;-<span class="st"> </span>scsigs[<span class="kw">grep</span>(<span class="st">"Pancreas"</span>, <span class="kw">names</span>(scsigs))]</span>
+<span id="cb227-17"><a href="#cb227-17"></a>sub.aucs &lt;-<span class="st"> </span><span class="kw">AUCell_calcAUC</span>(scsigs.sub, muraro.rankings)</span>
+<span id="cb227-18"><a href="#cb227-18"></a>sub.results &lt;-<span class="st"> </span><span class="kw">t</span>(<span class="kw">assay</span>(sub.aucs))</span>
+<span id="cb227-19"><a href="#cb227-19"></a>sub.labels &lt;-<span class="st"> </span><span class="kw">colnames</span>(sub.results)[<span class="kw">max.col</span>(sub.results)]</span>
+<span id="cb227-20"><a href="#cb227-20"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(sub.labels, sce.muraro<span class="op">$</span>label)</span>
+<span id="cb227-21"><a href="#cb227-21"></a>subheat &lt;-<span class="st"> </span><span class="kw">pheatmap</span>(<span class="kw">log10</span>(tab<span class="op">+</span><span class="dv">10</span>), <span class="dt">color=</span>viridis<span class="op">::</span><span class="kw">viridis</span>(<span class="dv">100</span>), <span class="dt">silent=</span><span class="ot">TRUE</span>)</span>
+<span id="cb227-22"><a href="#cb227-22"></a></span>
+<span id="cb227-23"><a href="#cb227-23"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(fullheat[[<span class="dv">4</span>]], subheat[[<span class="dv">4</span>]])</span></code></pre></div>
+<div class="figure"><span id="fig:aucell-muraro-heat" style="display:block;"></span>
+<img alt="Heatmaps of the log-number of cells with each combination of known labels (columns) and assigned MSigDB signatures (rows) in the Muraro data set. The signature assigned to each cell was defined as that with the highest AUC across all (top) or all pancreas-related signatures (bottom)." src="assets/OSCA.basic/cell-annotation_files/figure-html/aucell-muraro-heat-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.5: Heatmaps of the log-number of cells with each combination of known labels (columns) and assigned MSigDB signatures (rows) in the Muraro data set. The signature assigned to each cell was defined as that with the highest AUC across all (top) or all pancreas-related signatures (bottom).
+</span><span class="chinese" lang="zh-Hans">图 7.5　Muraro 数据集中，已知标签（列）与分配的 MSigDB 特征基因集（行）各组合所含细胞数的对数热图。对每个细胞，选取所有特征基因集（上）或所有胰腺相关特征基因集（下）中 AUC 最高的一项作为标签。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="assigning-cluster-labels-from-markers">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.4</span> Assigning cluster labels from markers<a aria-label="Anchor link to header" class="anchor-section" href="#assigning-cluster-labels-from-markers"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.4</span> 利用标记基因为细胞群分配标签</span></h2>
+<p class="parallel"><span class="english" lang="en">Yet another strategy for annotation is to perform a gene set enrichment analysis on the marker genes defining each cluster.
+This identifies the pathways and processes that are (relatively) active in each cluster based on upregulation of the associated genes compared to other clusters.
+We demonstrate on the mouse mammary dataset from <span class="citation">Bach et al. (<a href="#ref-bach2017differentiation" role="doc-biblioref">2017</a>)</span>, obtaining annotations for the marker genes that define cluster 2.
+Specifically, we define our marker subset as the top 100 genes with the largest median Cohen’s <var>d</var> (Chapter <a href="marker-detection.html#marker-detection">6</a>).</span><span class="chinese" lang="zh-Hans">另一种注释策略，是对定义每个群的标记基因做基因集富集分析。根据相关基因相对于其他群的表达上调，可以推断各群中相对活跃的通路和过程。这里用 <span class="citation">Bach 等人（<a href="#ref-bach2017differentiation" role="doc-biblioref">2017</a>）</span>的小鼠乳腺数据演示，为定义第 2 群的标记基因添加注释。具体而言，选择 Cohen <var>d</var> 中位数最大的前 100 个基因作为标记基因子集（第 <a href="marker-detection.html#marker-detection">6</a> 章）。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="bach-mouse-mammary-gland-10x-genomics.html#bach-mouse-mammary-gland-10x-genomics">Workflow Chapter 12</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="bach-mouse-mammary-gland-10x-genomics.html#bach-mouse-mammary-gland-10x-genomics">工作流程第 12 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb228"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb228-1"><a href="#cb228-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb228-2"><a href="#cb228-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb228-3"><a href="#cb228-3"></a>sce.mam &lt;-<span class="st"> </span><span class="kw">BachMammaryData</span>(<span class="dt">samples=</span><span class="st">"G_1"</span>)</span>
+<span id="cb228-4"><a href="#cb228-4"></a></span>
+<span id="cb228-5"><a href="#cb228-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb228-6"><a href="#cb228-6"></a><span class="kw">library</span>(scater)</span>
+<span id="cb228-7"><a href="#cb228-7"></a><span class="kw">rownames</span>(sce.mam) &lt;-<span class="st"> </span><span class="kw">uniquifyFeatureNames</span>(</span>
+<span id="cb228-8"><a href="#cb228-8"></a>    <span class="kw">rowData</span>(sce.mam)<span class="op">$</span>Ensembl, <span class="kw">rowData</span>(sce.mam)<span class="op">$</span>Symbol)</span>
+<span id="cb228-9"><a href="#cb228-9"></a></span>
+<span id="cb228-10"><a href="#cb228-10"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb228-11"><a href="#cb228-11"></a>ens.mm.v97 &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73905"</span>]]</span>
+<span id="cb228-12"><a href="#cb228-12"></a><span class="kw">rowData</span>(sce.mam)<span class="op">$</span>SEQNAME &lt;-<span class="st"> </span><span class="kw">mapIds</span>(ens.mm.v97, <span class="dt">keys=</span><span class="kw">rowData</span>(sce.mam)<span class="op">$</span>Ensembl,</span>
+<span id="cb228-13"><a href="#cb228-13"></a>    <span class="dt">keytype=</span><span class="st">"GENEID"</span>, <span class="dt">column=</span><span class="st">"SEQNAME"</span>)</span>
+<span id="cb228-14"><a href="#cb228-14"></a></span>
+<span id="cb228-15"><a href="#cb228-15"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb228-16"><a href="#cb228-16"></a>is.mito &lt;-<span class="st"> </span><span class="kw">rowData</span>(sce.mam)<span class="op">$</span>SEQNAME <span class="op">==</span><span class="st"> "MT"</span></span>
+<span id="cb228-17"><a href="#cb228-17"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.mam, <span class="dt">subsets=</span><span class="kw">list</span>(<span class="dt">Mito=</span><span class="kw">which</span>(is.mito)))</span>
+<span id="cb228-18"><a href="#cb228-18"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"subsets_Mito_percent"</span>)</span>
+<span id="cb228-19"><a href="#cb228-19"></a>sce.mam &lt;-<span class="st"> </span>sce.mam[,<span class="op">!</span>qc<span class="op">$</span>discard]</span>
+<span id="cb228-20"><a href="#cb228-20"></a></span>
+<span id="cb228-21"><a href="#cb228-21"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb228-22"><a href="#cb228-22"></a><span class="kw">library</span>(scran)</span>
+<span id="cb228-23"><a href="#cb228-23"></a><span class="kw">set.seed</span>(<span class="dv">101000110</span>)</span>
+<span id="cb228-24"><a href="#cb228-24"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.mam)</span>
+<span id="cb228-25"><a href="#cb228-25"></a>sce.mam &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.mam, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb228-26"><a href="#cb228-26"></a>sce.mam &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.mam)</span>
+<span id="cb228-27"><a href="#cb228-27"></a></span>
+<span id="cb228-28"><a href="#cb228-28"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb228-29"><a href="#cb228-29"></a><span class="kw">set.seed</span>(<span class="dv">00010101</span>)</span>
+<span id="cb228-30"><a href="#cb228-30"></a>dec.mam &lt;-<span class="st"> </span><span class="kw">modelGeneVarByPoisson</span>(sce.mam)</span>
+<span id="cb228-31"><a href="#cb228-31"></a>top.mam &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.mam, <span class="dt">prop=</span><span class="fl">0.1</span>)</span>
+<span id="cb228-32"><a href="#cb228-32"></a></span>
+<span id="cb228-33"><a href="#cb228-33"></a><span class="co">#--- dimensionality-reduction ---#</span></span>
+<span id="cb228-34"><a href="#cb228-34"></a><span class="kw">library</span>(BiocSingular)</span>
+<span id="cb228-35"><a href="#cb228-35"></a><span class="kw">set.seed</span>(<span class="dv">101010011</span>)</span>
+<span id="cb228-36"><a href="#cb228-36"></a>sce.mam &lt;-<span class="st"> </span><span class="kw">denoisePCA</span>(sce.mam, <span class="dt">technical=</span>dec.mam, <span class="dt">subset.row=</span>top.mam)</span>
+<span id="cb228-37"><a href="#cb228-37"></a>sce.mam &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(sce.mam, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb228-38"><a href="#cb228-38"></a></span>
+<span id="cb228-39"><a href="#cb228-39"></a><span class="co">#--- clustering ---#</span></span>
+<span id="cb228-40"><a href="#cb228-40"></a>snn.gr &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(sce.mam, <span class="dt">use.dimred=</span><span class="st">"PCA"</span>, <span class="dt">k=</span><span class="dv">25</span>)</span>
+<span id="cb228-41"><a href="#cb228-41"></a><span class="kw">colLabels</span>(sce.mam) &lt;-<span class="st"> </span><span class="kw">factor</span>(igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(snn.gr)<span class="op">$</span>membership)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb229"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb229-1"><a href="#cb229-1"></a>markers.mam &lt;-<span class="st"> </span><span class="kw">scoreMarkers</span>(sce.mam, <span class="dt">lfc=</span><span class="dv">1</span>)</span>
+<span id="cb229-2"><a href="#cb229-2"></a></span>
+<span id="cb229-3"><a href="#cb229-3"></a>chosen &lt;-<span class="st"> "2"</span></span>
+<span id="cb229-4"><a href="#cb229-4"></a>cur.markers &lt;-<span class="st"> </span>markers.mam[[chosen]]</span>
+<span id="cb229-5"><a href="#cb229-5"></a>is.de &lt;-<span class="st"> </span><span class="kw">order</span>(cur.markers<span class="op">$</span>median.logFC.cohen, <span class="dt">decreasing=</span><span class="ot">TRUE</span>)[<span class="dv">1</span><span class="op">:</span><span class="dv">100</span>]</span>
+<span id="cb229-6"><a href="#cb229-6"></a>cur.markers[is.de,<span class="dv">1</span><span class="op">:</span><span class="dv">4</span>]</span></code></pre></div>
+<pre><code>## DataFrame with 100 rows and 4 columns
+##         self.average other.average self.detected other.detected
+##            &lt;numeric&gt;     &lt;numeric&gt;     &lt;numeric&gt;      &lt;numeric&gt;
+## Csn2         8.91711       4.41634             1       0.989444
+## Wfdc18       7.85252       3.43375             1       0.835400
+## Csn1s1       7.83395       3.71873             1       0.939746
+## Muc15        4.80485       1.58288             1       0.447324
+## Csn1s2a      9.21574       4.05082             1       0.962808
+## ...              ...           ...           ...            ...
+## Ndrg1        2.16984      1.119877      0.889020       0.538627
+## Pycard       1.91299      0.936129      0.893743       0.521984
+## Cd14         1.25865      0.711062      0.652893       0.372128
+## Ndufa4       3.65888      2.850762      0.995277       0.936963
+## Timm13       2.28938      1.561976      0.949233       0.755013</code></pre>
+<p class="parallel"><span class="english" lang="en">We test for enrichment of gene sets defined by the Gene Ontology (GO) project, which describe a comprehensive range of biological processes and functions.
+The simplest implementation of this approach involves calling the <code>goana()</code> function from the <em><a href="https://bioconductor.org/packages/3.23/limma">limma</a></em> package.
+This performs a hypergeometric test to identify GO terms that are overrepresented in our marker subset.</span><span class="chinese" lang="zh-Hans">我们检验基因本体（GO）项目定义的基因集是否富集。这些基因集覆盖多种生物学过程和功能。最简单的实现是调用 <em><a href="https://bioconductor.org/packages/3.23/limma">limma</a></em> 包的 <code>goana()</code> 函数。它使用超几何检验确定哪些 GO 术语在所选标记基因子集中富集。</span></p>
+<div class="sourceCode" id="cb231"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb231-1"><a href="#cb231-1"></a><span class="co"># goana() requires Entrez IDs, some of which map to multiple</span></span>
+<span id="cb231-2"><a href="#cb231-2"></a><span class="co"># symbols - hence the unique() in the call below.</span></span>
+<span id="cb231-3"><a href="#cb231-3"></a><span class="kw">library</span>(org.Mm.eg.db)</span>
+<span id="cb231-4"><a href="#cb231-4"></a>entrez.ids &lt;-<span class="st"> </span><span class="kw">mapIds</span>(org.Mm.eg.db, <span class="dt">keys=</span><span class="kw">rownames</span>(cur.markers), </span>
+<span id="cb231-5"><a href="#cb231-5"></a>    <span class="dt">column=</span><span class="st">"ENTREZID"</span>, <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>)</span>
+<span id="cb231-6"><a href="#cb231-6"></a></span>
+<span id="cb231-7"><a href="#cb231-7"></a><span class="kw">library</span>(limma)</span>
+<span id="cb231-8"><a href="#cb231-8"></a>go.out &lt;-<span class="st"> </span><span class="kw">goana</span>(<span class="kw">unique</span>(entrez.ids[is.de]), <span class="dt">species=</span><span class="st">"Mm"</span>, </span>
+<span id="cb231-9"><a href="#cb231-9"></a>    <span class="dt">universe=</span><span class="kw">unique</span>(entrez.ids))</span>
+<span id="cb231-10"><a href="#cb231-10"></a></span>
+<span id="cb231-11"><a href="#cb231-11"></a><span class="co"># Only keeping biological process terms that are not overly general.</span></span>
+<span id="cb231-12"><a href="#cb231-12"></a>go.out &lt;-<span class="st"> </span>go.out[<span class="kw">order</span>(go.out<span class="op">$</span>P.DE),]</span>
+<span id="cb231-13"><a href="#cb231-13"></a>go.useful &lt;-<span class="st"> </span>go.out[go.out<span class="op">$</span>Ont<span class="op">==</span><span class="st">"BP"</span> <span class="op">&amp;</span><span class="st"> </span>go.out<span class="op">$</span>N <span class="op">&lt;=</span><span class="st"> </span><span class="dv">200</span>,]</span>
+<span id="cb231-14"><a href="#cb231-14"></a><span class="kw">head</span>(go.useful[,<span class="kw">c</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">4</span>)], <span class="dv">30</span>)</span></code></pre></div>
+<pre><code>##                                                                                    Term   N DE
+## GO:0006641                                               triglyceride metabolic process 126  8
+## GO:0006639                                               acylglycerol metabolic process 156  8
+## GO:0070542                                                       response to fatty acid  66  6
+## GO:0006638                                              neutral lipid metabolic process 158  8
+## GO:1905954                                    positive regulation of lipid localization 110  7
+## GO:0010884                                         positive regulation of lipid storage  21  4
+## GO:0050729                                 positive regulation of inflammatory response 163  7
+## GO:1905952                                             regulation of lipid localization 176  7
+## GO:0032640                                             tumor necrosis factor production 189  7
+## GO:0032680                               regulation of tumor necrosis factor production 189  7
+## GO:0015718                                                monocarboxylic acid transport 190  7
+## GO:0071706                        tumor necrosis factor superfamily cytokine production 192  7
+## GO:1903555          regulation of tumor necrosis factor superfamily cytokine production 192  7
+## GO:0043627                                                         response to estrogen  82  5
+## GO:0098754                                                               detoxification 147  6
+## GO:0019432                                            triglyceride biosynthetic process  47  4
+## GO:0010883                                                  regulation of lipid storage  53  4
+## GO:0044539                                       long-chain fatty acid import into cell  20  3
+## GO:0019915                                                                lipid storage 105  5
+## GO:0046460                                           neutral lipid biosynthetic process  55  4
+## GO:0046463                                            acylglycerol biosynthetic process  55  4
+## GO:0055096                          low-density lipoprotein particle mediated signaling   4  2
+## GO:0071724                                     response to diacyl bacterial lipopeptide   4  2
+## GO:0071726                            cellular response to diacyl bacterial lipopeptide   4  2
+## GO:0140214                positive regulation of long-chain fatty acid import into cell   4  2
+## GO:0170062                                                             nutrient storage 111  5
+## GO:0032760                      positive regulation of tumor necrosis factor production 112  5
+## GO:1903557 positive regulation of tumor necrosis factor superfamily cytokine production 114  5
+## GO:0140354                                                       lipid import into cell  25  3
+## GO:0097284                                                 hepatocyte apoptotic process  25  3</code></pre>
+<p class="parallel"><span class="english" lang="en">We see an enrichment for genes involved in lipid storage and lipid synthesis.
+Given that this is a mammary gland experiment, we might guess that cluster 2 contains luminal epithelial cells responsible for milk production and secretion.
+Indeed, a closer examination of the marker list indicates that this cluster upregulates milk proteins <em>Csn2</em> and <em>Csn3</em> (Figure <a href="#fig:violin-milk">7.6</a>).</span><span class="chinese" lang="zh-Hans">与脂质储存和脂质合成相关的基因出现富集。考虑到这是乳腺实验，可以推测第 2 群包含负责产乳和分泌的腔面上皮细胞。进一步检查标记基因列表可见，编码乳蛋白的 <em>Csn2</em> 和 <em>Csn3</em> 在这一群中表达上调（图 <a href="#fig:violin-milk">7.6</a>）。</span></p>
+<div class="sourceCode" id="cb233"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb233-1"><a href="#cb233-1"></a><span class="kw">library</span>(scater)</span>
+<span id="cb233-2"><a href="#cb233-2"></a><span class="kw">plotExpression</span>(sce.mam, <span class="dt">features=</span><span class="kw">c</span>(<span class="st">"Csn2"</span>, <span class="st">"Csn3"</span>), </span>
+<span id="cb233-3"><a href="#cb233-3"></a>    <span class="dt">x=</span><span class="st">"label"</span>, <span class="dt">colour_by=</span><span class="st">"label"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:violin-milk" style="display:block;"></span>
+<img alt="Distribution of log-expression values for _Csn2_ and _Csn3_ in each cluster." src="assets/OSCA.basic/cell-annotation_files/figure-html/violin-milk-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.6: Distribution of log-expression values for <em>Csn2</em> and <em>Csn3</em> in each cluster.
+</span><span class="chinese" lang="zh-Hans">图 7.6　各细胞群中 <em>Csn2</em> 和 <em>Csn3</em> 的对数表达值分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Further inspection of interesting GO terms is achieved by extracting the relevant genes.
+This is usually desirable to confirm that the interpretation of the annotated biological process is appropriate.
+Many terms have overlapping gene sets, so a term may only be highly ranked because it shares genes with a more relevant term that represents the active pathway.</span><span class="chinese" lang="zh-Hans">可以提取相关基因，进一步核查感兴趣的 GO 术语，确认对注释到的生物学过程的解读是否合适。许多术语的基因集相互重叠。某个术语排名较高，有时仅仅因为它和一个更相关、真正能代表活跃通路的术语共享了部分基因。</span></p>
+<div class="sourceCode" id="cb234"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb234-1"><a href="#cb234-1"></a><span class="co"># Extract symbols for each GO term; done once.</span></span>
+<span id="cb234-2"><a href="#cb234-2"></a>tab &lt;-<span class="st"> </span><span class="kw">select</span>(org.Mm.eg.db, <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">keys=</span><span class="kw">rownames</span>(sce.mam), <span class="dt">columns=</span><span class="st">"GOALL"</span>)</span>
+<span id="cb234-3"><a href="#cb234-3"></a>by.go &lt;-<span class="st"> </span><span class="kw">split</span>(tab[,<span class="dv">1</span>], tab[,<span class="dv">2</span>])</span>
+<span id="cb234-4"><a href="#cb234-4"></a></span>
+<span id="cb234-5"><a href="#cb234-5"></a><span class="co"># Identify genes associated with an interesting term.</span></span>
+<span id="cb234-6"><a href="#cb234-6"></a>interesting &lt;-<span class="st"> </span><span class="kw">unique</span>(by.go[[<span class="st">"GO:0006641"</span>]])</span>
+<span id="cb234-7"><a href="#cb234-7"></a>interesting.markers &lt;-<span class="st"> </span>cur.markers[<span class="kw">rownames</span>(cur.markers) <span class="op">%in%</span><span class="st"> </span>interesting,]</span>
+<span id="cb234-8"><a href="#cb234-8"></a><span class="kw">head</span>(interesting.markers[<span class="kw">order</span>(<span class="op">-</span>interesting.markers<span class="op">$</span>median.logFC.cohen),<span class="dv">1</span><span class="op">:</span><span class="dv">4</span>], <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 4 columns
+##       self.average other.average self.detected other.detected
+##          &lt;numeric&gt;     &lt;numeric&gt;     &lt;numeric&gt;      &lt;numeric&gt;
+## Dbi        5.85055      3.142174      1.000000       0.911172
+## Thrsp      2.72018      0.574604      0.935065       0.270399
+## Plb1       2.07492      0.568484      0.860685       0.297144
+## Cd36       2.03385      0.894652      0.842975       0.333680
+## Scd1       2.68696      0.920016      0.935065       0.463219
+## Acsl1      1.44571      0.419455      0.768595       0.277615
+## C3         1.83885      0.706243      0.840614       0.377032
+## Lpl        2.11100      1.285142      0.907910       0.525521
+## Abhd5      1.05631      0.333045      0.652893       0.250871
+## Lipa       1.38386      0.670880      0.763872       0.403527</code></pre>
+<p class="parallel"><span class="english" lang="en">Gene set testing of marker lists is a reliable approach for determining if pathways are up- or down-regulated between clusters.
+As the top marker genes are simply DEGs, we can directly apply well-established procedures for testing gene enrichment in DEG lists (see <a href="https://bioconductor.org/packages/release/BiocViews.html#___GeneSetEnrichment">here</a> for relevant packages).
+This contrasts with the <em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> approach where scores are not easily comparable across cells.
+The downside is that all conclusions are made relative to the other clusters, making it more difficult to determine cell identity if an “outgroup” is not present in the same study.</span><span class="chinese" lang="zh-Hans">针对标记基因列表做基因集检验，是识别哪些通路在不同群之间相对上调或下调的可靠办法。排名靠前的标记本身就是差异表达基因（DEG），因此可以直接对 DEG 列表使用成熟的基因富集检验方法（相关软件包见<a href="https://bioconductor.org/packages/release/BiocViews.html#___GeneSetEnrichment">这里</a>）。<em><a href="https://bioconductor.org/packages/3.23/AUCell">AUCell</a></em> 则较难直接比较不同细胞之间的分数。富集检验的局限是，每项结论都以其他细胞群为参照。如果同一研究中缺少一个「外群」作为参照，细胞身份会更难判定。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="computing-gene-set-activities">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.5</span> Computing gene set activities<a aria-label="Anchor link to header" class="anchor-section" href="#computing-gene-set-activities"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.5</span> 计算基因集活性</span></h2>
+<p class="parallel"><span class="english" lang="en">For the sake of completeness, we should mention that we can also quantify gene set activity on a per-cell level and test for differences in activity.
+This inverts the standard gene set testing procedure by combining information across genes first and then testing for differences afterwards.
+To avoid the pitfalls mentioned previously for the AUCs, we simply compute the average of the log-expression values across all genes in the set for each cell.
+This is less sensitive to the behavior of other genes in that cell (aside from composition biases, as discussed in Chapter <a href="normalization.html#normalization">2</a>).</span><span class="chinese" lang="zh-Hans">还可以对每个细胞量化基因集活性，进而检验活性差异。这与标准基因集检验的顺序相反。先跨基因汇总信息，再对汇总值检验差异。为避开前面讨论的 AUC 问题，一个简单办法是在各细胞内计算基因集所有基因的平均对数表达值。除第 <a href="normalization.html#normalization">2</a> 章讨论的组成偏倚外，这个指标受同一细胞中其他基因的影响较小。</span></p>
+<div class="sourceCode" id="cb236"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb236-1"><a href="#cb236-1"></a>aggregated &lt;-<span class="st"> </span><span class="kw">sumCountsAcrossFeatures</span>(sce.mam, by.go,</span>
+<span id="cb236-2"><a href="#cb236-2"></a>    <span class="dt">exprs_values=</span><span class="st">"logcounts"</span>, <span class="dt">average=</span><span class="ot">TRUE</span>)</span>
+<span id="cb236-3"><a href="#cb236-3"></a><span class="kw">dim</span>(aggregated) <span class="co"># rows are gene sets, columns are cells</span></span></code></pre></div>
+<pre><code>## [1] 21982  2772</code></pre>
+<div class="sourceCode" id="cb238"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb238-1"><a href="#cb238-1"></a>aggregated[<span class="dv">1</span><span class="op">:</span><span class="dv">10</span>,<span class="dv">1</span><span class="op">:</span><span class="dv">5</span>]</span></code></pre></div>
+<pre><code>##               [,1]   [,2]   [,3]   [,4]   [,5]
+## GO:0000009 0.39775 0.0000 0.0000 0.0000 0.0000
+## GO:0000012 0.17195 0.2245 0.1783 0.0000 0.1650
+## GO:0000014 0.05303 0.2417 0.1693 0.2663 0.1929
+## GO:0000015 0.80541 0.4467 0.5080 0.5326 0.8267
+## GO:0000016 0.00000 0.0000 0.0000 0.0000 0.0000
+## GO:0000017 0.00000 0.0000 0.0000 0.0000 0.4287
+## GO:0000018 0.44445 0.3315 0.1926 0.3042 0.2451
+## GO:0000019 0.00000 0.2015 0.0000 0.1480 0.2143
+## GO:0000022 1.28030 0.5840 0.0000 1.1246 0.0000
+## GO:0000023 0.00000 0.0000 2.4511 0.0000 0.0000</code></pre>
+<p class="parallel"><span class="english" lang="en">We can then identify “differential gene set activity” between clusters by looking for significant differences in the per-set averages of the relevant cells.
+For example, we observe that cluster 2 has the highest average expression for the triglyceride metabolic process GO term (Figure <a href="#fig:lipid-synth-violin">7.7</a>), consistent with the proposed identity of those cells.</span><span class="chinese" lang="zh-Hans">随后，可检查相关细胞的各基因集均值是否存在显著差异，从而鉴定细胞群间的「差异基因集活性」。例如，在与甘油三酯代谢过程这一 GO 术语相关的基因中，第 2 群的平均表达最高（图 <a href="#fig:lipid-synth-violin">7.7</a>），与该群细胞的推定身份一致。</span></p>
+<div class="sourceCode" id="cb240"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb240-1"><a href="#cb240-1"></a><span class="kw">plotColData</span>(sce.mam, <span class="dt">y=</span><span class="kw">I</span>(aggregated[<span class="st">"GO:0006641"</span>,]), <span class="dt">x=</span><span class="st">"label"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:lipid-synth-violin" style="display:block;"></span>
+<img alt="Distribution of average log-normalized expression for genes involved in the triglyceride metabolic process, for all cells in each cluster of the mammary gland dataset." src="assets/OSCA.basic/cell-annotation_files/figure-html/lipid-synth-violin-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.7: Distribution of average log-normalized expression for genes involved in the triglyceride metabolic process, for all cells in each cluster of the mammary gland dataset.
+</span><span class="chinese" lang="zh-Hans">图 7.7　乳腺数据集中各细胞群的细胞中，与甘油三酯代谢过程相关基因的平均对数归一化表达值的分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">The obvious disadvantage of this approach is that not all genes in the set may exhibit the same pattern of differences.
+Non-DE genes will add noise to the per-set average, “diluting” the strength of any differences compared to an analysis that focuses directly on the DE genes (Figure <a href="#fig:dbi-violin">7.8</a>).
+At worst, a gene set may contain subsets of DE genes that change in opposite directions, cancelling out any differences in the per-set average.
+This is not uncommon for gene sets that contain both positive and negative regulators of a particular biological process or pathway.</span><span class="chinese" lang="zh-Hans">这种方法有一个明显局限。基因集中的不同基因可能呈现不同的差异模式。非差异表达基因会给基因集均值引入噪声，与直接分析差异表达基因相比，均值会「稀释」差异强度（图 <a href="#fig:dbi-violin">7.8</a>）。更棘手的情况是，同一个基因集中的不同差异表达基因子集以相反方向变化，使差异在基因集均值中相互抵消。如果基因集同时包含某个生物过程或通路的正调控和负调控基因，这并不少见。</span></p>
+<div class="sourceCode" id="cb241"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb241-1"><a href="#cb241-1"></a><span class="co"># Choose the top-ranking gene in GO:0006641.</span></span>
+<span id="cb241-2"><a href="#cb241-2"></a><span class="kw">plotExpression</span>(sce.mam, <span class="st">"Dbi"</span>, <span class="dt">x=</span><span class="st">"label"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:dbi-violin" style="display:block;"></span>
+<img alt="Distribution of log-normalized expression values for _Dbi_ across all cells in each cluster of the mammary gland dataset." src="assets/OSCA.basic/cell-annotation_files/figure-html/dbi-violin-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.8: Distribution of log-normalized expression values for <em>Dbi</em> across all cells in each cluster of the mammary gland dataset.
+</span><span class="chinese" lang="zh-Hans">图 7.8　乳腺数据集中，<em>Dbi</em> 的对数归一化表达值在各细胞群中的分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We could attempt to use the per-set averages to identify gene sets of interest via differential testing across all possible sets, e.g., with <code>findMarkers()</code>.
+However, the highest ranking gene sets in this approach tend to be very small and uninteresting because - by definition - the pitfalls mentioned above are avoided when there is only one gene in the set.
+This is compounded by the fact that the log-fold changes in the per-set averages are difficult to interpret.
+For these reasons, we generally reserve the use of this gene set summary statistic for visualization rather than any real statistical analysis.</span><span class="chinese" lang="zh-Hans">可以尝试对所有基因集的均值检验差异，例如用 <code>findMarkers()</code> 找出值得关注的基因集。但这种方法排在前面的基因集往往很小、信息有限。一个集合只有一个基因时，自然避开了前面提到的问题。此外，基因集均值的对数倍数变化也很难解释。基于这些原因，我们通常只用这种基因集汇总统计量做可视化。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-6">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-6"></a></span><span class="chinese" lang="zh-Hans">R 会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看 R 会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_GB             
+ [4] LC_COLLATE=C               LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                  LC_ADDRESS=C              
+[10] LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] scater_1.40.0               ggplot2_4.0.3               limma_3.68.0               
+ [4] org.Mm.eg.db_3.23.0         AUCell_1.34.0               GSEABase_1.74.0            
+ [7] graph_1.90.0                annotate_1.90.0             XML_3.99-0.23              
+[10] scRNAseq_2.25.0             scran_1.40.0                bluster_1.22.0             
+[13] scuttle_1.22.0              ensembldb_2.36.0            AnnotationFilter_1.36.0    
+[16] GenomicFeatures_1.64.0      AnnotationDbi_1.74.0        AnnotationHub_4.2.0        
+[19] BiocFileCache_3.2.0         dbplyr_2.5.2                pheatmap_1.0.13            
+[22] SingleCellExperiment_1.34.0 SingleR_2.14.0              celldex_1.21.0             
+[25] SummarizedExperiment_1.42.0 Biobase_2.72.0              GenomicRanges_1.64.0       
+[28] Seqinfo_1.2.0               IRanges_2.46.0              S4Vectors_0.50.0           
+[31] BiocGenerics_0.58.0         generics_0.1.4              MatrixGenerics_1.24.0      
+[34] matrixStats_1.5.0           BiocStyle_2.40.0            rebook_1.22.0              
+
+loaded via a namespace (and not attached):
+  [1] splines_4.6.0             BiocIO_1.22.0             bitops_1.0-9             
+  [4] filelock_1.0.3            tibble_3.3.1              R.oo_1.27.1              
+  [7] CodeDepends_0.6.7         lifecycle_1.0.5           httr2_1.2.2              
+ [10] edgeR_4.10.0              MASS_7.3-65               lattice_0.22-9           
+ [13] alabaster.base_1.12.0     magrittr_2.0.5            plotly_4.12.0            
+ [16] sass_0.4.10               rmarkdown_2.31            jquerylib_0.1.4          
+ [19] yaml_2.3.12               metapod_1.20.0            otel_0.2.0               
+ [22] cowplot_1.2.0             DBI_1.3.0                 RColorBrewer_1.1-3       
+ [25] abind_1.4-8               purrr_1.2.2               mixtools_2.0.0.1         
+ [28] R.utils_2.13.0            RCurl_1.98-1.18           rappdirs_0.3.4           
+ [31] ggrepel_0.9.8             irlba_2.3.7               alabaster.sce_1.12.0     
+ [34] dqrng_0.4.1               DelayedMatrixStats_1.34.0 codetools_0.2-20         
+ [37] DelayedArray_0.38.0       tidyselect_1.2.1          UCSC.utils_1.8.0         
+ [40] farver_2.1.2              ScaledMatrix_1.20.0       viridis_0.6.5            
+ [43] GenomicAlignments_1.48.0  jsonlite_2.0.0            BiocNeighbors_2.6.0      
+ [46] survival_3.8-6            segmented_2.2-1           tools_4.6.0              
+ [49] Rcpp_1.1.1-1.1            glue_1.8.1                gridExtra_2.3            
+ [52] SparseArray_1.12.0        xfun_0.57                 GenomeInfoDb_1.48.0      
+ [55] dplyr_1.2.1               HDF5Array_1.40.0          gypsum_1.8.0             
+ [58] withr_3.0.2               BiocManager_1.30.27       fastmap_1.2.0            
+ [61] rhdf5filters_1.24.0       digest_0.6.39             rsvd_1.0.5               
+ [64] R6_2.6.1                  GO.db_3.23.1              dichromat_2.0-0.1        
+ [67] RSQLite_2.4.6             cigarillo_1.2.0           R.methodsS3_1.8.2        
+ [70] h5mread_1.4.0             tidyr_1.3.2               data.table_1.18.2.1      
+ [73] rtracklayer_1.72.0        httr_1.4.8                htmlwidgets_1.6.4        
+ [76] S4Arrays_1.12.0           pkgconfig_2.0.3           gtable_0.3.6             
+ [79] blob_1.3.0                S7_0.2.2                  XVector_0.52.0           
+ [82] htmltools_0.5.9           bookdown_0.46             ProtGenerics_1.44.0      
+ [85] scales_1.4.0              alabaster.matrix_1.12.0   png_0.1-9                
+ [88] knitr_1.51                rjson_0.2.23              nlme_3.1-169             
+ [91] curl_7.1.0                cachem_1.1.0              rhdf5_2.56.0             
+ [94] BiocVersion_3.23.1        vipor_0.4.7               parallel_4.6.0           
+ [97] restfulr_0.0.16           pillar_1.11.1             grid_4.6.0               
+[100] alabaster.schemas_1.12.0  vctrs_0.7.3               BiocSingular_1.28.0      
+[103] beachmat_2.28.0           xtable_1.8-8              cluster_2.1.8.2          
+[106] beeswarm_0.4.0            evaluate_1.0.5            cli_3.6.6                
+[109] locfit_1.5-9.12           compiler_4.6.0            Rsamtools_2.28.0         
+[112] rlang_1.2.0               crayon_1.5.3              labeling_0.4.3           
+[115] ggbeeswarm_0.7.3          viridisLite_0.4.3         alabaster.se_1.12.0      
+[118] BiocParallel_1.46.0       Biostrings_2.80.0         lazyeval_0.2.3           
+[121] scrapper_1.6.0            Matrix_1.7-5              dir.expiry_1.20.0        
+[124] ExperimentHub_3.2.0       sparseMatrixStats_1.24.0  bit64_4.8.0              
+[127] Rhdf5lib_2.0.0            KEGGREST_1.52.0           statmod_1.5.1            
+[130] alabaster.ranges_1.12.0   kernlab_0.9-33            igraph_2.3.0             
+[133] memoise_2.0.1             bslib_0.10.0              bit_4.6.0                </code></pre>
+</div>
+<div class="references" id="session-references-1">
+<div>
+<p>Anders, S., and W. Huber. 2010. “Differential expression analysis for sequence count data.” <em>Genome Biol.</em> 11 (10): R106.</p>
+</div>
+<div>
+<p>Aran, D., A. P. Looney, L. Liu, E. Wu, V. Fong, A. Hsu, S. Chak, et al. 2019. “Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage.” <em>Nat. Immunol.</em> 20 (2): 163–72.</p>
+</div>
+<div>
+<p>Bach, K., S. Pensa, M. Grzelak, J. Hadfield, D. J. Adams, J. C. Marioni, and W. T. Khaled. 2017. “Differentiation dynamics of mammary epithelial cells revealed by single-cell RNA sequencing.” <em>Nat Commun</em> 8 (1): 2128.</p>
+</div>
+<div>
+<p>Frey, B. J., and D. Dueck. 2007. “Clustering by passing messages between data points.” <em>Science</em> 315 (5814): 972–76.</p>
+</div>
+<div>
+<p>Glare, E. M., M. Divjak, M. J. Bailey, and E. H. Walters. 2002. “beta-Actin and GAPDH housekeeping gene expression in asthmatic airways is variable and not suitable for normalising mRNA levels.” <em>Thorax</em> 57 (9): 765–70.</p>
+</div>
+<div>
+<p>Guimaraes, J. C., and M. Zavolan. 2016. “Patterns of ribosomal protein expression specify normal and malignant human cells.” <em>Genome Biol.</em> 17 (1): 236.</p>
+</div>
+<div>
+<p>Ilicic, T., J. K. Kim, A. A. Kołodziejczyk, F. O. Bagger, D. J. McCarthy, J. C. Marioni, and S. A. Teichmann. 2016. “Classification of low quality cells from single-cell RNA-seq data.” <em>Genome Biol.</em> 17 (1): 29.</p>
+</div>
+<div>
+<p>Islam, S., A. Zeisel, S. Joost, G. La Manno, P. Zajac, M. Kasper, P. Lonnerberg, and S. Linnarsson. 2014. “Quantitative single-cell RNA-seq with unique molecular identifiers.” <em>Nat. Methods</em> 11 (2): 163–66.</p>
+</div>
+<div>
+<p>Ji, Z., and H. Ji. 2016. “TSCAN: Pseudo-time reconstruction and evaluation in single-cell RNA-seq analysis.” <em>Nucleic Acids Res.</em> 44 (13): e117.</p>
+</div>
+<div>
+<p>Johnstone, I. M., and A. Y. Lu. 2009. “On Consistency and Sparsity for Principal Components Analysis in High Dimensions.” <em>J Am Stat Assoc</em> 104 (486): 682–93.</p>
+</div>
+<div>
+<p>Langfelder, P., and S. Horvath. 2007. “Eigengene networks for studying the relationships between co-expression modules.” <em>BMC Syst Biol</em> 1 (November): 54.</p>
+</div>
+<div>
+<p>Love, M. I., W. Huber, and S. Anders. 2014. “Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.” <em>Genome Biol.</em> 15 (12): 550.</p>
+</div>
+<div>
+<p>Lun, A. 2018. “Overcoming Systematic Errors Caused by Log-Transformation of Normalized Single-Cell Rna Sequencing Data.” <em>bioRxiv</em>.</p>
+</div>
+<div>
+<p>Lun, A. T., K. Bach, and J. C. Marioni. 2016. “Pooling across cells to normalize single-cell RNA sequencing data with many zero counts.” <em>Genome Biol.</em> 17 (April): 75.</p>
+</div>
+<div>
+<p>Lun, A. T. L., F. J. Calero-Nieto, L. Haim-Vilmovsky, B. Gottgens, and J. C. Marioni. 2017. “Assessing the reliability of spike-in normalization for analyses of single-cell RNA sequencing data.” <em>Genome Res.</em> 27 (11): 1795–1806.</p>
+</div>
+<div>
+<p>Lun, A. T. L., D. J. McCarthy, and J. C. Marioni. 2016. “A Step-by-Step Workflow for Low-Level Analysis of Single-Cell RNA-seq Data.” <em>F1000Res.</em> 5 (August).</p>
+</div>
+<div>
+<p>Martens, J. H., and H. G. Stunnenberg. 2013. “BLUEPRINT: mapping human blood cell epigenomes.” <em>Haematologica</em> 98 (10): 1487–9.</p>
+</div>
+<div>
+<p>McCarthy, D. J., K. R. Campbell, A. T. Lun, and Q. F. Wills. 2017. “Scater: pre-processing, quality control, normalization and visualization of single-cell RNA-seq data in R.” <em>Bioinformatics</em> 33 (8): 1179–86.</p>
+</div>
+<div>
+<p>McInnes, Leland, John Healy, and James Melville. 2018. “UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.” <em>arXiv E-Prints</em>, February, arXiv:1802.03426. <a href="http://arxiv.org/abs/1802.03426">http://arxiv.org/abs/1802.03426</a>.</p>
+</div>
+<div>
+<p>Muraro, M. J., G. Dharmadhikari, D. Grun, N. Groen, T. Dielen, E. Jansen, L. van Gurp, et al. 2016. “A Single-Cell Transcriptome Atlas of the Human Pancreas.” <em>Cell Syst</em> 3 (4): 385–94.</p>
+</div>
+<div>
+<p>Nazari, F., A. Parham, and A. F. Maleki. 2015. “GAPDH, -actin and -microglobulin, as three common reference genes, are not reliable for gene expression studies in equine adipose- and marrow-derived mesenchymal stem cells.” <em>J Anim Sci Technol</em> 57: 18.</p>
+</div>
+<div>
+<p>Richard, A. C., A. T. L. Lun, W. W. Y. Lau, B. Gottgens, J. C. Marioni, and G. M. Griffiths. 2018. “T cell cytolytic capacity is independent of initial stimulation strength.” <em>Nat. Immunol.</em> 19 (8): 849–58.</p>
+</div>
+<div>
+<p>Robinson, M. D., and A. Oshlack. 2010. “A scaling normalization method for differential expression analysis of RNA-seq data.” <em>Genome Biol.</em> 11 (3): R25.</p>
+</div>
+<div>
+<p>Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. “Single-Cell Transcriptome Profiling of Human Pancreatic Islets in Health and Type 2 Diabetes.” <em>Cell Metab.</em> 24 (4): 593–607.</p>
+</div>
+<div>
+<p>Stegle, O., S. A. Teichmann, and J. C. Marioni. 2015. “Computational and analytical challenges in single-cell transcriptomics.” <em>Nat. Rev. Genet.</em> 16 (3): 133–45.</p>
+</div>
+<div>
+<p>Tasic, B., V. Menon, T. N. Nguyen, T. K. Kim, T. Jarsky, Z. Yao, B. Levi, et al. 2016. “Adult mouse cortical cell taxonomy revealed by single cell transcriptomics.” <em>Nat. Neurosci.</em> 19 (2): 335–46.</p>
+</div>
+<div>
+<p>The ENCODE Project Consortium. 2012. “An integrated encyclopedia of DNA elements in the human genome.” <em>Nature</em> 489 (7414): 57–74.</p>
+</div>
+<div>
+<p>Van der Maaten, L., and G. Hinton. 2008. “Visualizing Data Using T-SNE.” <em>J. Mach. Learn. Res.</em> 9 (2579-2605): 85.</p>
+</div>
+<div>
+<p>Xu, C., and Z. Su. 2015. “Identification of cell types from single-cell transcriptomes using a novel clustering method.” <em>Bioinformatics</em> 31 (12): 1974–80.</p>
+</div>
+<div>
+<p>Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. “Brain structure. Cell types in the mouse cortex and hippocampus revealed by single-cell RNA-seq.” <em>Science</em> 347 (6226): 1138–42.</p>
+</div>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-aran2019reference">
+<p>Aran, D., A. P. Looney, L. Liu, E. Wu, V. Fong, A. Hsu, S. Chak, et al. 2019. “Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage.” <em>Nat. Immunol.</em> 20 (2): 163–72.</p>
+</div>
+<div id="ref-bach2017differentiation">
+<p>Bach, K., S. Pensa, M. Grzelak, J. Hadfield, D. J. Adams, J. C. Marioni, and W. T. Khaled. 2017. “Differentiation dynamics of mammary epithelial cells revealed by single-cell RNA sequencing.” <em>Nat Commun</em> 8 (1): 2128.</p>
+</div>
+<div id="ref-martens2013blueprint">
+<p>Martens, J. H., and H. G. Stunnenberg. 2013. “BLUEPRINT: mapping human blood cell epigenomes.” <em>Haematologica</em> 98 (10): 1487–9.</p>
+</div>
+<div id="ref-muraro2016singlecell">
+<p>Muraro, M. J., G. Dharmadhikari, D. Grun, N. Groen, T. Dielen, E. Jansen, L. van Gurp, et al. 2016. “A Single-Cell Transcriptome Atlas of the Human Pancreas.” <em>Cell Syst</em> 3 (4): 385–94.</p>
+</div>
+<div id="ref-segerstolpe2016singlecell">
+<p>Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. “Single-Cell Transcriptome Profiling of Human Pancreatic Islets in Health and Type 2 Diabetes.” <em>Cell Metab.</em> 24 (4): 593–607.</p>
+</div>
+<div id="ref-tasic2016adult">
+<p>Tasic, B., V. Menon, T. N. Nguyen, T. K. Kim, T. Jarsky, Z. Yao, B. Levi, et al. 2016. “Adult mouse cortical cell taxonomy revealed by single cell transcriptomics.” <em>Nat. Neurosci.</em> 19 (2): 335–46.</p>
+</div>
+<div id="ref-encode2012integrated">
+<p>The ENCODE Project Consortium. 2012. “An integrated encyclopedia of DNA elements in the human genome.” <em>Nature</em> 489 (7414): 57–74.</p>
+</div>
+<div id="ref-zeisel2015brain">
+<p>Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. “Brain structure. Cell types in the mouse cortex and hippocampus revealed by single-cell RNA-seq.” <em>Science</em> 347 (6226): 1138–42.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev navigation-unique" href="marker-detection.html"><i class="fa fa-angle-left"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.basic/edit/devel/inst/book/cell-annotation.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.basic/commits/devel/inst/book/cell-annotation.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.basic/blob/devel/inst/book/cell-annotation.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>

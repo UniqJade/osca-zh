@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>SingleCellExperiment 类 | OSCA 中文社区译本</title>
+<meta content="Chapter 4 The SingleCellExperiment class | Introduction to Single-Cell Analysis with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="SingleCellExperiment 类 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.intro" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="SingleCellExperiment 类 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="getting-scrna-seq-datasets.html" rel="prev"/>
+<link href="analysis-overview.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.intro/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="introduction.html">OSCA Introduction</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="chapter" data-level="1" data-path="installation.html"><a href="installation.html"><i class="fa fa-check"></i><b>1</b> 安装</a><ul>
+<li class="chapter" data-level="1.1" data-path="installation.html"><a href="installation.html#overview"><i class="fa fa-check"></i><b>1.1</b> 概述</a></li>
+<li class="chapter" data-level="1.2" data-path="installation.html"><a href="installation.html#installing-software"><i class="fa fa-check"></i><b>1.2</b> 安装软件</a></li>
+<li class="chapter" data-level="1.3" data-path="installation.html"><a href="installation.html#installing-packages"><i class="fa fa-check"></i><b>1.3</b> 安装软件包</a></li>
+<li class="chapter" data-level="1.4" data-path="installation.html"><a href="installation.html#comments-on-bioconductor-versioning"><i class="fa fa-check"></i><b>1.4</b> 关于 Bioconductor 的版本</a></li>
+<li class="chapter" data-level="1.5" data-path="installation.html"><a href="installation.html#finding-relevant-packages"><i class="fa fa-check"></i><b>1.5</b> 查找相关软件包</a></li>
+<li class="chapter" data-level="1.6" data-path="installation.html"><a href="installation.html#staying-up-to-date"><i class="fa fa-check"></i><b>1.6</b> 保持软件更新</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="learning-r.html"><a href="learning-r.html"><i class="fa fa-check"></i><b>2</b> 学习 R</a><ul>
+<li class="chapter" data-level="2.1" data-path="learning-r.html"><a href="learning-r.html#links-to-r-tutorials"><i class="fa fa-check"></i><b>2.1</b> R 教程链接</a></li>
+<li class="chapter" data-level="2.2" data-path="learning-r.html"><a href="learning-r.html#code-formatting"><i class="fa fa-check"></i><b>2.2</b> 代码的呈现格式</a></li>
+<li class="chapter" data-level="2.3" data-path="learning-r.html"><a href="learning-r.html#getting-help"><i class="fa fa-check"></i><b>2.3</b> 获取帮助</a></li>
+<li class="chapter" data-level="2.4" data-path="learning-r.html"><a href="learning-r.html#beyond-the-basics"><i class="fa fa-check"></i><b>2.4</b> 进阶学习</a></li>
+<li class="chapter" data-level="" data-path="learning-r.html"><a href="learning-r.html#session-info"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html"><i class="fa fa-check"></i><b>3</b> 获取单细胞 RNA-seq 数据集</a><ul>
+<li class="chapter" data-level="3.1" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#overview-1"><i class="fa fa-check"></i><b>3.1</b> 概述</a></li>
+<li class="chapter" data-level="3.2" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#some-comments-on-experimental-design"><i class="fa fa-check"></i><b>3.2</b> 关于实验设计的几点说明</a></li>
+<li class="chapter" data-level="3.3" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#creating-a-count-matrix"><i class="fa fa-check"></i><b>3.3</b> 构建计数矩阵</a></li>
+<li class="chapter" data-level="3.4" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#reading-counts-into-r"><i class="fa fa-check"></i><b>3.4</b> 将计数读入 R</a><ul>
+<li class="chapter" data-level="3.4.1" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#from-tabular-formats"><i class="fa fa-check"></i><b>3.4.1</b> 从表格文件读入</a></li>
+<li class="chapter" data-level="3.4.2" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#from-cellranger-output"><i class="fa fa-check"></i><b>3.4.2</b> 从 Cell Ranger 输出读入</a></li>
+<li class="chapter" data-level="3.4.3" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#from-hdf5-based-formats"><i class="fa fa-check"></i><b>3.4.3</b> 从基于 HDF5 的格式读入</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#session-info-1"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html"><i class="fa fa-check"></i><b>4</b> SingleCellExperiment 类</a><ul>
+<li class="chapter" data-level="4.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#overview-2"><i class="fa fa-check"></i><b>4.1</b> 概述</a></li>
+<li class="chapter" data-level="4.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#installing-required-packages"><i class="fa fa-check"></i><b>4.2</b> 安装所需的包</a></li>
+<li class="chapter" data-level="4.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#storing-primary-experimental-data"><i class="fa fa-check"></i><b>4.3</b> 存储主要实验数据</a><ul>
+<li class="chapter" data-level="4.3.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#filling-the-assays-slot"><i class="fa fa-check"></i><b>4.3.1</b> 填充 assays 槽</a></li>
+<li class="chapter" data-level="4.3.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#adding-more-assays"><i class="fa fa-check"></i><b>4.3.2</b> 添加更多 assays 项</a></li>
+<li class="chapter" data-level="4.3.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#further-comments"><i class="fa fa-check"></i><b>4.3.3</b> 补充说明</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#handling-metadata"><i class="fa fa-check"></i><b>4.4</b> 处理元数据</a><ul>
+<li class="chapter" data-level="4.4.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#on-the-columns"><i class="fa fa-check"></i><b>4.4.1</b> 列元数据</a></li>
+<li class="chapter" data-level="4.4.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#on-the-rows"><i class="fa fa-check"></i><b>4.4.2</b> 行元数据</a></li>
+<li class="chapter" data-level="4.4.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#other-metadata"><i class="fa fa-check"></i><b>4.4.3</b> 其他元数据</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#subsetting-and-combining"><i class="fa fa-check"></i><b>4.5</b> 取子集与合并</a></li>
+<li class="chapter" data-level="4.6" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#single-cell-specific-fields"><i class="fa fa-check"></i><b>4.6</b> 单细胞分析专用字段</a><ul>
+<li class="chapter" data-level="4.6.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#background"><i class="fa fa-check"></i><b>4.6.1</b> 背景</a></li>
+<li class="chapter" data-level="4.6.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#dimensionality-reduction-results"><i class="fa fa-check"></i><b>4.6.2</b> 降维结果</a></li>
+<li class="chapter" data-level="4.6.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#alternative-experiments"><i class="fa fa-check"></i><b>4.6.3</b> 替代实验</a></li>
+<li class="chapter" data-level="4.6.4" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#size-factors"><i class="fa fa-check"></i><b>4.6.4</b> 大小因子</a></li>
+<li class="chapter" data-level="4.6.5" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#column-labels"><i class="fa fa-check"></i><b>4.6.5</b> 列标签</a></li>
+</ul></li>
+<li class="chapter" data-level="4.7" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#conclusion"><i class="fa fa-check"></i><b>4.7</b> 小结</a></li>
+<li class="chapter" data-level="" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#session-info-2"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="analysis-overview.html"><a href="analysis-overview.html"><i class="fa fa-check"></i><b>5</b> 分析概览</a><ul>
+<li class="chapter" data-level="5.1" data-path="analysis-overview.html"><a href="analysis-overview.html#outline"><i class="fa fa-check"></i><b>5.1</b> 流程概览</a></li>
+<li class="chapter" data-level="5.2" data-path="analysis-overview.html"><a href="analysis-overview.html#quick-start-simple"><i class="fa fa-check"></i><b>5.2</b> 快速上手（简单示例）</a></li>
+<li class="chapter" data-level="5.3" data-path="analysis-overview.html"><a href="analysis-overview.html#quick-start-multiple-batches"><i class="fa fa-check"></i><b>5.3</b> 快速上手（多批次示例）</a></li>
+<li class="chapter" data-level="" data-path="analysis-overview.html"><a href="analysis-overview.html#session-info-3"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.intro/the-singlecellexperiment-class.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="introduction.html">Introduction to Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="the-singlecellexperiment-class">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 4</span> The <code>SingleCellExperiment</code> class<a aria-label="Anchor link to header" class="anchor-section" href="#the-singlecellexperiment-class"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 4 章</span> <code>SingleCellExperiment</code> 类</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="overview-2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.1</span> Overview<a aria-label="Anchor link to header" class="anchor-section" href="#overview-2"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.1</span> 概述</span></h2>
+<p class="parallel"><span class="english" lang="en">One of the main strengths of the Bioconductor project lies in the use of a common data infrastructure that powers interoperability across packages.
+Users should be able to analyze their data using functions from different Bioconductor packages without the need to convert between formats.
+To this end, the <code>SingleCellExperiment</code> class (from the <em><a href="https://bioconductor.org/packages/3.23/SingleCellExperiment">SingleCellExperiment</a></em> package) serves as the common currency for data exchange across 70+ single-cell-related Bioconductor packages.
+This class implements a data structure that stores all aspects of our single-cell data - gene-by-cell expression data, per-cell metadata and per-gene annotation (Figure <a href="#fig:sce-structure">4.1</a>) - and manipulate them in a synchronized manner.</span><span class="chinese" lang="zh-Hans">Bioconductor 项目的一项主要优势，是各包通过共同的数据基础结构实现互操作。用户可以用不同 Bioconductor 包的函数处理数据，无需来回转换格式。<em><a href="https://bioconductor.org/packages/3.23/SingleCellExperiment">SingleCellExperiment</a></em> 包中的 <code>SingleCellExperiment</code> 类就是为此设计的，它是 70 多个单细胞相关 Bioconductor 包交换数据的通用格式。其数据结构可存储单细胞数据的各个方面，包括基因 × 细胞的表达数据、细胞级元数据和基因级注释（图 <a href="#fig:sce-structure">4.1</a>），并保持这些数据在操作中的同步。</span></p>
+<div class="figure"><span id="fig:sce-structure" style="display:block;"></span>
+<img alt="Overview of the structure of the `SingleCellExperiment` class. Each row of the assays corresponds to a row of the `rowData` (pink shading), while each column of the assays corresponds to a column of the `colData` and `reducedDims` (yellow shading)." src="assets/OSCA.intro/images/SingleCellExperiment.png" width="530"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.1: Overview of the structure of the <code>SingleCellExperiment</code> class. Each row of the assays corresponds to a row of the <code>rowData</code> (pink shading), while each column of the assays corresponds to a column of the <code>colData</code> and <code>reducedDims</code> (yellow shading).
+</span><span class="chinese" lang="zh-Hans">图 4.1　<code>SingleCellExperiment</code> 类的结构示意图。<code>rowData</code> 的各行对应该类表达数据矩阵的各行（粉色区域）；表达数据矩阵的各列对应 <code>colData</code> 和 <code>reducedDims</code> 中的各行（黄色区域）。</span></p><p class="translator-note"><strong>译注</strong>　英文图注将对应关系列为列对列。图中的 <code>Rows = Cells</code> 以及本章对对象结构的说明都表明，表达矩阵的每列（细胞）对应 <code>colData</code> 和各个 <code>reducedDims</code> 矩阵的每行。</p>
+</div>
+<p class="parallel"><span class="english" lang="en">Each piece of (meta)data in the <code>SingleCellExperiment</code> is represented by a separate “slot”.
+(This terminology comes from the <a href="https://adv-r.hadley.nz/s4.html">S4 class system</a>, but that’s not important right now.)
+If we imagine the <code>SingleCellExperiment</code> object to be a cargo ship, the slots can be thought of as individual cargo boxes with different contents, e.g., certain slots expect numeric matrices whereas others may expect data frames.
+In the rest of this chapter, we will discuss the available slots, their expected formats, and how we can interact with them.
+More experienced readers may note the similarity with the <code>SummarizedExperiment</code> class, and if you are such a reader, you may wish to jump directly to the end of this chapter for the single-cell-specific aspects of this class.</span><span class="chinese" lang="zh-Hans"><code>SingleCellExperiment</code> 中的各类数据或元数据有各自的「槽」（slot）。这个术语来自 <a href="https://adv-r.hadley.nz/s4.html">S4 类系统</a>。可以把 <code>SingleCellExperiment</code> 对象想成一艘货船，其中不同的槽就像装有不同内容的货箱。例如，有的槽容纳数值矩阵，有的槽容纳数据框。本章接下来介绍各种槽、各自所要求的数据格式，以及如何读写其中的内容。有经验的读者可能会注意到它与 <code>SummarizedExperiment</code> 类的相似之处，也可以直接跳到本章末尾，了解它专为单细胞数据增设的功能。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="installing-required-packages">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.2</span> Installing required packages<a aria-label="Anchor link to header" class="anchor-section" href="#installing-required-packages"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.2</span> 安装所需的包</span></h2>
+<p class="parallel"><span class="english" lang="en">The <em><a href="https://bioconductor.org/packages/3.23/SingleCellExperiment">SingleCellExperiment</a></em> package is automatically installed when using any package that depends on the <code>SingleCellExperiment</code> class, but it can also be explicitly installed:</span><span class="chinese" lang="zh-Hans">安装依赖 <code>SingleCellExperiment</code> 类的包时，会自动安装 <em><a href="https://bioconductor.org/packages/3.23/SingleCellExperiment">SingleCellExperiment</a></em> 包。也可以按下面的方法单独安装它。</span></p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1"></a>BiocManager<span class="op">::</span><span class="kw">install</span>(<span class="st">'SingleCellExperiment'</span>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We then load the <em><a href="https://bioconductor.org/packages/3.23/SingleCellExperiment">SingleCellExperiment</a></em> package into our R session.
+This avoids the need to prefix our function calls with <code>::</code>, especially for packages that are heavily used throughout a workflow.</span><span class="chinese" lang="zh-Hans">之后将 <em><a href="https://bioconductor.org/packages/3.23/SingleCellExperiment">SingleCellExperiment</a></em> 包加载到 R 会话中。这样，调用该包中的函数时无需使用 <code>::</code> 指定包名，在工作流程中多次使用同一包时尤其方便。</span></p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1"></a><span class="kw">library</span>(SingleCellExperiment)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">For the demonstrations in this chapter, we will use some functions from a variety of other packages, installed as shown below.
+These functions will be accessed through the <code>&lt;package&gt;::&lt;function&gt;</code> convention as needed.</span><span class="chinese" lang="zh-Hans">本章的示例还会用到几个其他包中的函数，可以按下面的方法安装这些包。需要时将以 <code>&lt;package&gt;::&lt;function&gt;</code> 的形式调用相关函数。</span></p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1"></a>BiocManager<span class="op">::</span><span class="kw">install</span>(<span class="kw">c</span>(<span class="st">'scuttle'</span>, <span class="st">'scran'</span>, <span class="st">'scater'</span>, <span class="st">'uwot'</span>, <span class="st">'rtracklayer'</span>))</span></code></pre></div>
+</div>
+<div class="section level2 hasAnchor" id="storing-primary-experimental-data">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.3</span> Storing primary experimental data<a aria-label="Anchor link to header" class="anchor-section" href="#storing-primary-experimental-data"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.3</span> 存储主要实验数据</span></h2>
+<div class="section level3 hasAnchor" id="filling-the-assays-slot">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.3.1</span> Filling the <code>assays</code> slot<a aria-label="Anchor link to header" class="anchor-section" href="#filling-the-assays-slot"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.3.1</span> 填充 <code>assays</code> 槽</span></h3>
+<p class="parallel"><span class="english" lang="en">To construct a rudimentary <code>SingleCellExperiment</code> object, we only need to fill the <code>assays</code> slot.
+This contains primary data such as a matrix of sequencing counts where rows correspond to features (genes) and columns correspond to samples (cells) (Figure <a href="#fig:sce-structure">4.1</a>, blue box).
+To demonstrate, we will use a small scRNA-seq count matrix downloaded from the ArrayExpress servers <span class="citation">(Lun et al. <a href="#ref-lun2017assessing" role="doc-biblioref">2017</a>)</span>:</span><span class="chinese" lang="zh-Hans">构造最简单的 <code>SingleCellExperiment</code> 对象时，只需填充 <code>assays</code> 槽。它存放主要实验数据，例如测序计数矩阵，其中行对应特征（基因），列对应样本（细胞）（图 <a href="#fig:sce-structure">4.1</a> 的蓝色区域）。下面用从 ArrayExpress 服务器下载的一份小型 scRNA-seq 计数矩阵演示<span class="citation">（Lun 等，<a href="#ref-lun2017assessing" role="doc-biblioref">2017</a>）</span>。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+Code to download file
+</span><span class="chinese" lang="zh-Hans">查看文件下载代码</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1"></a><span class="kw">library</span>(BiocFileCache)</span>
+<span id="cb47-2"><a href="#cb47-2"></a>bfc &lt;-<span class="st"> </span><span class="kw">BiocFileCache</span>(<span class="st">"raw_data"</span>, <span class="dt">ask =</span> <span class="ot">FALSE</span>)</span>
+<span id="cb47-3"><a href="#cb47-3"></a>calero.counts &lt;-<span class="st"> </span><span class="kw">bfcrpath</span>(bfc, <span class="kw">file.path</span>(<span class="st">"https://www.ebi.ac.uk/biostudies"</span>, </span>
+<span id="cb47-4"><a href="#cb47-4"></a>    <span class="st">"files/E-MTAB-5522/counts_Calero_20160113.tsv"</span>))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1"></a>mat &lt;-<span class="st"> </span><span class="kw">read.delim</span>(calero.counts, <span class="dt">header=</span><span class="ot">TRUE</span>, <span class="dt">row.names=</span><span class="dv">1</span>, <span class="dt">check.names=</span><span class="ot">FALSE</span>)</span>
+<span id="cb48-2"><a href="#cb48-2"></a></span>
+<span id="cb48-3"><a href="#cb48-3"></a><span class="co"># Only considering endogenous genes for now.</span></span>
+<span id="cb48-4"><a href="#cb48-4"></a>spike.mat &lt;-<span class="st"> </span>mat[<span class="kw">grepl</span>(<span class="st">"^ERCC-"</span>, <span class="kw">rownames</span>(mat)),] </span>
+<span id="cb48-5"><a href="#cb48-5"></a>mat &lt;-<span class="st"> </span>mat[<span class="kw">grepl</span>(<span class="st">"^ENSMUSG"</span>, <span class="kw">rownames</span>(mat)),] </span>
+<span id="cb48-6"><a href="#cb48-6"></a></span>
+<span id="cb48-7"><a href="#cb48-7"></a><span class="co"># Splitting off the gene length column.</span></span>
+<span id="cb48-8"><a href="#cb48-8"></a>gene.length &lt;-<span class="st"> </span>mat[,<span class="dv">1</span>]</span>
+<span id="cb48-9"><a href="#cb48-9"></a>mat &lt;-<span class="st"> </span><span class="kw">as.matrix</span>(mat[,<span class="op">-</span><span class="dv">1</span>]) </span>
+<span id="cb48-10"><a href="#cb48-10"></a></span>
+<span id="cb48-11"><a href="#cb48-11"></a><span class="kw">dim</span>(mat)</span></code></pre></div>
+<pre><code>## [1] 46603    96</code></pre>
+<p class="parallel"><span class="english" lang="en">From this, we can now construct our first <code>SingleCellExperiment</code> object using the <code>SingleCellExperiment()</code> function.
+Note that we provide our data as a named list where each entry of the list is a matrix - in this case, named <code>"counts"</code>.</span><span class="chinese" lang="zh-Hans">现在可以用 <code>SingleCellExperiment()</code> 函数构造第一个 <code>SingleCellExperiment</code> 对象。我们以具名列表传入数据，列表中的每一项都是一个矩阵。本例将该矩阵命名为 <code>"counts"</code>。</span></p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1"></a>sce &lt;-<span class="st"> </span><span class="kw">SingleCellExperiment</span>(<span class="dt">assays =</span> <span class="kw">list</span>(<span class="dt">counts =</span> mat))</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">To inspect the object, we can simply type <code>sce</code> into the console to see some pertinent information.
+This will print an overview of the various slots available to us, which may or may not have any data.</span><span class="chinese" lang="zh-Hans">要查看对象，只需在控制台输入 <code>sce</code>。这会打印各个槽的概况，其中有些槽已含有数据，有些可能尚为空。</span></p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1"></a>sce</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 96 
+## metadata(0):
+## assays(1): counts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(0):
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">To access the count data we just supplied, we can do any one of the following:</span><span class="chinese" lang="zh-Hans">可以用以下任一种方式访问刚才传入的计数数据。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en"><code>assay(sce, "counts")</code> - this is the most general method, where we can supply the name of the assay as the second argument.</span><span class="chinese" lang="zh-Hans"><code>assay(sce, "counts")</code> 是更通用的写法，可以把测定项的名称作为第二个参数传入。</span></li>
+<li class="parallel"><span class="english" lang="en"><code>counts(sce)</code> - this is a short-cut for the above, but <em>only</em> works for assays with the special name <code>"counts"</code>.</span><span class="chinese" lang="zh-Hans"><code>counts(sce)</code> 是上一种写法的简写，<em>仅</em>适用于专名为 <code>"counts"</code> 的测定项。</span></li>
+</ul>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1"></a>mat2 &lt;-<span class="st"> </span><span class="kw">counts</span>(sce)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en"><strong>NOTE:</strong> For exported S4 classes, it is rarely a good idea to directly access the slots with the <code>@</code> operator.
+This is considered bad practice as the class developers are free to alter the internal structure of the class, at which point any code using <code>@</code> may no longer work.
+Rather, it is best to use the provided getter functions like <code>assay()</code> and <code>counts()</code> to extract data from the object.
+Similarly, setting slots should be done via the provided setter functions, which are discussed in the next section.</span><span class="chinese" lang="zh-Hans"><strong>注意</strong>　一般不宜用 <code>@</code> 运算符访问包对外公开的 S4 类的槽。该类的内部结构可由维护者调整，届时使用 <code>@</code> 的代码可能失效。宜使用类提供的访问函数（getter），如 <code>assay()</code> 和 <code>counts()</code> 来取数据。设置槽的内容时，也宜使用对应的设置函数（setter），下一节会讲到。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="adding-more-assays">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.3.2</span> Adding more <code>assays</code><a aria-label="Anchor link to header" class="anchor-section" href="#adding-more-assays"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.3.2</span> 添加更多 <code>assays</code> 项</span></h3>
+<p class="parallel"><span class="english" lang="en">One of the strengths of the <code>assays</code> slot is that it can hold multiple representations of the primary data.
+This is particularly useful for storing the raw count matrix as well as a normalized version of the data.
+For example, the <code>logNormCounts()</code> function from <em><a href="https://bioconductor.org/packages/3.23/scuttle">scuttle</a></em> will compute a log-transformed normalized expression matrix and store it as another assay.</span><span class="chinese" lang="zh-Hans"><code>assays</code> 槽的一个优点是能容纳主要数据的多种表示。这很适合同时存储原始计数矩阵和归一化后的数据。例如，<em><a href="https://bioconductor.org/packages/3.23/scuttle">scuttle</a></em> 包的 <code>logNormCounts()</code> 函数会计算经过归一化和对数变换的表达矩阵，并将其存为另一个测定项。</span></p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1"></a>sce &lt;-<span class="st"> </span>scuttle<span class="op">::</span><span class="kw">logNormCounts</span>(sce)</span>
+<span id="cb54-2"><a href="#cb54-2"></a>sce</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 96 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(1): sizeFactor
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">We overwrite our previous <code>sce</code> by reassigning the result of <code>logNormCounts()</code> back to <code>sce</code>.
+This is possible because these particular functions return a <code>SingleCellExperiment</code> object that contains the results in addition to original data.
+Indeed, viewing the object again, we see that this function added a new assay entry <code>"logcounts"</code>.</span><span class="chinese" lang="zh-Hans">把 <code>logNormCounts()</code> 的返回值重新赋给 <code>sce</code>，即可替换之前的 <code>sce</code>。之所以可以这样做，是因为该函数返回一个 <code>SingleCellExperiment</code> 对象，其中同时保留原始数据和新计算结果。再次查看对象，会看到其中新增了名为 <code>"logcounts"</code> 的测定项。</span></p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1"></a>sce</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 96 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(1): sizeFactor
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">Similar to <code>"counts"</code>, the <code>"logcounts"</code> name can be conveniently accessed using <code>logcounts(sce)</code>.</span><span class="chinese" lang="zh-Hans">与名为 <code>"counts"</code> 的测定项类似，名为 <code>"logcounts"</code> 的测定项也有方便的取值方式 <code>logcounts(sce)</code>。</span></p>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1"></a><span class="kw">dim</span>(<span class="kw">logcounts</span>(sce))</span></code></pre></div>
+<pre><code>## [1] 46603    96</code></pre>
+<p class="parallel"><span class="english" lang="en">While <code>logNormCounts()</code> will automatically add assays to our <code>sce</code> object and return the modified object, other functions may return a matrix directly.
+In such cases, we need to manually insert the matrix into the <code>assays</code>, which we can do with the corresponding setter function.
+To illustrate, we can create a new assay where we add 100 to all the counts:</span><span class="chinese" lang="zh-Hans"><code>logNormCounts()</code> 会自动为 <code>sce</code> 对象添加测定项并返回修改后的对象。另有函数直接返回矩阵，此时需调用相应的设置函数，手动将矩阵存入 <code>assays</code> 槽。示例中将所有计数加上 100，再把得到的矩阵添加为一个新的测定项。</span></p>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1"></a>counts_<span class="dv">100</span> &lt;-<span class="st"> </span><span class="kw">counts</span>(sce) <span class="op">+</span><span class="st"> </span><span class="dv">100</span></span>
+<span id="cb60-2"><a href="#cb60-2"></a><span class="kw">assay</span>(sce, <span class="st">"counts_100"</span>) &lt;-<span class="st"> </span>counts_<span class="dv">100</span> <span class="co"># assign a new entry to assays slot</span></span>
+<span id="cb60-3"><a href="#cb60-3"></a><span class="kw">assays</span>(sce) <span class="co"># new assay has now been added.</span></span></code></pre></div>
+<pre><code>## List of length 3
+## names(3): counts logcounts counts_100</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="further-comments">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.3.3</span> Further comments<a aria-label="Anchor link to header" class="anchor-section" href="#further-comments"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.3.3</span> 补充说明</span></h3>
+<p class="parallel"><span class="english" lang="en">To retrieve all the available assays within <code>sce</code>, we can use the <code>assays()</code> getter.
+By comparison, <code>assay()</code> only returns a single assay of interest.</span><span class="chinese" lang="zh-Hans">要取出 <code>sce</code> 中的全部测定项，可以使用访问函数 <code>assays()</code>。<code>assay()</code> 则只取指定的一项。</span></p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1"></a><span class="kw">assays</span>(sce)</span></code></pre></div>
+<pre><code>## List of length 3
+## names(3): counts logcounts counts_100</code></pre>
+<p class="parallel"><span class="english" lang="en">The setter of the same name can be used to modify the set of available assays:</span><span class="chinese" lang="zh-Hans">同名设置函数可以修改已有的一组测定项。</span></p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1"></a><span class="co"># Only keeping the first two assays</span></span>
+<span id="cb64-2"><a href="#cb64-2"></a><span class="kw">assays</span>(sce) &lt;-<span class="st"> </span><span class="kw">assays</span>(sce)[<span class="dv">1</span><span class="op">:</span><span class="dv">2</span>]</span>
+<span id="cb64-3"><a href="#cb64-3"></a>sce</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 96 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(1): sizeFactor
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">Alternatively, if we just want the names of the assays, we can get or set them with <code>assayNames()</code>:</span><span class="chinese" lang="zh-Hans">只需要查看或修改测定项的名称时，可用 <code>assayNames()</code>。</span></p>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1"></a><span class="kw">assayNames</span>(sce)</span></code></pre></div>
+<pre><code>## [1] "counts"    "logcounts"</code></pre>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1"></a><span class="kw">names</span>(<span class="kw">assays</span>(sce)) <span class="co"># same result, but slightly less efficient.</span></span></code></pre></div>
+<pre><code>## [1] "counts"    "logcounts"</code></pre>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="handling-metadata">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.4</span> Handling metadata<a aria-label="Anchor link to header" class="anchor-section" href="#handling-metadata"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.4</span> 处理元数据</span></h2>
+<div class="section level3 hasAnchor" id="on-the-columns">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.4.1</span> On the columns<a aria-label="Anchor link to header" class="anchor-section" href="#on-the-columns"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.4.1</span> 列元数据</span></h3>
+<p class="parallel"><span class="english" lang="en">To further annotate our <code>SingleCellExperiment</code> object, we can add metadata to describe the columns of our primary data, e.g., the samples or cells of our experiment.
+This is stored in the <code>colData</code> slot, a <code>DataFrame</code> object where rows correspond to cells and columns correspond to metadata fields, e.g., batch of origin, treatment condition (Figure <a href="#fig:sce-structure">4.1</a>, orange box).
+We demonstrate using some of the metadata accompanying the counts from <span class="citation">Lun et al. (<a href="#ref-lun2017assessing" role="doc-biblioref">2017</a>)</span>.</span><span class="chinese" lang="zh-Hans">可以给 <code>SingleCellExperiment</code> 对象添加元数据，以进一步描述主要数据中的各列，例如实验中的样本或细胞。元数据存入 <code>colData</code> 槽，形式为一个 <code>DataFrame</code> 对象，其中每行对应一个细胞，每列为一个元数据字段，如批次来源或处理条件（图 <a href="#fig:sce-structure">4.1</a> 的橙色区域）。本例使用 <span class="citation">Lun 等（<a href="#ref-lun2017assessing" role="doc-biblioref">2017</a>）</span>随计数数据提供的部分元数据。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+Code to download file
+</span><span class="chinese" lang="zh-Hans">查看文件下载代码</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1"></a><span class="co"># Downloading the SDRF file containing the metadata.</span></span>
+<span id="cb70-2"><a href="#cb70-2"></a>lun.sdrf &lt;-<span class="st"> </span><span class="kw">bfcrpath</span>(bfc, <span class="kw">file.path</span>(<span class="st">"https://www.ebi.ac.uk/arrayexpress/files"</span>,</span>
+<span id="cb70-3"><a href="#cb70-3"></a>    <span class="st">"E-MTAB-5522/E-MTAB-5522.sdrf.txt"</span>))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1"></a>coldata &lt;-<span class="st"> </span><span class="kw">read.delim</span>(lun.sdrf, <span class="dt">check.names=</span><span class="ot">FALSE</span>)</span>
+<span id="cb71-2"><a href="#cb71-2"></a></span>
+<span id="cb71-3"><a href="#cb71-3"></a><span class="co"># Only keeping the cells involved in the count matrix in 'mat'.</span></span>
+<span id="cb71-4"><a href="#cb71-4"></a>coldata &lt;-<span class="st"> </span>coldata[coldata[,<span class="st">"Derived Array Data File"</span>]<span class="op">==</span><span class="st">"counts_Calero_20160113.tsv"</span>,]</span>
+<span id="cb71-5"><a href="#cb71-5"></a></span>
+<span id="cb71-6"><a href="#cb71-6"></a><span class="co"># Only keeping interesting columns, and setting the library names as the row names.</span></span>
+<span id="cb71-7"><a href="#cb71-7"></a>coldata &lt;-<span class="st"> </span><span class="kw">DataFrame</span>(</span>
+<span id="cb71-8"><a href="#cb71-8"></a>    <span class="dt">genotype=</span>coldata[,<span class="st">"Characteristics[genotype]"</span>],</span>
+<span id="cb71-9"><a href="#cb71-9"></a>    <span class="dt">phenotype=</span>coldata[,<span class="st">"Characteristics[phenotype]"</span>],</span>
+<span id="cb71-10"><a href="#cb71-10"></a>    <span class="dt">spike_in=</span>coldata[,<span class="st">"Factor Value[spike-in addition]"</span>],</span>
+<span id="cb71-11"><a href="#cb71-11"></a>    <span class="dt">row.names=</span>coldata[,<span class="st">"Source Name"</span>]</span>
+<span id="cb71-12"><a href="#cb71-12"></a>)</span>
+<span id="cb71-13"><a href="#cb71-13"></a></span>
+<span id="cb71-14"><a href="#cb71-14"></a>coldata</span></code></pre></div>
+<pre><code>## DataFrame with 96 rows and 3 columns
+##                                                    genotype
+##                                                 &lt;character&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## ...                                                     ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+##                                                   phenotype    spike_in
+##                                                 &lt;character&gt; &lt;character&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    wild type phenotype   ERCC+SIRV
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1    wild type phenotype   ERCC+SIRV
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1    wild type phenotype   ERCC+SIRV
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   ERCC+SIRV
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   ERCC+SIRV
+## ...                                                     ...         ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1    wild type phenotype    Premixed</code></pre>
+<p class="parallel"><span class="english" lang="en">Now, we can take two approaches - either add the <code>coldata</code> to our existing <code>sce</code>, or start from scratch via the <code>SingleCellExperiment()</code> constructor.
+If we start from scratch:</span><span class="chinese" lang="zh-Hans">有两种做法。可以将 <code>coldata</code> 添加到已有的 <code>sce</code>，也可以用 <code>SingleCellExperiment()</code> 构造函数从头创建对象。先演示从头构造的做法。</span></p>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1"></a>sce &lt;-<span class="st"> </span><span class="kw">SingleCellExperiment</span>(<span class="dt">assays =</span> <span class="kw">list</span>(<span class="dt">counts=</span>mat), <span class="dt">colData=</span>coldata)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">Similar to <code>assays</code>, we can see our <code>colData</code> is now populated:</span><span class="chinese" lang="zh-Hans">和 <code>assays</code> 一样，<code>colData</code> 现在也存有数据。</span></p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1"></a>sce</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 96 
+## metadata(0):
+## assays(1): counts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(3): genotype phenotype spike_in
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">We can access our column data with the <code>colData()</code> function:</span><span class="chinese" lang="zh-Hans">可以用 <code>colData()</code> 函数访问列数据。</span></p>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1"></a><span class="kw">colData</span>(sce)</span></code></pre></div>
+<pre><code>## DataFrame with 96 rows and 3 columns
+##                                                    genotype
+##                                                 &lt;character&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## ...                                                     ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1 Doxycycline-inducibl..
+##                                                   phenotype    spike_in
+##                                                 &lt;character&gt; &lt;character&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    wild type phenotype   ERCC+SIRV
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1    wild type phenotype   ERCC+SIRV
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1    wild type phenotype   ERCC+SIRV
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   ERCC+SIRV
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   ERCC+SIRV
+## ...                                                     ...         ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    Premixed
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1    wild type phenotype    Premixed</code></pre>
+<p class="parallel"><span class="english" lang="en">Or more simply, we can extract a single field using the <code>$</code> shortcut:</span><span class="chinese" lang="zh-Hans">要取单个字段，可以用简写运算符 <code>$</code>。</span></p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1"></a><span class="kw">head</span>(sce<span class="op">$</span>Factor.Value.phenotype.)</span></code></pre></div>
+<pre><code>## NULL</code></pre>
+<p class="parallel"><span class="english" lang="en">Alternatively, we can add <code>colData</code> to an existing object, either <em>en masse</em>:</span><span class="chinese" lang="zh-Hans">也可以向已有对象添加 <code>colData</code>，例如<em>一次添加全部字段</em>。</span></p>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1"></a>sce &lt;-<span class="st"> </span><span class="kw">SingleCellExperiment</span>(<span class="kw">list</span>(<span class="dt">counts=</span>mat))</span>
+<span id="cb80-2"><a href="#cb80-2"></a><span class="kw">colData</span>(sce) &lt;-<span class="st"> </span>coldata</span>
+<span id="cb80-3"><a href="#cb80-3"></a>sce</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 96 
+## metadata(0):
+## assays(1): counts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(3): genotype phenotype spike_in
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">Or piece by piece:</span><span class="chinese" lang="zh-Hans">或逐个添加字段。</span></p>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1"></a>sce &lt;-<span class="st"> </span><span class="kw">SingleCellExperiment</span>(<span class="kw">list</span>(<span class="dt">counts=</span>mat))</span>
+<span id="cb82-2"><a href="#cb82-2"></a>sce<span class="op">$</span>phenotype &lt;-<span class="st"> </span>coldata<span class="op">$</span>phenotype</span>
+<span id="cb82-3"><a href="#cb82-3"></a><span class="kw">colData</span>(sce)</span></code></pre></div>
+<pre><code>## DataFrame with 96 rows and 1 column
+##                                                   phenotype
+##                                                 &lt;character&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    wild type phenotype
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1    wild type phenotype
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1    wild type phenotype
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..
+## ...                                                     ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1    wild type phenotype</code></pre>
+<p class="parallel"><span class="english" lang="en">Regardless of which strategy you pick, it is very important to make sure that the rows of your <code>colData</code> actually refer to the same cells as the columns of your count matrix.
+It is usually a good idea to check that the names are consistent before constructing the <code>SingleCellExperiment</code>:</span><span class="chinese" lang="zh-Hans">无论采用哪种方法，都应确保 <code>colData</code> 的每一行与计数矩阵相应的列指向同一个细胞。通常应先检查名称及其顺序是否一致，再构造 <code>SingleCellExperiment</code>。</span></p>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1"></a><span class="kw">stopifnot</span>(<span class="kw">identical</span>(<span class="kw">rownames</span>(coldata), <span class="kw">colnames</span>(mat)))</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">Some functions automatically add column metadata by returning a <code>SingleCellExperiment</code> with extra fields in the <code>colData</code> slot.
+For example, the <em><a href="https://bioconductor.org/packages/3.23/scuttle">scuttle</a></em> package contains the <code>addPerCellQC()</code> function that appends a number of quality control metrics to the <code>colData</code>:</span><span class="chinese" lang="zh-Hans">有些函数通过返回一个 <code>SingleCellExperiment</code> 对象来自动添加列元数据，其 <code>colData</code> 槽会包含新增字段。例如，<em><a href="https://bioconductor.org/packages/3.23/scuttle">scuttle</a></em> 包提供了 <code>addPerCellQC()</code> 函数，可将多项质量控制指标添加到 <code>colData</code> 中。</span></p>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1"></a>sce &lt;-<span class="st"> </span>scuttle<span class="op">::</span><span class="kw">addPerCellQC</span>(sce)</span>
+<span id="cb85-2"><a href="#cb85-2"></a><span class="kw">colData</span>(sce)</span></code></pre></div>
+<pre><code>## DataFrame with 96 rows and 4 columns
+##                                                   phenotype       sum  detected
+##                                                 &lt;character&gt; &lt;numeric&gt; &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    wild type phenotype    854171      7617
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1    wild type phenotype   1044243      7520
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1    wild type phenotype   1152450      8305
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1193876      8142
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1521472      7153
+## ...                                                     ...       ...       ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    203221      5608
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1059853      6948
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1672343      6879
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1939537      7213
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1    wild type phenotype   1436899      8469
+##                                          total
+##                                      &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    854171
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1   1044243
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1   1152450
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1   1193876
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1   1521472
+## ...                                        ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1    203221
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1   1059853
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1   1672343
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1   1939537
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1   1436899</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="on-the-rows">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.4.2</span> On the rows<a aria-label="Anchor link to header" class="anchor-section" href="#on-the-rows"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.4.2</span> 行元数据</span></h3>
+<p class="parallel"><span class="english" lang="en">We store feature-level annotation in the <code>rowData</code> slot, a <code>DataFrame</code> where each row corresponds to a gene and contains annotations like the transcript length or gene symbol.
+We can manually get and set this with the <code>rowData()</code> function, as shown below:</span><span class="chinese" lang="zh-Hans">特征级注释存储在 <code>rowData</code> 槽中，形式为一个 <code>DataFrame</code>，每行对应一个基因，可记载转录本长度、基因符号等注释。可以用 <code>rowData()</code> 手动查看或设置这些数据，如下所示。</span></p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1"></a><span class="kw">rowData</span>(sce)<span class="op">$</span>Length &lt;-<span class="st"> </span>gene.length</span>
+<span id="cb87-2"><a href="#cb87-2"></a><span class="kw">rowData</span>(sce)</span></code></pre></div>
+<pre><code>## DataFrame with 46603 rows and 1 column
+##                       Length
+##                    &lt;integer&gt;
+## ENSMUSG00000102693      1070
+## ENSMUSG00000064842       110
+## ENSMUSG00000051951      6094
+## ENSMUSG00000102851       480
+## ENSMUSG00000103377      2819
+## ...                      ...
+## ENSMUSG00000094431       100
+## ENSMUSG00000094621       121
+## ENSMUSG00000098647        99
+## ENSMUSG00000096730      3077
+## ENSMUSG00000095742       243</code></pre>
+<p class="parallel"><span class="english" lang="en">Some functions will return a <code>SingleCellExperiment</code> with the <code>rowData</code> populated with relevant bits of information, such as the <code>addPerFeatureQC()</code> function:</span><span class="chinese" lang="zh-Hans">有些函数会返回一个 <code>SingleCellExperiment</code> 对象，将相关信息填入 <code>rowData</code>。<code>addPerFeatureQC()</code> 就是一个例子。</span></p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1"></a>sce &lt;-<span class="st"> </span>scuttle<span class="op">::</span><span class="kw">addPerFeatureQC</span>(sce)</span>
+<span id="cb89-2"><a href="#cb89-2"></a><span class="kw">rowData</span>(sce)</span></code></pre></div>
+<pre><code>## DataFrame with 46603 rows and 3 columns
+##                       Length      mean  detected
+##                    &lt;integer&gt; &lt;numeric&gt; &lt;numeric&gt;
+## ENSMUSG00000102693      1070 0.0000000   0.00000
+## ENSMUSG00000064842       110 0.0000000   0.00000
+## ENSMUSG00000051951      6094 0.0000000   0.00000
+## ENSMUSG00000102851       480 0.0000000   0.00000
+## ENSMUSG00000103377      2819 0.0208333   1.04167
+## ...                      ...       ...       ...
+## ENSMUSG00000094431       100         0         0
+## ENSMUSG00000094621       121         0         0
+## ENSMUSG00000098647        99         0         0
+## ENSMUSG00000096730      3077         0         0
+## ENSMUSG00000095742       243         0         0</code></pre>
+<p class="parallel"><span class="english" lang="en">Furthermore, there is a special <code>rowRanges</code> slot to hold genomic coordinates in the form of a <code>GRanges</code> or <code>GRangesList</code>.
+This stores the chromosome, start, and end coordinates of the features (genes, genomic regions) that can be easily queryed and manipulated via the <em><a href="https://bioconductor.org/packages/3.23/GenomicRanges">GenomicRanges</a></em> framework.
+In our case, <code>rowRanges(sce)</code> produces an empty list because we did not fill it with any coordinate information.</span><span class="chinese" lang="zh-Hans">另有专门的 <code>rowRanges</code> 槽，以 <code>GRanges</code> 或 <code>GRangesList</code> 的形式保存基因组坐标，其中记录各特征（基因或基因组区域）的染色体、起点和终点。可通过 <em><a href="https://bioconductor.org/packages/3.23/GenomicRanges">GenomicRanges</a></em> 框架查询和处理这些坐标。本例尚未存入坐标信息，因此 <code>rowRanges(sce)</code> 返回的列表仍有每个特征对应的条目，但每个条目都不含坐标。</span></p>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1"></a><span class="kw">rowRanges</span>(sce) <span class="co"># empty</span></span></code></pre></div>
+<pre><code>## GRangesList object of length 46603:
+## $ENSMUSG00000102693
+## GRanges object with 0 ranges and 0 metadata columns:
+##    seqnames    ranges strand
+##       &lt;Rle&gt; &lt;IRanges&gt;  &lt;Rle&gt;
+##   -------
+##   seqinfo: no sequences
+## 
+## $ENSMUSG00000064842
+## GRanges object with 0 ranges and 0 metadata columns:
+##    seqnames    ranges strand
+##       &lt;Rle&gt; &lt;IRanges&gt;  &lt;Rle&gt;
+##   -------
+##   seqinfo: no sequences
+## 
+## $ENSMUSG00000051951
+## GRanges object with 0 ranges and 0 metadata columns:
+##    seqnames    ranges strand
+##       &lt;Rle&gt; &lt;IRanges&gt;  &lt;Rle&gt;
+##   -------
+##   seqinfo: no sequences
+## 
+## ...
+## &lt;46600 more elements&gt;</code></pre>
+<p class="parallel"><span class="english" lang="en">The manner with which we populate the <code>rowRanges</code> depends on the organism and annotation used during alignment and quantification.
+Here, we have Ensembl identifiers, so we might use <em><a href="https://bioconductor.org/packages/3.23/rtracklayer">rtracklayer</a></em> to load in a <code>GRanges</code> from an GTF file containing the Ensembl annotation used in this dataset:</span><span class="chinese" lang="zh-Hans">如何填充 <code>rowRanges</code> 取决于比对和定量时所用的物种和注释。本例的标识符来自 Ensembl，因此可以用 <em><a href="https://bioconductor.org/packages/3.23/rtracklayer">rtracklayer</a></em> 读取 GTF 文件，得到一个 <code>GRanges</code> 对象。该文件包含生成此数据集时使用的 Ensembl 注释。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+Code to download file
+</span><span class="chinese" lang="zh-Hans">查看文件下载代码</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1"></a><span class="co"># The paper uses Ensembl 82.</span></span>
+<span id="cb93-2"><a href="#cb93-2"></a>mm10.gtf &lt;-<span class="st"> </span><span class="kw">bfcrpath</span>(bfc, <span class="kw">file.path</span>(<span class="st">"http://ftp.ensembl.org/pub/release-82"</span>,</span>
+<span id="cb93-3"><a href="#cb93-3"></a>    <span class="st">"gtf/mus_musculus/Mus_musculus.GRCm38.82.gtf.gz"</span>))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1"></a>gene.data &lt;-<span class="st"> </span>rtracklayer<span class="op">::</span><span class="kw">import</span>(mm10.gtf)</span>
+<span id="cb94-2"><a href="#cb94-2"></a></span>
+<span id="cb94-3"><a href="#cb94-3"></a><span class="co"># Cleaning up the object.</span></span>
+<span id="cb94-4"><a href="#cb94-4"></a>gene.data &lt;-<span class="st"> </span>gene.data[gene.data<span class="op">$</span>type<span class="op">==</span><span class="st">"gene"</span>]</span>
+<span id="cb94-5"><a href="#cb94-5"></a><span class="kw">names</span>(gene.data) &lt;-<span class="st"> </span>gene.data<span class="op">$</span>gene_id</span>
+<span id="cb94-6"><a href="#cb94-6"></a>is.gene.related &lt;-<span class="st"> </span><span class="kw">grep</span>(<span class="st">"gene_"</span>, <span class="kw">colnames</span>(<span class="kw">mcols</span>(gene.data)))</span>
+<span id="cb94-7"><a href="#cb94-7"></a><span class="kw">mcols</span>(gene.data) &lt;-<span class="st"> </span><span class="kw">mcols</span>(gene.data)[,is.gene.related]</span>
+<span id="cb94-8"><a href="#cb94-8"></a></span>
+<span id="cb94-9"><a href="#cb94-9"></a><span class="kw">rowRanges</span>(sce) &lt;-<span class="st"> </span>gene.data[<span class="kw">rownames</span>(sce)]</span>
+<span id="cb94-10"><a href="#cb94-10"></a><span class="kw">rowRanges</span>(sce)[<span class="dv">1</span><span class="op">:</span><span class="dv">10</span>,]</span></code></pre></div>
+<pre><code>## GRanges object with 10 ranges and 6 metadata columns:
+##                      seqnames          ranges strand |            gene_id
+##                         &lt;Rle&gt;       &lt;IRanges&gt;  &lt;Rle&gt; |        &lt;character&gt;
+##   ENSMUSG00000102693        1 3073253-3074322      + | ENSMUSG00000102693
+##   ENSMUSG00000064842        1 3102016-3102125      + | ENSMUSG00000064842
+##   ENSMUSG00000051951        1 3205901-3671498      - | ENSMUSG00000051951
+##   ENSMUSG00000102851        1 3252757-3253236      + | ENSMUSG00000102851
+##   ENSMUSG00000103377        1 3365731-3368549      - | ENSMUSG00000103377
+##   ENSMUSG00000104017        1 3375556-3377788      - | ENSMUSG00000104017
+##   ENSMUSG00000103025        1 3464977-3467285      - | ENSMUSG00000103025
+##   ENSMUSG00000089699        1 3466587-3513553      + | ENSMUSG00000089699
+##   ENSMUSG00000103201        1 3512451-3514507      - | ENSMUSG00000103201
+##   ENSMUSG00000103147        1 3531795-3532720      + | ENSMUSG00000103147
+##                      gene_version     gene_name    gene_source
+##                       &lt;character&gt;   &lt;character&gt;    &lt;character&gt;
+##   ENSMUSG00000102693            1 4933401J01Rik         havana
+##   ENSMUSG00000064842            1       Gm26206        ensembl
+##   ENSMUSG00000051951            5          Xkr4 ensembl_havana
+##   ENSMUSG00000102851            1       Gm18956         havana
+##   ENSMUSG00000103377            1       Gm37180         havana
+##   ENSMUSG00000104017            1       Gm37363         havana
+##   ENSMUSG00000103025            1       Gm37686         havana
+##   ENSMUSG00000089699            1        Gm1992         havana
+##   ENSMUSG00000103201            1       Gm37329         havana
+##   ENSMUSG00000103147            1        Gm7341         havana
+##                              gene_biotype havana_gene_version
+##                               &lt;character&gt;         &lt;character&gt;
+##   ENSMUSG00000102693                  TEC                   1
+##   ENSMUSG00000064842                snRNA                &lt;NA&gt;
+##   ENSMUSG00000051951       protein_coding                   2
+##   ENSMUSG00000102851 processed_pseudogene                   1
+##   ENSMUSG00000103377                  TEC                   1
+##   ENSMUSG00000104017                  TEC                   1
+##   ENSMUSG00000103025                  TEC                   1
+##   ENSMUSG00000089699            antisense                   1
+##   ENSMUSG00000103201                  TEC                   1
+##   ENSMUSG00000103147 processed_pseudogene                   1
+##   -------
+##   seqinfo: 45 sequences from an unspecified genome; no seqlengths</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="other-metadata">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.4.3</span> Other metadata<a aria-label="Anchor link to header" class="anchor-section" href="#other-metadata"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.4.3</span> 其他元数据</span></h3>
+<p class="parallel"><span class="english" lang="en">Some analyses contain results or annotations that do not fit into the aforementioned slots, e.g., study metadata.
+This can be stored in the <code>metadata</code> slot, a named list of arbitrary objects.
+For example, say we have some favorite genes (e.g., highly variable genes) that we want to store inside of <code>sce</code> for use in our analysis at a later point.
+We can do this simply by appending to the metadata slot as follows:</span><span class="chinese" lang="zh-Hans">某些分析结果或注释不适合放在前面介绍的槽中，例如整个研究的元数据。这些信息可以存入 <code>metadata</code> 槽，形式为由任意对象组成的具名列表。例如，可以把一些之后会用到的基因（如高变基因）存入 <code>sce</code>。只需按下面的方式把它们添加到元数据槽中。</span></p>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1"></a>my_genes &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="st">"gene_1"</span>, <span class="st">"gene_5"</span>)</span>
+<span id="cb96-2"><a href="#cb96-2"></a><span class="kw">metadata</span>(sce) &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">favorite_genes =</span> my_genes)</span>
+<span id="cb96-3"><a href="#cb96-3"></a><span class="kw">metadata</span>(sce)</span></code></pre></div>
+<pre><code>## $favorite_genes
+## [1] "gene_1" "gene_5"</code></pre>
+<p class="parallel"><span class="english" lang="en">Similarly, we can append more information via the <code>$</code> operator:</span><span class="chinese" lang="zh-Hans">同样，可以使用 <code>$</code> 运算符添加更多信息。</span></p>
+<div class="sourceCode" id="cb98"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1"></a>your_genes &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="st">"gene_4"</span>, <span class="st">"gene_8"</span>)</span>
+<span id="cb98-2"><a href="#cb98-2"></a><span class="kw">metadata</span>(sce)<span class="op">$</span>your_genes &lt;-<span class="st"> </span>your_genes</span>
+<span id="cb98-3"><a href="#cb98-3"></a><span class="kw">metadata</span>(sce)</span></code></pre></div>
+<pre><code>## $favorite_genes
+## [1] "gene_1" "gene_5"
+## 
+## $your_genes
+## [1] "gene_4" "gene_8"</code></pre>
+<p class="parallel"><span class="english" lang="en">The main disadvantage of storing content in the <code>metadata()</code> is that it will not be synchronized with the rows or columns when subsetting or combining (see next chapter).
+Thus, if an annotation field is related to the rows or columns, we suggest storing it in the <code>rowData()</code> or <code>colData()</code> instead.</span><span class="chinese" lang="zh-Hans">存入 <code>metadata()</code> 的信息在取子集或合并时不会与行、列保持同步（见下文）。因此，如果某项注释与行或列有关，建议把它存入 <code>rowData()</code> 或 <code>colData()</code>。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="subsetting-and-combining">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.5</span> Subsetting and combining<a aria-label="Anchor link to header" class="anchor-section" href="#subsetting-and-combining"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.5</span> 取子集与合并</span></h2>
+<p class="parallel"><span class="english" lang="en">One of the major advantages of using the <code>SingleCellExperiment</code> is that operations on the rows or columns of the expression data are synchronized with the associated annotation.
+This avoids embarrassing bookkeeping errors where we, e.g., subset the count matrix but forget to subset the corresponding feature/sample annotation.
+For example, if we subset our <code>sce</code> object to the first 10 cells, we can see that both the count matrix and the <code>colData()</code> are automatically subsetted:</span><span class="chinese" lang="zh-Hans">使用 <code>SingleCellExperiment</code> 的一大优点在于，对表达矩阵的行或列做操作时，相应的注释会同步更新。这有助于避免整理数据时出现错误，例如只对计数矩阵取了子集，遗漏相应的特征或样本注释。取 <code>sce</code> 对象的前 10 个细胞为例，可以看到计数矩阵和 <code>colData()</code> 都自动只保留了这 10 个细胞。</span></p>
+<div class="sourceCode" id="cb100"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1"></a>first<span class="fl">.10</span> &lt;-<span class="st"> </span>sce[,<span class="dv">1</span><span class="op">:</span><span class="dv">10</span>]</span>
+<span id="cb100-2"><a href="#cb100-2"></a><span class="kw">ncol</span>(<span class="kw">counts</span>(first<span class="fl">.10</span>)) <span class="co"># only 10 columns.</span></span></code></pre></div>
+<pre><code>## [1] 10</code></pre>
+<div class="sourceCode" id="cb102"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1"></a><span class="kw">colData</span>(first<span class="fl">.10</span>) <span class="co"># only 10 rows.</span></span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 4 columns
+##                                                   phenotype       sum  detected
+##                                                 &lt;character&gt; &lt;numeric&gt; &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    wild type phenotype    854171      7617
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1    wild type phenotype   1044243      7520
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1    wild type phenotype   1152450      8305
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1193876      8142
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1521472      7153
+## SLX-9555.N701_S507.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    866705      6828
+## SLX-9555.N701_S508.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    608581      6966
+## SLX-9555.N701_S517.C89V9ANXX.s_1.r_1    wild type phenotype   1113526      8634
+## SLX-9555.N702_S502.C89V9ANXX.s_1.r_1    wild type phenotype   1308250      8364
+## SLX-9555.N702_S503.C89V9ANXX.s_1.r_1    wild type phenotype    778605      8665
+##                                          total
+##                                      &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    854171
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1   1044243
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1   1152450
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1   1193876
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1   1521472
+## SLX-9555.N701_S507.C89V9ANXX.s_1.r_1    866705
+## SLX-9555.N701_S508.C89V9ANXX.s_1.r_1    608581
+## SLX-9555.N701_S517.C89V9ANXX.s_1.r_1   1113526
+## SLX-9555.N702_S502.C89V9ANXX.s_1.r_1   1308250
+## SLX-9555.N702_S503.C89V9ANXX.s_1.r_1    778605</code></pre>
+<p class="parallel"><span class="english" lang="en">Similarly, if we only wanted wild-type cells, we could subset our <code>sce</code> object based on its <code>colData()</code> entries:</span><span class="chinese" lang="zh-Hans">同样，如果只想保留野生型细胞，可以根据 <code>colData()</code> 中的字段对 <code>sce</code> 取子集。</span></p>
+<div class="sourceCode" id="cb104"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1"></a>wt.only &lt;-<span class="st"> </span>sce[, sce<span class="op">$</span>phenotype <span class="op">==</span><span class="st"> "wild type phenotype"</span>]</span>
+<span id="cb104-2"><a href="#cb104-2"></a><span class="kw">ncol</span>(<span class="kw">counts</span>(wt.only))</span></code></pre></div>
+<pre><code>## [1] 48</code></pre>
+<div class="sourceCode" id="cb106"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1"></a><span class="kw">colData</span>(wt.only)</span></code></pre></div>
+<pre><code>## DataFrame with 48 rows and 4 columns
+##                                                phenotype       sum  detected
+##                                              &lt;character&gt; &lt;numeric&gt; &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1 wild type phenotype    854171      7617
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 wild type phenotype   1044243      7520
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1 wild type phenotype   1152450      8305
+## SLX-9555.N701_S517.C89V9ANXX.s_1.r_1 wild type phenotype   1113526      8634
+## SLX-9555.N702_S502.C89V9ANXX.s_1.r_1 wild type phenotype   1308250      8364
+## ...                                                  ...       ...       ...
+## SLX-9555.N711_S517.C89V9ANXX.s_1.r_1 wild type phenotype   1317671      8581
+## SLX-9555.N712_S502.C89V9ANXX.s_1.r_1 wild type phenotype   1736189      9687
+## SLX-9555.N712_S503.C89V9ANXX.s_1.r_1 wild type phenotype   1521132      8983
+## SLX-9555.N712_S504.C89V9ANXX.s_1.r_1 wild type phenotype   1759166      8480
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1 wild type phenotype   1436899      8469
+##                                          total
+##                                      &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    854171
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1   1044243
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1   1152450
+## SLX-9555.N701_S517.C89V9ANXX.s_1.r_1   1113526
+## SLX-9555.N702_S502.C89V9ANXX.s_1.r_1   1308250
+## ...                                        ...
+## SLX-9555.N711_S517.C89V9ANXX.s_1.r_1   1317671
+## SLX-9555.N712_S502.C89V9ANXX.s_1.r_1   1736189
+## SLX-9555.N712_S503.C89V9ANXX.s_1.r_1   1521132
+## SLX-9555.N712_S504.C89V9ANXX.s_1.r_1   1759166
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1   1436899</code></pre>
+<p class="parallel"><span class="english" lang="en">The same logic applies to the <code>rowData()</code>.
+Say we only want to keep protein-coding genes:</span><span class="chinese" lang="zh-Hans">这一逻辑也适用于 <code>rowData()</code>。例如，可以只保留蛋白质编码基因。</span></p>
+<div class="sourceCode" id="cb108"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1"></a>coding.only &lt;-<span class="st"> </span>sce[<span class="kw">rowData</span>(sce)<span class="op">$</span>gene_biotype <span class="op">==</span><span class="st"> "protein_coding"</span>,]</span>
+<span id="cb108-2"><a href="#cb108-2"></a><span class="kw">nrow</span>(<span class="kw">counts</span>(coding.only))</span></code></pre></div>
+<pre><code>## [1] 22013</code></pre>
+<div class="sourceCode" id="cb110"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1"></a><span class="kw">rowData</span>(coding.only)</span></code></pre></div>
+<pre><code>## DataFrame with 22013 rows and 6 columns
+##                               gene_id gene_version      gene_name
+##                           &lt;character&gt;  &lt;character&gt;    &lt;character&gt;
+## ENSMUSG00000051951 ENSMUSG00000051951            5           Xkr4
+## ENSMUSG00000025900 ENSMUSG00000025900            9            Rp1
+## ENSMUSG00000025902 ENSMUSG00000025902           12          Sox17
+## ENSMUSG00000033845 ENSMUSG00000033845           12         Mrpl15
+## ENSMUSG00000025903 ENSMUSG00000025903           13         Lypla1
+## ...                               ...          ...            ...
+## ENSMUSG00000079808 ENSMUSG00000079808            3     AC168977.1
+## ENSMUSG00000095041 ENSMUSG00000095041            6           PISD
+## ENSMUSG00000063897 ENSMUSG00000063897            3          DHRSX
+## ENSMUSG00000096730 ENSMUSG00000096730            6       Vmn2r122
+## ENSMUSG00000095742 ENSMUSG00000095742            1 CAAA01147332.1
+##                       gene_source   gene_biotype havana_gene_version
+##                       &lt;character&gt;    &lt;character&gt;         &lt;character&gt;
+## ENSMUSG00000051951 ensembl_havana protein_coding                   2
+## ENSMUSG00000025900 ensembl_havana protein_coding                   2
+## ENSMUSG00000025902 ensembl_havana protein_coding                   6
+## ENSMUSG00000033845 ensembl_havana protein_coding                   3
+## ENSMUSG00000025903 ensembl_havana protein_coding                   3
+## ...                           ...            ...                 ...
+## ENSMUSG00000079808        ensembl protein_coding                  NA
+## ENSMUSG00000095041        ensembl protein_coding                  NA
+## ENSMUSG00000063897        ensembl protein_coding                  NA
+## ENSMUSG00000096730        ensembl protein_coding                  NA
+## ENSMUSG00000095742        ensembl protein_coding                  NA</code></pre>
+<p class="parallel"><span class="english" lang="en">Conversely, if we were to combine multiple <code>SingleCellExperiment</code> objects, the class would take care of combining both the expression values and the associated annotation in a coherent manner.
+We can use <code>cbind()</code> to combine objects by column, assuming that all objects involved have the same row annotation values and compatible column annotation fields.</span><span class="chinese" lang="zh-Hans">合并多个 <code>SingleCellExperiment</code> 对象时，该类也会以一致的方式合并表达值及其相关注释。只要各对象的行注释值相同，列注释字段相容，就可以用 <code>cbind()</code> 按列合并。</span></p>
+<div class="sourceCode" id="cb112"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1"></a>sce2 &lt;-<span class="st"> </span><span class="kw">cbind</span>(sce, sce)</span>
+<span id="cb112-2"><a href="#cb112-2"></a><span class="kw">ncol</span>(<span class="kw">counts</span>(sce2)) <span class="co"># twice as many columns</span></span></code></pre></div>
+<pre><code>## [1] 192</code></pre>
+<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1"></a><span class="kw">colData</span>(sce2) <span class="co"># twice as many rows</span></span></code></pre></div>
+<pre><code>## DataFrame with 192 rows and 4 columns
+##                                                   phenotype       sum  detected
+##                                                 &lt;character&gt; &lt;numeric&gt; &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    wild type phenotype    854171      7617
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1    wild type phenotype   1044243      7520
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1    wild type phenotype   1152450      8305
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1193876      8142
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1521472      7153
+## ...                                                     ...       ...       ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..    203221      5608
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1059853      6948
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1672343      6879
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1 induced CBFB-MYH11 o..   1939537      7213
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1    wild type phenotype   1436899      8469
+##                                          total
+##                                      &lt;numeric&gt;
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1    854171
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1   1044243
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1   1152450
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1   1193876
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1   1521472
+## ...                                        ...
+## SLX-9555.N712_S505.C89V9ANXX.s_1.r_1    203221
+## SLX-9555.N712_S506.C89V9ANXX.s_1.r_1   1059853
+## SLX-9555.N712_S507.C89V9ANXX.s_1.r_1   1672343
+## SLX-9555.N712_S508.C89V9ANXX.s_1.r_1   1939537
+## SLX-9555.N712_S517.C89V9ANXX.s_1.r_1   1436899</code></pre>
+<p class="parallel"><span class="english" lang="en">Similarly, we can use <code>rbind()</code> to combine objects by row, assuming all objects have the same column annotation values and compatible row annotation fields.</span><span class="chinese" lang="zh-Hans">同样，若各对象具有相同的列注释值，且行注释字段相容，可以用 <code>rbind()</code> 按行合并。</span></p>
+<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1"></a>sce2 &lt;-<span class="st"> </span><span class="kw">rbind</span>(sce, sce)</span>
+<span id="cb116-2"><a href="#cb116-2"></a><span class="kw">nrow</span>(<span class="kw">counts</span>(sce2)) <span class="co"># twice as many rows</span></span></code></pre></div>
+<pre><code>## [1] 93206</code></pre>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1"></a><span class="kw">rowData</span>(sce2) <span class="co"># twice as many rows</span></span></code></pre></div>
+<pre><code>## DataFrame with 93206 rows and 6 columns
+##                               gene_id gene_version      gene_name
+##                           &lt;character&gt;  &lt;character&gt;    &lt;character&gt;
+## ENSMUSG00000102693 ENSMUSG00000102693            1  4933401J01Rik
+## ENSMUSG00000064842 ENSMUSG00000064842            1        Gm26206
+## ENSMUSG00000051951 ENSMUSG00000051951            5           Xkr4
+## ENSMUSG00000102851 ENSMUSG00000102851            1        Gm18956
+## ENSMUSG00000103377 ENSMUSG00000103377            1        Gm37180
+## ...                               ...          ...            ...
+## ENSMUSG00000094431 ENSMUSG00000094431            1 CAAA01205117.1
+## ENSMUSG00000094621 ENSMUSG00000094621            1 CAAA01098150.1
+## ENSMUSG00000098647 ENSMUSG00000098647            1 CAAA01064564.1
+## ENSMUSG00000096730 ENSMUSG00000096730            6       Vmn2r122
+## ENSMUSG00000095742 ENSMUSG00000095742            1 CAAA01147332.1
+##                       gene_source         gene_biotype havana_gene_version
+##                       &lt;character&gt;          &lt;character&gt;         &lt;character&gt;
+## ENSMUSG00000102693         havana                  TEC                   1
+## ENSMUSG00000064842        ensembl                snRNA                  NA
+## ENSMUSG00000051951 ensembl_havana       protein_coding                   2
+## ENSMUSG00000102851         havana processed_pseudogene                   1
+## ENSMUSG00000103377         havana                  TEC                   1
+## ...                           ...                  ...                 ...
+## ENSMUSG00000094431        ensembl                miRNA                  NA
+## ENSMUSG00000094621        ensembl                miRNA                  NA
+## ENSMUSG00000098647        ensembl                miRNA                  NA
+## ENSMUSG00000096730        ensembl       protein_coding                  NA
+## ENSMUSG00000095742        ensembl       protein_coding                  NA</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="single-cell-specific-fields">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6</span> Single-cell-specific fields<a aria-label="Anchor link to header" class="anchor-section" href="#single-cell-specific-fields"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6</span> 单细胞分析专用字段</span></h2>
+<div class="section level3 hasAnchor" id="background">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6.1</span> Background<a aria-label="Anchor link to header" class="anchor-section" href="#background"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6.1</span> 背景</span></h3>
+<p class="parallel"><span class="english" lang="en">So far, we have covered the <code>assays</code> (primary data), <code>colData</code> (cell metadata), <code>rowData</code>/<code>rowRanges</code> (feature metadata), and <code>metadata</code> slots (other) of the <code>SingleCellExperiment</code> class.
+These slots are actually inherited from the <code>SummarizedExperiment</code> parent class (see <a href="https://bioconductor.org/packages/3.23/SummarizedExperiment/vignettes/SummarizedExperiment.html">here</a> for details), so any method that works on a <code>SummarizedExperiment</code> will also work on a <code>SingleCellExperiment</code> object.
+But why do we need a separate <code>SingleCellExperiment</code> class?
+This is motivated by the desire to streamline some single-cell-specific operations, which we will discuss in the rest of this section.</span><span class="chinese" lang="zh-Hans">前面介绍了 <code>SingleCellExperiment</code> 类的以下槽。<code>assays</code> 储存主要数据，<code>colData</code> 储存细胞元数据，<code>rowData</code> 和 <code>rowRanges</code> 储存特征元数据，<code>metadata</code> 储存其他元数据。这些槽继承自父类 <code>SummarizedExperiment</code>（<a href="https://bioconductor.org/packages/3.23/SummarizedExperiment/vignettes/SummarizedExperiment.html">详情见此</a>），因此适用于 <code>SummarizedExperiment</code> 的方法也适用于 <code>SingleCellExperiment</code>。专门设置 <code>SingleCellExperiment</code> 类是为了简化针对单细胞数据的一些操作，本节其余部分会介绍这些操作。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="dimensionality-reduction-results">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6.2</span> Dimensionality reduction results<a aria-label="Anchor link to header" class="anchor-section" href="#dimensionality-reduction-results"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6.2</span> 降维结果</span></h3>
+<p class="parallel"><span class="english" lang="en">The <code>reducedDims</code> slot is specially designed to store reduced dimensionality representations of the primary data obtained by methods such as PCA and <var>t</var>-SNE (see <a href="dimensionality-reduction.html#dimensionality-reduction">Basic Chapter 4</a> for more details).
+This slot contains a list of numeric matrices of low-reduced representations of the primary data, where the rows represent the columns of the primary data (i.e., cells), and columns represent the dimensions.
+As this slot holds a list, we can store multiple PCA/<var>t</var>-SNE/etc. results for the same dataset.</span><span class="chinese" lang="zh-Hans"><code>reducedDims</code> 槽专门保存通过主成分分析（PCA）、<var>t</var>-SNE 等方法获得的主要数据的低维表示（详见<a href="dimensionality-reduction.html#dimensionality-reduction">基础篇第 4 章</a>）。该槽是由数值矩阵组成的列表。每个矩阵的行对应原始数据的列（即细胞），矩阵的列对应各个低维坐标轴。由于该槽可以容纳多个矩阵，同一数据集的多种降维结果（如 PCA、<var>t</var>-SNE）可以同时存放。</span></p>
+<p class="parallel"><span class="english" lang="en">In our example, we can calculate a PCA representation of our data using the <code>runPCA()</code> function from <em><a href="https://bioconductor.org/packages/3.23/scater">scater</a></em>.
+We see that the <code>sce</code> now shows a new <code>reducedDim</code> that can be retrieved with the accessor <code>reducedDim()</code>.</span><span class="chinese" lang="zh-Hans">在本例中，可以用 <em><a href="https://bioconductor.org/packages/3.23/scater">scater</a></em> 包的 <code>runPCA()</code> 函数计算数据的 PCA 表示。<code>sce</code> 现在显示了一个新的 <code>reducedDim</code>，可以用访问函数 <code>reducedDim()</code> 取出。</span></p>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1"></a>sce &lt;-<span class="st"> </span>scater<span class="op">::</span><span class="kw">logNormCounts</span>(sce)</span>
+<span id="cb120-2"><a href="#cb120-2"></a>sce &lt;-<span class="st"> </span>scater<span class="op">::</span><span class="kw">runPCA</span>(sce)</span>
+<span id="cb120-3"><a href="#cb120-3"></a><span class="kw">dim</span>(<span class="kw">reducedDim</span>(sce, <span class="st">"PCA"</span>))</span></code></pre></div>
+<pre><code>## [1] 96 50</code></pre>
+<p class="parallel"><span class="english" lang="en">We can also calculate a tSNE representation using the <code>scater</code> package function <code>runTSNE()</code>:</span><span class="chinese" lang="zh-Hans">还可以用 <code>scater</code> 包的 <code>runTSNE()</code> 函数计算 t-SNE 表示。</span></p>
+<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1"></a>sce &lt;-<span class="st"> </span>scater<span class="op">::</span><span class="kw">runTSNE</span>(sce, <span class="dt">perplexity =</span> <span class="fl">0.1</span>)</span></code></pre></div>
+<pre><code>## Perplexity should be lower than K!</code></pre>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1"></a><span class="kw">head</span>(<span class="kw">reducedDim</span>(sce, <span class="st">"TSNE"</span>))</span></code></pre></div>
+<pre><code>##                                        TSNE1   TSNE2
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1   43.85  1403.1
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1  828.89  -136.5
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1 1070.96   367.3
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 -913.28   464.4
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 -466.11 -1032.1
+## SLX-9555.N701_S507.C89V9ANXX.s_1.r_1  132.23  -934.0</code></pre>
+<p class="parallel"><span class="english" lang="en">We can view the names of all our entries in the <code>reducedDims</code> slot via the accessor, <code>reducedDims()</code>.
+Note that this is plural and returns a list of all results, whereas <code>reducedDim()</code> only returns a single result.</span><span class="chinese" lang="zh-Hans">访问函数 <code>reducedDims()</code> 返回 <code>reducedDims</code> 槽中全部降维结果的具名列表，可从中查看各项名称。<code>reducedDim()</code> 每次只返回一项降维结果。</span></p>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1"></a><span class="kw">reducedDims</span>(sce)</span></code></pre></div>
+<pre><code>## List of length 2
+## names(2): PCA TSNE</code></pre>
+<p class="parallel"><span class="english" lang="en">We can also manually add content to the <code>reducedDims()</code> slot, much like how we added matrices to the <code>assays</code> slot previously.
+To illustrate, we run the <code>umap()</code> function directly from the <em><a href="https://CRAN.R-project.org/package=uwot">uwot</a></em> package to generate a matrix of UMAP coordinates that is added to the <code>reducedDims</code> of our <code>sce</code> object.
+(In practice, <em><a href="https://bioconductor.org/packages/3.23/scater">scater</a></em> has a <code>runUMAP()</code> wrapper function that adds the results for us, but we will manually call <code>umap()</code> here for demonstration purposes.)</span><span class="chinese" lang="zh-Hans">还可以手动将结果写入 <code>reducedDims()</code> 槽，与前面向 <code>assays</code> 槽添加矩阵的方式类似。下面直接调用 <em><a href="https://CRAN.R-project.org/package=uwot">uwot</a></em> 包的 <code>umap()</code> 函数生成 UMAP 坐标矩阵，再将它添加到 <code>sce</code> 对象的 <code>reducedDims</code>。实际分析时，<em><a href="https://bioconductor.org/packages/3.23/scater">scater</a></em> 包的封装函数 <code>runUMAP()</code> 可以自动保存结果。为了说明手动添加的方法，这里直接调用 <code>umap()</code>。</span></p>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1"></a>u &lt;-<span class="st"> </span>uwot<span class="op">::</span><span class="kw">umap</span>(<span class="kw">t</span>(<span class="kw">logcounts</span>(sce)), <span class="dt">n_neighbors =</span> <span class="dv">2</span>)</span>
+<span id="cb128-2"><a href="#cb128-2"></a><span class="kw">reducedDim</span>(sce, <span class="st">"UMAP_uwot"</span>) &lt;-<span class="st"> </span>u</span>
+<span id="cb128-3"><a href="#cb128-3"></a><span class="kw">reducedDims</span>(sce) <span class="co"># Now stored in the object.</span></span></code></pre></div>
+<pre><code>## List of length 3
+## names(3): PCA TSNE UMAP_uwot</code></pre>
+<div class="sourceCode" id="cb130"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1"></a><span class="kw">head</span>(<span class="kw">reducedDim</span>(sce, <span class="st">"UMAP_uwot"</span>))</span></code></pre></div>
+<pre><code>##                                        [,1]    [,2]
+## SLX-9555.N701_S502.C89V9ANXX.s_1.r_1  7.309  0.1765
+## SLX-9555.N701_S503.C89V9ANXX.s_1.r_1  7.661 -0.9770
+## SLX-9555.N701_S504.C89V9ANXX.s_1.r_1  6.927  0.9697
+## SLX-9555.N701_S505.C89V9ANXX.s_1.r_1 10.946 -0.5195
+## SLX-9555.N701_S506.C89V9ANXX.s_1.r_1 -1.568 -3.2924
+## SLX-9555.N701_S507.C89V9ANXX.s_1.r_1 -3.387 -1.5598</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="alternative-experiments">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6.3</span> Alternative Experiments<a aria-label="Anchor link to header" class="anchor-section" href="#alternative-experiments"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6.3</span> 替代实验</span></h3>
+<p class="parallel"><span class="english" lang="en">The <code>SingleCellExperiment</code> class provides the concept of “alternative Experiments” where we have data for a distinct set of features but the same set of samples/cells.
+The classic application would be to store the per-cell counts for spike-in transcripts; this allows us to retain this data for downstream use but separate it from the <code>assays</code> holding the counts for endogenous genes.
+The separation is particularly important as such alternative features often need to be processed separately, see Chapter <a href="integrating-with-protein-abundance.html#integrating-with-protein-abundance">Advanced Chapter 12</a> for examples with antibody-derived tags.</span><span class="chinese" lang="zh-Hans"><code>SingleCellExperiment</code> 类提供「替代实验」（alternative Experiment），用于保存同一组样本或细胞中、另一组特征的数据。典型用途是存储每个细胞的外源加标转录本计数。这样既能将其保留供下游分析使用，又能与保存内源基因计数的 <code>assays</code> 区分开来。这些额外特征通常需要单独处理，因此这种划分很重要。抗体衍生标签的例子见<a href="integrating-with-protein-abundance.html#integrating-with-protein-abundance">高级篇第 12 章</a>。</span></p>
+<p class="parallel"><span class="english" lang="en">If we have data for alternative feature sets, we can store it in our <code>SingleCellExperiment</code> as an alternative Experiment.
+For example, if we have some data for spike-in transcripts, we first create a separate <code>SummarizedExperiment</code> object:</span><span class="chinese" lang="zh-Hans">可以将其他特征集的数据作为替代实验存入 <code>SingleCellExperiment</code>。以外源加标转录本为例，先为它创建单独的 <code>SummarizedExperiment</code> 对象。</span></p>
+<div class="sourceCode" id="cb132"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1"></a><span class="co"># -1 to get rid of the first gene length column.</span></span>
+<span id="cb132-2"><a href="#cb132-2"></a>spike_se &lt;-<span class="st"> </span><span class="kw">SummarizedExperiment</span>(<span class="kw">list</span>(<span class="dt">counts=</span>spike.mat[,<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb132-3"><a href="#cb132-3"></a>spike_se</span></code></pre></div>
+<pre><code>## class: SummarizedExperiment 
+## dim: 92 96 
+## metadata(0):
+## assays(1): counts
+## rownames(92): ERCC-00002 ERCC-00003 ... ERCC-00170 ERCC-00171
+## rowData names(0):
+## colnames(96): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-9555.N712_S508.C89V9ANXX.s_1.r_1
+##   SLX-9555.N712_S517.C89V9ANXX.s_1.r_1
+## colData names(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">Then we store this <code>SummarizedExperiment</code> in our <code>sce</code> object via the <code>altExp()</code> setter.
+Like <code>assays()</code> and <code>reducedDims()</code>, we can also retrieve all of the available alternative Experiments with <code>altExps()</code>.</span><span class="chinese" lang="zh-Hans">再用设置函数 <code>altExp()</code> 将这个 <code>SummarizedExperiment</code> 存入 <code>sce</code> 对象。和 <code>assays()</code>、<code>reducedDims()</code> 类似，也可以用 <code>altExps()</code> 取出全部替代实验。</span></p>
+<div class="sourceCode" id="cb134"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1"></a><span class="kw">altExp</span>(sce, <span class="st">"spike"</span>) &lt;-<span class="st"> </span>spike_se</span>
+<span id="cb134-2"><a href="#cb134-2"></a><span class="kw">altExps</span>(sce)</span></code></pre></div>
+<pre><code>## List of length 1
+## names(1): spike</code></pre>
+<p class="parallel"><span class="english" lang="en">The alternative Experiment concept ensures that all relevant aspects of a single-cell dataset can be held in a single object.
+It is also convenient as it ensures that our spike-in data is synchronized with the data for the endogenous genes.
+For example, if we subsetted <code>sce</code>, the spike-in data would be subsetted to match:</span><span class="chinese" lang="zh-Hans">替代实验的设计让一个对象可以容纳单细胞数据集的各个方面，也可以保持外源加标数据与内源基因数据同步。例如，对 <code>sce</code> 取子集时，外源加标数据也会随之取子集。</span></p>
+<div class="sourceCode" id="cb136"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1"></a>sub &lt;-<span class="st"> </span>sce[,<span class="dv">1</span><span class="op">:</span><span class="dv">2</span>] <span class="co"># retain only two samples.</span></span>
+<span id="cb136-2"><a href="#cb136-2"></a><span class="kw">altExp</span>(sub, <span class="st">"spike"</span>)</span></code></pre></div>
+<pre><code>## class: SummarizedExperiment 
+## dim: 92 2 
+## metadata(0):
+## assays(1): counts
+## rownames(92): ERCC-00002 ERCC-00003 ... ERCC-00170 ERCC-00171
+## rowData names(0):
+## colnames(2): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1
+## colData names(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">Any <code>SummarizedExperiment</code> object can be stored as an alternative Experiment, including another <code>SingleCellExperiment</code>!
+This allows power users to perform tricks like those described in <a href="feature-selection.html#feature-selection-subsetting">Basic Section 3.6</a>.</span><span class="chinese" lang="zh-Hans">任意 <code>SummarizedExperiment</code> 对象都可以存为替代实验，其中也可包括另一个 <code>SingleCellExperiment</code> 对象。这种设计可以支持一些更灵活的操作，见<a href="feature-selection.html#feature-selection-subsetting">基础篇第 3.6 节</a>。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="size-factors">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6.4</span> Size factors<a aria-label="Anchor link to header" class="anchor-section" href="#size-factors"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6.4</span> 大小因子</span></h3>
+<p class="parallel"><span class="english" lang="en">The <code>sizeFactors()</code> function allows us to get or set a numeric vector of per-cell scaling factors used for normalization (see <a href="normalization.html#normalization">Basic Chapter 2</a> for more details).
+This is typically automatically added by normalization functions, as shown below for <em><a href="https://bioconductor.org/packages/3.23/scran">scran</a></em>’s deconvolution-based size factors:</span><span class="chinese" lang="zh-Hans"><code>sizeFactors()</code> 函数可以读取或设置一个用于归一化的数值向量，每个细胞对应一个缩放因子（详见<a href="normalization.html#normalization">基础篇第 2 章</a>）。归一化函数通常会自动添加这组因子。下面以 <em><a href="https://bioconductor.org/packages/3.23/scran">scran</a></em> 基于解卷积估计的大小因子为例。</span></p>
+<div class="sourceCode" id="cb138"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1"></a>sce &lt;-<span class="st"> </span>scran<span class="op">::</span><span class="kw">computeSumFactors</span>(sce)</span>
+<span id="cb138-2"><a href="#cb138-2"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(sce))</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   0.151   0.742   0.948   1.000   1.124   3.558</code></pre>
+<p class="parallel"><span class="english" lang="en">Alternatively, we can manually add the size factors, as shown below for library size-derived factors:</span><span class="chinese" lang="zh-Hans">也可以手动添加大小因子，下面演示如何设置基于文库大小的因子。</span></p>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1"></a><span class="kw">sizeFactors</span>(sce) &lt;-<span class="st"> </span>scater<span class="op">::</span><span class="kw">librarySizeFactors</span>(sce)</span>
+<span id="cb140-2"><a href="#cb140-2"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(sce))</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   0.170   0.766   0.951   1.000   1.106   3.605</code></pre>
+<p class="parallel"><span class="english" lang="en">Technically speaking, the <code>sizeFactors</code> concept is not unique to single-cell analyses.
+Nonetheless, we mention it here as it is an extension beyond what is available in the <code>SummarizedExperiment</code> parent class.</span><span class="chinese" lang="zh-Hans"><code>sizeFactors</code> 的概念也适用于单细胞分析之外的场景。这里介绍它，是因为这个字段是在父类 <code>SummarizedExperiment</code> 的基础上增设的。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="column-labels">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6.5</span> Column labels<a aria-label="Anchor link to header" class="anchor-section" href="#column-labels"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6.5</span> 列标签</span></h3>
+<p class="parallel"><span class="english" lang="en">The <code>colLabels()</code> function allows us to get or set a vector or factor of per-cell labels,
+typically corresponding to groupings assigned by unsupervised clustering (<a href="clustering.html#clustering">Basic Chapter 5</a>).
+or predicted cell type identities from classification algorithms (<a href="cell-type-annotation.html#cell-type-annotation">Basic Chapter 7</a>).</span><span class="chinese" lang="zh-Hans"><code>colLabels()</code> 函数可读取或设置由每个细胞的标签组成的向量或因子。标签通常来自无监督聚类所分出的组（<a href="clustering.html#clustering">基础篇第 5 章</a>），或由分类算法预测的细胞类型（<a href="cell-type-annotation.html#cell-type-annotation">基础篇第 7 章</a>）。</span></p>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1"></a><span class="kw">colLabels</span>(sce) &lt;-<span class="st"> </span>scran<span class="op">::</span><span class="kw">clusterCells</span>(sce, <span class="dt">use.dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb142-2"><a href="#cb142-2"></a><span class="kw">table</span>(<span class="kw">colLabels</span>(sce))</span></code></pre></div>
+<pre><code>## 
+##  1  2 
+## 47 49</code></pre>
+<p class="parallel"><span class="english" lang="en">This is a convenient field to set as several functions (e.g., <code>scran::findMarkers</code>) will attempt to automatically retrieve the labels via <code>colLabels()</code>.
+We can thus avoid the few extra keystrokes that would otherwise be necessary to specify, say, the cluster assignments in the function call.</span><span class="chinese" lang="zh-Hans">设置这个字段很方便，因为有多个函数（例如 <code>scran::findMarkers</code>）会尝试通过 <code>colLabels()</code> 自动读取这些标签。这样就可以在调用相关函数时省去为聚类归属等信息手动传参的几次按键。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="conclusion">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.7</span> Conclusion<a aria-label="Anchor link to header" class="anchor-section" href="#conclusion"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.7</span> 小结</span></h2>
+<p class="parallel"><span class="english" lang="en">The widespread use of the <code>SingleCellExperiment</code> class provides the foundation for interoperability between single-cell-related packages in the Bioconductor ecosystem.
+<code>SingleCellExperiment</code> objects generated by one package can be used as input into another package, encouraging synergies that enable our analysis to be greater than the sum of its parts.
+Each step of the analysis will also add new entries to the <code>assays</code>, <code>colData</code>, <code>reducedDims</code>, etc.,
+meaning that the final <code>SingleCellExperiment</code> object effectively serves as a self-contained record of the analysis.
+This is convenient as the object can be saved for future use or transferred to collaborators for further analysis.
+Thus, for the rest of this book, we will be using the <code>SingleCellExperiment</code> as our basic data structure.</span><span class="chinese" lang="zh-Hans"><code>SingleCellExperiment</code> 类的广泛使用，为 Bioconductor 生态中的单细胞相关软件包提供了互操作的基础。一个包生成的 <code>SingleCellExperiment</code> 对象可以作为另一个包的输入，因此可以把不同包的功能衔接起来完成分析。分析的每一步还可以向 <code>assays</code>、<code>colData</code>、<code>reducedDims</code> 等添加新条目，最终得到的 <code>SingleCellExperiment</code> 对象便可充当一份自包含的分析记录。可以保存它供日后使用，也可以交给合作者做进一步分析。因此，本书接下来将以 <code>SingleCellExperiment</code> 作为基本的数据结构。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-2">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-2"></a></span><span class="chinese" lang="zh-Hans">R 会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看 R 会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] BiocFileCache_3.2.0         dbplyr_2.5.2               
+ [3] SingleCellExperiment_1.34.0 SummarizedExperiment_1.42.0
+ [5] Biobase_2.72.0              GenomicRanges_1.64.0       
+ [7] Seqinfo_1.2.0               IRanges_2.46.0             
+ [9] S4Vectors_0.50.0            BiocGenerics_0.58.0        
+[11] generics_0.1.4              MatrixGenerics_1.24.0      
+[13] matrixStats_1.5.0           BiocStyle_2.40.0           
+[15] rebook_1.22.0              
+
+loaded via a namespace (and not attached):
+  [1] DBI_1.3.0                bitops_1.0-9             gridExtra_2.3           
+  [4] httr2_1.2.2              CodeDepends_0.6.7        rlang_1.2.0             
+  [7] magrittr_2.0.5           scater_1.40.0            otel_0.2.0              
+ [10] compiler_4.6.0           RSQLite_2.4.6            dir.expiry_1.20.0       
+ [13] png_0.1-9                vctrs_0.7.3              pkgconfig_2.0.3         
+ [16] crayon_1.5.3             fastmap_1.2.0            XVector_0.52.0          
+ [19] scuttle_1.22.0           Rsamtools_2.28.0         rmarkdown_2.31          
+ [22] graph_1.90.0             ggbeeswarm_0.7.3         purrr_1.2.2             
+ [25] bit_4.6.0                bluster_1.22.0           xfun_0.57               
+ [28] cachem_1.1.0             beachmat_2.28.0          cigarillo_1.2.0         
+ [31] jsonlite_2.0.0           blob_1.3.0               DelayedArray_0.38.0     
+ [34] BiocParallel_1.46.0      cluster_2.1.8.2          irlba_2.3.7             
+ [37] parallel_4.6.0           R6_2.6.1                 bslib_0.10.0            
+ [40] RColorBrewer_1.1-3       limma_3.68.0             rtracklayer_1.72.0      
+ [43] jquerylib_0.1.4          Rcpp_1.1.1-1.1           bookdown_0.46           
+ [46] knitr_1.51               FNN_1.1.4.1              igraph_2.3.0            
+ [49] Matrix_1.7-5             tidyselect_1.2.1         dichromat_2.0-0.1       
+ [52] abind_1.4-8              yaml_2.3.12              viridis_0.6.5           
+ [55] codetools_0.2-20         curl_7.1.0               lattice_0.22-9          
+ [58] tibble_3.3.1             withr_3.0.2              S7_0.2.2                
+ [61] evaluate_1.0.5           Rtsne_0.17               Biostrings_2.80.0       
+ [64] pillar_1.11.1            BiocManager_1.30.27      filelock_1.0.3          
+ [67] RCurl_1.98-1.18          ggplot2_4.0.3            scales_1.4.0            
+ [70] glue_1.8.1               metapod_1.20.0           tools_4.6.0             
+ [73] BiocIO_1.22.0            BiocNeighbors_2.6.0      ScaledMatrix_1.20.0     
+ [76] locfit_1.5-9.12          GenomicAlignments_1.48.0 scran_1.40.0            
+ [79] XML_3.99-0.23            grid_4.6.0               edgeR_4.10.0            
+ [82] beeswarm_0.4.0           BiocSingular_1.28.0      restfulr_0.0.16         
+ [85] vipor_0.4.7              cli_3.6.6                rsvd_1.0.5              
+ [88] rappdirs_0.3.4           S4Arrays_1.12.0          viridisLite_0.4.3       
+ [91] dplyr_1.2.1              uwot_0.2.4               gtable_0.3.6            
+ [94] sass_0.4.10              digest_0.6.39            dqrng_0.4.1             
+ [97] SparseArray_1.12.0       ggrepel_0.9.8            rjson_0.2.23            
+[100] farver_2.1.2             memoise_2.0.1            htmltools_0.5.9         
+[103] lifecycle_1.0.5          httr_1.4.8               statmod_1.5.1           
+[106] bit64_4.8.0             </code></pre>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-lun2017assessing">
+<p>Lun, A. T. L., F. J. Calero-Nieto, L. Haim-Vilmovsky, B. Gottgens, and J. C. Marioni. 2017. “Assessing the reliability of spike-in normalization for analyses of single-cell RNA sequencing data.” <em>Genome Res.</em> 27 (11): 1795–1806.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="getting-scrna-seq-datasets.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="analysis-overview.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.intro/edit/master/inst/book/sce-class.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.intro/commits/master/inst/book/sce-class.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.intro/blob/master/inst/book/sce-class.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>
