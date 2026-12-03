@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>术语表 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="术语表 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://raw.githubusercontent.com/Bioconductor/BiocStickers/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="OSCA-source/OSCA" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="术语表 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://raw.githubusercontent.com/Bioconductor/BiocStickers/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="index.html">Orchestrating Single-Cell Analysis</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>欢迎阅读</a><ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-you-will-learn"><i class="fa fa-check"></i>你将学到什么</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-you-wont-learn"><i class="fa fa-check"></i>本书的范围</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#who-we-wrote-this-for"><i class="fa fa-check"></i>本书适合哪些读者</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#why-we-wrote-this"><i class="fa fa-check"></i>为什么写这本书</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html"><i class="fa fa-check"></i>全书目录</a><ul>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#introduction"><i class="fa fa-check"></i>入门</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#basics"><i class="fa fa-check"></i>基础分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#advanced"><i class="fa fa-check"></i>进阶分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#multi-sample"><i class="fa fa-check"></i>多样本分析（英文原书）</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#workflows"><i class="fa fa-check"></i>工作流程</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html"><i class="fa fa-check"></i>贡献者</a><ul>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#aaron-lun-phd"><i class="fa fa-check"></i>Aaron Lun 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#robert-amezquita-phd"><i class="fa fa-check"></i>Robert Amezquita 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#stephanie-hicks-phd"><i class="fa fa-check"></i>Stephanie Hicks 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#raphael-gottardo-phd"><i class="fa fa-check"></i>Raphael Gottardo 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#acknowledgements"><i class="fa fa-check"></i>致谢</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li class="chapter" data-path="glossary.html"><a href="glossary.html">术语表</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="index.html">Orchestrating Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<h1>术语表</h1>
+<table>
+<caption>全书常用术语</caption>
+<thead><tr><th scope="col">英文</th><th scope="col">中文</th><th scope="col">用法</th></tr></thead>
+<tbody>
+<tr><th lang="en" scope="row">count matrix</th><td>计数矩阵</td><td>记录每个细胞在各特征上的计数。</td></tr>
+<tr><th lang="en" scope="row">library size</th><td>文库大小</td><td>每个细胞在所计入特征上的计数之和。416B 示例的 <code>sum</code> 为内源基因计数之和。</td></tr>
+<tr><th lang="en" scope="row">read</th><td>读段</td><td>单次测序读取获得的序列。读段计数和 UMI 计数的单位不同。</td></tr>
+<tr><th lang="en" scope="row">unique molecular identifier (UMI)</th><td>唯一分子标识符（UMI）</td><td>用于区分原始分子的标签，计数时可据此合并来自同一分子的扩增重复。</td></tr>
+<tr><th lang="en" scope="row">spike-in</th><td>外源加标</td><td>按已知量加入样本作为参照的外源材料。质控章示例使用 ERCC 等外源加标转录本。</td></tr>
+<tr><th lang="en" scope="row">alternative experiment</th><td>替代实验</td><td>在 <code>SingleCellExperiment</code> 对象中保存同一批细胞的另一组特征，例如外源加标转录本或抗体衍生标签。可用 <code>altExp()</code> 访问。</td></tr>
+<tr><th lang="en" scope="row">median absolute deviation (MAD)</th><td>中位数绝对偏差（MAD）</td><td>各观测值到中位数的绝对距离的中位数。《单细胞最佳实践》中文版也使用「绝对中位差」。R 的 <code>mad()</code> 默认再乘以 1.4826。</td></tr>
+<tr><th lang="en" scope="row">outlier</th><td>离群值</td><td>指指标值时译作「离群值」，指细胞时译作「离群细胞」。</td></tr>
+<tr><th lang="en" scope="row">normalization</th><td>归一化</td><td>调整细胞间由测序深度、捕获效率等造成的系统性差异，以便比较表达值。</td></tr>
+<tr><th lang="en" scope="row">feature selection</th><td>特征选择</td><td>选择供下游分析使用的特征。</td></tr>
+<tr><th lang="en" scope="row">highly variable gene (HVG)</th><td>高变基因</td><td>常用于降维和聚类。</td></tr>
+<tr><th lang="en" scope="row">dimensionality reduction</th><td>降维</td><td>如主成分分析（PCA）。</td></tr>
+<tr><th lang="en" scope="row">clustering</th><td>聚类</td><td>过程称为「聚类」，所得的各个 cluster 称为「细胞群」，在介绍算法时也简称「簇」。</td></tr>
+<tr><th lang="en" scope="row">marker gene</th><td>标记基因</td><td>用来区分并解释细胞群的基因。</td></tr>
+<tr><th lang="en" scope="row">area under the curve (AUC)</th><td>曲线下面积（AUC）</td><td>含义取决于所用曲线。两群标记基因比较时，可理解为从两群各随机取一个观测值后，目标群胜出的概率，并列计半分。</td></tr>
+<tr><th lang="en" scope="row">batch effect</th><td>批次效应</td><td>批次间的系统性差异。</td></tr>
+<tr><th lang="en" scope="row">size factor</th><td>大小因子</td><td>用于缩放计数的乘性因子。示例通常为每个细胞估计一个大小因子。</td></tr>
+<tr><th lang="en" scope="row">doublet</th><td>双细胞</td><td>两个细胞共同进入同一液滴或孔，其转录本被归到同一条形码。</td></tr>
+<tr><th lang="en" scope="row">ambient RNA</th><td>环境 RNA</td><td>样品悬液中游离的 RNA，可被共同捕获并进入细胞或细胞核的表达谱。</td></tr>
+<tr><th lang="en" scope="row">mutual nearest neighbors (MNN)</th><td>互为最近邻（MNN）</td><td>两个批次中的一对细胞，分别出现在对方的跨批次最近邻集合中。</td></tr>
+<tr><th lang="en" scope="row">batch correction</th><td>批次校正</td><td>减弱与研究问题无关的批次差异，使不同批次的细胞能在同一空间中比较。</td></tr>
+<tr><th lang="en" scope="row">composition bias</th><td>组成偏倚</td><td>部分特征的真实变化改变了总量，使其他特征的相对丰度也出现变化。</td></tr>
+<tr><th lang="en" scope="row">differential expression (DE)</th><td>差异表达（DE）</td><td>比较条件或细胞群之间的基因表达水平。</td></tr>
+<tr><th lang="en" scope="row">differential abundance (DA)</th><td>差异丰度（DA）</td><td>比较条件之间细胞类型或细胞群的丰度。按每个样本的细胞总数归一化时，检验的是比例差异。</td></tr>
+<tr><th lang="en" scope="row">false discovery rate (FDR)</th><td>错误发现率（FDR）</td><td>所有被判为显著的结果中，错误发现所占比例的期望值。</td></tr>
+<tr><th lang="en" scope="row">log-fold change (logFC)</th><td>对数倍数变化（logFC）</td><td>表达量或丰度之比的对数。若以 2 为底，值为 1 表示分子是分母的两倍。</td></tr>
+<tr><th lang="en" scope="row">biological replicate</th><td>生物学重复</td><td>来自独立生物样本的重复，如不同供体。来自同一个样本的多个细胞属于样本内的观测。</td></tr>
+<tr><th lang="en" scope="row">pseudobulk</th><td>伪汇总</td><td>将一组细胞的表达按基因汇总。比较生物学样本时，通常在每个样本内将同一细胞类型或细胞群的原始计数按基因求和。构建注释参考时，也可按基因取平均表达值。</td></tr>
+<tr><th lang="en" scope="row">pseudotime</th><td>伪时间</td><td>细胞沿推断轨迹的位置。数值取决于所定的起点和路径，分支间的数值通常不能直接比较。</td></tr>
+</tbody>
+</table>
+<p class="related"><a href="analysis-overview.html">分析概览与快速上手</a> · <a href="quality-control.html">质量控制</a></p>
+</section>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA/edit/master/inst/book/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA/commits/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA/blob/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+</body>
+</html>

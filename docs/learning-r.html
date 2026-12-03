@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>学习 R | OSCA 中文社区译本</title>
+<meta content="Chapter 2 Learning R | Introduction to Single-Cell Analysis with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="学习 R | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.intro" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="学习 R | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="installation.html" rel="prev"/>
+<link href="getting-scrna-seq-datasets.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.intro/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="introduction.html">OSCA Introduction</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="chapter" data-level="1" data-path="installation.html"><a href="installation.html"><i class="fa fa-check"></i><b>1</b> 安装</a><ul>
+<li class="chapter" data-level="1.1" data-path="installation.html"><a href="installation.html#overview"><i class="fa fa-check"></i><b>1.1</b> 概述</a></li>
+<li class="chapter" data-level="1.2" data-path="installation.html"><a href="installation.html#installing-software"><i class="fa fa-check"></i><b>1.2</b> 安装软件</a></li>
+<li class="chapter" data-level="1.3" data-path="installation.html"><a href="installation.html#installing-packages"><i class="fa fa-check"></i><b>1.3</b> 安装软件包</a></li>
+<li class="chapter" data-level="1.4" data-path="installation.html"><a href="installation.html#comments-on-bioconductor-versioning"><i class="fa fa-check"></i><b>1.4</b> 关于 Bioconductor 的版本</a></li>
+<li class="chapter" data-level="1.5" data-path="installation.html"><a href="installation.html#finding-relevant-packages"><i class="fa fa-check"></i><b>1.5</b> 查找相关软件包</a></li>
+<li class="chapter" data-level="1.6" data-path="installation.html"><a href="installation.html#staying-up-to-date"><i class="fa fa-check"></i><b>1.6</b> 保持软件更新</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="learning-r.html"><a href="learning-r.html"><i class="fa fa-check"></i><b>2</b> 学习 R</a><ul>
+<li class="chapter" data-level="2.1" data-path="learning-r.html"><a href="learning-r.html#links-to-r-tutorials"><i class="fa fa-check"></i><b>2.1</b> R 教程链接</a></li>
+<li class="chapter" data-level="2.2" data-path="learning-r.html"><a href="learning-r.html#code-formatting"><i class="fa fa-check"></i><b>2.2</b> 代码的呈现格式</a></li>
+<li class="chapter" data-level="2.3" data-path="learning-r.html"><a href="learning-r.html#getting-help"><i class="fa fa-check"></i><b>2.3</b> 获取帮助</a></li>
+<li class="chapter" data-level="2.4" data-path="learning-r.html"><a href="learning-r.html#beyond-the-basics"><i class="fa fa-check"></i><b>2.4</b> 进阶学习</a></li>
+<li class="chapter" data-level="" data-path="learning-r.html"><a href="learning-r.html#session-info"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html"><i class="fa fa-check"></i><b>3</b> 获取单细胞 RNA-seq 数据集</a><ul>
+<li class="chapter" data-level="3.1" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#overview-1"><i class="fa fa-check"></i><b>3.1</b> 概述</a></li>
+<li class="chapter" data-level="3.2" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#some-comments-on-experimental-design"><i class="fa fa-check"></i><b>3.2</b> 关于实验设计的几点说明</a></li>
+<li class="chapter" data-level="3.3" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#creating-a-count-matrix"><i class="fa fa-check"></i><b>3.3</b> 构建计数矩阵</a></li>
+<li class="chapter" data-level="3.4" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#reading-counts-into-r"><i class="fa fa-check"></i><b>3.4</b> 将计数读入 R</a><ul>
+<li class="chapter" data-level="3.4.1" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#from-tabular-formats"><i class="fa fa-check"></i><b>3.4.1</b> 从表格文件读入</a></li>
+<li class="chapter" data-level="3.4.2" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#from-cellranger-output"><i class="fa fa-check"></i><b>3.4.2</b> 从 Cell Ranger 输出读入</a></li>
+<li class="chapter" data-level="3.4.3" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#from-hdf5-based-formats"><i class="fa fa-check"></i><b>3.4.3</b> 从基于 HDF5 的格式读入</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="getting-scrna-seq-datasets.html"><a href="getting-scrna-seq-datasets.html#session-info-1"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html"><i class="fa fa-check"></i><b>4</b> SingleCellExperiment 类</a><ul>
+<li class="chapter" data-level="4.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#overview-2"><i class="fa fa-check"></i><b>4.1</b> 概述</a></li>
+<li class="chapter" data-level="4.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#installing-required-packages"><i class="fa fa-check"></i><b>4.2</b> 安装所需的包</a></li>
+<li class="chapter" data-level="4.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#storing-primary-experimental-data"><i class="fa fa-check"></i><b>4.3</b> 存储主要实验数据</a><ul>
+<li class="chapter" data-level="4.3.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#filling-the-assays-slot"><i class="fa fa-check"></i><b>4.3.1</b> 填充 assays 槽</a></li>
+<li class="chapter" data-level="4.3.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#adding-more-assays"><i class="fa fa-check"></i><b>4.3.2</b> 添加更多 assays 项</a></li>
+<li class="chapter" data-level="4.3.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#further-comments"><i class="fa fa-check"></i><b>4.3.3</b> 补充说明</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#handling-metadata"><i class="fa fa-check"></i><b>4.4</b> 处理元数据</a><ul>
+<li class="chapter" data-level="4.4.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#on-the-columns"><i class="fa fa-check"></i><b>4.4.1</b> 列元数据</a></li>
+<li class="chapter" data-level="4.4.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#on-the-rows"><i class="fa fa-check"></i><b>4.4.2</b> 行元数据</a></li>
+<li class="chapter" data-level="4.4.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#other-metadata"><i class="fa fa-check"></i><b>4.4.3</b> 其他元数据</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#subsetting-and-combining"><i class="fa fa-check"></i><b>4.5</b> 取子集与合并</a></li>
+<li class="chapter" data-level="4.6" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#single-cell-specific-fields"><i class="fa fa-check"></i><b>4.6</b> 单细胞分析专用字段</a><ul>
+<li class="chapter" data-level="4.6.1" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#background"><i class="fa fa-check"></i><b>4.6.1</b> 背景</a></li>
+<li class="chapter" data-level="4.6.2" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#dimensionality-reduction-results"><i class="fa fa-check"></i><b>4.6.2</b> 降维结果</a></li>
+<li class="chapter" data-level="4.6.3" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#alternative-experiments"><i class="fa fa-check"></i><b>4.6.3</b> 替代实验</a></li>
+<li class="chapter" data-level="4.6.4" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#size-factors"><i class="fa fa-check"></i><b>4.6.4</b> 大小因子</a></li>
+<li class="chapter" data-level="4.6.5" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#column-labels"><i class="fa fa-check"></i><b>4.6.5</b> 列标签</a></li>
+</ul></li>
+<li class="chapter" data-level="4.7" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#conclusion"><i class="fa fa-check"></i><b>4.7</b> 小结</a></li>
+<li class="chapter" data-level="" data-path="the-singlecellexperiment-class.html"><a href="the-singlecellexperiment-class.html#session-info-2"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="analysis-overview.html"><a href="analysis-overview.html"><i class="fa fa-check"></i><b>5</b> 分析概览</a><ul>
+<li class="chapter" data-level="5.1" data-path="analysis-overview.html"><a href="analysis-overview.html#outline"><i class="fa fa-check"></i><b>5.1</b> 流程概览</a></li>
+<li class="chapter" data-level="5.2" data-path="analysis-overview.html"><a href="analysis-overview.html#quick-start-simple"><i class="fa fa-check"></i><b>5.2</b> 快速上手（简单示例）</a></li>
+<li class="chapter" data-level="5.3" data-path="analysis-overview.html"><a href="analysis-overview.html#quick-start-multiple-batches"><i class="fa fa-check"></i><b>5.3</b> 快速上手（多批次示例）</a></li>
+<li class="chapter" data-level="" data-path="analysis-overview.html"><a href="analysis-overview.html#session-info-3"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.intro/learning-r.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="introduction.html">Introduction to Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="learning-r">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 2</span> Learning R<a aria-label="Anchor link to header" class="anchor-section" href="#learning-r"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 2 章</span> 学习 R</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="links-to-r-tutorials">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.1</span> Links to R tutorials<a aria-label="Anchor link to header" class="anchor-section" href="#links-to-r-tutorials"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.1</span> R 教程链接</span></h2>
+<p class="parallel"><span class="english" lang="en">There are many, many online resources available for learning how to use R.
+To name a few:</span><span class="chinese" lang="zh-Hans">网上有许多学习 R 的资源。下面列出几个例子。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">The <a href="https://r4ds.had.co.nz/">R for data science book</a>, which is a fairly enjoyable read
+though it focuses heavily on a specific dialect of the R language.</span><span class="chinese" lang="zh-Hans"><a href="https://r4ds.had.co.nz/">《R for Data Science》</a>读起来颇有趣，内容主要围绕 R 的一种特定编程风格展开。</span></li>
+<li class="parallel"><span class="english" lang="en">A <a href="https://www.codecademy.com/learn/learn-r">free course from Codecademy</a>,
+which uses a web-based console; this allows people to start learning without actually installing R on their own computers.</span><span class="chinese" lang="zh-Hans"><a href="https://www.codecademy.com/learn/learn-r">Codecademy 的免费课程</a>使用网页控制台，学习者可直接在浏览器里开始练习。</span></li>
+<li class="parallel"><span class="english" lang="en">A <a href="https://www.edx.org/course/statistics-and-r">free course from EdX</a>,
+which focuses on the use of R’s statistical functionality.</span><span class="chinese" lang="zh-Hans"><a href="https://www.edx.org/course/statistics-and-r">EdX 的免费课程</a>侧重 R 的统计功能。</span></li>
+<li class="parallel"><span class="english" lang="en"><a href="https://cran.r-project.org/doc/manuals/R-intro.pdf">An Introduction to R</a>,
+a definitive description of R that is best read after some basic familiarity has been established.</span><span class="chinese" lang="zh-Hans"><a href="https://cran.r-project.org/doc/manuals/R-intro.pdf">《An Introduction to R》</a>是系统介绍 R 的权威文档，适合在初步熟悉 R 之后阅读。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">We will not attempt to repeat the contents of these resources here, as they already do a good job of explaining themselves.</span><span class="chinese" lang="zh-Hans">这些资源对各自的内容已有清楚的说明，本书将从单细胞分析的实际应用切入。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="code-formatting">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.2</span> Code formatting<a aria-label="Anchor link to header" class="anchor-section" href="#code-formatting"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.2</span> 代码的呈现格式</span></h2>
+<p class="parallel"><span class="english" lang="en">This book contains code chunks interspersed with results, plots and explanatory text.
+Code chunks contain R code that is to be evaluated, and interested readers can copy-paste these lines into the R console to try it out themselves.
+Each code chunk looks like this:</span><span class="chinese" lang="zh-Hans">本书在运行结果、图和解释文字之间穿插代码块。代码块中的 R 代码可以执行，也可以复制到 R 控制台中亲自试一试。下面是一个代码块示例。</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>a &lt;-<span class="st"> </span><span class="dv">2</span> <span class="op">*</span><span class="st"> </span><span class="dv">5</span></span>
+<span id="cb14-2"><a href="#cb14-2"></a><span class="kw">print</span>(a)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">Terms are colored differently depending on their category - this is mostly aesthetic and can be ignored for the time being.
+If a code chunk produces any visible output, it is shown in another chunk like so:</span><span class="chinese" lang="zh-Hans">代码中不同类型的元素用不同颜色显示，以便阅读。如果运行代码后有可见的文本输出，会像下例一样在另一个区块中显示。</span></p>
+<pre><code>## [1] 10</code></pre>
+<p class="parallel"><span class="english" lang="en">Alternatively, as a figure:</span><span class="chinese" lang="zh-Hans">图形输出会这样呈现。</span></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="kw">plot</span>(<span class="dv">1</span><span class="op">:</span><span class="dv">10</span>, <span class="dv">1</span><span class="op">:</span><span class="dv">10</span>, <span class="dt">pch=</span><span class="dv">16</span>, <span class="dt">main=</span><span class="st">"I am a figure"</span>)</span></code></pre></div>
+<p><img alt="" src="assets/OSCA.intro/learning-r_files/figure-html/unnamed-chunk-3-1.png" width="672"/></p>
+<p class="parallel"><span class="english" lang="en">Any text after a <code>#</code> is considered a comment and is ignored when running the code.
+The content of output chunks is always prefixed with <code>#</code> so that users can just copy-paste sections of code without having to explicitly remove the lines containing the results.</span><span class="chinese" lang="zh-Hans">在一行代码中，出现在引号外的 <code>#</code> 会开启注释，后面的内容不会执行。输出区块中的每行文本也以 <code>#</code> 开头，因此将代码和结果一同复制到 R 中时，结果行会被当作注释。</span></p>
+<p class="parallel"><span class="english" lang="en">In some chapters, chunks may also be hidden in collapsible boxes.
+This usually contains code to set up objects for later steps but is otherwise not particularly interesting (e.g., downloading files, formatting data),
+and so is hidden to avoid distracting the reader.</span><span class="chinese" lang="zh-Hans">有些章会将代码块放进可展开的区块。通常是下载文件、整理数据或为后续步骤创建对象等准备工作，需要时可展开查看，阅读正文时可保持折叠。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+Click me!
+</span><span class="chinese" lang="zh-Hans">点击展开</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>message &lt;-<span class="st"> "I am hidden!"</span></span></code></pre></div>
+</div>
+<p class="parallel"><span class="english" lang="en">All chapters will finish with a printout of the session information.
+This describes the system on which the chapter was compiled and the versions of all packages that were used,
+which is useful for reproducing old results and diagnosing changes due to package updates.</span><span class="chinese" lang="zh-Hans">每章末尾都会打印 R 会话信息，包括编译本章所用的系统和所有用到的软件包版本。重现以往的结果或排查软件包更新引起的变化时，可参考这些信息。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="getting-help">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.3</span> Getting help<a aria-label="Anchor link to header" class="anchor-section" href="#getting-help"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.3</span> 获取帮助</span></h2>
+<p class="parallel"><span class="english" lang="en">If you have a question about how a function works, it can often be answered by the function’s documentation.
+This is accessible by prepending the function name with <code>?</code>.</span><span class="chinese" lang="zh-Hans">想知道某个函数如何工作，通常可以查看函数的文档。在函数名前加上 <code>?</code> 即可打开相应帮助页。</span></p>
+<p class="parallel"><span class="english" lang="en">More general questions on how to use a package may be answered by the package’s vignette, if it is available.
+(One aspect of Bioconductor software that distinguishes it from CRAN packages is the required documentation of packages and workflows.)</span><span class="chinese" lang="zh-Hans">关于如何使用某个软件包的综合性问题，可以参考该包的入门文档（vignette），如果有的话。Bioconductor 要求软件包和工作流程提供文档，这是其软件与 CRAN 包的区别之一。</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="kw">vignette</span>(<span class="dt">package=</span><span class="st">'SingleCellExperiment'</span>) <span class="co"># list all available vignettes</span></span>
+<span id="cb18-2"><a href="#cb18-2"></a><span class="kw">vignette</span>(<span class="dt">package=</span><span class="st">'SingleCellExperiment'</span>, <span class="dt">topic=</span><span class="st">'intro'</span>) <span class="co"># open specific vignette</span></span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">Beyond the R console, there are myriad online resources to get help.
+The R for Data Science book has a great section dedicated to looking for help <a href="https://r4ds.had.co.nz/introduction.html#getting-help-and-learning-more">outside of R</a>.
+For example, <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow’s R tag</a> is a helpful resource for asking and exploring general R programming questions.</span><span class="chinese" lang="zh-Hans">R 控制台之外也有很多求助渠道。《R for Data Science》有一节专门介绍如何<a href="https://r4ds.had.co.nz/introduction.html#getting-help-and-learning-more">在 R 之外获取帮助</a>。例如，遇到一般的 R 编程问题，可以在<a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow 的 R 标签</a>下提问或查找相关问答。</span></p>
+<p class="parallel"><span class="english" lang="en">For Bioconductor specifically, the <a href="https://support.bioconductor.org/">support site</a> contains a question and answer-style support site that is actively updated by both users and package developers.
+This should generally be the first port of call for questions that are not answered by any existing documentation.</span><span class="chinese" lang="zh-Hans">涉及 Bioconductor 的问题，可以访问其<a href="https://support.bioconductor.org/">支持站</a>。用户和软件包开发者都在这里参与问答，内容持续更新。查阅现有文档后仍有疑问，通常可以先来这里求助。</span></p>
+<p class="parallel"><span class="english" lang="en">Users can also connect to the Bioconductor community through <a href="https://bioc-community.herokuapp.com">our Slack group</a>, which hosts various channels dedicated to packages and workflows.
+The Bioc-community Slack is a great way to stay in the loop on the latest developments happening across Bioconductor, and we recommend exploring the “Channels” section to find topics of interest.</span><span class="chinese" lang="zh-Hans">也可通过<a href="https://bioc-community.herokuapp.com">Bioconductor 的 Slack 群组</a>与社区成员交流，里面有许多讨论特定软件包和工作流程的频道。你可以关注 Bioc-community Slack 了解 Bioconductor 的最新进展，也可以在「Channels」中寻找感兴趣的话题。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="beyond-the-basics">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.4</span> Beyond the basics<a aria-label="Anchor link to header" class="anchor-section" href="#beyond-the-basics"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.4</span> 进阶学习</span></h2>
+<p class="parallel"><span class="english" lang="en">Once comfortable with the basic concepts of the language, we take things to the next level:</span><span class="chinese" lang="zh-Hans">熟悉 R 的基本概念之后，可以继续学习以下内容。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en"><a href="https://adv-r.hadley.nz/">Advanced R</a>, as its name suggests, goes through some of the more advanced concepts in the language.</span><span class="chinese" lang="zh-Hans">顾名思义，<a href="https://adv-r.hadley.nz/">《Advanced R》</a>介绍 R 中一些较高级的概念。</span></li>
+<li class="parallel"><span class="english" lang="en">The aptly named <a href="https://rstats.wtf/">What They Forgot to Teach You About R</a> discusses topics such as file naming, maintaining an R installation, and reproducible analysis habits.</span><span class="chinese" lang="zh-Hans"><a href="https://rstats.wtf/">《What They Forgot to Teach You About R》</a>讲解文件命名、维护 R 安装环境以及养成可重复的分析习惯等话题。</span></li>
+<li class="parallel"><span class="english" lang="en">The <a href="https://www.burns-stat.com/pages/Tutor/R_inferno.pdf">R Inferno</a> dives into many of the unique quirks of R and some of the common user mistakes.</span><span class="chinese" lang="zh-Hans"><a href="https://www.burns-stat.com/pages/Tutor/R_inferno.pdf">《R Inferno》</a>深入讲解 R 中一些特有的行为，以及用户常犯的错误。</span></li>
+<li class="parallel"><span class="english" lang="en"><a href="https://happygitwithr.com/">Happy Git and Github for the useR</a>, which describes how to use the Git version control system with R.</span><span class="chinese" lang="zh-Hans"><a href="https://happygitwithr.com/">《Happy Git and GitHub for the useR》</a>介绍如何在 R 项目中使用 Git 版本控制系统。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">Over time, you may accumulate a collection of your own functions that you might want to re-use across projects or even share with other people.
+This can be done easily by creating your own R package.
+The <a href="http://r-pkgs.had.co.nz/">R Packages book</a> provides a user-friendly guide for doing so;
+more experienced developers will consult <a href="https://cran.r-project.org/doc/manuals/r-release/R-exts.html">Writing R extensions</a>, the definitive documentation for the R packaging system.
+Bioconductor itself also provides <a href="https://bioconductor.org/developers/">some educational resources</a> for package development within the Bioconductor context.</span><span class="chinese" lang="zh-Hans">逐渐积累的自定义函数可以在多个项目中复用，也可以分享给他人。将这类函数整理成自己的 R 包是一个方便的办法。<a href="http://r-pkgs.had.co.nz/">《R Packages》</a>提供了易于上手的指南。有经验的开发者可以参考 R 打包体系的权威文档<a href="https://cran.r-project.org/doc/manuals/r-release/R-exts.html">《Writing R Extensions》</a>。Bioconductor 也提供了一些<a href="https://bioconductor.org/developers/">学习资源</a>，专门介绍如何在 Bioconductor 体系下开发软件包。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info"></a></span><span class="chinese" lang="zh-Hans">R 会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看 R 会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] BiocStyle_2.40.0 rebook_1.22.0   
+
+loaded via a namespace (and not attached):
+ [1] cli_3.6.6           knitr_1.51          rlang_1.2.0        
+ [4] xfun_0.57           otel_0.2.0          generics_0.1.4     
+ [7] CodeDepends_0.6.7   jsonlite_2.0.0      dir.expiry_1.20.0  
+[10] htmltools_0.5.9     XML_3.99-0.23       graph_1.90.0       
+[13] sass_0.4.10         stats4_4.6.0        rmarkdown_2.31     
+[16] filelock_1.0.3      evaluate_1.0.5      jquerylib_0.1.4    
+[19] fastmap_1.2.0       yaml_2.3.12         lifecycle_1.0.5    
+[22] bookdown_0.46       BiocManager_1.30.27 compiler_4.6.0     
+[25] codetools_0.2-20    digest_0.6.39       R6_2.6.1           
+[28] bslib_0.10.0        tools_4.6.0         BiocGenerics_0.58.0
+[31] cachem_1.1.0       </code></pre>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="installation.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="getting-scrna-seq-datasets.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.intro/edit/master/inst/book/learning-r.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.intro/commits/master/inst/book/learning-r.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.intro/blob/master/inst/book/learning-r.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>

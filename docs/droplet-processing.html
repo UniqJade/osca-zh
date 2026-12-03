@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>液滴数据处理 | OSCA 中文社区译本</title>
+<meta content="Chapter 7 Droplet processing | Advanced Single-Cell Analysis with Bioconductor" name="description"/>
+<meta content="bookdown 0.47 and GitBook 2.6.7" name="generator"/>
+<meta content="液滴数据处理 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.advanced" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="液滴数据处理 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="marker-detection-redux.html" rel="prev"/>
+<link href="doublet-detection.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.advanced/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="advanced.html">OSCA Advanced</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="advanced.html"><a href="advanced.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="chapter" data-level="1" data-path="quality-control-redux.html"><a href="quality-control-redux.html"><i class="fa fa-check"></i><b>1</b> 质量控制进阶</a><ul>
+<li class="chapter" data-level="1.1" data-path="quality-control-redux.html"><a href="quality-control-redux.html#overview"><i class="fa fa-check"></i><b>1.1</b> 概述</a></li>
+<li class="chapter" data-level="1.2" data-path="quality-control-redux.html"><a href="quality-control-redux.html#the-isoutlier-function"><i class="fa fa-check"></i><b>1.2</b> isOutlier() 函数</a></li>
+<li class="chapter" data-level="1.3" data-path="quality-control-redux.html"><a href="quality-control-redux.html#outlier-assumptions"><i class="fa fa-check"></i><b>1.3</b> 离群值检测的假设</a></li>
+<li class="chapter" data-level="1.4" data-path="quality-control-redux.html"><a href="quality-control-redux.html#qc-batch"><i class="fa fa-check"></i><b>1.4</b> 考虑实验因素</a></li>
+<li class="chapter" data-level="1.5" data-path="quality-control-redux.html"><a href="quality-control-redux.html#qc-discard-cell-types"><i class="fa fa-check"></i><b>1.5</b> 诊断细胞类型丢失</a></li>
+<li class="chapter" data-level="" data-path="quality-control-redux.html"><a href="quality-control-redux.html#session-info"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="more-norm.html"><a href="more-norm.html"><i class="fa fa-check"></i><b>2</b> 归一化进阶</a><ul>
+<li class="chapter" data-level="2.1" data-path="more-norm.html"><a href="more-norm.html#overview-1"><i class="fa fa-check"></i><b>2.1</b> 概述</a></li>
+<li class="chapter" data-level="2.2" data-path="more-norm.html"><a href="more-norm.html#scaling-and-the-pseudo-count"><i class="fa fa-check"></i><b>2.2</b> 缩放与伪计数</a></li>
+<li class="chapter" data-level="2.3" data-path="more-norm.html"><a href="more-norm.html#downsampling-instead-of-scaling"><i class="fa fa-check"></i><b>2.3</b> 用下采样代替缩放</a></li>
+<li class="chapter" data-level="2.4" data-path="more-norm.html"><a href="more-norm.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.4</b> 关于其他变换的说明</a></li>
+<li class="chapter" data-level="2.5" data-path="more-norm.html"><a href="more-norm.html#normalization-versus-batch-correction"><i class="fa fa-check"></i><b>2.5</b> 归一化与批次校正</a></li>
+<li class="chapter" data-level="" data-path="more-norm.html"><a href="more-norm.html#session-info-1"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="more-hvgs.html"><a href="more-hvgs.html"><i class="fa fa-check"></i><b>3</b> 特征选择进阶</a><ul>
+<li class="chapter" data-level="3.1" data-path="more-hvgs.html"><a href="more-hvgs.html#overview-2"><i class="fa fa-check"></i><b>3.1</b> 概述</a></li>
+<li class="chapter" data-level="3.2" data-path="more-hvgs.html"><a href="more-hvgs.html#fine-tuning-the-fitted-trend"><i class="fa fa-check"></i><b>3.2</b> 微调拟合的趋势</a></li>
+<li class="chapter" data-level="3.3" data-path="more-hvgs.html"><a href="more-hvgs.html#handling-covariates-with-linear-models"><i class="fa fa-check"></i><b>3.3</b> 用线性模型处理协变量</a></li>
+<li class="chapter" data-level="3.4" data-path="more-hvgs.html"><a href="more-hvgs.html#using-the-coefficient-of-variation"><i class="fa fa-check"></i><b>3.4</b> 使用变异系数</a></li>
+<li class="chapter" data-level="3.5" data-path="more-hvgs.html"><a href="more-hvgs.html#more-hvg-selection-strategies"><i class="fa fa-check"></i><b>3.5</b> 更多高变基因选择策略</a><ul>
+<li class="chapter" data-level="3.5.1" data-path="more-hvgs.html"><a href="more-hvgs.html#feature-selection-positive"><i class="fa fa-check"></i><b>3.5.1</b> 保留所有高于趋势的基因</a></li>
+<li class="chapter" data-level="3.5.2" data-path="more-hvgs.html"><a href="more-hvgs.html#based-on-significance"><i class="fa fa-check"></i><b>3.5.2</b> 按显著性选择</a></li>
+<li class="chapter" data-level="3.5.3" data-path="more-hvgs.html"><a href="more-hvgs.html#apriori-hvgs"><i class="fa fa-check"></i><b>3.5.3</b> 先验选择感兴趣的基因</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="more-hvgs.html"><a href="more-hvgs.html#session-info-2"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html"><i class="fa fa-check"></i><b>4</b> 降维进阶</a><ul>
+<li class="chapter" data-level="4.1" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#overview-3"><i class="fa fa-check"></i><b>4.1</b> 概述</a></li>
+<li class="chapter" data-level="4.2" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#more-choices-for-the-number-of-pcs"><i class="fa fa-check"></i><b>4.2</b> 选择主成分数目的其他方法</a><ul>
+<li class="chapter" data-level="4.2.1" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#using-the-technical-noise"><i class="fa fa-check"></i><b>4.2.1</b> 利用技术噪声</a></li>
+<li class="chapter" data-level="4.2.2" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#based-on-population-structure"><i class="fa fa-check"></i><b>4.2.2</b> 根据群体结构选择维数</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#count-based-dimensionality-reduction"><i class="fa fa-check"></i><b>4.3</b> 基于计数的降维</a></li>
+<li class="chapter" data-level="4.4" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#more-visualization-methods"><i class="fa fa-check"></i><b>4.4</b> 更多可视化方法</a><ul>
+<li class="chapter" data-level="4.4.1" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#fast-interpolation-based-t-sne"><i class="fa fa-check"></i><b>4.4.1</b> 基于快速插值的 \(t\)-SNE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="dimensionality-reduction-redux.html"><a href="dimensionality-reduction-redux.html#session-info-3"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="clustering-redux.html"><a href="clustering-redux.html"><i class="fa fa-check"></i><b>5</b> 聚类进阶</a><ul>
+<li class="chapter" data-level="5.1" data-path="clustering-redux.html"><a href="clustering-redux.html#motivation"><i class="fa fa-check"></i><b>5.1</b> 动机</a></li>
+<li class="chapter" data-level="5.2" data-path="clustering-redux.html"><a href="clustering-redux.html#quantifying-clustering-behavior"><i class="fa fa-check"></i><b>5.2</b> 量化聚类结果的性质</a><ul>
+<li class="chapter" data-level="5.2.1" data-path="clustering-redux.html"><a href="clustering-redux.html#motivation-1"><i class="fa fa-check"></i><b>5.2.1</b> 动机</a></li>
+<li class="chapter" data-level="5.2.2" data-path="clustering-redux.html"><a href="clustering-redux.html#silhouette-width"><i class="fa fa-check"></i><b>5.2.2</b> 轮廓系数</a></li>
+<li class="chapter" data-level="5.2.3" data-path="clustering-redux.html"><a href="clustering-redux.html#cluster-purity"><i class="fa fa-check"></i><b>5.2.3</b> 簇纯度</a></li>
+<li class="chapter" data-level="5.2.4" data-path="clustering-redux.html"><a href="clustering-redux.html#within-cluster-sum-of-squares"><i class="fa fa-check"></i><b>5.2.4</b> 簇内平方和</a></li>
+<li class="chapter" data-level="5.2.5" data-path="clustering-redux.html"><a href="clustering-redux.html#using-graph-modularity"><i class="fa fa-check"></i><b>5.2.5</b> 利用图模块度</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="clustering-redux.html"><a href="clustering-redux.html#comparing-different-clusterings"><i class="fa fa-check"></i><b>5.3</b> 比较不同的聚类结果</a><ul>
+<li class="chapter" data-level="5.3.1" data-path="clustering-redux.html"><a href="clustering-redux.html#motivation-2"><i class="fa fa-check"></i><b>5.3.1</b> 动机</a></li>
+<li class="chapter" data-level="5.3.2" data-path="clustering-redux.html"><a href="clustering-redux.html#identifying-corresponding-clusters"><i class="fa fa-check"></i><b>5.3.2</b> 识别相互对应的簇</a></li>
+<li class="chapter" data-level="5.3.3" data-path="clustering-redux.html"><a href="clustering-redux.html#visualizing-differences"><i class="fa fa-check"></i><b>5.3.3</b> 可视化聚类差异</a></li>
+<li class="chapter" data-level="5.3.4" data-path="clustering-redux.html"><a href="clustering-redux.html#adjusted-rand-index"><i class="fa fa-check"></i><b>5.3.4</b> 调整兰德指数</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="clustering-redux.html"><a href="clustering-redux.html#cluster-bootstrapping"><i class="fa fa-check"></i><b>5.4</b> 评估聚类稳定性</a></li>
+<li class="chapter" data-level="5.5" data-path="clustering-redux.html"><a href="clustering-redux.html#clustering-parameter-sweeps"><i class="fa fa-check"></i><b>5.5</b> 扫描聚类参数</a></li>
+<li class="chapter" data-level="5.6" data-path="clustering-redux.html"><a href="clustering-redux.html#agglomerating-graph-communities"><i class="fa fa-check"></i><b>5.6</b> 凝聚式合并图社区</a></li>
+<li class="chapter" data-level="" data-path="clustering-redux.html"><a href="clustering-redux.html#session-info-4"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html"><i class="fa fa-check"></i><b>6</b> 标记基因检测进阶</a><ul>
+<li class="chapter" data-level="6.1" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#motivation-3"><i class="fa fa-check"></i><b>6.1</b> 动机</a></li>
+<li class="chapter" data-level="6.2" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#properties-of-each-effect-size"><i class="fa fa-check"></i><b>6.2</b> 各效应量的性质</a></li>
+<li class="chapter" data-level="6.3" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#using-custom-de-methods"><i class="fa fa-check"></i><b>6.3</b> 使用自定义差异表达方法</a></li>
+<li class="chapter" data-level="6.4" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#p-value-invalidity"><i class="fa fa-check"></i><b>6.4</b> \(p\) 值的失效</a><ul>
+<li class="chapter" data-level="6.4.1" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#from-data-snooping"><i class="fa fa-check"></i><b>6.4.1</b> 由重复使用数据引起的失效</a></li>
+<li class="chapter" data-level="6.4.2" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#false-replicates"><i class="fa fa-check"></i><b>6.4.2</b> 重复观测的层级</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#further-comments"><i class="fa fa-check"></i><b>6.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="marker-detection-redux.html"><a href="marker-detection-redux.html#session-information"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="droplet-processing.html"><a href="droplet-processing.html"><i class="fa fa-check"></i><b>7</b> 液滴数据处理</a><ul>
+<li class="chapter" data-level="7.1" data-path="droplet-processing.html"><a href="droplet-processing.html#motivation-4"><i class="fa fa-check"></i><b>7.1</b> 背景</a></li>
+<li class="chapter" data-level="7.2" data-path="droplet-processing.html"><a href="droplet-processing.html#qc-droplets"><i class="fa fa-check"></i><b>7.2</b> 区分含细胞液滴与空液滴</a><ul>
+<li class="chapter" data-level="7.2.1" data-path="droplet-processing.html"><a href="droplet-processing.html#background"><i class="fa fa-check"></i><b>7.2.1</b> 背景</a></li>
+<li class="chapter" data-level="7.2.2" data-path="droplet-processing.html"><a href="droplet-processing.html#testing-for-empty-droplets"><i class="fa fa-check"></i><b>7.2.2</b> 检验空液滴</a></li>
+<li class="chapter" data-level="7.2.3" data-path="droplet-processing.html"><a href="droplet-processing.html#relationship-with-other-qc-metrics"><i class="fa fa-check"></i><b>7.2.3</b> 与其他质控指标的关系</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="droplet-processing.html"><a href="droplet-processing.html#removing-ambient-contamination"><i class="fa fa-check"></i><b>7.3</b> 去除环境 RNA 污染</a></li>
+<li class="chapter" data-level="7.4" data-path="droplet-processing.html"><a href="droplet-processing.html#cell-hashing"><i class="fa fa-check"></i><b>7.4</b> 根据细胞哈希标签拆分样本</a><ul>
+<li class="chapter" data-level="7.4.1" data-path="droplet-processing.html"><a href="droplet-processing.html#background-1"><i class="fa fa-check"></i><b>7.4.1</b> 背景</a></li>
+<li class="chapter" data-level="7.4.2" data-path="droplet-processing.html"><a href="droplet-processing.html#cell-calling-options"><i class="fa fa-check"></i><b>7.4.2</b> 细胞判定的选择</a></li>
+<li class="chapter" data-level="7.4.3" data-path="droplet-processing.html"><a href="droplet-processing.html#demultiplexing-on-hto-abundance"><i class="fa fa-check"></i><b>7.4.3</b> 根据 HTO 丰度拆分样本</a></li>
+<li class="chapter" data-level="7.4.4" data-path="droplet-processing.html"><a href="droplet-processing.html#further-comments-1"><i class="fa fa-check"></i><b>7.4.4</b> 补充说明</a></li>
+</ul></li>
+<li class="chapter" data-level="7.5" data-path="droplet-processing.html"><a href="droplet-processing.html#removing-swapped-molecules"><i class="fa fa-check"></i><b>7.5</b> 去除条形码错配的分子</a></li>
+<li class="chapter" data-level="" data-path="droplet-processing.html"><a href="droplet-processing.html#session-info-5"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="doublet-detection.html"><a href="doublet-detection.html"><i class="fa fa-check"></i><b>8</b> 双细胞检测</a><ul>
+<li class="chapter" data-level="8.1" data-path="doublet-detection.html"><a href="doublet-detection.html#overview-4"><i class="fa fa-check"></i><b>8.1</b> 概览</a></li>
+<li class="chapter" data-level="8.2" data-path="doublet-detection.html"><a href="doublet-detection.html#doublet-detection-with-clusters"><i class="fa fa-check"></i><b>8.2</b> 利用聚类结果检测双细胞</a></li>
+<li class="chapter" data-level="8.3" data-path="doublet-detection.html"><a href="doublet-detection.html#doublet-simulation"><i class="fa fa-check"></i><b>8.3</b> 基于模拟的双细胞检测</a><ul>
+<li class="chapter" data-level="8.3.1" data-path="doublet-detection.html"><a href="doublet-detection.html#computing-doublet-densities"><i class="fa fa-check"></i><b>8.3.1</b> 计算双细胞密度</a></li>
+<li class="chapter" data-level="8.3.2" data-path="doublet-detection.html"><a href="doublet-detection.html#doublet-classification"><i class="fa fa-check"></i><b>8.3.2</b> 双细胞分类</a></li>
+<li class="chapter" data-level="8.3.3" data-path="doublet-detection.html"><a href="doublet-detection.html#further-comments-2"><i class="fa fa-check"></i><b>8.3.3</b> 补充说明</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="doublet-detection.html"><a href="doublet-detection.html#doublet-detection-in-multiplexed-experiments"><i class="fa fa-check"></i><b>8.4</b> 混合样本实验中的双细胞检测</a><ul>
+<li class="chapter" data-level="8.4.1" data-path="doublet-detection.html"><a href="doublet-detection.html#background-2"><i class="fa fa-check"></i><b>8.4.1</b> 背景</a></li>
+<li class="chapter" data-level="8.4.2" data-path="doublet-detection.html"><a href="doublet-detection.html#identifying-inter-sample-doublets"><i class="fa fa-check"></i><b>8.4.2</b> 识别样本间双细胞</a></li>
+<li class="chapter" data-level="8.4.3" data-path="doublet-detection.html"><a href="doublet-detection.html#guilt-by-association-for-unmarked-doublets"><i class="fa fa-check"></i><b>8.4.3</b> 根据近邻识别未标记的双细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="8.5" data-path="doublet-detection.html"><a href="doublet-detection.html#further-comments-3"><i class="fa fa-check"></i><b>8.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="doublet-detection.html"><a href="doublet-detection.html#session-info-6"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html"><i class="fa fa-check"></i><b>9</b> 细胞周期阶段判定</a><ul>
+<li class="chapter" data-level="9.1" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#motivation-5"><i class="fa fa-check"></i><b>9.1</b> 背景</a></li>
+<li class="chapter" data-level="9.2" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#using-the-cyclins"><i class="fa fa-check"></i><b>9.2</b> 利用细胞周期蛋白基因的表达</a></li>
+<li class="chapter" data-level="9.3" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#using-reference-profiles"><i class="fa fa-check"></i><b>9.3</b> 使用参考表达谱</a></li>
+<li class="chapter" data-level="9.4" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#using-the-cyclone-classifier"><i class="fa fa-check"></i><b>9.4</b> 使用 cyclone() 分类器</a></li>
+<li class="chapter" data-level="9.5" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#removing-cell-cycle-effects"><i class="fa fa-check"></i><b>9.5</b> 去除细胞周期效应</a><ul>
+<li class="chapter" data-level="9.5.1" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#comments"><i class="fa fa-check"></i><b>9.5.1</b> 说明</a></li>
+<li class="chapter" data-level="9.5.2" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#with-linear-regression-and-friends"><i class="fa fa-check"></i><b>9.5.2</b> 使用线性回归及相关方法</a></li>
+<li class="chapter" data-level="9.5.3" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#removing-cell-cycle-related-genes"><i class="fa fa-check"></i><b>9.5.3</b> 移除细胞周期相关基因</a></li>
+<li class="chapter" data-level="9.5.4" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#using-contrastive-pca"><i class="fa fa-check"></i><b>9.5.4</b> 使用对比主成分分析</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="cell-cycle-assignment.html"><a href="cell-cycle-assignment.html#session-info-7"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html"><i class="fa fa-check"></i><b>10</b> 轨迹分析</a><ul>
+<li class="chapter" data-level="10.1" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#overview-5"><i class="fa fa-check"></i><b>10.1</b> 概述</a></li>
+<li class="chapter" data-level="10.2" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#obtaining-pseudotime-orderings"><i class="fa fa-check"></i><b>10.2</b> 获取伪时间排序</a><ul>
+<li class="chapter" data-level="10.2.1" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#overview-6"><i class="fa fa-check"></i><b>10.2.1</b> 概述</a></li>
+<li class="chapter" data-level="10.2.2" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#cluster-based-minimum-spanning-tree"><i class="fa fa-check"></i><b>10.2.2</b> 基于聚类的最小生成树</a></li>
+<li class="chapter" data-level="10.2.3" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#principal-curves"><i class="fa fa-check"></i><b>10.2.3</b> 主曲线</a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#characterizing-trajectories"><i class="fa fa-check"></i><b>10.3</b> 刻画轨迹</a><ul>
+<li class="chapter" data-level="10.3.1" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#overview-7"><i class="fa fa-check"></i><b>10.3.1</b> 概述</a></li>
+<li class="chapter" data-level="10.3.2" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#changes-along-a-trajectory"><i class="fa fa-check"></i><b>10.3.2</b> 沿轨迹的变化</a></li>
+<li class="chapter" data-level="10.3.3" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#changes-between-paths"><i class="fa fa-check"></i><b>10.3.3</b> 路径之间的变化</a></li>
+<li class="chapter" data-level="10.3.4" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#further-comments-5"><i class="fa fa-check"></i><b>10.3.4</b> 补充说明</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#finding-the-root"><i class="fa fa-check"></i><b>10.4</b> 确定轨迹的根</a><ul>
+<li class="chapter" data-level="10.4.1" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#overview-8"><i class="fa fa-check"></i><b>10.4.1</b> 概述</a></li>
+<li class="chapter" data-level="10.4.2" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#entropy-based-methods"><i class="fa fa-check"></i><b>10.4.2</b> 基于熵的方法</a></li>
+<li class="chapter" data-level="10.4.3" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#rna-velocity"><i class="fa fa-check"></i><b>10.4.3</b> RNA 速率</a></li>
+<li class="chapter" data-level="10.4.4" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#real-timepoints"><i class="fa fa-check"></i><b>10.4.4</b> 真实时间点</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="trajectory-analysis.html"><a href="trajectory-analysis.html#session-info-8"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="single-nuclei-rna-seq-processing.html"><a href="single-nuclei-rna-seq-processing.html"><i class="fa fa-check"></i><b>11</b> 单细胞核 RNA-seq 数据处理</a><ul>
+<li class="chapter" data-level="11.1" data-path="single-nuclei-rna-seq-processing.html"><a href="single-nuclei-rna-seq-processing.html#introduction"><i class="fa fa-check"></i><b>11.1</b> 简介</a></li>
+<li class="chapter" data-level="11.2" data-path="single-nuclei-rna-seq-processing.html"><a href="single-nuclei-rna-seq-processing.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>11.2</b> 去除胞质后细胞核的质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="single-nuclei-rna-seq-processing.html"><a href="single-nuclei-rna-seq-processing.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>11.3</b> 下游分析要点</a></li>
+<li class="chapter" data-level="11.4" data-path="single-nuclei-rna-seq-processing.html"><a href="single-nuclei-rna-seq-processing.html#nuclei-ambient-tricks"><i class="fa fa-check"></i><b>11.4</b> 利用线粒体计数估计环境 RNA 污染</a></li>
+<li class="chapter" data-level="" data-path="single-nuclei-rna-seq-processing.html"><a href="single-nuclei-rna-seq-processing.html#session-info-9"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html"><i class="fa fa-check"></i><b>12</b> 整合蛋白质丰度</a><ul>
+<li class="chapter" data-level="12.1" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#motivation-6"><i class="fa fa-check"></i><b>12.1</b> 动机</a></li>
+<li class="chapter" data-level="12.2" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#setting-up-the-data"><i class="fa fa-check"></i><b>12.2</b> 准备数据</a></li>
+<li class="chapter" data-level="12.3" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#quality-control"><i class="fa fa-check"></i><b>12.3</b> 质量控制</a><ul>
+<li class="chapter" data-level="12.3.1" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#issues-with-rna-based-metrics"><i class="fa fa-check"></i><b>12.3.1</b> 使用 RNA 质控指标的问题</a></li>
+<li class="chapter" data-level="12.3.2" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#applying-custom-qc-filters"><i class="fa fa-check"></i><b>12.3.2</b> 应用自定义质控过滤</a></li>
+<li class="chapter" data-level="12.3.3" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#other-comments"><i class="fa fa-check"></i><b>12.3.3</b> 补充说明</a></li>
+</ul></li>
+<li class="chapter" data-level="12.4" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#normalization"><i class="fa fa-check"></i><b>12.4</b> 归一化</a><ul>
+<li class="chapter" data-level="12.4.1" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#overview-9"><i class="fa fa-check"></i><b>12.4.1</b> 概述</a></li>
+<li class="chapter" data-level="12.4.2" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#library-size-normalization"><i class="fa fa-check"></i><b>12.4.2</b> 按文库大小归一化</a></li>
+<li class="chapter" data-level="12.4.3" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#cite-seq-median-norm"><i class="fa fa-check"></i><b>12.4.3</b> 基于中位数的归一化</a></li>
+<li class="chapter" data-level="12.4.4" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#control-based-normalization"><i class="fa fa-check"></i><b>12.4.4</b> 基于对照的归一化</a></li>
+<li class="chapter" data-level="12.4.5" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#computing-log-normalized-values"><i class="fa fa-check"></i><b>12.4.5</b> 计算对数归一化值</a></li>
+</ul></li>
+<li class="chapter" data-level="12.5" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#comments-on-downstream-analyses-1"><i class="fa fa-check"></i><b>12.5</b> 关于下游分析的说明</a><ul>
+<li class="chapter" data-level="12.5.1" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#feature-selection"><i class="fa fa-check"></i><b>12.5.1</b> 特征选择</a></li>
+<li class="chapter" data-level="12.5.2" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#clustering-and-interpretation"><i class="fa fa-check"></i><b>12.5.2</b> 聚类与结果解读</a></li>
+</ul></li>
+<li class="chapter" data-level="12.6" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#integration-with-gene-expression-data"><i class="fa fa-check"></i><b>12.6</b> 与基因表达数据整合</a><ul>
+<li class="chapter" data-level="12.6.1" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#by-subclustering"><i class="fa fa-check"></i><b>12.6.1</b> 通过亚聚类整合</a></li>
+<li class="chapter" data-level="12.6.2" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#by-intersecting-clusters"><i class="fa fa-check"></i><b>12.6.2</b> 通过簇的交集整合</a></li>
+<li class="chapter" data-level="12.6.3" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#with-rescaled-expression-matrices"><i class="fa fa-check"></i><b>12.6.3</b> 使用重新缩放的表达矩阵</a></li>
+<li class="chapter" data-level="12.6.4" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#with-multi-metric-umap"><i class="fa fa-check"></i><b>12.6.4</b> 使用多度量 UMAP</a></li>
+</ul></li>
+<li class="chapter" data-level="12.7" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#finding-correlations-between-features"><i class="fa fa-check"></i><b>12.7</b> 寻找特征间的相关性</a></li>
+<li class="chapter" data-level="" data-path="integrating-with-protein-abundance.html"><a href="integrating-with-protein-abundance.html#session-info-10"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="interactive-sharing.html"><a href="interactive-sharing.html"><i class="fa fa-check"></i><b>13</b> 交互式数据探索</a><ul>
+<li class="chapter" data-level="13.1" data-path="interactive-sharing.html"><a href="interactive-sharing.html#motivation-7"><i class="fa fa-check"></i><b>13.1</b> 动机</a></li>
+<li class="chapter" data-level="13.2" data-path="interactive-sharing.html"><a href="interactive-sharing.html#interactive-quickstart"><i class="fa fa-check"></i><b>13.2</b> 快速上手</a></li>
+<li class="chapter" data-level="13.3" data-path="interactive-sharing.html"><a href="interactive-sharing.html#isee-examples"><i class="fa fa-check"></i><b>13.3</b> 使用示例</a><ul>
+<li class="chapter" data-level="13.3.1" data-path="interactive-sharing.html"><a href="interactive-sharing.html#quality-control-1"><i class="fa fa-check"></i><b>13.3.1</b> 质量控制</a></li>
+<li class="chapter" data-level="13.3.2" data-path="interactive-sharing.html"><a href="interactive-sharing.html#annotation-of-cell-populations"><i class="fa fa-check"></i><b>13.3.2</b> 注释细胞群体</a></li>
+<li class="chapter" data-level="13.3.3" data-path="interactive-sharing.html"><a href="interactive-sharing.html#querying-features-of-interest"><i class="fa fa-check"></i><b>13.3.3</b> 查询感兴趣的特征</a></li>
+</ul></li>
+<li class="chapter" data-level="13.4" data-path="interactive-sharing.html"><a href="interactive-sharing.html#reproducible-visualizations"><i class="fa fa-check"></i><b>13.4</b> 可复现的可视化</a></li>
+<li class="chapter" data-level="13.5" data-path="interactive-sharing.html"><a href="interactive-sharing.html#dissemination"><i class="fa fa-check"></i><b>13.5</b> 分享分析结果</a></li>
+<li class="chapter" data-level="13.6" data-path="interactive-sharing.html"><a href="interactive-sharing.html#additional-resources"><i class="fa fa-check"></i><b>13.6</b> 补充资源</a></li>
+<li class="chapter" data-level="" data-path="interactive-sharing.html"><a href="interactive-sharing.html#session-info-11"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html"><i class="fa fa-check"></i><b>14</b> 处理大规模数据</a><ul>
+<li class="chapter" data-level="14.1" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#motivation-8"><i class="fa fa-check"></i><b>14.1</b> 为什么需要这些方法</a></li>
+<li class="chapter" data-level="14.2" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#fast-approximations"><i class="fa fa-check"></i><b>14.2</b> 快速近似方法</a><ul>
+<li class="chapter" data-level="14.2.1" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#nearest-neighbor-searching"><i class="fa fa-check"></i><b>14.2.1</b> 最近邻搜索</a></li>
+<li class="chapter" data-level="14.2.2" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#big-data-svd"><i class="fa fa-check"></i><b>14.2.2</b> 奇异值分解</a></li>
+</ul></li>
+<li class="chapter" data-level="14.3" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#parallelization"><i class="fa fa-check"></i><b>14.3</b> 并行计算</a></li>
+<li class="chapter" data-level="14.4" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#out-of-memory-representations"><i class="fa fa-check"></i><b>14.4</b> 磁盘支持的数据表示</a></li>
+<li class="chapter" data-level="" data-path="dealing-with-big-data.html"><a href="dealing-with-big-data.html#session-info-12"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.advanced/droplet-processing.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="advanced.html">Advanced Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="droplet-processing">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 7</span> Droplet processing<a aria-label="Anchor link to header" class="anchor-section" href="#droplet-processing"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 7 章</span> 液滴数据处理</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="motivation-4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-4"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.1</span> 背景</span></h2>
+<p class="parallel"><span class="english" lang="en">Droplet-based single-cell protocols aim to isolate each cell inside its own droplet in a water-in-oil emulsion, such that each droplet serves as a miniature reaction chamber for highly multiplexed library preparation <span class="citation">(Macosko et al. <a href="#ref-macosko2015highly" role="doc-biblioref">2015</a>; Klein et al. <a href="#ref-klein2015droplet" role="doc-biblioref">2015</a>)</span>.
+Upon sequencing, reads are assigned to individual cells based on the presence of droplet-specific barcodes.
+This enables a massive increase in the number of cells that can be processed in typical scRNA-seq experiments, contributing to the dominance<a class="footnote-ref" href="#fn1" id="fnref1"><sup>1</sup></a> of technologies such as the 10X Genomics platform <span class="citation">(Zheng et al. <a href="#ref-zheng2017massively" role="doc-biblioref">2017</a>)</span>.
+However, as the allocation of cells to droplets is not known in advance, the data analysis requires some special steps to determine what each droplet actually contains.
+This chapter explores some of the more common preprocessing procedures that might be applied to the count matrices generated from droplet protocols.</span><span class="chinese" lang="zh-Hans">基于液滴的单细胞方案旨在把细胞分别隔离在油包水乳液的独立液滴中。每个液滴相当于一个微型反应室，可同时制备大量文库<span class="citation">（Macosko 等，<a href="#ref-macosko2015highly" role="doc-biblioref">2015</a>；Klein 等，<a href="#ref-klein2015droplet" role="doc-biblioref">2015</a>）</span>。测序后，依据液滴特异的条形码即可将读段分配给各个细胞。这使得典型单细胞 RNA-seq 实验的细胞处理数量大幅增加，也促使 10X Genomics 等平台占据主导地位<a class="footnote-ref" href="#fn1"><sup>1</sup></a><span class="citation">（Zheng 等，<a href="#ref-zheng2017massively" role="doc-biblioref">2017</a>）</span>。但事先无法知道细胞分配到了哪些液滴，数据分析需要额外判断各液滴的内容。本章介绍液滴方案生成的计数矩阵所常用的几种预处理方法。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="qc-droplets">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2</span> Calling cells from empty droplets<a aria-label="Anchor link to header" class="anchor-section" href="#qc-droplets"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2</span> 区分含细胞液滴与空液滴</span></h2>
+<div class="section level3 hasAnchor" id="background">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2.1</span> Background<a aria-label="Anchor link to header" class="anchor-section" href="#background"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2.1</span> 背景</span></h3>
+<p class="parallel"><span class="english" lang="en">An unique aspect of droplet-based data is that we have no prior knowledge about whether a particular library (i.e., cell barcode) corresponds to cell-containing or empty droplets.
+Thus, we need to call cells from empty droplets based on the observed expression profiles.
+This is not entirely straightforward as empty droplets can contain ambient (i.e., extracellular) RNA that can be captured and sequenced, resulting in non-zero counts for libraries that do not contain any cell.
+To demonstrate, we obtain the <strong>unfiltered</strong> count matrix for the PBMC dataset from 10X Genomics.</span><span class="chinese" lang="zh-Hans">液滴数据的一个特点是，我们事先无法判断特定文库，即某个细胞条形码，对应含细胞液滴还是空液滴。因此，需要根据观察到的表达谱识别含细胞液滴。这并不简单。空液滴可能包含环境 RNA，即细胞外 RNA，这些 RNA 也会被捕获和测序，导致实际没有细胞的文库仍有非零计数。为演示分析过程，我们获取 10X Genomics PBMC 数据集的<strong>未过滤</strong>计数矩阵。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="unfiltered-human-pbmcs-10x-genomics.html#unfiltered-human-pbmcs-10x-genomics">Workflow Chapter 3</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="unfiltered-human-pbmcs-10x-genomics.html#unfiltered-human-pbmcs-10x-genomics">工作流程第 3 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb146-2"><a href="#cb146-2"></a><span class="kw">library</span>(DropletTestFiles)</span>
+<span id="cb146-3"><a href="#cb146-3"></a>raw.path &lt;-<span class="st"> </span><span class="kw">getTestFile</span>(<span class="st">"tenx-2.1.0-pbmc4k/1.0.0/raw.tar.gz"</span>)</span>
+<span id="cb146-4"><a href="#cb146-4"></a>out.path &lt;-<span class="st"> </span><span class="kw">file.path</span>(<span class="kw">tempdir</span>(), <span class="st">"pbmc4k"</span>)</span>
+<span id="cb146-5"><a href="#cb146-5"></a><span class="kw">untar</span>(raw.path, <span class="dt">exdir=</span>out.path)</span>
+<span id="cb146-6"><a href="#cb146-6"></a></span>
+<span id="cb146-7"><a href="#cb146-7"></a><span class="kw">library</span>(DropletUtils)</span>
+<span id="cb146-8"><a href="#cb146-8"></a>fname &lt;-<span class="st"> </span><span class="kw">file.path</span>(out.path, <span class="st">"raw_gene_bc_matrices/GRCh38"</span>)</span>
+<span id="cb146-9"><a href="#cb146-9"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">read10xCounts</span>(fname, <span class="dt">col.names=</span><span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1"></a>sce.pbmc</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 33694 737280 
+## metadata(1): Samples
+## assays(1): counts
+## rownames(33694): ENSG00000243485 ENSG00000237613 ... ENSG00000277475
+##   ENSG00000268674
+## rowData names(2): ID Symbol
+## colnames(737280): AAACCTGAGAAACCAT-1 AAACCTGAGAAACCGC-1 ...
+##   TTTGTCATCTTTAGTC-1 TTTGTCATCTTTCCTC-1
+## colData names(2): Sample Barcode
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">The distribution of total counts exhibits a sharp transition between barcodes with large and small total counts (Figure <a href="#fig:rankplot">7.1</a>), probably corresponding to cell-containing and empty droplets respectively.
+A simple approach would be to apply a threshold on the total count to only retain those barcodes with large totals.
+However, this unnecessarily discards libraries derived from cell types with low RNA content.</span><span class="chinese" lang="zh-Hans">总计数的分布在高总计数与低总计数的条形码之间有明显过渡（图 <a href="#fig:rankplot">7.1</a>）。两部分可能分别对应含细胞液滴和空液滴。一种简单的办法是设置总计数阈值，只保留总计数较大的条形码。但这样也会丢弃来自低 RNA 含量细胞类型的文库。</span></p>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1"></a><span class="kw">library</span>(DropletUtils)</span>
+<span id="cb149-2"><a href="#cb149-2"></a>bcrank &lt;-<span class="st"> </span><span class="kw">barcodeRanks</span>(<span class="kw">counts</span>(sce.pbmc))</span>
+<span id="cb149-3"><a href="#cb149-3"></a></span>
+<span id="cb149-4"><a href="#cb149-4"></a><span class="co"># Only showing unique points for plotting speed.</span></span>
+<span id="cb149-5"><a href="#cb149-5"></a>uniq &lt;-<span class="st"> </span><span class="op">!</span><span class="kw">duplicated</span>(bcrank<span class="op">$</span>rank)</span>
+<span id="cb149-6"><a href="#cb149-6"></a><span class="kw">plot</span>(bcrank<span class="op">$</span>rank[uniq], bcrank<span class="op">$</span>total[uniq], <span class="dt">log=</span><span class="st">"xy"</span>,</span>
+<span id="cb149-7"><a href="#cb149-7"></a>    <span class="dt">xlab=</span><span class="st">"Rank"</span>, <span class="dt">ylab=</span><span class="st">"Total UMI count"</span>, <span class="dt">cex.lab=</span><span class="fl">1.2</span>)</span>
+<span id="cb149-8"><a href="#cb149-8"></a></span>
+<span id="cb149-9"><a href="#cb149-9"></a><span class="kw">abline</span>(<span class="dt">h=</span><span class="kw">metadata</span>(bcrank)<span class="op">$</span>inflection, <span class="dt">col=</span><span class="st">"darkgreen"</span>, <span class="dt">lty=</span><span class="dv">2</span>)</span>
+<span id="cb149-10"><a href="#cb149-10"></a><span class="kw">abline</span>(<span class="dt">h=</span><span class="kw">metadata</span>(bcrank)<span class="op">$</span>knee, <span class="dt">col=</span><span class="st">"dodgerblue"</span>, <span class="dt">lty=</span><span class="dv">2</span>)</span>
+<span id="cb149-11"><a href="#cb149-11"></a></span>
+<span id="cb149-12"><a href="#cb149-12"></a><span class="kw">legend</span>(<span class="st">"bottomleft"</span>, <span class="dt">legend=</span><span class="kw">c</span>(<span class="st">"Inflection"</span>, <span class="st">"Knee"</span>), </span>
+<span id="cb149-13"><a href="#cb149-13"></a>        <span class="dt">col=</span><span class="kw">c</span>(<span class="st">"darkgreen"</span>, <span class="st">"dodgerblue"</span>), <span class="dt">lty=</span><span class="dv">2</span>, <span class="dt">cex=</span><span class="fl">1.2</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:rankplot" style="display:block;"></span>
+<img alt="Total UMI count for each barcode in the PBMC dataset, plotted against its rank (in decreasing order of total counts). The inferred locations of the inflection and knee points are also shown." src="assets/OSCA.advanced/droplet-processing_files/figure-html/rankplot-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.1: Total UMI count for each barcode in the PBMC dataset, plotted against its rank (in decreasing order of total counts). The inferred locations of the inflection and knee points are also shown.
+</span><span class="chinese" lang="zh-Hans">图 7.1　PBMC 数据集中每个条形码的 UMI 总数与其排名的关系。排名按总计数从高到低排列。图上也标示了估计的拐点（inflection point）和膝点（knee point）。</span></p>
+</div>
+</div>
+<div class="section level3 hasAnchor" id="testing-for-empty-droplets">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2.2</span> Testing for empty droplets<a aria-label="Anchor link to header" class="anchor-section" href="#testing-for-empty-droplets"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2.2</span> 检验空液滴</span></h3>
+<p class="parallel"><span class="english" lang="en">We use the <code>emptyDrops()</code> function to test whether the expression profile for each cell barcode is significantly different from the ambient RNA pool <span class="citation">(Lun et al. <a href="#ref-lun2018distinguishing" role="doc-biblioref">2019</a>)</span>.
+Any significant deviation indicates that the barcode corresponds to a cell-containing droplet.
+This allows us to discriminate between well-sequenced empty droplets and droplets derived from cells with little RNA, both of which would have similar total counts in Figure <a href="#fig:rankplot">7.1</a>.
+We call cells at a false discovery rate (FDR) of 0.1%, meaning that no more than 0.1% of our called barcodes should be empty droplets on average.</span><span class="chinese" lang="zh-Hans">我们用 <code>emptyDrops()</code> 函数检验每个细胞条形码的表达谱与环境 RNA 池是否存在显著差异<span class="citation">（Lun 等，<a href="#ref-lun2018distinguishing" role="doc-biblioref">2019</a>）</span>。显著偏离表明该条形码对应含细胞液滴。这样可区分测序覆盖度高的空液滴和来自低 RNA 含量细胞的液滴，即使两者在图 <a href="#fig:rankplot">7.1</a> 上的总计数相近。本例在错误发现率（FDR）0.1% 下识别细胞，即判为含细胞的条形码中，实际为空液滴的比例平均应不超过 0.1%。</span></p>
+<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1"></a><span class="co"># emptyDrops performs Monte Carlo simulations to compute p-values,</span></span>
+<span id="cb150-2"><a href="#cb150-2"></a><span class="co"># so we need to set the seed to obtain reproducible results.</span></span>
+<span id="cb150-3"><a href="#cb150-3"></a><span class="kw">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb150-4"><a href="#cb150-4"></a>e.out &lt;-<span class="st"> </span><span class="kw">emptyDrops</span>(<span class="kw">counts</span>(sce.pbmc))</span>
+<span id="cb150-5"><a href="#cb150-5"></a></span>
+<span id="cb150-6"><a href="#cb150-6"></a><span class="co"># See ?emptyDrops for an explanation of why there are NA values.</span></span>
+<span id="cb150-7"><a href="#cb150-7"></a><span class="kw">summary</span>(e.out<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span>)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE     NAs 
+## logical     887    4402  731991</code></pre>
+<p class="parallel"><span class="english" lang="en"><code>emptyDrops()</code> uses Monte Carlo simulations to compute <var>p</var>-values for the multinomial sampling transcripts from the ambient pool.
+The number of Monte Carlo iterations determines the lower bound for the <var>p</var>-values <span class="citation">(Phipson and Smyth <a href="#ref-phipson2010permutation" role="doc-biblioref">2010</a>)</span>.
+The <code>Limited</code> field in the output indicates whether or not the computed <var>p</var>-value for a particular barcode is bounded by the number of iterations.
+If any non-significant barcodes are <code>TRUE</code> for <code>Limited</code>, we may need to increase the number of iterations.
+A larger number of iterations will result in a lower <var>p</var>-value for these barcodes, which may allow them to be detected after correcting for multiple testing.</span><span class="chinese" lang="zh-Hans"><code>emptyDrops()</code> 在默认的多项分布模型下，模拟从环境 RNA 池中抽取转录本的过程，并据此计算 <var>p</var> 值。模拟迭代次数决定可计算的 <var>p</var> 值下限<span class="citation">（Phipson 和 Smyth，<a href="#ref-phipson2010permutation" role="doc-biblioref">2010</a>）</span>。输出的 <code>Limited</code> 字段表示特定条形码的 <var>p</var> 值是否达到迭代次数所限制的下限。如果未达到显著性的条形码中，有一些的 <code>Limited</code> 为 <code>TRUE</code>，就可能需要增加迭代次数。增加迭代次数有可能得到这些条形码更低的 <var>p</var> 值，使它们有机会在多重检验校正后被检出。</span></p>
+<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="#cb152-1"></a><span class="kw">table</span>(<span class="dt">Sig=</span>e.out<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span>, <span class="dt">Limited=</span>e.out<span class="op">$</span>Limited)</span></code></pre></div>
+<pre><code>##        Limited
+## Sig     FALSE TRUE
+##   FALSE   887    0
+##   TRUE   1700 2702</code></pre>
+<p class="parallel"><span class="english" lang="en">As mentioned above, <code>emptyDrops()</code> assumes that barcodes with low total UMI counts are empty droplets.
+Thus, the null hypothesis should be true for all of these barcodes.
+We can check whether the hypothesis testing procedure holds its size by examining the distribution of <var>p</var>-values for low-total barcodes with <code>test.ambient=TRUE</code>.
+Ideally, the distribution should be close to uniform (Figure <a href="#fig:ambientpvalhist">7.2</a>).
+Large peaks near zero indicate that barcodes with total counts below <code>lower</code> are not all ambient in origin.
+This can be resolved by decreasing <code>lower</code> further to ensure that barcodes corresponding to droplets with very small cells are not used to estimate the ambient profile.</span><span class="chinese" lang="zh-Hans">如前所述，<code>emptyDrops()</code> 假设 UMI 总计数很低的条形码都是空液滴。因此，对这些条形码而言，零假设应成立。可以设置 <code>test.ambient=TRUE</code>，检查低总计数条形码的 <var>p</var> 值分布，从而判断检验是否维持预定的第一类错误率。理想情况下，该分布应接近均匀分布（图 <a href="#fig:ambientpvalhist">7.2</a>）。如果接近零的位置出现较大的峰，提示总计数不超过 <code>lower</code> 的条形码可能包含细胞，或环境 RNA 的抽样模型拟合不佳。可进一步调低 <code>lower</code>，使含有很小细胞的液滴不参与环境 RNA 表达谱的估计。</span></p>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="#cb154-1"></a><span class="kw">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb154-2"><a href="#cb154-2"></a>limit &lt;-<span class="st"> </span><span class="dv">100</span>   </span>
+<span id="cb154-3"><a href="#cb154-3"></a>all.out &lt;-<span class="st"> </span><span class="kw">emptyDrops</span>(<span class="kw">counts</span>(sce.pbmc), <span class="dt">lower=</span>limit, <span class="dt">test.ambient=</span><span class="ot">TRUE</span>)</span>
+<span id="cb154-4"><a href="#cb154-4"></a><span class="kw">hist</span>(all.out<span class="op">$</span>PValue[all.out<span class="op">$</span>Total <span class="op">&lt;=</span><span class="st"> </span>limit <span class="op">&amp;</span><span class="st"> </span>all.out<span class="op">$</span>Total <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span>],</span>
+<span id="cb154-5"><a href="#cb154-5"></a>    <span class="dt">xlab=</span><span class="st">"P-value"</span>, <span class="dt">main=</span><span class="st">""</span>, <span class="dt">col=</span><span class="st">"grey80"</span>) </span></code></pre></div>
+<div class="figure"><span id="fig:ambientpvalhist" style="display:block;"></span>
+<img alt="Distribution of $p$-values for the assumed empty droplets." src="assets/OSCA.advanced/droplet-processing_files/figure-html/ambientpvalhist-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.2: Distribution of <var>p</var>-values for the assumed empty droplets.
+</span><span class="chinese" lang="zh-Hans">图 7.2　推定空液滴的 <var>p</var> 值分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Once we are satisfied with the performance of <code>emptyDrops()</code>, we subset our <code>SingleCellExperiment</code> object to retain only the detected cells.
+Discerning readers will notice the use of <code>which()</code>, which conveniently removes the <code>NA</code>s prior to the subsetting.</span><span class="chinese" lang="zh-Hans">确认 <code>emptyDrops()</code> 的表现符合预期后，对 <code>SingleCellExperiment</code> 对象取子集，仅保留检出的细胞。这里用 <code>which()</code> 取得索引，可在取子集前方便地排除 <code>NA</code> 值。</span></p>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="#cb155-1"></a>sce.pbmc &lt;-<span class="st"> </span>sce.pbmc[,<span class="kw">which</span>(e.out<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span>)]</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">It usually only makes sense to call cells using a count matrix involving libraries from a single sample.
+The composition of transcripts in the ambient solution will usually vary between samples, so the same ambient profile cannot be reused.
+If multiple samples are present in a dataset, their counts should only be combined after cell calling is performed on each matrix.</span><span class="chinese" lang="zh-Hans">通常应分别对各个样本的计数矩阵进行细胞判定。各样本环境液中的转录本组成一般不同，不能复用同一套环境 RNA 表达谱。如果数据集包含多个样本，应先在各矩阵上独立判定细胞，再合并计数。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="relationship-with-other-qc-metrics">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.2.3</span> Relationship with other QC metrics<a aria-label="Anchor link to header" class="anchor-section" href="#relationship-with-other-qc-metrics"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.2.3</span> 与其他质控指标的关系</span></h3>
+<p class="parallel"><span class="english" lang="en">While <code>emptyDrops()</code> will distinguish cells from empty droplets, it makes no statement about the quality of the cells.
+It is entirely possible for droplets to contain damaged or dying cells, which need to be removed prior to downstream analysis.
+This is achieved using the same outlier-based strategy described in <a href="quality-control.html#quality-control-outlier">Basic Section 1.3.2</a>.
+Filtering on the mitochondrial proportion provides the most additional benefit in this situation, provided that we check that we are not removing a subpopulation of metabolically active cells (Figure <a href="#fig:qc-mito-pbmc">7.3</a>).</span><span class="chinese" lang="zh-Hans"><code>emptyDrops()</code> 可以区分含细胞液滴和空液滴，但无法判断细胞质量。液滴仍可能含有受损或濒死的细胞，下游分析前应将其剔除。为此，可采用<a href="quality-control.html#quality-control-outlier">基础分册第 1.3.2 节</a>的离群值策略。这里，按线粒体 UMI 占比过滤往往最有帮助，同时要检查是否因此误删了代谢活跃的某个细胞亚群（图 <a href="#fig:qc-mito-pbmc">7.3</a>）。</span></p>
+<div class="sourceCode" id="cb156"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb156-1"><a href="#cb156-1"></a><span class="kw">library</span>(scuttle)</span>
+<span id="cb156-2"><a href="#cb156-2"></a>is.mito &lt;-<span class="st"> </span><span class="kw">grep</span>(<span class="st">"^MT-"</span>, <span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>Symbol)</span>
+<span id="cb156-3"><a href="#cb156-3"></a>pbmc.qc &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.pbmc, <span class="dt">subsets=</span><span class="kw">list</span>(<span class="dt">MT=</span>is.mito))</span>
+<span id="cb156-4"><a href="#cb156-4"></a>discard.mito &lt;-<span class="st"> </span><span class="kw">isOutlier</span>(pbmc.qc<span class="op">$</span>subsets_MT_percent, <span class="dt">type=</span><span class="st">"higher"</span>)</span>
+<span id="cb156-5"><a href="#cb156-5"></a><span class="kw">summary</span>(discard.mito)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical    4080     322</code></pre>
+<div class="sourceCode" id="cb158"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb158-1"><a href="#cb158-1"></a><span class="kw">plot</span>(pbmc.qc<span class="op">$</span>sum, pbmc.qc<span class="op">$</span>subsets_MT_percent, <span class="dt">log=</span><span class="st">"x"</span>,</span>
+<span id="cb158-2"><a href="#cb158-2"></a>    <span class="dt">xlab=</span><span class="st">"Total count"</span>, <span class="dt">ylab=</span><span class="st">'Mitochondrial %'</span>)</span>
+<span id="cb158-3"><a href="#cb158-3"></a><span class="kw">abline</span>(<span class="dt">h=</span><span class="kw">attr</span>(discard.mito, <span class="st">"thresholds"</span>)[<span class="st">"higher"</span>], <span class="dt">col=</span><span class="st">"red"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-mito-pbmc" style="display:block;"></span>
+<img alt="Percentage of reads assigned to mitochondrial transcripts, plotted against the library size. The red line represents the upper threshold used for QC filtering." src="assets/OSCA.advanced/droplet-processing_files/figure-html/qc-mito-pbmc-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.3: Percentage of reads assigned to mitochondrial transcripts, plotted against the library size. The red line represents the upper threshold used for QC filtering.
+</span><span class="chinese" lang="zh-Hans">图 7.3　线粒体 UMI 占比与 UMI 总数的关系。红线表示质控筛选使用的上限阈值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en"><code>emptyDrops()</code> already removes cells with very low library sizes or (by association) low numbers of expressed genes.
+Thus, further filtering on these metrics is not strictly necessary.
+It may still be desirable to filter on both of these metrics to remove non-empty droplets containing cell fragments or stripped nuclei that were not caught by the mitochondrial filter.
+However, this should be weighed against the risk of losing genuine cell types as discussed in Section <a href="quality-control-redux.html#outlier-assumptions">1.3</a>.</span><span class="chinese" lang="zh-Hans"><code>emptyDrops()</code> 已经按 UMI 总数和表达谱排除许多低计数条形码，其中也包括检出基因很少的文库，因此通常无需再用这些指标过滤。不过，也可以用这两个指标去掉含有细胞碎片或裸细胞核、在线粒体占比过滤中未被识别的非空液滴。应同时权衡误删真实细胞类型的风险，见第 <a href="quality-control-redux.html#outlier-assumptions">1.3</a> 节。</span></p>
+<p class="parallel"><span class="english" lang="en">Note that <em>CellRanger</em> version 3 automatically performs cell calling using an algorithm similar to <code>emptyDrops()</code>.
+If we had started our analysis with the <strong>filtered</strong> count matrix, we could go straight to computing other QC metrics.
+We would not need to run <code>emptyDrops()</code> manually as shown here, and indeed, attempting to do so would lead to nonsensical results if not outright software errors.
+Nonetheless, it may still be desirable to load the <strong>unfiltered</strong> matrix and apply <code>emptyDrops()</code> ourselves, on occasions where more detailed inspection or control of the cell-calling statistics is desired.</span><span class="chinese" lang="zh-Hans"><em>Cell Ranger</em> 3 使用类似 <code>emptyDrops()</code> 的算法自动判定细胞。如果从<strong>已过滤</strong>的计数矩阵开始，可直接计算其他质控指标，无需如本节所示手动运行 <code>emptyDrops()</code>，再次运行可能产生无意义的结果或软件报错。在需要更细致地检查或控制细胞判定统计量时，仍可加载<strong>未过滤</strong>矩阵，自行运行 <code>emptyDrops()</code>。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="removing-ambient-contamination">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.3</span> Removing ambient contamination<a aria-label="Anchor link to header" class="anchor-section" href="#removing-ambient-contamination"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.3</span> 去除环境 RNA 污染</span></h2>
+<p class="parallel"><span class="english" lang="en">For routine analyses, there is usually no need to remove the ambient contamination from each library.
+A consistent level of contamination across the dataset does not introduce much spurious heterogeneity, so dimensionality reduction and clustering on the original (log-)expression matrix remain valid.
+For genes that are highly abundant in the ambient solution, we can expect some loss of signal due to shrinkage of the log-fold changes between clusters towards zero, but this effect should be negligible for any genes that are so strongly upregulated that they are able to contribute to the ambient solution in the first place.
+This suggests that ambient removal can generally be omitted from most analyses, though we will describe it here regardless as it can be useful in specific situations.</span><span class="chinese" lang="zh-Hans">常规分析通常无需从每个文库中去除环境 RNA 污染。如果整个数据集的污染程度相近，污染引入的虚假异质性不多，因此仍可在原始（对数）表达矩阵上做降维和聚类。对环境液中丰度很高的基因，细胞群间的对数倍数变化可能因向零收缩而损失一些信号。不过，那些上调足够强而能大量进入环境液的基因，受此影响应很小。这意味着多数分析通常可略过这一步。下文仍会介绍去除污染的方法，因为它在特定情况下有用。</span></p>
+<p class="parallel"><span class="english" lang="en">Effective removal of ambient contamination involves tackling a number of issues.
+We need to know how much contamination is present in each cell, which usually requires some prior biological knowledge about genes that should not be expressed in the dataset (e.g., mitochondrial genes in single-nuclei datasets, see Section <a href="single-nuclei-rna-seq-processing.html#nuclei-ambient-tricks">11.4</a>) or genes with mutually exclusive expression profiles <span class="citation">(Young and Behjati <a href="#ref-young2018soupx" role="doc-biblioref">2018</a>)</span>.
+Those same genes must be highly abundant in the ambient solution to have enough counts in each cell for precise estimation of the scale of the contamination.
+The actual subtraction of the ambient contribution also must be done in a manner that respects the mean-variance relationship of the count data.
+Unfortunately, these issues are difficult to address for single-cell data due to the imprecision of low counts,</span><span class="chinese" lang="zh-Hans">有效去除环境 RNA 污染需要解决几个问题。首先要估计各细胞的污染量，这通常需要知道哪些基因本应不在数据中表达，例如通常在纯化细胞核数据中少见的线粒体转录本（见第 <a href="single-nuclei-rna-seq-processing.html#nuclei-ambient-tricks">11.4</a> 节），或哪些基因具有互斥的表达模式<span class="citation">（Young 和 Behjati，<a href="#ref-young2018soupx" role="doc-biblioref">2018</a>）</span>。这些基因还须在环境液中具有较高丰度，才能让各细胞中有足够计数来准确估计污染量。实际扣除环境 RNA 的贡献时，也应考虑计数数据的均值–方差关系。单细胞计数较低、估计不够精确，这些要求往往很难同时满足。</span></p>
+<p class="parallel"><span class="english" lang="en">Rather than attempting to remove contamination from individual cells, a more measured approach is to operate on clusters of related cells.
+The <code>removeAmbience()</code> function from <em><a href="https://bioconductor.org/packages/3.23/DropletUtils">DropletUtils</a></em> will remove the contamination from the cluster-level profiles and propagate the effect of those changes back to the individual cells.
+Specifically, given a count matrix for a single sample and its associated ambient profile, <code>removeAmbience()</code> will:</span><span class="chinese" lang="zh-Hans">一种更稳妥的做法是在相近细胞组成的群上操作。<em><a href="https://bioconductor.org/packages/3.23/DropletUtils">DropletUtils</a></em> 中的 <code>removeAmbience()</code> 函数先从以群为单位的表达谱中去除污染，再把结果传回单个细胞。给定单个样本的计数矩阵及其环境 RNA 表达谱时，<code>removeAmbience()</code> 分以下几步处理。</span></p>
+<ol style="list-style-type: decimal">
+<li class="parallel"><span class="english" lang="en">Aggregate counts in each cluster to obtain an average profile per cluster.</span><span class="chinese" lang="zh-Hans">汇总各细胞群中的计数，得到该群的平均表达谱。</span></li>
+<li class="parallel"><span class="english" lang="en">Estimate the contamination proportion in each cluster with <code>maximumAmbience()</code> (see <a href="https://bioconductor.org/books/3.23/OSCA.multisample/ambient-problems.html#ambient-problems">Multi-sample Chapter 5</a>).
+This has the useful property of not requiring any prior knowledge of control or mutually exclusive expression profiles, albeit at the cost of some statistical rigor.</span><span class="chinese" lang="zh-Hans">用 <code>maximumAmbience()</code> 估计各群的污染比例（详见<a href="https://bioconductor.org/books/3.23/OSCA.multisample/ambient-problems.html#ambient-problems">多样本分册第 5 章</a>）。这一方法无需先知道对照基因或互斥表达模式，但会牺牲一些统计严谨性。</span></li>
+<li class="parallel"><span class="english" lang="en">Subtract the estimated contamination from the cluster-level average.</span><span class="chinese" lang="zh-Hans">从群平均值中扣除估计的污染量。</span></li>
+<li class="parallel"><span class="english" lang="en">Perform quantile-quantile mapping of each individual cell’s counts from the old average to the new subtracted average.
+This preserves the mean-variance relationship while yielding corrected single-cell profiles.</span><span class="chinese" lang="zh-Hans">用分位数对分位数的映射，将各细胞的计数从原来的平均表达谱映射到扣除污染后的平均表达谱。这样可在校正单细胞表达谱的同时保留均值–方差关系。</span></li>
+</ol>
+<p class="parallel"><span class="english" lang="en">We demonstrate this process on our PBMC dataset below.</span><span class="chinese" lang="zh-Hans">下面用 PBMC 数据集演示这一过程。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="unfiltered-human-pbmcs-10x-genomics.html#unfiltered-human-pbmcs-10x-genomics">Workflow Chapter 3</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="unfiltered-human-pbmcs-10x-genomics.html#unfiltered-human-pbmcs-10x-genomics">工作流程第 3 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb159-2"><a href="#cb159-2"></a><span class="kw">library</span>(DropletTestFiles)</span>
+<span id="cb159-3"><a href="#cb159-3"></a>raw.path &lt;-<span class="st"> </span><span class="kw">getTestFile</span>(<span class="st">"tenx-2.1.0-pbmc4k/1.0.0/raw.tar.gz"</span>)</span>
+<span id="cb159-4"><a href="#cb159-4"></a>out.path &lt;-<span class="st"> </span><span class="kw">file.path</span>(<span class="kw">tempdir</span>(), <span class="st">"pbmc4k"</span>)</span>
+<span id="cb159-5"><a href="#cb159-5"></a><span class="kw">untar</span>(raw.path, <span class="dt">exdir=</span>out.path)</span>
+<span id="cb159-6"><a href="#cb159-6"></a></span>
+<span id="cb159-7"><a href="#cb159-7"></a><span class="kw">library</span>(DropletUtils)</span>
+<span id="cb159-8"><a href="#cb159-8"></a>fname &lt;-<span class="st"> </span><span class="kw">file.path</span>(out.path, <span class="st">"raw_gene_bc_matrices/GRCh38"</span>)</span>
+<span id="cb159-9"><a href="#cb159-9"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">read10xCounts</span>(fname, <span class="dt">col.names=</span><span class="ot">TRUE</span>)</span>
+<span id="cb159-10"><a href="#cb159-10"></a></span>
+<span id="cb159-11"><a href="#cb159-11"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb159-12"><a href="#cb159-12"></a><span class="kw">library</span>(scater)</span>
+<span id="cb159-13"><a href="#cb159-13"></a><span class="kw">rownames</span>(sce.pbmc) &lt;-<span class="st"> </span><span class="kw">uniquifyFeatureNames</span>(</span>
+<span id="cb159-14"><a href="#cb159-14"></a>    <span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>ID, <span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>Symbol)</span>
+<span id="cb159-15"><a href="#cb159-15"></a></span>
+<span id="cb159-16"><a href="#cb159-16"></a><span class="kw">library</span>(EnsDb.Hsapiens.v86)</span>
+<span id="cb159-17"><a href="#cb159-17"></a>location &lt;-<span class="st"> </span><span class="kw">mapIds</span>(EnsDb.Hsapiens.v86, <span class="dt">keys=</span><span class="kw">rowData</span>(sce.pbmc)<span class="op">$</span>ID, </span>
+<span id="cb159-18"><a href="#cb159-18"></a>    <span class="dt">column=</span><span class="st">"SEQNAME"</span>, <span class="dt">keytype=</span><span class="st">"GENEID"</span>)</span>
+<span id="cb159-19"><a href="#cb159-19"></a></span>
+<span id="cb159-20"><a href="#cb159-20"></a><span class="co">#--- cell-detection ---#</span></span>
+<span id="cb159-21"><a href="#cb159-21"></a><span class="kw">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb159-22"><a href="#cb159-22"></a>e.out &lt;-<span class="st"> </span><span class="kw">emptyDrops</span>(<span class="kw">counts</span>(sce.pbmc))</span>
+<span id="cb159-23"><a href="#cb159-23"></a>sce.pbmc &lt;-<span class="st"> </span>sce.pbmc[,<span class="kw">which</span>(e.out<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span>)]</span>
+<span id="cb159-24"><a href="#cb159-24"></a></span>
+<span id="cb159-25"><a href="#cb159-25"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb159-26"><a href="#cb159-26"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.pbmc, <span class="dt">subsets=</span><span class="kw">list</span>(<span class="dt">Mito=</span><span class="kw">which</span>(location<span class="op">==</span><span class="st">"MT"</span>)))</span>
+<span id="cb159-27"><a href="#cb159-27"></a>high.mito &lt;-<span class="st"> </span><span class="kw">isOutlier</span>(stats<span class="op">$</span>subsets_Mito_percent, <span class="dt">type=</span><span class="st">"higher"</span>)</span>
+<span id="cb159-28"><a href="#cb159-28"></a>sce.pbmc &lt;-<span class="st"> </span>sce.pbmc[,<span class="op">!</span>high.mito]</span>
+<span id="cb159-29"><a href="#cb159-29"></a></span>
+<span id="cb159-30"><a href="#cb159-30"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb159-31"><a href="#cb159-31"></a><span class="kw">library</span>(scran)</span>
+<span id="cb159-32"><a href="#cb159-32"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb159-33"><a href="#cb159-33"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.pbmc)</span>
+<span id="cb159-34"><a href="#cb159-34"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.pbmc, <span class="dt">cluster=</span>clusters)</span>
+<span id="cb159-35"><a href="#cb159-35"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.pbmc)</span>
+<span id="cb159-36"><a href="#cb159-36"></a></span>
+<span id="cb159-37"><a href="#cb159-37"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb159-38"><a href="#cb159-38"></a><span class="kw">set.seed</span>(<span class="dv">1001</span>)</span>
+<span id="cb159-39"><a href="#cb159-39"></a>dec.pbmc &lt;-<span class="st"> </span><span class="kw">modelGeneVarByPoisson</span>(sce.pbmc)</span>
+<span id="cb159-40"><a href="#cb159-40"></a>top.pbmc &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.pbmc, <span class="dt">prop=</span><span class="fl">0.1</span>)</span>
+<span id="cb159-41"><a href="#cb159-41"></a></span>
+<span id="cb159-42"><a href="#cb159-42"></a><span class="co">#--- dimensionality-reduction ---#</span></span>
+<span id="cb159-43"><a href="#cb159-43"></a><span class="kw">set.seed</span>(<span class="dv">10000</span>)</span>
+<span id="cb159-44"><a href="#cb159-44"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">denoisePCA</span>(sce.pbmc, <span class="dt">subset.row=</span>top.pbmc, <span class="dt">technical=</span>dec.pbmc)</span>
+<span id="cb159-45"><a href="#cb159-45"></a></span>
+<span id="cb159-46"><a href="#cb159-46"></a><span class="kw">set.seed</span>(<span class="dv">100000</span>)</span>
+<span id="cb159-47"><a href="#cb159-47"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(sce.pbmc, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb159-48"><a href="#cb159-48"></a></span>
+<span id="cb159-49"><a href="#cb159-49"></a><span class="kw">set.seed</span>(<span class="dv">1000000</span>)</span>
+<span id="cb159-50"><a href="#cb159-50"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">runUMAP</span>(sce.pbmc, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb159-51"><a href="#cb159-51"></a></span>
+<span id="cb159-52"><a href="#cb159-52"></a><span class="co">#--- clustering ---#</span></span>
+<span id="cb159-53"><a href="#cb159-53"></a>g &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(sce.pbmc, <span class="dt">k=</span><span class="dv">10</span>, <span class="dt">use.dimred =</span> <span class="st">'PCA'</span>)</span>
+<span id="cb159-54"><a href="#cb159-54"></a>clust &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(g)<span class="op">$</span>membership</span>
+<span id="cb159-55"><a href="#cb159-55"></a><span class="kw">colLabels</span>(sce.pbmc) &lt;-<span class="st"> </span><span class="kw">factor</span>(clust)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb160"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb160-1"><a href="#cb160-1"></a><span class="co"># Not all genes are reported in the ambient profile from emptyDrops,</span></span>
+<span id="cb160-2"><a href="#cb160-2"></a><span class="co"># as genes with counts of zero across all droplets are just removed.</span></span>
+<span id="cb160-3"><a href="#cb160-3"></a><span class="co"># So for convenience, we will restrict our analysis to genes with </span></span>
+<span id="cb160-4"><a href="#cb160-4"></a><span class="co"># non-zero counts in at least one droplet (empty or otherwise).</span></span>
+<span id="cb160-5"><a href="#cb160-5"></a>amb &lt;-<span class="st"> </span><span class="kw">metadata</span>(e.out)<span class="op">$</span>ambient[,<span class="dv">1</span>]</span>
+<span id="cb160-6"><a href="#cb160-6"></a>stripped &lt;-<span class="st"> </span>sce.pbmc[<span class="kw">names</span>(amb),]</span>
+<span id="cb160-7"><a href="#cb160-7"></a></span>
+<span id="cb160-8"><a href="#cb160-8"></a>out &lt;-<span class="st"> </span><span class="kw">removeAmbience</span>(<span class="kw">counts</span>(stripped), <span class="dt">ambient=</span>amb, <span class="dt">groups=</span><span class="kw">colLabels</span>(stripped))</span>
+<span id="cb160-9"><a href="#cb160-9"></a><span class="kw">dim</span>(out)</span></code></pre></div>
+<pre><code>## [1] 20112  4080</code></pre>
+<p class="parallel"><span class="english" lang="en">We can visualize the effects of ambient removal on a gene like <em>IGKC</em>, which presumably should only be expressed in the B cell lineage.
+This gene has some level of expression in each cluster in the original dataset but is “zeroed” in most clusters after removal (Figure <a href="#fig:ambient-removal-igkc">7.4</a>).</span><span class="chinese" lang="zh-Hans">可以用 <em>IGKC</em> 等基因观察去除环境 RNA 污染的效果。本例把该基因视为 B 细胞谱系的标记。原始数据的各群都有一定检出，去除估计的污染后，大多数群中的值归零（图 <a href="#fig:ambient-removal-igkc">7.4</a>）。</span></p>
+<div class="sourceCode" id="cb162"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="#cb162-1"></a><span class="kw">library</span>(scater)</span>
+<span id="cb162-2"><a href="#cb162-2"></a><span class="kw">counts</span>(stripped, <span class="dt">withDimnames=</span><span class="ot">FALSE</span>) &lt;-<span class="st"> </span>out</span>
+<span id="cb162-3"><a href="#cb162-3"></a>stripped &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(stripped)</span>
+<span id="cb162-4"><a href="#cb162-4"></a></span>
+<span id="cb162-5"><a href="#cb162-5"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb162-6"><a href="#cb162-6"></a>    <span class="kw">plotExpression</span>(sce.pbmc, <span class="dt">x=</span><span class="st">"label"</span>, <span class="dt">colour_by=</span><span class="st">"label"</span>, <span class="dt">features=</span><span class="st">"IGKC"</span>) <span class="op">+</span><span class="st"> </span></span>
+<span id="cb162-7"><a href="#cb162-7"></a><span class="st">        </span><span class="kw">ggtitle</span>(<span class="st">"Before"</span>),</span>
+<span id="cb162-8"><a href="#cb162-8"></a>    <span class="kw">plotExpression</span>(stripped, <span class="dt">x=</span><span class="st">"label"</span>, <span class="dt">colour_by=</span><span class="st">"label"</span>, <span class="dt">features=</span><span class="st">"IGKC"</span>) <span class="op">+</span><span class="st"> </span></span>
+<span id="cb162-9"><a href="#cb162-9"></a><span class="st">        </span><span class="kw">ggtitle</span>(<span class="st">"After"</span>),</span>
+<span id="cb162-10"><a href="#cb162-10"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb162-11"><a href="#cb162-11"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:ambient-removal-igkc" style="display:block;"></span>
+<img alt="Distribution of _IGKC_ log-expression values in each cluster of the PBMC dataset, before and after removal of ambient contamination." src="assets/OSCA.advanced/droplet-processing_files/figure-html/ambient-removal-igkc-1.png" width="864"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.4: Distribution of <em>IGKC</em> log-expression values in each cluster of the PBMC dataset, before and after removal of ambient contamination.
+</span><span class="chinese" lang="zh-Hans">图 7.4　PBMC 数据集各细胞群在去除环境 RNA 污染前后，<em>IGKC</em> 对数表达值的分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We observe a similar phenomenon with the <em>LYZ</em> gene (Figure <a href="#fig:ambient-removal-lyz">7.5</a>), which should only be expressed in macrophages and neutrophils.
+In fact, if we knew this beforehand, we could specify these two mutually exclusive sets - i.e., <em>LYZ</em> and <em>IGKC</em> and their related genes - in the <code>features=</code> argument to <code>removeAmbience()</code>.
+This knowledge is subsequently used to estimate the contamination in each cluster, an approach that is more conceptually similar to the methods in the <em><a href="https://CRAN.R-project.org/package=SoupX">SoupX</a></em> package.</span><span class="chinese" lang="zh-Hans"><em>LYZ</em> 也有类似表现（图 <a href="#fig:ambient-removal-lyz">7.5</a>），在此 PBMC 示例中，可将其用作髓系细胞标记。若已有依据认为两组标记基因主要由不同细胞群表达，就可通过 <code>removeAmbience()</code> 的 <code>features=</code> 参数，指定 <em>LYZ</em> 和 <em>IGKC</em> 及其相关基因作为两组互斥的基因集。随后利用这一信息估计各群的污染，该做法在概念上与 <em><a href="https://CRAN.R-project.org/package=SoupX">SoupX</a></em> 包的方法更相近。</span></p><p class="translator-note"><strong>译注</strong>　原文把 <em>LYZ</em> 的表达限于巨噬细胞和中性粒细胞。这里按 PBMC 示例说明其作为髓系标记的用途。人类表达图谱也在经典单核细胞和髓系树突细胞中测到较丰富的 <em>LYZ</em> RNA。<a href="https://www.proteinatlas.org/ENSG00000090382-LYZ/single%2Bcell">Human Protein Atlas 表达图谱</a></p>
+<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="#cb163-1"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb163-2"><a href="#cb163-2"></a>    <span class="kw">plotExpression</span>(sce.pbmc, <span class="dt">x=</span><span class="st">"label"</span>, <span class="dt">colour_by=</span><span class="st">"label"</span>, <span class="dt">features=</span><span class="st">"LYZ"</span>) <span class="op">+</span><span class="st"> </span></span>
+<span id="cb163-3"><a href="#cb163-3"></a><span class="st">        </span><span class="kw">ggtitle</span>(<span class="st">"Before"</span>),</span>
+<span id="cb163-4"><a href="#cb163-4"></a>    <span class="kw">plotExpression</span>(stripped, <span class="dt">x=</span><span class="st">"label"</span>, <span class="dt">colour_by=</span><span class="st">"label"</span>, <span class="dt">features=</span><span class="st">"LYZ"</span>) <span class="op">+</span><span class="st"> </span></span>
+<span id="cb163-5"><a href="#cb163-5"></a><span class="st">        </span><span class="kw">ggtitle</span>(<span class="st">"After"</span>),</span>
+<span id="cb163-6"><a href="#cb163-6"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb163-7"><a href="#cb163-7"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:ambient-removal-lyz" style="display:block;"></span>
+<img alt="Distribution of _LYZ_ log-expression values in each cluster of the PBMC dataset, before and after removal of ambient contamination." src="assets/OSCA.advanced/droplet-processing_files/figure-html/ambient-removal-lyz-1.png" width="864"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.5: Distribution of <em>LYZ</em> log-expression values in each cluster of the PBMC dataset, before and after removal of ambient contamination.
+</span><span class="chinese" lang="zh-Hans">图 7.5　PBMC 数据集各细胞群在去除环境 RNA 污染前后，<em>LYZ</em> 对数表达值的分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">While these results look impressive, discerning readers will note that the method relies on having sensible clusters.
+This limits the function’s applicability to the <em>end</em> of an analysis after all the characterization has already been done.
+As such, the stripped matrix can really only be used in downstream steps like the DE analysis (where it is unlikely to have much effect beyond inflating already-large log-fold changes) or - most importantly - in visualization, where users can improve the aesthetics of their plots by eliminating harmless background expression.
+Of course, one could repeat the entire analysis on the stripped count matrix to obtain new clusters, but this seems unnecessarily circuituous, especially if the clusters were deemed good enough for use in <code>removeAmbience()</code> in the first place.</span><span class="chinese" lang="zh-Hans">这一结果看起来很理想，但该方法依赖合理的聚类，通常要到完成细胞表征后的分析<em>末尾</em>才能应用。因此，净化后的计数矩阵主要用于后续差异表达分析或可视化。前者的主要效果可能只是进一步增大本已很大的对数倍数变化，后者则可以去除不影响结论的背景表达，使图形更清晰。也可以用净化后的矩阵重做整套分析来获得新的聚类。但如果当前的聚类已足够用于 <code>removeAmbience()</code>，再重复整套流程通常收益有限。</span></p>
+<p class="parallel"><span class="english" lang="en">Finally, it may be worth considering whether a corrected per-cell count matrix is really necessary.
+In <code>removeAmbience()</code>, counts for each gene are assumed to follow a negative binomial distribution with a fixed dispersion.
+This is necessary to perform the quantile-quantile remapping to obtain a corrected version of each individual cell’s counts, but violations of these distributional assumptions will introduce inaccuracies in downstream models.
+Some analyses may have specific remedies to ambient contamination that do not require corrected per-cell counts (<a href="https://bioconductor.org/books/3.23/OSCA.multisample/ambient-problems.html#ambient-problems">Multi-sample Chapter 5</a>), so we can avoid these assumptions altogether if such remedies are available.</span><span class="chinese" lang="zh-Hans">最后，还应考虑是否确实需要校正每个细胞的计数矩阵。<code>removeAmbience()</code> 假设每个基因的计数服从离散参数固定的负二项分布，这是应用分位数映射来校正各细胞计数的前提。若违背这一假设，下游模型可能出现偏差。对于环境 RNA 污染，某些分析有无需逐细胞校正计数的专门处理手段（<a href="https://bioconductor.org/books/3.23/OSCA.multisample/ambient-problems.html#ambient-problems">多样本分册第 5 章</a>）。能使用这些方法时，可省去上述分布假设。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="cell-hashing">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.4</span> Demultiplexing cell hashes<a aria-label="Anchor link to header" class="anchor-section" href="#cell-hashing"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.4</span> 根据细胞哈希标签拆分样本</span></h2>
+<div class="section level3 hasAnchor" id="background-1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.4.1</span> Background<a aria-label="Anchor link to header" class="anchor-section" href="#background-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.4.1</span> 背景</span></h3>
+<p class="parallel"><span class="english" lang="en">Cell hashing <span class="citation">(Stoeckius et al. <a href="#ref-stoeckius2018hashing" role="doc-biblioref">2018</a>)</span> is a useful technique that allows cells from different samples to be processed in a single run of a droplet-based protocol.
+Cells from a single sample are first labelled with a unique hashing tag oligo (HTOs), usually via conjugation of the HTO to an antibody against a ubiquitous surface marker or a membrane-binding compound like cholesterol <span class="citation">(McGinnis et al. <a href="#ref-mcginnis2019multiseq" role="doc-biblioref">2019</a>)</span>.
+Cells from different samples are then mixed together and the multiplexed pool is used for droplet-based library preparation; each cell is assigned back to its sample of origin based on its most abundant HTO.
+By processing multiple samples together, we can avoid batch effects and simplify the logistics of studies with a large number of samples.</span><span class="chinese" lang="zh-Hans">细胞哈希（cell hashing）<span class="citation">（Stoeckius 等，<a href="#ref-stoeckius2018hashing" role="doc-biblioref">2018</a>）</span>可让来自不同样本的细胞在同一次液滴实验中处理。先用独特的哈希标签寡核苷酸（HTO）标记同一样本的细胞。通常将 HTO 与识别普遍存在的表面标志物的抗体偶联，或使用胆固醇等可结合细胞膜的化合物<span class="citation">（McGinnis 等，<a href="#ref-mcginnis2019multiseq" role="doc-biblioref">2019</a>）</span>。然后混合不同样本的细胞，使用混合池进行液滴文库制备。之后依据每个细胞丰度最高的 HTO 判定其来源样本。一起处理多个样本可减少批次效应，也便于组织包含大量样本的研究。</span></p>
+<p class="parallel"><span class="english" lang="en">Sequencing of the HTO-derived cDNA library yields a count matrix where each row corresponds to a HTO and each column corresponds to a cell barcode.
+This can be stored as an alternative Experiment in our <code>SingleCellExperiment</code>, alongside the main experiment containing the counts for the actual genes.
+We demonstrate on some data from the original <span class="citation">Stoeckius et al. (<a href="#ref-stoeckius2018hashing" role="doc-biblioref">2018</a>)</span> study, which contains counts for a mixture of 4 cell lines across 12 samples.</span><span class="chinese" lang="zh-Hans">对 HTO 来源的 cDNA 文库测序，得到一个每行对应一个 HTO、每列对应一个细胞条形码的计数矩阵。可将它存为 <code>SingleCellExperiment</code> 的一个替代实验，主实验则保存基因本身的计数。这里用 <span class="citation">Stoeckius 等人（<a href="#ref-stoeckius2018hashing" role="doc-biblioref">2018</a>）</span>原始研究的数据演示，其中包含 12 个样本、4 种混合细胞系的计数。</span></p>
+<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="#cb164-1"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb164-2"><a href="#cb164-2"></a>hto.sce &lt;-<span class="st"> </span><span class="kw">StoeckiusHashingData</span>(<span class="dt">type=</span><span class="st">"mixed"</span>)</span>
+<span id="cb164-3"><a href="#cb164-3"></a>hto.sce <span class="co"># The full dataset</span></span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 25339 25088 
+## metadata(0):
+## assays(1): counts
+## rownames(25339): A1BG A1BG-AS1 ... snoU2-30 snoZ178
+## rowData names(0):
+## colnames(25088): CAGATCAAGTAGGCCA CCTTTCTGTCGGATCC ... CGGTTATCCATCTGCT
+##   CGGTTCACACGTCAGC
+## colData names(0):
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(1): hto</code></pre>
+<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="#cb166-1"></a><span class="kw">altExp</span>(hto.sce) <span class="co"># Contains the HTO counts</span></span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 12 25088 
+## metadata(0):
+## assays(1): counts
+## rownames(12): HEK_A HEK_B ... KG1_B KG1_C
+## rowData names(2): cell_line replicate
+## colnames(25088): CAGATCAAGTAGGCCA CCTTTCTGTCGGATCC ... CGGTTATCCATCTGCT
+##   CGGTTCACACGTCAGC
+## colData names(1): metrics
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="#cb168-1"></a><span class="kw">counts</span>(<span class="kw">altExp</span>(hto.sce))[,<span class="dv">1</span><span class="op">:</span><span class="dv">3</span>] <span class="co"># Preview of the count profiles</span></span></code></pre></div>
+<pre><code>## 12 x 3 sparse Matrix of class "dgCMatrix"
+##        CAGATCAAGTAGGCCA CCTTTCTGTCGGATCC CATATGGCATGGAATA
+## HEK_A                 1                .                .
+## HEK_B               111                .                1
+## HEK_C                 7                1                7
+## THP1_A               15               19               16
+## THP1_B               10                8                5
+## THP1_C                4                3                6
+## K562_A              118                .              245
+## K562_B                5              530              131
+## K562_C                1                3                4
+## KG1_A                30               25               24
+## KG1_B                40               14              239
+## KG1_C                32               36               38</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="cell-calling-options">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.4.2</span> Cell calling options<a aria-label="Anchor link to header" class="anchor-section" href="#cell-calling-options"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.4.2</span> 细胞判定的选择</span></h3>
+<p class="parallel"><span class="english" lang="en">Our first task is to identify the libraries corresponding to cell-containing droplets.
+This can be applied on the gene count matrix or the HTO count matrix, depending on what information we have available.
+We start with the usual application of <code>emptyDrops()</code> on the gene count matrix of <code>hto.sce</code> (Figure <a href="#fig:barcode-rank-mix-genes">7.6</a>).</span><span class="chinese" lang="zh-Hans">首先要识别对应含细胞液滴的文库。可根据手头的信息在基因计数矩阵或 HTO 计数矩阵上完成这一步。我们先像前面一样，在 <code>hto.sce</code> 的基因计数矩阵上运行 <code>emptyDrops()</code>（图 <a href="#fig:barcode-rank-mix-genes">7.6</a>）。</span></p>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1"></a><span class="kw">set.seed</span>(<span class="dv">10010</span>)</span>
+<span id="cb170-2"><a href="#cb170-2"></a>e.out.gene &lt;-<span class="st"> </span><span class="kw">emptyDrops</span>(<span class="kw">counts</span>(hto.sce))</span>
+<span id="cb170-3"><a href="#cb170-3"></a>is.cell &lt;-<span class="st"> </span>e.out.gene<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span></span>
+<span id="cb170-4"><a href="#cb170-4"></a><span class="kw">summary</span>(is.cell)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE     NAs 
+## logical    1325    7993   15770</code></pre>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="#cb172-1"></a><span class="kw">par</span>(<span class="dt">mfrow=</span><span class="kw">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb172-2"><a href="#cb172-2"></a>r &lt;-<span class="st"> </span><span class="kw">rank</span>(<span class="op">-</span>e.out.gene<span class="op">$</span>Total)</span>
+<span id="cb172-3"><a href="#cb172-3"></a><span class="kw">plot</span>(r, e.out.gene<span class="op">$</span>Total, <span class="dt">log=</span><span class="st">"xy"</span>, <span class="dt">xlab=</span><span class="st">"Rank"</span>, <span class="dt">ylab=</span><span class="st">"Total gene count"</span>, <span class="dt">main=</span><span class="st">""</span>)</span>
+<span id="cb172-4"><a href="#cb172-4"></a><span class="kw">abline</span>(<span class="dt">h=</span><span class="kw">metadata</span>(e.out.gene)<span class="op">$</span>retain, <span class="dt">col=</span><span class="st">"darkgrey"</span>, <span class="dt">lty=</span><span class="dv">2</span>, <span class="dt">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb172-5"><a href="#cb172-5"></a><span class="kw">hist</span>(<span class="kw">log10</span>(e.out.gene<span class="op">$</span>Total[is.cell]), <span class="dt">xlab=</span><span class="st">"Log[10] gene count"</span>, <span class="dt">main=</span><span class="st">""</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:barcode-rank-mix-genes" style="display:block;"></span>
+<img alt="Cell-calling statistics from running `emptyDrops()` on the gene count in the cell line mixture data. Left: Barcode rank plot with the estimated knee point in grey. Right: distribution of log-total counts for libraries identified as cells." src="assets/OSCA.advanced/droplet-processing_files/figure-html/barcode-rank-mix-genes-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.6: Cell-calling statistics from running <code>emptyDrops()</code> on the gene count in the cell line mixture data. Left: Barcode rank plot with the estimated knee point in grey. Right: distribution of log-total counts for libraries identified as cells.
+</span><span class="chinese" lang="zh-Hans">图 7.6　在混合细胞系数据的基因计数上运行 <code>emptyDrops()</code> 得到的细胞判定统计量。左图为条形码排名图，灰线表示估计的膝点。右图为判定含细胞的文库的对数总计数分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Alternatively, we could also apply <code>emptyDrops()</code> to the HTO count matrix but this is slightly more complicated.
+As HTOs are sequenced separately from the endogenous transcripts, the coverage of the former is less predictable across studies; this makes it difficult to determine an appropriate default value of <code>lower=</code> for estimation of the initial ambient profile.
+We instead estimate the ambient profile by excluding the top <code>by.rank=</code> barcodes with the largest totals, under the assumption that no more than <code>by.rank=</code> cells were loaded.
+Here we have chosen 12000, which is largely a guess to ensure that we can directly pick the knee point (Figure <a href="#fig:barcode-rank-mix-hto">7.7</a>) in this somewhat pre-filtered dataset.</span><span class="chinese" lang="zh-Hans">也可将 <code>emptyDrops()</code> 应用于 HTO 计数矩阵，但这稍复杂。HTO 与内源转录本分开测序，HTO 覆盖度在不同研究间较难预测，因此不易为估计初始环境 HTO 丰度谱选定合适的 <code>lower=</code> 默认值。这里假设上样的细胞数不超过 <code>by.rank=</code>，排除总计数排名前 <code>by.rank=</code> 的条形码，再估计环境 HTO 丰度谱。我们选用 12000，这很大程度上是经验估计，目的是在这个已经部分过滤的数据集中直接找出膝点（图 <a href="#fig:barcode-rank-mix-hto">7.7</a>）。</span></p>
+<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="#cb173-1"></a><span class="kw">set.seed</span>(<span class="dv">10010</span>)</span>
+<span id="cb173-2"><a href="#cb173-2"></a></span>
+<span id="cb173-3"><a href="#cb173-3"></a><span class="co"># Setting lower= for correct knee point detection, </span></span>
+<span id="cb173-4"><a href="#cb173-4"></a><span class="co"># as the coverage in this dataset is particularly low.</span></span>
+<span id="cb173-5"><a href="#cb173-5"></a>e.out.hto &lt;-<span class="st"> </span><span class="kw">emptyDrops</span>(<span class="kw">counts</span>(<span class="kw">altExp</span>(hto.sce)), <span class="dt">by.rank=</span><span class="dv">12000</span>, <span class="dt">lower=</span><span class="dv">10</span>)</span>
+<span id="cb173-6"><a href="#cb173-6"></a><span class="kw">summary</span>(is.cell.hto &lt;-<span class="st"> </span>e.out.hto<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.001</span>)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE     NAs 
+## logical    3757    8243   13088</code></pre>
+<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="#cb175-1"></a><span class="kw">par</span>(<span class="dt">mfrow=</span><span class="kw">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb175-2"><a href="#cb175-2"></a>r &lt;-<span class="st"> </span><span class="kw">rank</span>(<span class="op">-</span>e.out.hto<span class="op">$</span>Total)</span>
+<span id="cb175-3"><a href="#cb175-3"></a><span class="kw">plot</span>(r, e.out.hto<span class="op">$</span>Total, <span class="dt">log=</span><span class="st">"xy"</span>, <span class="dt">xlab=</span><span class="st">"Rank"</span>, <span class="dt">ylab=</span><span class="st">"Total HTO count"</span>, <span class="dt">main=</span><span class="st">""</span>)</span>
+<span id="cb175-4"><a href="#cb175-4"></a><span class="kw">abline</span>(<span class="dt">h=</span><span class="kw">metadata</span>(e.out.hto)<span class="op">$</span>retain, <span class="dt">col=</span><span class="st">"darkgrey"</span>, <span class="dt">lty=</span><span class="dv">2</span>, <span class="dt">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb175-5"><a href="#cb175-5"></a><span class="kw">hist</span>(<span class="kw">log10</span>(e.out.hto<span class="op">$</span>Total[is.cell.hto]), <span class="dt">xlab=</span><span class="st">"Log[10] HTO count"</span>, <span class="dt">main=</span><span class="st">""</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:barcode-rank-mix-hto" style="display:block;"></span>
+<img alt="Cell-calling statistics from running `emptyDrops()` on the HTO counts in the cell line mixture data. Left: Barcode rank plot with the knee point shown in grey. Right: distribution of log-total counts for libraries identified as cells." src="assets/OSCA.advanced/droplet-processing_files/figure-html/barcode-rank-mix-hto-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.7: Cell-calling statistics from running <code>emptyDrops()</code> on the HTO counts in the cell line mixture data. Left: Barcode rank plot with the knee point shown in grey. Right: distribution of log-total counts for libraries identified as cells.
+</span><span class="chinese" lang="zh-Hans">图 7.7　在混合细胞系数据的 HTO 计数上运行 <code>emptyDrops()</code> 得到的细胞判定统计量。左图为条形码排名图，灰线表示膝点。右图为判定含细胞的文库的对数总计数分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">While both approaches are valid, we tend to favor the cell calls derived from the gene matrix as this directly indicates that a cell is present in the droplet.
+Indeed, at least a few libraries have very high total HTO counts yet very low total gene counts (Figure <a href="#fig:hto-total-comp">7.8</a>), suggesting that the presence of HTOs may not always equate to successful capture of that cell’s transcriptome.</span><span class="chinese" lang="zh-Hans">两种办法都可用，但我们倾向依据基因计数矩阵判定，因为它直接提供液滴内是否有细胞的证据。一些文库的 HTO 总计数很高，基因总计数却很低（图 <a href="#fig:hto-total-comp">7.8</a>）。这表明检出 HTO 并不一定意味着成功捕获了相应细胞的转录组。</span></p>
+<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="#cb176-1"></a><span class="kw">table</span>(<span class="dt">HTO=</span>is.cell.hto, <span class="dt">Genes=</span>is.cell, <span class="dt">useNA=</span><span class="st">"always"</span>)</span></code></pre></div>
+<pre><code>##        Genes
+## HTO     FALSE  TRUE  &lt;NA&gt;
+##   FALSE   292    68  3397
+##   TRUE    219  7575   449
+##   &lt;NA&gt;    814   350 11924</code></pre>
+<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="#cb178-1"></a><span class="kw">plot</span>(e.out.gene<span class="op">$</span>Total, e.out.hto<span class="op">$</span>Total, <span class="dt">log=</span><span class="st">"xy"</span>,</span>
+<span id="cb178-2"><a href="#cb178-2"></a>    <span class="dt">xlab=</span><span class="st">"Total gene count"</span>, <span class="dt">ylab=</span><span class="st">"Total HTO count"</span>)</span>
+<span id="cb178-3"><a href="#cb178-3"></a><span class="kw">abline</span>(<span class="dt">v=</span><span class="kw">metadata</span>(e.out.gene)<span class="op">$</span>lower, <span class="dt">col=</span><span class="st">"red"</span>, <span class="dt">lwd=</span><span class="dv">2</span>, <span class="dt">lty=</span><span class="dv">2</span>)</span>
+<span id="cb178-4"><a href="#cb178-4"></a><span class="kw">abline</span>(<span class="dt">h=</span><span class="kw">metadata</span>(e.out.hto)<span class="op">$</span>lower, <span class="dt">col=</span><span class="st">"blue"</span>, <span class="dt">lwd=</span><span class="dv">2</span>, <span class="dt">lty=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:hto-total-comp" style="display:block;"></span>
+<img alt="Total HTO counts plotted against the total gene counts for each library in the cell line mixture dataset. Each point represents a library while the dotted lines represent the thresholds below which libraries were assumed to be empty droplets." src="assets/OSCA.advanced/droplet-processing_files/figure-html/hto-total-comp-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.8: Total HTO counts plotted against the total gene counts for each library in the cell line mixture dataset. Each point represents a library while the dotted lines represent the thresholds below which libraries were assumed to be empty droplets.
+</span><span class="chinese" lang="zh-Hans">图 7.8　混合细胞系数据中，各文库的 HTO 总计数与基因总计数的关系。每个点代表一个文库，虚线对应相应计数矩阵中推定为空液滴的计数上限。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Again, note that if we are picking up our analysis after processing with pipelines like <em>CellRanger</em>, it may be that the count matrix has already been subsetted to the cell-containing libraries.
+If so, we can skip this section entirely and proceed straight to demultiplexing.</span><span class="chinese" lang="zh-Hans">如果接续已经过 <em>Cell Ranger</em> 等流程处理的数据，计数矩阵可能已经只包括对应含细胞液滴的文库。此时可跳过本节，直接拆分样本。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="demultiplexing-on-hto-abundance">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.4.3</span> Demultiplexing on HTO abundance<a aria-label="Anchor link to header" class="anchor-section" href="#demultiplexing-on-hto-abundance"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.4.3</span> 根据 HTO 丰度拆分样本</span></h3>
+<p class="parallel"><span class="english" lang="en">We run <code>hashedDrops()</code> to demultiplex the HTO count matrix for the subset of cell-containing libraries.
+This reports the likely sample of origin for each library based on its most abundant HTO after adjusting those abundances for ambient contamination.
+For quality control, it returns the log-fold change between the first and second-most abundant HTOs in each barcode libary (Figure <a href="#fig:hto-1to2-hist">7.9</a>), allowing us to quantify the certainty of each assignment.</span><span class="chinese" lang="zh-Hans">对判定为含细胞液滴的文库，在 HTO 计数矩阵子集上运行 <code>hashedDrops()</code> 来拆分样本。它先校正环境 HTO 污染，再依据各文库丰度最高的 HTO 给出可能的来源样本。它还返回各条形码文库排名第一和第二的 HTO 丰度的对数倍数变化（图 <a href="#fig:hto-1to2-hist">7.9</a>），用于量化分配的可信程度。</span></p>
+<div class="sourceCode" id="cb179"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb179-1"><a href="#cb179-1"></a>hto.mat &lt;-<span class="st"> </span><span class="kw">counts</span>(<span class="kw">altExp</span>(hto.sce))[,<span class="kw">which</span>(is.cell)]</span>
+<span id="cb179-2"><a href="#cb179-2"></a>hash.stats &lt;-<span class="st"> </span><span class="kw">hashedDrops</span>(hto.mat)</span>
+<span id="cb179-3"><a href="#cb179-3"></a><span class="kw">hist</span>(hash.stats<span class="op">$</span>LogFC, <span class="dt">xlab=</span><span class="st">"Log fold-change from best to second HTO"</span>, <span class="dt">main=</span><span class="st">""</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:hto-1to2-hist" style="display:block;"></span>
+<img alt="Distribution of log-fold changes from the first to second-most abundant HTO in each cell." src="assets/OSCA.advanced/droplet-processing_files/figure-html/hto-1to2-hist-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.9: Distribution of log-fold changes from the first to second-most abundant HTO in each cell.
+</span><span class="chinese" lang="zh-Hans">图 7.9　各细胞丰度排名第一和第二的 HTO 之间对数倍数变化的分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Confidently assigned cells should have large log-fold changes between the best and second-best HTO abundances as there should be exactly one dominant HTO per cell.
+These are marked as such by the <code>Confident</code> field in the output of <code>hashedDrops()</code>, which can be used to filter out ambiguous assignments prior to downstream analyses.</span><span class="chinese" lang="zh-Hans">可靠分配的细胞应只有一个占主导的 HTO，因此丰度前两名的 HTO 对数倍数变化应较大。<code>hashedDrops()</code> 的输出中，<code>Confident</code> 字段标记满足这一条件且未被判为双细胞的文库。下游分析前可用此字段过滤归属模糊的结果。</span></p>
+<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="#cb180-1"></a><span class="co"># Raw assignments:</span></span>
+<span id="cb180-2"><a href="#cb180-2"></a><span class="kw">table</span>(hash.stats<span class="op">$</span>Best)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12 
+## 666 732 640 609 634 664 567 684 600 734 668 795</code></pre>
+<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="#cb182-1"></a><span class="co"># Confident assignments based on (i) a large log-fold change </span></span>
+<span id="cb182-2"><a href="#cb182-2"></a><span class="co"># and (ii) not being a doublet.</span></span>
+<span id="cb182-3"><a href="#cb182-3"></a><span class="kw">table</span>(hash.stats<span class="op">$</span>Best[hash.stats<span class="op">$</span>Confident])</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12 
+## 580 620 561 537 558 578 376 603 426 643 560 615</code></pre>
+<p class="parallel"><span class="english" lang="en">In the absence of an <em>a priori</em> ambient profile, <code>hashedDrops()</code> will attempt to automatically estimate it from the count matrix.
+This is done by assuming that each HTO has a bimodal distribution where the lower peak corresponds to ambient contamination in cells that do not belong to that HTO’s sample.
+Counts are then averaged across all cells in the lower mode to obtain the relative abundance of that HTO (Figure <a href="#fig:hto-ambient">7.10</a>).
+<code>hashedDrops()</code> uses the ambient profile to adjust for systematic differences in HTO concentrations that could otherwise skew the log-fold changes -
+for example, this particular dataset exhibits order-of-magnitude differences in the concentration of different HTOs.
+The adjustment process itself involves a fair number of assumptions that we will not discuss here; see <code>?hashedDrops</code> for more details.</span><span class="chinese" lang="zh-Hans">如果没有<em>已知</em>的环境 HTO 丰度谱，<code>hashedDrops()</code> 会尝试从计数矩阵自动估计。它假设各 HTO 的计数呈双峰分布，其中较低的峰对应不属于该 HTO 样本的细胞所受的环境污染。对较低峰中的各细胞的计数求平均，估计该 HTO 的相对丰度（图 <a href="#fig:hto-ambient">7.10</a>）。<code>hashedDrops()</code> 用环境丰度谱校正 HTO 浓度的系统性差异，避免它们扭曲对数倍数变化。例如，本例不同 HTO 的浓度相差可达一个数量级。校正过程还有若干假设，详见 <code>?hashedDrops</code>。</span></p>
+<div class="sourceCode" id="cb184"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="#cb184-1"></a><span class="kw">barplot</span>(<span class="kw">metadata</span>(hash.stats)<span class="op">$</span>ambient, <span class="dt">las=</span><span class="dv">2</span>,</span>
+<span id="cb184-2"><a href="#cb184-2"></a>    <span class="dt">ylab=</span><span class="st">"Inferred proportion of counts in the ambient solution"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:hto-ambient" style="display:block;"></span>
+<img alt="Proportion of each HTO in the ambient solution for the cell line mixture data, estimated from the HTO counts of cell-containing droplets." src="assets/OSCA.advanced/droplet-processing_files/figure-html/hto-ambient-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.10: Proportion of each HTO in the ambient solution for the cell line mixture data, estimated from the HTO counts of cell-containing droplets.
+</span><span class="chinese" lang="zh-Hans">图 7.10　混合细胞系数据中，环境液内各 HTO 的相对比例。使用含细胞液滴的 HTO 计数估计。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">If we are dealing with unfiltered data, we have the opportunity to improve the inferences by defining the ambient profile beforehand based on the empty droplets.
+This simply involves summing the counts for each HTO across all <em>known empty</em> droplets, marked as those libraries with <code>NA</code> FDR values in the <code>emptyDrops()</code> output.
+Alternatively, if we had called <code>emptyDrops()</code> directly on the HTO count matrix, we could just extract the ambient profile from the output’s <code>metadata()</code>.
+For this dataset, all methods agree well (Figure <a href="#fig:hto-ambient">7.10</a>) though providing an <em>a priori</em> profile can be helpful in more extreme situations where the automatic method fails,
+e.g., if there are too few cells in the lower mode for accurate estimation of a HTO’s ambient concentration.</span><span class="chinese" lang="zh-Hans">如果使用未过滤的数据，可先根据空液滴定义环境 HTO 丰度谱，以提高推断质量。只需对所有<em>推定为空</em>的液滴按 HTO 累加计数。这里空液滴指 <code>emptyDrops()</code> 输出中 FDR 为 <code>NA</code> 的文库。若已经在 HTO 计数矩阵上直接运行了 <code>emptyDrops()</code>，则可从输出的 <code>metadata()</code> 中取出环境丰度谱。在本例中，各方法的结果相当一致（图 <a href="#fig:hto-ambient2">7.11</a>）。在自动估计失效时，例如低峰中的细胞太少，无法准确估计某种 HTO 的环境浓度，提供<em>预先</em>得到的丰度谱会有帮助。</span></p><p class="translator-note"><strong>译注</strong>　原文链接指向图 7.10 的双峰法结果。中文版链接指向直接比较三种估计的图 7.11。</p>
+<div class="sourceCode" id="cb185"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb185-1"><a href="#cb185-1"></a>estimates &lt;-<span class="st"> </span><span class="kw">rbind</span>(</span>
+<span id="cb185-2"><a href="#cb185-2"></a>    <span class="st">`</span><span class="dt">Bimodal</span><span class="st">`</span>=<span class="kw">proportions</span>(<span class="kw">metadata</span>(hash.stats)<span class="op">$</span>ambient),</span>
+<span id="cb185-3"><a href="#cb185-3"></a>    <span class="st">`</span><span class="dt">Empty (genes)</span><span class="st">`</span>=<span class="kw">proportions</span>(<span class="kw">rowSums</span>(<span class="kw">counts</span>(<span class="kw">altExp</span>(hto.sce))[,<span class="kw">is.na</span>(e.out.gene<span class="op">$</span>FDR)])),</span>
+<span id="cb185-4"><a href="#cb185-4"></a>    <span class="st">`</span><span class="dt">Empty (HTO)</span><span class="st">`</span>=<span class="kw">metadata</span>(e.out.hto)<span class="op">$</span>ambient[,<span class="dv">1</span>]</span>
+<span id="cb185-5"><a href="#cb185-5"></a>)</span>
+<span id="cb185-6"><a href="#cb185-6"></a></span>
+<span id="cb185-7"><a href="#cb185-7"></a><span class="kw">barplot</span>(estimates, <span class="dt">beside=</span><span class="ot">TRUE</span>, <span class="dt">ylab=</span><span class="st">"Proportion of counts in the ambient solution"</span>)</span>
+<span id="cb185-8"><a href="#cb185-8"></a><span class="kw">legend</span>(<span class="st">"topleft"</span>, <span class="dt">fill=</span><span class="kw">gray.colors</span>(<span class="dv">3</span>), <span class="dt">legend=</span><span class="kw">rownames</span>(estimates))</span></code></pre></div>
+<div class="figure"><span id="fig:hto-ambient2" style="display:block;"></span>
+<img alt="Proportion of each HTO in the ambient solution for the cell line mixture data, estimated using the bimodal method in `hashedDrops()` or by computing the average abundance across all empty droplets (where the empty state is defined by using `emptyDrops()` on either the genes or the HTO matrix)." src="assets/OSCA.advanced/droplet-processing_files/figure-html/hto-ambient2-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.11: Proportion of each HTO in the ambient solution for the cell line mixture data, estimated using the bimodal method in <code>hashedDrops()</code> or by computing the average abundance across all empty droplets (where the empty state is defined by using <code>emptyDrops()</code> on either the genes or the HTO matrix).
+</span><span class="chinese" lang="zh-Hans">图 7.11　混合细胞系数据中，环境液内各 HTO 的相对比例。用 <code>hashedDrops()</code> 的双峰法估计，或按所有空液滴的平均丰度计算。空液滴由在基因矩阵或 HTO 矩阵上应用 <code>emptyDrops()</code> 来判定。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Given an estimate of the ambient profile - say, the one derived from empty droplets detected using the HTO count matrix - we can easily use it in <code>hashedDrops()</code> via the <code>ambient=</code> argument.
+This yields very similar results to those obtained with the automatic method, as expected from the similarity in the profiles.</span><span class="chinese" lang="zh-Hans">得到环境 HTO 丰度谱的估计后，例如来自按 HTO 计数矩阵检出的空液滴，就可通过 <code>hashedDrops()</code> 的 <code>ambient=</code> 参数传入。不同环境丰度谱彼此相近，分析结果也与采用自动估计时非常相似。</span></p>
+<div class="sourceCode" id="cb186"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb186-1"><a href="#cb186-1"></a>hash.stats2 &lt;-<span class="st"> </span><span class="kw">hashedDrops</span>(hto.mat, <span class="dt">ambient=</span><span class="kw">metadata</span>(e.out.hto)<span class="op">$</span>ambient[,<span class="dv">1</span>])</span>
+<span id="cb186-2"><a href="#cb186-2"></a><span class="kw">table</span>(hash.stats2<span class="op">$</span>Best[hash.stats2<span class="op">$</span>Confident])</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12 
+## 575 603 566 539 556 564 353 595 410 636 556 597</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="further-comments-1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.4.4</span> Further comments<a aria-label="Anchor link to header" class="anchor-section" href="#further-comments-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.4.4</span> 补充说明</span></h3>
+<p class="parallel"><span class="english" lang="en">After demultiplexing, it is a simple matter to subset the <code>SingleCellExperiment</code> to the confident assignments.
+This actually involves two steps - the first is to subset to the libraries that were actually used in <code>hashedDrops()</code>, and the second is to subset to the libraries that were confidently assigned to a single sample.
+Of course, we also include the putative sample of origin for each cell.</span><span class="chinese" lang="zh-Hans">拆分样本后，可对 <code>SingleCellExperiment</code> 取子集，仅保留有把握的样本归属。首先取实际传入 <code>hashedDrops()</code> 的文库，再保留能够可靠分配给单个样本的文库。同时为每个细胞记录其推定的来源样本。</span></p>
+<div class="sourceCode" id="cb188"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb188-1"><a href="#cb188-1"></a>sce &lt;-<span class="st"> </span>hto.sce[,<span class="kw">rownames</span>(hash.stats)]</span>
+<span id="cb188-2"><a href="#cb188-2"></a>sce<span class="op">$</span>sample &lt;-<span class="st"> </span>hash.stats<span class="op">$</span>Best</span>
+<span id="cb188-3"><a href="#cb188-3"></a>sce &lt;-<span class="st"> </span>sce[,hash.stats<span class="op">$</span>Confident]</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We examine the success of the demultiplexing by performing a quick analysis.
+Recall that this experiment involved 4 cell lines that were multiplexed together; we see that the separation between cell lines is preserved in Figure <a href="#fig:hto-mix-tsne">7.12</a>, indicating that the cells were assigned to their correct samples of origin.</span><span class="chinese" lang="zh-Hans">我们做一次快速分析来检查样本拆分结果。这个实验混合了四种细胞系，图 <a href="#fig:hto-mix-tsne">7.12</a> 中这些细胞系仍能彼此分开，各分组与分配到的样本来源相符，为拆分结果提供了支持。</span></p>
+<div class="sourceCode" id="cb189"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb189-1"><a href="#cb189-1"></a><span class="kw">library</span>(scran)</span>
+<span id="cb189-2"><a href="#cb189-2"></a><span class="kw">library</span>(scater)</span>
+<span id="cb189-3"><a href="#cb189-3"></a>sce &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce)</span>
+<span id="cb189-4"><a href="#cb189-4"></a>dec &lt;-<span class="st"> </span><span class="kw">modelGeneVar</span>(sce)</span>
+<span id="cb189-5"><a href="#cb189-5"></a></span>
+<span id="cb189-6"><a href="#cb189-6"></a><span class="kw">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb189-7"><a href="#cb189-7"></a>sce &lt;-<span class="st"> </span><span class="kw">runPCA</span>(sce, <span class="dt">subset_row=</span><span class="kw">getTopHVGs</span>(dec, <span class="dt">n=</span><span class="dv">5000</span>))</span>
+<span id="cb189-8"><a href="#cb189-8"></a>sce &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(sce, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb189-9"><a href="#cb189-9"></a></span>
+<span id="cb189-10"><a href="#cb189-10"></a>cell.lines &lt;-<span class="st"> </span><span class="kw">sub</span>(<span class="st">"_.*"</span>, <span class="st">""</span>, <span class="kw">rownames</span>(<span class="kw">altExp</span>(sce)))</span>
+<span id="cb189-11"><a href="#cb189-11"></a>sce<span class="op">$</span>cell.line &lt;-<span class="st"> </span>cell.lines[sce<span class="op">$</span>sample]</span>
+<span id="cb189-12"><a href="#cb189-12"></a><span class="kw">plotTSNE</span>(sce, <span class="dt">colour_by=</span><span class="st">"cell.line"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:hto-mix-tsne" style="display:block;"></span>
+<img alt="The usual $t$-SNE plot of the cell line mixture data, where each point is a cell and is colored by the cell line corresponding to its sample of origin." src="assets/OSCA.advanced/droplet-processing_files/figure-html/hto-mix-tsne-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.12: The usual <var>t</var>-SNE plot of the cell line mixture data, where each point is a cell and is colored by the cell line corresponding to its sample of origin.
+</span><span class="chinese" lang="zh-Hans">图 7.12　混合细胞系数据的 <var>t</var>-SNE 图。每个点代表一个细胞，颜色表示其来源样本所对应的细胞系。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Cell hashing information can also be used to detect doublets - see Chapter <a href="doublet-detection.html#doublet-detection">8</a> for more details.</span><span class="chinese" lang="zh-Hans">细胞哈希信息也可以用来检测双细胞，详见第 <a href="doublet-detection.html#doublet-detection">8</a> 章。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="removing-swapped-molecules">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">7.5</span> Removing swapped molecules<a aria-label="Anchor link to header" class="anchor-section" href="#removing-swapped-molecules"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">7.5</span> 去除条形码错配的分子</span></h2>
+<p class="parallel"><span class="english" lang="en">Some of the more recent DNA sequencing machines released by Illumina (e.g., HiSeq 3000/4000/X, X-Ten, and NovaSeq) use patterned flow cells to improve throughput and cost efficiency.
+However, in multiplexed pools, the use of these flow cells can lead to the mislabelling of DNA molecules with the incorrect library barcode <span class="citation">(Sinha et al. <a href="#ref-sinha2017index" role="doc-biblioref">2017</a>)</span>, a phenomenon known as “barcode swapping”.
+This leads to contamination of each library with reads from other libraries - for droplet sequencing experiments, this is particularly problematic as it manifests as the appearance of artificial cells that are low-coverage copies of their originals from other samples <span class="citation">(Griffiths et al. <a href="#ref-griffiths2018detection" role="doc-biblioref">2018</a>)</span>.</span><span class="chinese" lang="zh-Hans">Illumina 的一些 DNA 测序仪，例如 HiSeq 3000、4000、X、X-Ten 和 NovaSeq，采用图案化流动槽以提高测序通量和成本效率。在混合测序池中，这类流动槽可能使 DNA 分子被错误标为其他文库的条形码<span class="citation">（Sinha 等，<a href="#ref-sinha2017index" role="doc-biblioref">2017</a>）</span>，称为「条形码错配（barcode swapping）」。这使各文库受到其他文库读段的污染。对液滴测序而言，问题尤其突出，因为其他样本中的细胞会以低覆盖度的副本出现，产生人工细胞<span class="citation">（Griffiths 等，<a href="#ref-griffiths2018detection" role="doc-biblioref">2018</a>）</span>。</span></p>
+<p class="parallel"><span class="english" lang="en">Fortunately, it is easy enough to remove affected reads from droplet experiments with the <code>swappedDrops()</code> function from <em><a href="https://bioconductor.org/packages/3.23/DropletUtils">DropletUtils</a></em>.
+Given a multiplexed pool of samples, we identify potential swapping events as transcript molecules that share the same combination of UMI sequence, assigned gene and cell barcode across samples.
+We only keep the molecule if it has dominant coverage in a single sample, which is likely to be its original sample; we remove all (presumably swapped) instances of that molecule in the other samples.
+Our assumption is that it is highly unlikely that two molecules would have the same combination of values by chance.</span><span class="chinese" lang="zh-Hans">可用 <em><a href="https://bioconductor.org/packages/3.23/DropletUtils">DropletUtils</a></em> 的 <code>swappedDrops()</code> 函数去除液滴实验中受影响的读段。若某些转录本分子在混合测序的不同样本间具有相同的 UMI 序列、基因归属和细胞条形码组合，就视为潜在的错配事件。仅当一个分子在某个样本中的覆盖度明显占主导时，才在这个最可能是原始来源的样本中保留它，并移除该分子在其他样本中推定为错配的记录。这里的假设是，两个分子恰巧具有完全相同的组合的可能性很低。</span></p>
+<p class="parallel"><span class="english" lang="en">To demonstrate, we will use some multiplexed 10X Genomics data from an <em>attempted</em> study of the mouse mammary gland <span class="citation">(Griffiths et al. <a href="#ref-griffiths2018detection" role="doc-biblioref">2018</a>)</span>.
+This experiment consists of 8 scRNA-seq samples from various stages of mammary gland development, sequenced using the HiSeq 4000.
+We use the <em><a href="https://bioconductor.org/packages/3.23/DropletTestFiles">DropletTestFiles</a></em> package to obtain the molecule information files produced by the CellRanger software suite; as its name suggests, this file format contains information on each individual transcript molecule in each sample.</span><span class="chinese" lang="zh-Hans">我们用一次<em>尝试性</em>小鼠乳腺研究的 10X Genomics 混合测序数据进行演示<span class="citation">（Griffiths 等，<a href="#ref-griffiths2018detection" role="doc-biblioref">2018</a>）</span>。实验包含乳腺发育不同阶段的八个单细胞 RNA-seq 样本，使用 HiSeq 4000 测序。我们用 <em><a href="https://bioconductor.org/packages/3.23/DropletTestFiles">DropletTestFiles</a></em> 包获取 Cell Ranger 软件产生的分子信息文件。这种文件逐一记录各样本的转录本分子信息。</span></p>
+<div class="sourceCode" id="cb190"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb190-1"><a href="#cb190-1"></a><span class="kw">library</span>(DropletTestFiles)</span>
+<span id="cb190-2"><a href="#cb190-2"></a>swap.files &lt;-<span class="st"> </span><span class="kw">listTestFiles</span>(<span class="dt">dataset=</span><span class="st">"bach-mammary-swapping"</span>)</span>
+<span id="cb190-3"><a href="#cb190-3"></a>swap.files &lt;-<span class="st"> </span>swap.files[<span class="kw">dirname</span>(swap.files<span class="op">$</span>file.name)<span class="op">==</span><span class="st">"hiseq_4000"</span>,]</span>
+<span id="cb190-4"><a href="#cb190-4"></a>swap.files &lt;-<span class="st"> </span><span class="kw">vapply</span>(swap.files<span class="op">$</span>rdatapath, getTestFile, <span class="dt">prefix=</span><span class="ot">FALSE</span>, <span class="st">""</span>)</span>
+<span id="cb190-5"><a href="#cb190-5"></a><span class="kw">names</span>(swap.files) &lt;-<span class="st"> </span><span class="kw">sub</span>(<span class="st">".*_(.*)</span><span class="ch">\\</span><span class="st">.h5"</span>, <span class="st">"</span><span class="ch">\\</span><span class="st">1"</span>, <span class="kw">names</span>(swap.files))</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We examine the barcode rank plots before making any attempt to remove swapped molecules (Figure <a href="#fig:mammary-swapped-barcode-rank">7.13</a>), using the <code>get10xMolInfoStats()</code> function to efficiently obtain summary statistics from each molecule information file.
+We see that samples E1 and F1 have different curves but this is not cause for alarm given that they also correspond to a different developmental stage compared to the other samples.</span><span class="chinese" lang="zh-Hans">去除错配分子之前，先查看条形码排名图（图 <a href="#fig:mammary-swapped-barcode-rank">7.13</a>）。使用 <code>get10xMolInfoStats()</code> 函数高效地从各分子信息文件获取汇总统计量。样本 E1 和 F1 的曲线不同，但它们对应的发育阶段也与其他样本不同，单看这一点尚不足以判断异常。</span></p>
+<div class="sourceCode" id="cb191"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb191-1"><a href="#cb191-1"></a><span class="kw">library</span>(DropletUtils)</span>
+<span id="cb191-2"><a href="#cb191-2"></a>before.stats &lt;-<span class="st"> </span><span class="kw">lapply</span>(swap.files, get10xMolInfoStats)</span>
+<span id="cb191-3"><a href="#cb191-3"></a></span>
+<span id="cb191-4"><a href="#cb191-4"></a>max.umi &lt;-<span class="st"> </span><span class="kw">vapply</span>(before.stats, <span class="cf">function</span>(x) <span class="kw">max</span>(x<span class="op">$</span>num.umis), <span class="dv">0</span>)</span>
+<span id="cb191-5"><a href="#cb191-5"></a>ylim &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="dv">1</span>, <span class="kw">max</span>(max.umi))</span>
+<span id="cb191-6"><a href="#cb191-6"></a>max.ncells &lt;-<span class="st"> </span><span class="kw">vapply</span>(before.stats, nrow, 0L)</span>
+<span id="cb191-7"><a href="#cb191-7"></a>xlim &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="dv">1</span>, <span class="kw">max</span>(max.ncells))</span>
+<span id="cb191-8"><a href="#cb191-8"></a></span>
+<span id="cb191-9"><a href="#cb191-9"></a><span class="kw">plot</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dt">type=</span><span class="st">"n"</span>, <span class="dt">xlab=</span><span class="st">"Rank"</span>, <span class="dt">ylab=</span><span class="st">"Number of UMIs"</span>, </span>
+<span id="cb191-10"><a href="#cb191-10"></a>    <span class="dt">log=</span><span class="st">"xy"</span>, <span class="dt">xlim=</span>xlim, <span class="dt">ylim=</span>ylim)</span>
+<span id="cb191-11"><a href="#cb191-11"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="kw">seq_along</span>(before.stats)) {</span>
+<span id="cb191-12"><a href="#cb191-12"></a>    u &lt;-<span class="st"> </span><span class="kw">sort</span>(before.stats[[i]]<span class="op">$</span>num.umis, <span class="dt">decreasing=</span><span class="ot">TRUE</span>)</span>
+<span id="cb191-13"><a href="#cb191-13"></a>    <span class="kw">lines</span>(<span class="kw">seq_along</span>(u), u, <span class="dt">col=</span>i, <span class="dt">lwd=</span><span class="dv">5</span>)</span>
+<span id="cb191-14"><a href="#cb191-14"></a>}</span>
+<span id="cb191-15"><a href="#cb191-15"></a></span>
+<span id="cb191-16"><a href="#cb191-16"></a><span class="kw">legend</span>(<span class="st">"topright"</span>, <span class="dt">col=</span><span class="kw">seq_along</span>(before.stats), </span>
+<span id="cb191-17"><a href="#cb191-17"></a>    <span class="dt">lwd=</span><span class="dv">5</span>, <span class="dt">legend=</span><span class="kw">names</span>(before.stats))</span></code></pre></div>
+<div class="figure"><span id="fig:mammary-swapped-barcode-rank" style="display:block;"></span>
+<img alt="Barcode rank curves for all samples in the HiSeq 4000-sequenced mammary gland dataset, before removing any swapped molecules." src="assets/OSCA.advanced/droplet-processing_files/figure-html/mammary-swapped-barcode-rank-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.13: Barcode rank curves for all samples in the HiSeq 4000-sequenced mammary gland dataset, before removing any swapped molecules.
+</span><span class="chinese" lang="zh-Hans">图 7.13　HiSeq 4000 乳腺数据集中所有样本在去除条形码错配分子之前的条形码排名曲线。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We apply the <code>swappedDrops()</code> function to the molecule information files to identify and remove swapped molecules from each sample.
+While all samples have some percentage of removed molecules, the majority of molecules in samples E1 and F1 are considered to be swapping artifacts.
+The most likely cause is that these samples contain no real cells or highly damaged cells with little RNA, which frees up sequencing resources for deeper coverage of swapped molecules.</span><span class="chinese" lang="zh-Hans">对分子信息文件运行 <code>swappedDrops()</code>，识别并去除各样本中条形码错配的分子。所有样本都有一定比例的分子被移除，但样本 E1 和 F1 中的大部分分子都被判定为错配产物。最可能的原因是，这些样本没有真实细胞，或只含 RNA 已大量流失的严重受损细胞，因此测序资源更多地用于错配分子，使它们的覆盖度升高。</span></p>
+<div class="sourceCode" id="cb192"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb192-1"><a href="#cb192-1"></a>after.mat &lt;-<span class="st"> </span><span class="kw">swappedDrops</span>(swap.files, <span class="dt">get.swapped=</span><span class="ot">TRUE</span>)</span>
+<span id="cb192-2"><a href="#cb192-2"></a>cleaned.sum &lt;-<span class="st"> </span><span class="kw">vapply</span>(after.mat<span class="op">$</span>cleaned, sum, <span class="dv">0</span>)</span>
+<span id="cb192-3"><a href="#cb192-3"></a>swapped.sum &lt;-<span class="st"> </span><span class="kw">vapply</span>(after.mat<span class="op">$</span>swapped, sum, <span class="dv">0</span>)</span>
+<span id="cb192-4"><a href="#cb192-4"></a>swapped.sum <span class="op">/</span><span class="st"> </span>(swapped.sum <span class="op">+</span><span class="st"> </span>cleaned.sum)</span></code></pre></div>
+<pre><code>##      A1      B1      C1      D1      E1      F1      G1      H1 
+## 0.02761 0.02767 0.12274 0.03797 0.82535 0.86561 0.02241 0.03648</code></pre>
+<p class="parallel"><span class="english" lang="en">After removing the swapped molecules, the barcode rank curves for E1 and F1 drop dramatically (Figure <a href="#fig:mammary-swapped-barcode-rank-after">7.14</a>).
+This represents the worst-case outcome of the swapping phenomenon, where cells are “carbon-copied”<a class="footnote-ref" href="#fn2" id="fnref2"><sup>2</sup></a> from the other multiplexed samples.
+Proceeding with the cleaned matrices protects us from these egregious artifacts as well as the more subtle effects of contamination.</span><span class="chinese" lang="zh-Hans">去除错配分子后，E1 和 F1 的条形码排名曲线急剧下降（图 <a href="#fig:mammary-swapped-barcode-rank-after">7.14</a>）。这是条形码错配最严重的情形，即细胞从同一混合池中的其他样本被「复印」过来<a class="footnote-ref" href="#fn2"><sup>2</sup></a>。继续使用净化后的矩阵，可以避开这些明显的伪影及其他更隐蔽的污染。</span></p>
+<div class="sourceCode" id="cb194"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb194-1"><a href="#cb194-1"></a><span class="kw">plot</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dt">type=</span><span class="st">"n"</span>, <span class="dt">xlab=</span><span class="st">"Rank"</span>, <span class="dt">ylab=</span><span class="st">"Number of UMIs"</span>, </span>
+<span id="cb194-2"><a href="#cb194-2"></a>    <span class="dt">log=</span><span class="st">"xy"</span>, <span class="dt">xlim=</span>xlim, <span class="dt">ylim=</span>ylim)</span>
+<span id="cb194-3"><a href="#cb194-3"></a></span>
+<span id="cb194-4"><a href="#cb194-4"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="kw">seq_along</span>(after.mat<span class="op">$</span>cleaned)) {</span>
+<span id="cb194-5"><a href="#cb194-5"></a>    cur.stats &lt;-<span class="st"> </span><span class="kw">barcodeRanks</span>(after.mat<span class="op">$</span>cleaned[[i]], <span class="dt">lower =</span> <span class="dv">90</span>)</span>
+<span id="cb194-6"><a href="#cb194-6"></a>    u &lt;-<span class="st"> </span><span class="kw">sort</span>(cur.stats<span class="op">$</span>total, <span class="dt">decreasing=</span><span class="ot">TRUE</span>)</span>
+<span id="cb194-7"><a href="#cb194-7"></a>    <span class="kw">lines</span>(<span class="kw">seq_along</span>(u), u, <span class="dt">col=</span>i, <span class="dt">lwd=</span><span class="dv">5</span>)</span>
+<span id="cb194-8"><a href="#cb194-8"></a>}</span>
+<span id="cb194-9"><a href="#cb194-9"></a></span>
+<span id="cb194-10"><a href="#cb194-10"></a><span class="kw">legend</span>(<span class="st">"topright"</span>, <span class="dt">col=</span><span class="kw">seq_along</span>(after.mat<span class="op">$</span>cleaned), </span>
+<span id="cb194-11"><a href="#cb194-11"></a>    <span class="dt">lwd=</span><span class="dv">5</span>, <span class="dt">legend=</span><span class="kw">names</span>(after.mat<span class="op">$</span>cleaned))</span></code></pre></div>
+<div class="figure"><span id="fig:mammary-swapped-barcode-rank-after" style="display:block;"></span>
+<img alt="Barcode rank curves for all samples in the HiSeq 4000-sequenced mammary gland dataset, after removing any swapped molecules." src="assets/OSCA.advanced/droplet-processing_files/figure-html/mammary-swapped-barcode-rank-after-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 7.14: Barcode rank curves for all samples in the HiSeq 4000-sequenced mammary gland dataset, after removing any swapped molecules.
+</span><span class="chinese" lang="zh-Hans">图 7.14　HiSeq 4000 乳腺数据集中所有样本在去除条形码错配分子之后的条形码排名曲线。</span></p>
+</div>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-5">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-5"></a></span><span class="chinese" lang="zh-Hans">R 会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看 R 会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.1 (2026-06-24)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DropletTestFiles_1.22.0     scran_1.40.0               
+ [3] scRNAseq_2.26.0             scater_1.40.2              
+ [5] ggplot2_4.0.3               scuttle_1.22.0             
+ [7] DropletUtils_1.32.0         SingleCellExperiment_1.34.0
+ [9] SummarizedExperiment_1.42.0 Biobase_2.72.0             
+[11] GenomicRanges_1.64.0        Seqinfo_1.2.0              
+[13] IRanges_2.46.0              S4Vectors_0.50.1           
+[15] BiocGenerics_0.58.1         generics_0.1.4             
+[17] MatrixGenerics_1.24.0       matrixStats_1.5.0          
+[19] BiocStyle_2.40.0            rebook_1.22.0              
+
+loaded via a namespace (and not attached):
+  [1] RColorBrewer_1.1-3        jsonlite_2.0.0           
+  [3] CodeDepends_0.6.7         magrittr_2.0.5           
+  [5] gypsum_1.8.0              ggbeeswarm_0.7.3         
+  [7] GenomicFeatures_1.64.0    farver_2.1.2             
+  [9] rmarkdown_2.31            BiocIO_1.22.0            
+ [11] vctrs_0.7.3               memoise_2.0.1            
+ [13] Rsamtools_2.28.0          DelayedMatrixStats_1.34.0
+ [15] RCurl_1.98-1.19           htmltools_0.5.9          
+ [17] S4Arrays_1.12.0           AnnotationHub_4.2.2      
+ [19] curl_7.1.0                BiocNeighbors_2.6.0      
+ [21] Rhdf5lib_2.0.0            SparseArray_1.12.2       
+ [23] rhdf5_2.56.0              alabaster.base_1.12.1    
+ [25] sass_0.4.10               bslib_0.11.0             
+ [27] alabaster.sce_1.12.0      httr2_1.2.3              
+ [29] cachem_1.1.0              GenomicAlignments_1.48.0 
+ [31] igraph_2.3.3              lifecycle_1.0.5          
+ [33] pkgconfig_2.0.3           rsvd_1.0.5               
+ [35] Matrix_1.7-5              R6_2.6.1                 
+ [37] fastmap_1.2.0             digest_0.6.39            
+ [39] AnnotationDbi_1.74.0      dqrng_0.4.1              
+ [41] irlba_2.3.7               ExperimentHub_3.2.1      
+ [43] RSQLite_3.53.3            beachmat_2.28.0          
+ [45] filelock_1.0.3            labeling_0.4.3           
+ [47] httr_1.4.8                abind_1.4-8              
+ [49] compiler_4.6.1            bit64_4.8.2              
+ [51] withr_3.0.3               S7_0.2.2                 
+ [53] BiocParallel_1.46.0       viridis_0.6.5            
+ [55] DBI_1.3.0                 alabaster.ranges_1.12.0  
+ [57] alabaster.schemas_1.12.0  HDF5Array_1.40.0         
+ [59] R.utils_2.13.0            rappdirs_0.3.4           
+ [61] DelayedArray_0.38.2       bluster_1.22.0           
+ [63] rjson_0.2.23              tools_4.6.1              
+ [65] vipor_0.4.7               otel_0.2.0               
+ [67] beeswarm_0.4.0            R.oo_1.27.1              
+ [69] glue_1.8.1                h5mread_1.4.0            
+ [71] restfulr_0.0.17           rhdf5filters_1.24.0      
+ [73] grid_4.6.1                Rtsne_0.17               
+ [75] cluster_2.1.8.2           gtable_0.3.6             
+ [77] R.methodsS3_1.8.2         ensembldb_2.36.1         
+ [79] metapod_1.20.0            BiocSingular_1.28.0      
+ [81] ScaledMatrix_1.20.0       XVector_0.52.0           
+ [83] ggrepel_0.9.8             BiocVersion_3.23.1       
+ [85] pillar_1.11.1             limma_3.68.4             
+ [87] dplyr_1.2.1               BiocFileCache_3.2.0      
+ [89] lattice_0.22-9            rtracklayer_1.72.0       
+ [91] bit_4.6.0                 tidyselect_1.2.1         
+ [93] locfit_1.5-9.12           Biostrings_2.80.1        
+ [95] knitr_1.51                gridExtra_2.3.1          
+ [97] bookdown_0.47             ProtGenerics_1.44.0      
+ [99] edgeR_4.10.1              xfun_0.60                
+[101] statmod_1.5.2             UCSC.utils_1.8.0         
+[103] lazyeval_0.2.3            yaml_2.3.12              
+[105] evaluate_1.0.5            codetools_0.2-20         
+[107] cigarillo_1.2.0           tibble_3.3.1             
+[109] alabaster.matrix_1.12.0   BiocManager_1.30.27      
+[111] graph_1.90.0              cli_3.6.6                
+[113] jquerylib_0.1.4           GenomeInfoDb_1.48.0      
+[115] dichromat_2.0-0.1         Rcpp_1.1.2               
+[117] dir.expiry_1.20.0         dbplyr_2.6.0             
+[119] png_0.1-9                 XML_3.99-0.23            
+[121] parallel_4.6.1            blob_1.3.0               
+[123] AnnotationFilter_1.36.0   sparseMatrixStats_1.24.0 
+[125] bitops_1.0-9              alabaster.se_1.12.0      
+[127] viridisLite_0.4.3         scales_1.4.0             
+[129] purrr_1.2.2               crayon_1.5.3             
+[131] rlang_1.3.0               cowplot_1.2.0            
+[133] KEGGREST_1.52.2          </code></pre>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-griffiths2018detection">
+<p>Griffiths, J. A., A. C. Richard, K. Bach, A. T. L. Lun, and J. C. Marioni. 2018. “Detection and removal of barcode swapping in single-cell RNA-seq data.” <em>Nat Commun</em> 9 (1): 2667.</p>
+</div>
+<div id="ref-klein2015droplet">
+<p>Klein, A. M., L. Mazutis, I. Akartuna, N. Tallapragada, A. Veres, V. Li, L. Peshkin, D. A. Weitz, and M. W. Kirschner. 2015. “Droplet barcoding for single-cell transcriptomics applied to embryonic stem cells.” <em>Cell</em> 161 (5): 1187–1201.</p>
+</div>
+<div id="ref-lun2018distinguishing">
+<p>Lun, A., S. Riesenfeld, T. Andrews, T. P. Dao, T. Gomes, participants in the 1<sup>st</sup> Human Cell Atlas Jamboree, and J. Marioni. 2019. “EmptyDrops: distinguishing cells from empty droplets in droplet-based single-cell RNA sequencing data.” <em>Genome Biol.</em> 20 (1): 63.</p>
+</div>
+<div id="ref-macosko2015highly">
+<p>Macosko, E. Z., A. Basu, R. Satija, J. Nemesh, K. Shekhar, M. Goldman, I. Tirosh, et al. 2015. “Highly parallel genome-wide expression profiling of individual cells using nanoliter droplets.” <em>Cell</em> 161 (5): 1202–14.</p>
+</div>
+<div id="ref-mcginnis2019multiseq">
+<p>McGinnis, C. S., D. M. Patterson, J. Winkler, D. N. Conrad, M. Y. Hein, V. Srivastava, J. L. Hu, et al. 2019. “MULTI-seq: sample multiplexing for single-cell RNA sequencing using lipid-tagged indices.” <em>Nat. Methods</em> 16 (7): 619–26.</p>
+</div>
+<div id="ref-phipson2010permutation">
+<p>Phipson, B., and G. K. Smyth. 2010. “Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn.” <em>Stat. Appl. Genet. Mol. Biol.</em> 9: Article 39.</p>
+</div>
+<div id="ref-sinha2017index">
+<p>Sinha, Rahul, Geoff Stanley, Gunsagar S. Gulati, Camille Ezran, Kyle J. Travaglini, Eric Wei, Charles K. F. Chan, et al. 2017. “Index Switching Causes “Spreading-of-Signal” Among Multiplexed Samples in Illumina Hiseq 4000 Dna Sequencing.” <em>bioRxiv</em>. <a href="https://doi.org/10.1101/125724">https://doi.org/10.1101/125724</a>.</p>
+</div>
+<div id="ref-stoeckius2018hashing">
+<p>Stoeckius, M., S. Zheng, B. Houck-Loomis, S. Hao, B. Z. Yeung, W. M. Mauck, P. Smibert, and R. Satija. 2018. “Cell Hashing with barcoded antibodies enables multiplexing and doublet detection for single cell genomics.” <em>Genome Biol.</em> 19 (1): 224.</p>
+</div>
+<div id="ref-young2018soupx">
+<p>Young, M. D., and S. Behjati. 2018. “SoupX Removes Ambient RNA Contamination from Droplet Based Single Cell RNA Sequencing Data.” <em>bioRxiv</em>.</p>
+</div>
+<div id="ref-zheng2017massively">
+<p>Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. “Massively parallel digital transcriptional profiling of single cells.” <em>Nat Commun</em> 8 (January): 14049.</p>
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="1">
+<li id="fn1"><p class="parallel"><span class="english" lang="en">As of time of writing.<a class="footnote-back" href="#fnref1">↩︎</a></span><span class="chinese" lang="zh-Hans">截至原文撰写时。<a class="footnote-back" href="#fnref1">↩︎</a></span></p></li>
+<li id="fn2"><p class="parallel"><span class="english" lang="en">For those of you who know what that is.<a class="footnote-back" href="#fnref2">↩︎</a></span><span class="chinese" lang="zh-Hans">献给知道复写纸是什么的读者。<a class="footnote-back" href="#fnref2">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="marker-detection-redux.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="doublet-detection.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.advanced/edit/master/inst/book/droplet-processing.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.advanced/commits/master/inst/book/droplet-processing.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.advanced/blob/master/inst/book/droplet-processing.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>
