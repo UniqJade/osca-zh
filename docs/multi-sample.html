@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>使用 Bioconductor 开展多样本单细胞分析 | OSCA 中文社区译本</title>
+<meta content="Multi-Sample Single-Cell Analyses with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="使用 Bioconductor 开展多样本单细胞分析 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.multisample" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="使用 Bioconductor 开展多样本单细胞分析 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="integrating-datasets.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.multisample/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="multi-sample.html">OSCA multi-sample</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="multi-sample.html"><a href="multi-sample.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="part"><span><b>I Dataset integration</b></span></li>
+<li class="chapter" data-level="1" data-path="integrating-datasets.html"><a href="integrating-datasets.html"><i class="fa fa-check"></i><b>1</b> 校正批次效应</a><ul>
+<li class="chapter" data-level="1.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要校正批次效应</a></li>
+<li class="chapter" data-level="1.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#quick-start"><i class="fa fa-check"></i><b>1.2</b> 快速上手</a></li>
+<li class="chapter" data-level="1.3" data-path="integrating-datasets.html"><a href="integrating-datasets.html#slower-setup"><i class="fa fa-check"></i><b>1.3</b> 数据准备做了哪些事</a></li>
+<li class="chapter" data-level="1.4" data-path="integrating-datasets.html"><a href="integrating-datasets.html#no-correction"><i class="fa fa-check"></i><b>1.4</b> 不做校正</a></li>
+<li class="chapter" data-level="1.5" data-path="integrating-datasets.html"><a href="integrating-datasets.html#linear-regression"><i class="fa fa-check"></i><b>1.5</b> 线性回归</a><ul>
+<li class="chapter" data-level="1.5.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-rescaling-the-counts"><i class="fa fa-check"></i><b>1.5.1</b> 重新缩放计数</a></li>
+<li class="chapter" data-level="1.5.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-fitting-a-linear-model"><i class="fa fa-check"></i><b>1.5.2</b> 拟合线性模型</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="integrating-datasets.html"><a href="integrating-datasets.html#mnn-correction"><i class="fa fa-check"></i><b>1.6</b> MNN 校正</a></li>
+<li class="chapter" data-level="1.7" data-path="integrating-datasets.html"><a href="integrating-datasets.html#further-options"><i class="fa fa-check"></i><b>1.7</b> 其他选项</a></li>
+<li class="chapter" data-level="" data-path="integrating-datasets.html"><a href="integrating-datasets.html#session-info"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html"><i class="fa fa-check"></i><b>2</b> 批次校正的诊断</a><ul>
+<li class="chapter" data-level="2.1" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#motivation-1"><i class="fa fa-check"></i><b>2.1</b> 为什么要检查校正效果</a></li>
+<li class="chapter" data-level="2.2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mixing-between-batches"><i class="fa fa-check"></i><b>2.2</b> 批次之间的混合</a></li>
+<li class="chapter" data-level="2.3" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#preserving-biological-heterogeneity"><i class="fa fa-check"></i><b>2.3</b> 保留生物学异质性</a></li>
+<li class="chapter" data-level="2.4" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mnn-specific-diagnostics"><i class="fa fa-check"></i><b>2.4</b> MNN 特有的诊断方法</a></li>
+<li class="chapter" data-level="" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#session-info-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="using-corrected-values.html"><a href="using-corrected-values.html"><i class="fa fa-check"></i><b>3</b> 使用校正后的值</a><ul>
+<li class="chapter" data-level="3.1" data-path="using-corrected-values.html"><a href="using-corrected-values.html#background"><i class="fa fa-check"></i><b>3.1</b> 背景</a></li>
+<li class="chapter" data-level="3.2" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-within-batch-comparisons"><i class="fa fa-check"></i><b>3.2</b> 批次内比较</a></li>
+<li class="chapter" data-level="3.3" data-path="using-corrected-values.html"><a href="using-corrected-values.html#after-blocking-on-the-batch"><i class="fa fa-check"></i><b>3.3</b> 将批次作为分块因素</a></li>
+<li class="chapter" data-level="3.4" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-between-batch-comparisons"><i class="fa fa-check"></i><b>3.4</b> 批次间比较</a></li>
+<li class="chapter" data-level="" data-path="using-corrected-values.html"><a href="using-corrected-values.html#session-info-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>II Differential expression</b></span></li>
+<li class="chapter" data-level="4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html"><i class="fa fa-check"></i><b>4</b> 条件间的差异表达分析</a><ul>
+<li class="chapter" data-level="4.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做条件间比较</a></li>
+<li class="chapter" data-level="4.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#setting-up-the-data"><i class="fa fa-check"></i><b>4.2</b> 准备数据</a></li>
+<li class="chapter" data-level="4.3" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#creating-pseudo-bulk-samples"><i class="fa fa-check"></i><b>4.3</b> 构建伪汇总样本</a></li>
+<li class="chapter" data-level="4.4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#performing-the-de-analysis"><i class="fa fa-check"></i><b>4.4</b> 进行差异表达分析</a></li>
+<li class="chapter" data-level="4.5" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#putting-it-all-together"><i class="fa fa-check"></i><b>4.5</b> 将步骤组合起来</a><ul>
+<li class="chapter" data-level="4.5.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#looping-across-labels"><i class="fa fa-check"></i><b>4.5.1</b> 遍历各标签</a></li>
+<li class="chapter" data-level="4.5.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#cross-label-meta-analyses"><i class="fa fa-check"></i><b>4.5.2</b> 跨标签的汇总分析</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#testing-for-between-label-differences"><i class="fa fa-check"></i><b>4.6</b> 检验标签之间的差异</a></li>
+<li class="chapter" data-level="" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#session-info-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="ambient-problems.html"><a href="ambient-problems.html"><i class="fa fa-check"></i><b>5</b> 环境 RNA 带来的问题</a><ul>
+<li class="chapter" data-level="5.1" data-path="ambient-problems.html"><a href="ambient-problems.html#background-1"><i class="fa fa-check"></i><b>5.1</b> 背景</a></li>
+<li class="chapter" data-level="5.2" data-path="ambient-problems.html"><a href="ambient-problems.html#filtering-out-affected-degs"><i class="fa fa-check"></i><b>5.2</b> 过滤受影响的差异表达基因</a><ul>
+<li class="chapter" data-level="5.2.1" data-path="ambient-problems.html"><a href="ambient-problems.html#by-estimating-ambient-contamination"><i class="fa fa-check"></i><b>5.2.1</b> 估计环境 RNA 污染</a></li>
+<li class="chapter" data-level="5.2.2" data-path="ambient-problems.html"><a href="ambient-problems.html#with-prior-knowledge"><i class="fa fa-check"></i><b>5.2.2</b> 利用先验知识</a></li>
+<li class="chapter" data-level="5.2.3" data-path="ambient-problems.html"><a href="ambient-problems.html#without-an-ambient-profile"><i class="fa fa-check"></i><b>5.2.3</b> 缺少环境 RNA 表达谱时</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="ambient-problems.html"><a href="ambient-problems.html#subtracting-ambient-counts"><i class="fa fa-check"></i><b>5.3</b> 扣除环境 RNA 计数</a></li>
+<li class="chapter" data-level="" data-path="ambient-problems.html"><a href="ambient-problems.html#session-info-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>III Differential abundance</b></span></li>
+<li class="chapter" data-level="6" data-path="differential-abundance.html"><a href="differential-abundance.html"><i class="fa fa-check"></i><b>6</b> 细胞群丰度的变化</a><ul>
+<li class="chapter" data-level="6.1" data-path="differential-abundance.html"><a href="differential-abundance.html#overview"><i class="fa fa-check"></i><b>6.1</b> 概述</a></li>
+<li class="chapter" data-level="6.2" data-path="differential-abundance.html"><a href="differential-abundance.html#performing-the-da-analysis"><i class="fa fa-check"></i><b>6.2</b> 进行差异丰度分析</a></li>
+<li class="chapter" data-level="6.3" data-path="differential-abundance.html"><a href="differential-abundance.html#composition-effects"><i class="fa fa-check"></i><b>6.3</b> 处理组成效应</a><ul>
+<li class="chapter" data-level="6.3.1" data-path="differential-abundance.html"><a href="differential-abundance.html#background-2"><i class="fa fa-check"></i><b>6.3.1</b> 背景</a></li>
+<li class="chapter" data-level="6.3.2" data-path="differential-abundance.html"><a href="differential-abundance.html#assuming-most-labels-do-not-change"><i class="fa fa-check"></i><b>6.3.2</b> 假定大多数标签的丰度不变</a></li>
+<li class="chapter" data-level="6.3.3" data-path="differential-abundance.html"><a href="differential-abundance.html#removing-the-offending-labels"><i class="fa fa-check"></i><b>6.3.3</b> 去掉造成偏倚的标签</a></li>
+<li class="chapter" data-level="6.3.4" data-path="differential-abundance.html"><a href="differential-abundance.html#testing-against-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>6.3.4</b> 以对数倍数变化阈值为基准检验</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="differential-abundance.html"><a href="differential-abundance.html#comments-on-interpretation"><i class="fa fa-check"></i><b>6.4</b> 如何解释结果</a><ul>
+<li class="chapter" data-level="6.4.1" data-path="differential-abundance.html"><a href="differential-abundance.html#de-da-duality"><i class="fa fa-check"></i><b>6.4.1</b> 差异表达与差异丰度是同一现象的两个方面</a></li>
+<li class="chapter" data-level="6.4.2" data-path="differential-abundance.html"><a href="differential-abundance.html#sacrificing-differences"><i class="fa fa-check"></i><b>6.4.2</b> 数据整合可能抹去生物学差异</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="differential-abundance.html"><a href="differential-abundance.html#session-info-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>IV Case studies</b></span></li>
+<li class="chapter" data-level="7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html"><i class="fa fa-check"></i><b>7</b> 人外周血单个核细胞（10X Genomics）</a><ul>
+<li class="chapter" data-level="7.1" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#introduction"><i class="fa fa-check"></i><b>7.1</b> 引言</a></li>
+<li class="chapter" data-level="7.2" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-loading"><i class="fa fa-check"></i><b>7.2</b> 载入数据</a></li>
+<li class="chapter" data-level="7.3" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#quality-control"><i class="fa fa-check"></i><b>7.3</b> 质量控制</a></li>
+<li class="chapter" data-level="7.4" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#normalization"><i class="fa fa-check"></i><b>7.4</b> 归一化</a></li>
+<li class="chapter" data-level="7.5" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#variance-modelling"><i class="fa fa-check"></i><b>7.5</b> 方差建模</a></li>
+<li class="chapter" data-level="7.6" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#dimensionality-reduction"><i class="fa fa-check"></i><b>7.6</b> 降维</a></li>
+<li class="chapter" data-level="7.7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#clustering"><i class="fa fa-check"></i><b>7.7</b> 聚类</a></li>
+<li class="chapter" data-level="7.8" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-integration"><i class="fa fa-check"></i><b>7.8</b> 数据整合</a></li>
+<li class="chapter" data-level="" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#session-info-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="merged-pancreas.html"><a href="merged-pancreas.html"><i class="fa fa-check"></i><b>8</b> 人胰腺（多种技术）</a><ul>
+<li class="chapter" data-level="8.1" data-path="merged-pancreas.html"><a href="merged-pancreas.html#introduction-1"><i class="fa fa-check"></i><b>8.1</b> 引言</a></li>
+<li class="chapter" data-level="8.2" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-good"><i class="fa fa-check"></i><b>8.2</b> 较简单的整合</a></li>
+<li class="chapter" data-level="8.3" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-bad"><i class="fa fa-check"></i><b>8.3</b> 更具挑战的整合</a></li>
+<li class="chapter" data-level="8.4" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-ugly"><i class="fa fa-check"></i><b>8.4</b> 同时校正两层效应</a></li>
+<li class="chapter" data-level="" data-path="merged-pancreas.html"><a href="merged-pancreas.html#session-info-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="merged-hsc.html"><a href="merged-hsc.html"><i class="fa fa-check"></i><b>9</b> 小鼠造血干细胞（多种技术）</a><ul>
+<li class="chapter" data-level="9.1" data-path="merged-hsc.html"><a href="merged-hsc.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> 引言</a></li>
+<li class="chapter" data-level="9.2" data-path="merged-hsc.html"><a href="merged-hsc.html#data-loading-1"><i class="fa fa-check"></i><b>9.2</b> 载入数据</a></li>
+<li class="chapter" data-level="9.3" data-path="merged-hsc.html"><a href="merged-hsc.html#setting-up-the-merge"><i class="fa fa-check"></i><b>9.3</b> 合并前的准备</a></li>
+<li class="chapter" data-level="9.4" data-path="merged-hsc.html"><a href="merged-hsc.html#merging-the-datasets"><i class="fa fa-check"></i><b>9.4</b> 合并数据集</a></li>
+<li class="chapter" data-level="9.5" data-path="merged-hsc.html"><a href="merged-hsc.html#combined-analyses"><i class="fa fa-check"></i><b>9.5</b> 合并后的分析</a></li>
+<li class="chapter" data-level="" data-path="merged-hsc.html"><a href="merged-hsc.html#session-info-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html"><i class="fa fa-check"></i><b>10</b> 嵌合小鼠胚胎（10X Genomics）</a><ul>
+<li class="chapter" data-level="10.1" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#introduction-3"><i class="fa fa-check"></i><b>10.1</b> 引言</a></li>
+<li class="chapter" data-level="10.2" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#data-loading-2"><i class="fa fa-check"></i><b>10.2</b> 载入数据</a></li>
+<li class="chapter" data-level="10.3" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#quality-control-1"><i class="fa fa-check"></i><b>10.3</b> 质量控制</a></li>
+<li class="chapter" data-level="10.4" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#normalization-1"><i class="fa fa-check"></i><b>10.4</b> 归一化</a></li>
+<li class="chapter" data-level="10.5" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#variance-modelling-1"><i class="fa fa-check"></i><b>10.5</b> 方差建模</a></li>
+<li class="chapter" data-level="10.6" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#merging"><i class="fa fa-check"></i><b>10.6</b> 合并</a></li>
+<li class="chapter" data-level="10.7" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#clustering-1"><i class="fa fa-check"></i><b>10.7</b> 聚类</a></li>
+<li class="chapter" data-level="10.8" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#dimensionality-reduction-1"><i class="fa fa-check"></i><b>10.8</b> 降维</a></li>
+<li class="chapter" data-level="" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#session-info-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.multisample/index.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="multi-sample.html">Multi-Sample Single-Cell Analyses with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div id="header">
+<h1 class="title parallel"><span class="english" lang="en">Multi-Sample Single-Cell Analyses with Bioconductor</span><span class="chinese" lang="zh-Hans">使用 Bioconductor 开展多样本单细胞分析</span></h1>
+<p class="date"><em><strong>Authors:</strong> Robert Amezquita [aut], Aaron Lun [aut], Stephanie Hicks [aut], Raphael Gottardo [aut], Alan O’Callaghan [cre]<br/> <strong>Version:</strong> 1.20.0<br/> <strong>Modified:</strong> 2025-01-20<br/> <strong>Compiled:</strong> 2026-04-29<br/> <strong>Environment:</strong> R version 4.6.0 RC (2026-04-17 r89917), Bioconductor 3.23<br/> <strong>License:</strong> CC BY<br/> <strong>Copyright:</strong> Bioconductor, 2026<br/> <strong>Source:</strong> <a class="uri" href="https://github.com/OSCA-source/OSCA.multisample">https://github.com/OSCA-source/OSCA.multisample</a></em></p>
+</div>
+<div class="section level1 unnumbered hasAnchor" id="welcome">
+<h1 class="parallel"><span class="english" lang="en">Welcome<a aria-label="Anchor link to header" class="anchor-section" href="#welcome"></a></span><span class="chinese" lang="zh-Hans">欢迎阅读</span></h1>
+<p><a href="https://bioconductor.org"><img align="right" alt="Bioconductor Sticker" src="assets/web/Bioconductor-serial.gif" style="margin: 0 1em 0 1em" width="200"/></a></p>
+<p class="parallel"><span class="english" lang="en">This site contains the advanced analysis chapters for the <a href="index.html"><strong>“Orchestrating Single-Cell Analysis with Bioconductor”</strong> book</a>.
+This describes the handling of multiple samples in a single-cell RNA-seq analysis,
+starting with integration of multiple datasets into a common space for consistent analyses,
+differential expression comparisons between conditions based on pseudo-bulk samples,
+and differential abundance analyses for cell subpopulations. It is intended for readers who are already familiar with basic single-cell analyses, possibly after reading some of the prior books in this collection.</span><span class="chinese" lang="zh-Hans">本站收录 <a href="index.html"><strong>《用 Bioconductor 做单细胞分析》</strong></a> 的进阶分析章节。本分册介绍如何在单细胞 RNA-seq 分析中处理多个样本。先把多个数据集整合到共同空间，便于用一致的流程分析，再介绍如何利用伪汇总样本做条件间差异表达比较，以及如何比较各细胞亚群的丰度。适合已掌握基本单细胞分析的读者，可先阅读本系列中前面的分册。</span></p>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Next page" class="navigation navigation-next navigation-unique" href="integrating-datasets.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/edit/master/inst/book/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/commits/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/blob/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>

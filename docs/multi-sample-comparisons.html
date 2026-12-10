@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>条件间的差异表达分析 | OSCA 中文社区译本</title>
+<meta content="Chapter 4 DE analyses between conditions | Multi-Sample Single-Cell Analyses with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="条件间的差异表达分析 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.multisample" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="条件间的差异表达分析 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="using-corrected-values.html" rel="prev"/>
+<link href="ambient-problems.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.multisample/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="multi-sample.html">OSCA multi-sample</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="multi-sample.html"><a href="multi-sample.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="part"><span><b>I Dataset integration</b></span></li>
+<li class="chapter" data-level="1" data-path="integrating-datasets.html"><a href="integrating-datasets.html"><i class="fa fa-check"></i><b>1</b> 校正批次效应</a><ul>
+<li class="chapter" data-level="1.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要校正批次效应</a></li>
+<li class="chapter" data-level="1.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#quick-start"><i class="fa fa-check"></i><b>1.2</b> 快速上手</a></li>
+<li class="chapter" data-level="1.3" data-path="integrating-datasets.html"><a href="integrating-datasets.html#slower-setup"><i class="fa fa-check"></i><b>1.3</b> 数据准备做了哪些事</a></li>
+<li class="chapter" data-level="1.4" data-path="integrating-datasets.html"><a href="integrating-datasets.html#no-correction"><i class="fa fa-check"></i><b>1.4</b> 不做校正</a></li>
+<li class="chapter" data-level="1.5" data-path="integrating-datasets.html"><a href="integrating-datasets.html#linear-regression"><i class="fa fa-check"></i><b>1.5</b> 线性回归</a><ul>
+<li class="chapter" data-level="1.5.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-rescaling-the-counts"><i class="fa fa-check"></i><b>1.5.1</b> 重新缩放计数</a></li>
+<li class="chapter" data-level="1.5.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-fitting-a-linear-model"><i class="fa fa-check"></i><b>1.5.2</b> 拟合线性模型</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="integrating-datasets.html"><a href="integrating-datasets.html#mnn-correction"><i class="fa fa-check"></i><b>1.6</b> MNN 校正</a></li>
+<li class="chapter" data-level="1.7" data-path="integrating-datasets.html"><a href="integrating-datasets.html#further-options"><i class="fa fa-check"></i><b>1.7</b> 其他选项</a></li>
+<li class="chapter" data-level="" data-path="integrating-datasets.html"><a href="integrating-datasets.html#session-info"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html"><i class="fa fa-check"></i><b>2</b> 批次校正的诊断</a><ul>
+<li class="chapter" data-level="2.1" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#motivation-1"><i class="fa fa-check"></i><b>2.1</b> 为什么要检查校正效果</a></li>
+<li class="chapter" data-level="2.2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mixing-between-batches"><i class="fa fa-check"></i><b>2.2</b> 批次之间的混合</a></li>
+<li class="chapter" data-level="2.3" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#preserving-biological-heterogeneity"><i class="fa fa-check"></i><b>2.3</b> 保留生物学异质性</a></li>
+<li class="chapter" data-level="2.4" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mnn-specific-diagnostics"><i class="fa fa-check"></i><b>2.4</b> MNN 特有的诊断方法</a></li>
+<li class="chapter" data-level="" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#session-info-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="using-corrected-values.html"><a href="using-corrected-values.html"><i class="fa fa-check"></i><b>3</b> 使用校正后的值</a><ul>
+<li class="chapter" data-level="3.1" data-path="using-corrected-values.html"><a href="using-corrected-values.html#background"><i class="fa fa-check"></i><b>3.1</b> 背景</a></li>
+<li class="chapter" data-level="3.2" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-within-batch-comparisons"><i class="fa fa-check"></i><b>3.2</b> 批次内比较</a></li>
+<li class="chapter" data-level="3.3" data-path="using-corrected-values.html"><a href="using-corrected-values.html#after-blocking-on-the-batch"><i class="fa fa-check"></i><b>3.3</b> 将批次作为分块因素</a></li>
+<li class="chapter" data-level="3.4" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-between-batch-comparisons"><i class="fa fa-check"></i><b>3.4</b> 批次间比较</a></li>
+<li class="chapter" data-level="" data-path="using-corrected-values.html"><a href="using-corrected-values.html#session-info-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>II Differential expression</b></span></li>
+<li class="chapter" data-level="4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html"><i class="fa fa-check"></i><b>4</b> 条件间的差异表达分析</a><ul>
+<li class="chapter" data-level="4.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做条件间比较</a></li>
+<li class="chapter" data-level="4.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#setting-up-the-data"><i class="fa fa-check"></i><b>4.2</b> 准备数据</a></li>
+<li class="chapter" data-level="4.3" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#creating-pseudo-bulk-samples"><i class="fa fa-check"></i><b>4.3</b> 构建伪汇总样本</a></li>
+<li class="chapter" data-level="4.4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#performing-the-de-analysis"><i class="fa fa-check"></i><b>4.4</b> 进行差异表达分析</a></li>
+<li class="chapter" data-level="4.5" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#putting-it-all-together"><i class="fa fa-check"></i><b>4.5</b> 将步骤组合起来</a><ul>
+<li class="chapter" data-level="4.5.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#looping-across-labels"><i class="fa fa-check"></i><b>4.5.1</b> 遍历各标签</a></li>
+<li class="chapter" data-level="4.5.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#cross-label-meta-analyses"><i class="fa fa-check"></i><b>4.5.2</b> 跨标签的汇总分析</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#testing-for-between-label-differences"><i class="fa fa-check"></i><b>4.6</b> 检验标签之间的差异</a></li>
+<li class="chapter" data-level="" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#session-info-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="ambient-problems.html"><a href="ambient-problems.html"><i class="fa fa-check"></i><b>5</b> 环境 RNA 带来的问题</a><ul>
+<li class="chapter" data-level="5.1" data-path="ambient-problems.html"><a href="ambient-problems.html#background-1"><i class="fa fa-check"></i><b>5.1</b> 背景</a></li>
+<li class="chapter" data-level="5.2" data-path="ambient-problems.html"><a href="ambient-problems.html#filtering-out-affected-degs"><i class="fa fa-check"></i><b>5.2</b> 过滤受影响的差异表达基因</a><ul>
+<li class="chapter" data-level="5.2.1" data-path="ambient-problems.html"><a href="ambient-problems.html#by-estimating-ambient-contamination"><i class="fa fa-check"></i><b>5.2.1</b> 估计环境 RNA 污染</a></li>
+<li class="chapter" data-level="5.2.2" data-path="ambient-problems.html"><a href="ambient-problems.html#with-prior-knowledge"><i class="fa fa-check"></i><b>5.2.2</b> 利用先验知识</a></li>
+<li class="chapter" data-level="5.2.3" data-path="ambient-problems.html"><a href="ambient-problems.html#without-an-ambient-profile"><i class="fa fa-check"></i><b>5.2.3</b> 缺少环境 RNA 表达谱时</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="ambient-problems.html"><a href="ambient-problems.html#subtracting-ambient-counts"><i class="fa fa-check"></i><b>5.3</b> 扣除环境 RNA 计数</a></li>
+<li class="chapter" data-level="" data-path="ambient-problems.html"><a href="ambient-problems.html#session-info-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>III Differential abundance</b></span></li>
+<li class="chapter" data-level="6" data-path="differential-abundance.html"><a href="differential-abundance.html"><i class="fa fa-check"></i><b>6</b> 细胞群丰度的变化</a><ul>
+<li class="chapter" data-level="6.1" data-path="differential-abundance.html"><a href="differential-abundance.html#overview"><i class="fa fa-check"></i><b>6.1</b> 概述</a></li>
+<li class="chapter" data-level="6.2" data-path="differential-abundance.html"><a href="differential-abundance.html#performing-the-da-analysis"><i class="fa fa-check"></i><b>6.2</b> 进行差异丰度分析</a></li>
+<li class="chapter" data-level="6.3" data-path="differential-abundance.html"><a href="differential-abundance.html#composition-effects"><i class="fa fa-check"></i><b>6.3</b> 处理组成效应</a><ul>
+<li class="chapter" data-level="6.3.1" data-path="differential-abundance.html"><a href="differential-abundance.html#background-2"><i class="fa fa-check"></i><b>6.3.1</b> 背景</a></li>
+<li class="chapter" data-level="6.3.2" data-path="differential-abundance.html"><a href="differential-abundance.html#assuming-most-labels-do-not-change"><i class="fa fa-check"></i><b>6.3.2</b> 假定大多数标签的丰度不变</a></li>
+<li class="chapter" data-level="6.3.3" data-path="differential-abundance.html"><a href="differential-abundance.html#removing-the-offending-labels"><i class="fa fa-check"></i><b>6.3.3</b> 去掉造成偏倚的标签</a></li>
+<li class="chapter" data-level="6.3.4" data-path="differential-abundance.html"><a href="differential-abundance.html#testing-against-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>6.3.4</b> 以对数倍数变化阈值为基准检验</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="differential-abundance.html"><a href="differential-abundance.html#comments-on-interpretation"><i class="fa fa-check"></i><b>6.4</b> 如何解释结果</a><ul>
+<li class="chapter" data-level="6.4.1" data-path="differential-abundance.html"><a href="differential-abundance.html#de-da-duality"><i class="fa fa-check"></i><b>6.4.1</b> 差异表达与差异丰度是同一现象的两个方面</a></li>
+<li class="chapter" data-level="6.4.2" data-path="differential-abundance.html"><a href="differential-abundance.html#sacrificing-differences"><i class="fa fa-check"></i><b>6.4.2</b> 数据整合可能抹去生物学差异</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="differential-abundance.html"><a href="differential-abundance.html#session-info-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>IV Case studies</b></span></li>
+<li class="chapter" data-level="7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html"><i class="fa fa-check"></i><b>7</b> 人外周血单个核细胞（10X Genomics）</a><ul>
+<li class="chapter" data-level="7.1" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#introduction"><i class="fa fa-check"></i><b>7.1</b> 引言</a></li>
+<li class="chapter" data-level="7.2" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-loading"><i class="fa fa-check"></i><b>7.2</b> 载入数据</a></li>
+<li class="chapter" data-level="7.3" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#quality-control"><i class="fa fa-check"></i><b>7.3</b> 质量控制</a></li>
+<li class="chapter" data-level="7.4" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#normalization"><i class="fa fa-check"></i><b>7.4</b> 归一化</a></li>
+<li class="chapter" data-level="7.5" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#variance-modelling"><i class="fa fa-check"></i><b>7.5</b> 方差建模</a></li>
+<li class="chapter" data-level="7.6" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#dimensionality-reduction"><i class="fa fa-check"></i><b>7.6</b> 降维</a></li>
+<li class="chapter" data-level="7.7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#clustering"><i class="fa fa-check"></i><b>7.7</b> 聚类</a></li>
+<li class="chapter" data-level="7.8" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-integration"><i class="fa fa-check"></i><b>7.8</b> 数据整合</a></li>
+<li class="chapter" data-level="" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#session-info-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="merged-pancreas.html"><a href="merged-pancreas.html"><i class="fa fa-check"></i><b>8</b> 人胰腺（多种技术）</a><ul>
+<li class="chapter" data-level="8.1" data-path="merged-pancreas.html"><a href="merged-pancreas.html#introduction-1"><i class="fa fa-check"></i><b>8.1</b> 引言</a></li>
+<li class="chapter" data-level="8.2" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-good"><i class="fa fa-check"></i><b>8.2</b> 较简单的整合</a></li>
+<li class="chapter" data-level="8.3" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-bad"><i class="fa fa-check"></i><b>8.3</b> 更具挑战的整合</a></li>
+<li class="chapter" data-level="8.4" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-ugly"><i class="fa fa-check"></i><b>8.4</b> 同时校正两层效应</a></li>
+<li class="chapter" data-level="" data-path="merged-pancreas.html"><a href="merged-pancreas.html#session-info-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="merged-hsc.html"><a href="merged-hsc.html"><i class="fa fa-check"></i><b>9</b> 小鼠造血干细胞（多种技术）</a><ul>
+<li class="chapter" data-level="9.1" data-path="merged-hsc.html"><a href="merged-hsc.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> 引言</a></li>
+<li class="chapter" data-level="9.2" data-path="merged-hsc.html"><a href="merged-hsc.html#data-loading-1"><i class="fa fa-check"></i><b>9.2</b> 载入数据</a></li>
+<li class="chapter" data-level="9.3" data-path="merged-hsc.html"><a href="merged-hsc.html#setting-up-the-merge"><i class="fa fa-check"></i><b>9.3</b> 合并前的准备</a></li>
+<li class="chapter" data-level="9.4" data-path="merged-hsc.html"><a href="merged-hsc.html#merging-the-datasets"><i class="fa fa-check"></i><b>9.4</b> 合并数据集</a></li>
+<li class="chapter" data-level="9.5" data-path="merged-hsc.html"><a href="merged-hsc.html#combined-analyses"><i class="fa fa-check"></i><b>9.5</b> 合并后的分析</a></li>
+<li class="chapter" data-level="" data-path="merged-hsc.html"><a href="merged-hsc.html#session-info-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html"><i class="fa fa-check"></i><b>10</b> 嵌合小鼠胚胎（10X Genomics）</a><ul>
+<li class="chapter" data-level="10.1" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#introduction-3"><i class="fa fa-check"></i><b>10.1</b> 引言</a></li>
+<li class="chapter" data-level="10.2" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#data-loading-2"><i class="fa fa-check"></i><b>10.2</b> 载入数据</a></li>
+<li class="chapter" data-level="10.3" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#quality-control-1"><i class="fa fa-check"></i><b>10.3</b> 质量控制</a></li>
+<li class="chapter" data-level="10.4" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#normalization-1"><i class="fa fa-check"></i><b>10.4</b> 归一化</a></li>
+<li class="chapter" data-level="10.5" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#variance-modelling-1"><i class="fa fa-check"></i><b>10.5</b> 方差建模</a></li>
+<li class="chapter" data-level="10.6" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#merging"><i class="fa fa-check"></i><b>10.6</b> 合并</a></li>
+<li class="chapter" data-level="10.7" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#clustering-1"><i class="fa fa-check"></i><b>10.7</b> 聚类</a></li>
+<li class="chapter" data-level="10.8" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#dimensionality-reduction-1"><i class="fa fa-check"></i><b>10.8</b> 降维</a></li>
+<li class="chapter" data-level="" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#session-info-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.multisample/multi-sample-comparisons.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="multi-sample.html">Multi-Sample Single-Cell Analyses with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="multi-sample-comparisons">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 4</span> DE analyses between conditions<a aria-label="Anchor link to header" class="anchor-section" href="#multi-sample-comparisons"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 4 章</span> 条件间的差异表达分析</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="motivation-2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-2"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.1</span> 为什么要做条件间比较</span></h2>
+<p class="parallel"><span class="english" lang="en">A powerful use of scRNA-seq technology lies in the design of replicated multi-condition experiments to detect population-specific changes in expression between conditions.
+For example, a researcher could use this strategy to detect gene expression changes for each cell type after drug treatment <span class="citation">(Richard et al. <a href="#ref-richard2018tcell" role="doc-biblioref">2018</a>)</span> or genetic modifications <span class="citation">(Scialdone et al. <a href="#ref-scialdone2016resolving" role="doc-biblioref">2016</a>)</span>.
+This provides more biological insight than conventional scRNA-seq experiments involving only one biological condition, especially if we can relate population changes to specific experimental perturbations.
+Here, we will focus on differential expression analyses of replicated multi-condition scRNA-seq experiments.
+Our aim is to find significant changes in expression between conditions for cells of the same type that are present in both conditions.</span><span class="chinese" lang="zh-Hans">单细胞 RNA-seq 的一项重要用途，是借助有重复的多条件实验，检测特定细胞群在条件间的表达变化。例如，可以用它检测药物处理<span class="citation">（Richard 等，<a href="#ref-richard2018tcell" role="doc-biblioref">2018</a>）</span>或遗传改变<span class="citation">（Scialdone 等，<a href="#ref-scialdone2016resolving" role="doc-biblioref">2016</a>）</span>后，各细胞类型的基因表达变化。相较于只涉及一种生物学条件的常规单细胞 RNA-seq 实验，这种设计能提供更多生物学信息，尤其在能将细胞群变化与特定实验扰动联系起来时。本章聚焦有重复的多条件单细胞 RNA-seq 实验中的差异表达分析。我们的目标，是在两种条件均存在的同一类型细胞中，找出条件间的显著表达变化。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="setting-up-the-data">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.2</span> Setting up the data<a aria-label="Anchor link to header" class="anchor-section" href="#setting-up-the-data"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.2</span> 准备数据</span></h2>
+<p class="parallel"><span class="english" lang="en">Our demonstration scRNA-seq dataset was generated from chimeric mouse embryos at the E8.5 developmental stage <span class="citation">(Pijuan-Sala et al. <a href="#ref-pijuansala2019single" role="doc-biblioref">2019</a>)</span>.
+Each chimeric embryo was generated by injecting td-Tomato-positive embryonic stem cells (ESCs) into a wild-type (WT) blastocyst.
+Unlike in previous experiments <span class="citation">(Scialdone et al. <a href="#ref-scialdone2016resolving" role="doc-biblioref">2016</a>)</span>, there is no genetic difference between the injected and background cells other than the expression of td-Tomato in the former.
+Instead, the aim of this “wild-type chimera” study is to determine whether the injection procedure itself introduces differences in lineage commitment compared to the background cells.</span><span class="chinese" lang="zh-Hans">示例单细胞 RNA-seq 数据来自发育至胚胎第 8.5 天（E8.5）的小鼠嵌合胚胎<span class="citation">（Pijuan-Sala 等，<a href="#ref-pijuansala2019single" role="doc-biblioref">2019</a>）</span>。实验中，将 td-Tomato 阳性胚胎干细胞（ESC）注入野生型（WT）囊胚。与之前的实验<span class="citation">（Scialdone 等，<a href="#ref-scialdone2016resolving" role="doc-biblioref">2016</a>）</span>不同，注入细胞与背景细胞的遗传背景相同，区别只在前者表达 td-Tomato。这项「野生型嵌合体」研究关注的是，相比背景细胞，注入过程本身是否会改变细胞的谱系定向。</span></p>
+<p class="parallel"><span class="english" lang="en">The experiment used a paired design with three replicate batches of two samples each.
+Specifically, each batch contains one sample consisting of td-Tomato positive cells and another consisting of negative cells,
+obtained by fluorescence-activated cell sorting from a single pool of dissociated cells from 6-7 chimeric embryos.
+For each sample, scRNA-seq data was generated using the 10X Genomics protocol <span class="citation">(Zheng et al. <a href="#ref-zheng2017massively" role="doc-biblioref">2017</a>)</span> to obtain 2000-7000 cells.</span><span class="chinese" lang="zh-Hans">实验采用配对设计，共三个重复批次，每批两个样本。在每一批次中，先把 6–7 个嵌合胚胎的细胞解离并混合，再用荧光激活细胞分选，分别获得 td-Tomato 阳性与阴性的两个样本。各样本使用 10X Genomics 方案<span class="citation">（Zheng 等，<a href="#ref-zheng2017massively" role="doc-biblioref">2017</a>）</span>生成单细胞 RNA-seq 数据，获得 2000–7000 个细胞。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (Chapter <a href="chimeric-mouse-embryo-10x-genomics.html#chimeric-mouse-embryo-10x-genomics">10</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（第 <a href="chimeric-mouse-embryo-10x-genomics.html#chimeric-mouse-embryo-10x-genomics">10</a> 章）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb90-2"><a href="#cb90-2"></a><span class="kw">library</span>(MouseGastrulationData)</span>
+<span id="cb90-3"><a href="#cb90-3"></a>sce.chimera &lt;-<span class="st"> </span><span class="kw">WTChimeraData</span>(<span class="dt">samples=</span><span class="dv">5</span><span class="op">:</span><span class="dv">10</span>)</span>
+<span id="cb90-4"><a href="#cb90-4"></a>sce.chimera</span>
+<span id="cb90-5"><a href="#cb90-5"></a></span>
+<span id="cb90-6"><a href="#cb90-6"></a><span class="co">#--- feature-annotation ---#</span></span>
+<span id="cb90-7"><a href="#cb90-7"></a><span class="kw">library</span>(scater)</span>
+<span id="cb90-8"><a href="#cb90-8"></a><span class="kw">rownames</span>(sce.chimera) &lt;-<span class="st"> </span><span class="kw">uniquifyFeatureNames</span>(</span>
+<span id="cb90-9"><a href="#cb90-9"></a>    <span class="kw">rowData</span>(sce.chimera)<span class="op">$</span>ENSEMBL, <span class="kw">rowData</span>(sce.chimera)<span class="op">$</span>SYMBOL)</span>
+<span id="cb90-10"><a href="#cb90-10"></a></span>
+<span id="cb90-11"><a href="#cb90-11"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb90-12"><a href="#cb90-12"></a>drop &lt;-<span class="st"> </span>sce.chimera<span class="op">$</span>celltype.mapped <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">"stripped"</span>, <span class="st">"Doublet"</span>)</span>
+<span id="cb90-13"><a href="#cb90-13"></a>sce.chimera &lt;-<span class="st"> </span>sce.chimera[,<span class="op">!</span>drop]</span>
+<span id="cb90-14"><a href="#cb90-14"></a></span>
+<span id="cb90-15"><a href="#cb90-15"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb90-16"><a href="#cb90-16"></a>sce.chimera &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.chimera)</span>
+<span id="cb90-17"><a href="#cb90-17"></a></span>
+<span id="cb90-18"><a href="#cb90-18"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb90-19"><a href="#cb90-19"></a><span class="kw">library</span>(scran)</span>
+<span id="cb90-20"><a href="#cb90-20"></a>dec.chimera &lt;-<span class="st"> </span><span class="kw">modelGeneVar</span>(sce.chimera, <span class="dt">block=</span>sce.chimera<span class="op">$</span>sample)</span>
+<span id="cb90-21"><a href="#cb90-21"></a>chosen.hvgs &lt;-<span class="st"> </span>dec.chimera<span class="op">$</span>bio <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span></span>
+<span id="cb90-22"><a href="#cb90-22"></a></span>
+<span id="cb90-23"><a href="#cb90-23"></a><span class="co">#--- merging ---#</span></span>
+<span id="cb90-24"><a href="#cb90-24"></a><span class="kw">library</span>(batchelor)</span>
+<span id="cb90-25"><a href="#cb90-25"></a><span class="kw">set.seed</span>(<span class="dv">01001001</span>)</span>
+<span id="cb90-26"><a href="#cb90-26"></a>merged &lt;-<span class="st"> </span><span class="kw">correctExperiments</span>(sce.chimera, </span>
+<span id="cb90-27"><a href="#cb90-27"></a>    <span class="dt">batch=</span>sce.chimera<span class="op">$</span>sample, </span>
+<span id="cb90-28"><a href="#cb90-28"></a>    <span class="dt">subset.row=</span>chosen.hvgs,</span>
+<span id="cb90-29"><a href="#cb90-29"></a>    <span class="dt">PARAM=</span><span class="kw">FastMnnParam</span>(</span>
+<span id="cb90-30"><a href="#cb90-30"></a>        <span class="dt">merge.order=</span><span class="kw">list</span>(</span>
+<span id="cb90-31"><a href="#cb90-31"></a>            <span class="kw">list</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">5</span>), <span class="co"># WT (3 replicates)</span></span>
+<span id="cb90-32"><a href="#cb90-32"></a>            <span class="kw">list</span>(<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">6</span>)  <span class="co"># td-Tomato (3 replicates)</span></span>
+<span id="cb90-33"><a href="#cb90-33"></a>        )</span>
+<span id="cb90-34"><a href="#cb90-34"></a>    )</span>
+<span id="cb90-35"><a href="#cb90-35"></a>)</span>
+<span id="cb90-36"><a href="#cb90-36"></a></span>
+<span id="cb90-37"><a href="#cb90-37"></a><span class="co">#--- clustering ---#</span></span>
+<span id="cb90-38"><a href="#cb90-38"></a>g &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(merged, <span class="dt">use.dimred=</span><span class="st">"corrected"</span>)</span>
+<span id="cb90-39"><a href="#cb90-39"></a>clusters &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_louvain</span>(g)</span>
+<span id="cb90-40"><a href="#cb90-40"></a><span class="kw">colLabels</span>(merged) &lt;-<span class="st"> </span><span class="kw">factor</span>(clusters<span class="op">$</span>membership)</span>
+<span id="cb90-41"><a href="#cb90-41"></a></span>
+<span id="cb90-42"><a href="#cb90-42"></a><span class="co">#--- dimensionality-reduction ---#</span></span>
+<span id="cb90-43"><a href="#cb90-43"></a>merged &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(merged, <span class="dt">dimred=</span><span class="st">"corrected"</span>, <span class="dt">external_neighbors=</span><span class="ot">TRUE</span>)</span>
+<span id="cb90-44"><a href="#cb90-44"></a>merged &lt;-<span class="st"> </span><span class="kw">runUMAP</span>(merged, <span class="dt">dimred=</span><span class="st">"corrected"</span>, <span class="dt">external_neighbors=</span><span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1"></a>merged</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 14700 19426 
+## metadata(2): merge.info pca.info
+## assays(3): reconstructed counts logcounts
+## rownames(14700): Xkr4 Rp1 ... Vmn2r122 CAAA01147332.1
+## rowData names(3): rotation ENSEMBL SYMBOL
+## colnames(19426): cell_9769 cell_9770 ... cell_30701 cell_30702
+## colData names(13): batch cell ... sizeFactor label</code></pre>
+<pre><code>## reducedDimNames(5): corrected pca.corrected.E7.5 pca.corrected.E8.5
+##   TSNE UMAP
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">The differential analyses in this chapter will be predicated on many of the pre-processing steps covered previously.
+For brevity, we will not explicitly repeat them here,
+only noting that we have already merged cells from all samples into the same coordinate system (Chapter <a href="integrating-datasets.html#integrating-datasets">1</a>)
+and clustered the merged dataset to obtain a common partitioning across all samples (<a href="clustering.html#clustering">Basic Chapter 5</a>).
+A brief inspection of the results indicates that clusters contain similar contributions from all batches with only modest differences associated with td-Tomato expression (Figure <a href="#fig:tsne-initial">4.1</a>).</span><span class="chinese" lang="zh-Hans">本章的差异分析以前几章介绍的若干预处理步骤为基础。这里沿用前面的处理结果，把所有样本的细胞整合到同一坐标系统（第 <a href="integrating-datasets.html#integrating-datasets">1</a> 章），并对合并数据聚类，得到各样本共用的细胞划分（<a href="clustering.html#clustering">Basics 第 5 章</a>）。初步检查表明，各批次对各群的贡献相近，与 td-Tomato 表达相关的差异也比较小（图 <a href="#fig:tsne-initial">4.1</a>）。</span></p>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1"></a><span class="kw">library</span>(scater)</span>
+<span id="cb94-2"><a href="#cb94-2"></a><span class="kw">table</span>(<span class="kw">colLabels</span>(merged), merged<span class="op">$</span>tomato)</span></code></pre></div>
+<pre><code>##     
+##      FALSE TRUE
+##   1    146  300
+##   2    362  509
+##   3    412  622
+##   4    987  674
+##   5    598  532
+##   6    906 1107
+##   7    545  405
+##   8    471  399
+##   9    256  322
+##   10    72  183
+##   11   235  196
+##   12   254  247
+##   13   565  412
+##   14   420  310
+##   15  1144  549
+##   16   469  208
+##   17   613  617
+##   18   602  571
+##   19   247  242
+##   20   217  219
+##   21   155    1
+##   22    61   50
+##   23   266  201
+##   24    47   57
+##   25    82   78
+##   26   141   84
+##   27    58    0</code></pre>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1"></a><span class="kw">table</span>(<span class="kw">colLabels</span>(merged), merged<span class="op">$</span>pool)</span></code></pre></div>
+<pre><code>##     
+##         3    4    5
+##   1   107  115  224
+##   2   183  242  446
+##   3   112  286  636
+##   4   224  618  819
+##   5   144  646  340
+##   6   259  552 1202
+##   7   226  175  549
+##   8   227  173  470
+##   9   102  108  368
+##   10  116   54   85
+##   11  157   81  193
+##   12  186  113  202
+##   13  225  227  525
+##   14  179  169  382
+##   15  153  603  937
+##   16   76  161  440
+##   17  227  407  596
+##   18  112  285  776
+##   19   77  156  256
+##   20   80   99  257
+##   21    6   84   66
+##   22   24   30   57
+##   23   74  139  254
+##   24   16   31   57
+##   25   27   29  104
+##   26    3   10  212
+##   27    2   51    5</code></pre>
+<div class="sourceCode" id="cb98"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb98-2"><a href="#cb98-2"></a>    <span class="kw">plotTSNE</span>(merged, <span class="dt">colour_by=</span><span class="st">"tomato"</span>, <span class="dt">text_by=</span><span class="st">"label"</span>),</span>
+<span id="cb98-3"><a href="#cb98-3"></a>    <span class="kw">plotTSNE</span>(merged, <span class="dt">colour_by=</span><span class="kw">data.frame</span>(<span class="dt">pool=</span><span class="kw">factor</span>(merged<span class="op">$</span>pool))),</span>
+<span id="cb98-4"><a href="#cb98-4"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb98-5"><a href="#cb98-5"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-initial" style="display:block;"></span>
+<img alt="$t$-SNE plot of the WT chimeric dataset, where each point represents a cell and is colored according to td-Tomato expression (left) or batch of origin (right). Cluster numbers are superimposed based on the median coordinate of cells assigned to that cluster." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/tsne-initial-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.1: <var>t</var>-SNE plot of the WT chimeric dataset, where each point represents a cell and is colored according to td-Tomato expression (left) or batch of origin (right). Cluster numbers are superimposed based on the median coordinate of cells assigned to that cluster.
+</span><span class="chinese" lang="zh-Hans">图 4.1　WT 嵌合体数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，左图按 td-Tomato 表达着色，右图按来源批次着色。群编号叠加在各群细胞坐标的中位数位置。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Ordinarily, we would be obliged to perform marker detection to assign biological meaning to these clusters.
+For simplicity, we will skip this step by directly using the existing cell type labels provided by <span class="citation">Pijuan-Sala et al. (<a href="#ref-pijuansala2019single" role="doc-biblioref">2019</a>)</span>.
+These were obtained by mapping the cells in this dataset to a larger, pre-annotated “atlas” of mouse early embryonic development.
+While there are obvious similarities, we see that many of our clusters map to multiple labels and vice versa (Figure <a href="#fig:heat-cluster-label">4.2</a>), which reflects the difficulties in unambiguously resolving cell types undergoing differentiation.</span><span class="chinese" lang="zh-Hans">通常需要检测标记基因，赋予这些群以生物学含义。为简便起见，这里直接使用 <span class="citation">Pijuan-Sala 等人（<a href="#ref-pijuansala2019single" role="doc-biblioref">2019</a>）</span>已提供的细胞类型标签。原研究将这些细胞映射到一个更大、已完成注释的小鼠早期胚胎发育图谱，从而获得标签。两套划分有明显相似性，但不少细胞群对应多个标签，一些标签也对应多个群（图 <a href="#fig:heat-cluster-label">4.2</a>）。这反映了在分化过程中明确区分细胞类型的难度。</span></p>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1"></a><span class="kw">library</span>(bluster)</span>
+<span id="cb99-2"><a href="#cb99-2"></a><span class="kw">pairwiseRand</span>(<span class="kw">colLabels</span>(merged), merged<span class="op">$</span>celltype.mapped, <span class="st">"index"</span>)</span></code></pre></div>
+<pre><code>## [1] 0.5848</code></pre>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1"></a>by.label &lt;-<span class="st"> </span><span class="kw">table</span>(<span class="kw">colLabels</span>(merged), merged<span class="op">$</span>celltype.mapped)</span>
+<span id="cb101-2"><a href="#cb101-2"></a>pheatmap<span class="op">::</span><span class="kw">pheatmap</span>(<span class="kw">log2</span>(by.label<span class="op">+</span><span class="dv">1</span>), <span class="dt">color=</span>viridis<span class="op">::</span><span class="kw">viridis</span>(<span class="dv">101</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:heat-cluster-label" style="display:block;"></span>
+<img alt="Heatmap showing the abundance of cells with each combination of cluster (row) and cell type label (column). The color scale represents the log~2~-count for each combination." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/heat-cluster-label-1.png" width="768"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.2: Heatmap showing the abundance of cells with each combination of cluster (row) and cell type label (column). The color scale represents the log<sub>2</sub>-count for each combination.
+</span><span class="chinese" lang="zh-Hans">图 4.2　热图显示各细胞群（行）与细胞类型标签（列）组合的细胞丰度。色标为各组合细胞数的 log<sub>2</sub> 变换值。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="creating-pseudo-bulk-samples">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.3</span> Creating pseudo-bulk samples<a aria-label="Anchor link to header" class="anchor-section" href="#creating-pseudo-bulk-samples"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.3</span> 构建伪汇总样本</span></h2>
+<p class="parallel"><span class="english" lang="en">The most obvious differential analysis is to look for changes in expression between conditions.
+We perform the DE analysis separately for each label to identify cell type-specific transcriptional effects of injection.
+The actual DE testing is performed on “pseudo-bulk” expression profiles <span class="citation">(Tung et al. <a href="#ref-tung2017batch" role="doc-biblioref">2017</a>)</span>,
+generated by summing counts together for all cells with the same combination of label and sample.
+This leverages the resolution offered by single-cell technologies to define the labels,
+and combines it with the statistical rigor of existing methods for DE analyses involving a small number of samples.</span><span class="chinese" lang="zh-Hans">最直接的差异分析，是寻找条件之间的表达变化。我们对每个标签分别进行差异表达（DE）分析，识别注入对特定细胞类型的转录影响。实际检验在伪汇总表达谱（pseudobulk）上进行<span class="citation">（Tung 等，<a href="#ref-tung2017batch" role="doc-biblioref">2017</a>）</span>，把每种标签与样本组合下所有细胞的计数相加，生成一个表达谱。这样既利用了单细胞技术界定标签的分辨率，也沿用了少量样本差异表达分析中成熟方法的统计严谨性。</span></p>
+<div class="sourceCode" id="cb102"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1"></a><span class="co"># Using 'label' and 'sample' as our two factors; each column of the output</span></span>
+<span id="cb102-2"><a href="#cb102-2"></a><span class="co"># corresponds to one unique combination of these two factors.</span></span>
+<span id="cb102-3"><a href="#cb102-3"></a>summed &lt;-<span class="st"> </span><span class="kw">aggregateAcrossCells</span>(merged, </span>
+<span id="cb102-4"><a href="#cb102-4"></a>    <span class="dt">id=</span><span class="kw">colData</span>(merged)[,<span class="kw">c</span>(<span class="st">"celltype.mapped"</span>, <span class="st">"sample"</span>)])</span>
+<span id="cb102-5"><a href="#cb102-5"></a>summed</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 14700 186 
+## metadata(2): merge.info pca.info
+## assays(1): counts
+## rownames(14700): Xkr4 Rp1 ... Vmn2r122 CAAA01147332.1
+## rowData names(3): rotation ENSEMBL SYMBOL
+## colnames: NULL
+## colData names(16): batch cell ... sample ncells
+## reducedDimNames(5): corrected pca.corrected.E7.5 pca.corrected.E8.5
+##   TSNE UMAP
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">At this point, it is worth reflecting on the motivations behind the use of pseudo-bulking:</span><span class="chinese" lang="zh-Hans">采用伪汇总有以下几个原因。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Larger counts are more amenable to standard DE analysis pipelines designed for bulk RNA-seq data.
+Normalization is more straightforward and certain statistical approximations are more accurate
+e.g., the saddlepoint approximation for quasi-likelihood methods or normality for linear models.</span><span class="chinese" lang="zh-Hans">较大的计数更适合为整体 RNA-seq 数据设计的标准差异表达流程。归一化更直接，一些统计近似也更准确，例如准似然方法中的鞍点近似和线性模型中的正态近似。</span></li>
+<li class="parallel"><span class="english" lang="en">Collapsing cells into samples reflects the fact that our biological replication occurs at the sample level <span class="citation">(Lun and Marioni <a href="#ref-lun2017overcoming" role="doc-biblioref">2017</a>)</span>.
+Each sample is represented no more than once for each condition, avoiding problems from unmodelled correlations between samples.
+Supplying the per-cell counts directly to a DE analysis pipeline would imply that each cell is an independent biological replicate, which is not true from an experimental perspective.
+(A mixed effects model can handle this variance structure but involves extra <a href="https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html">statistical and computational complexity</a> for little benefit, see <span class="citation">Crowell et al. (<a href="#ref-crowell2019discovery" role="doc-biblioref">2019</a>)</span>.)</span><span class="chinese" lang="zh-Hans">将细胞按样本汇总，符合生物学重复实际发生在样本层面这一事实<span class="citation">（Lun 和 Marioni，<a href="#ref-lun2017overcoming" role="doc-biblioref">2017</a>）</span>。每个条件下，每个样本至多用一个表达谱表示，可避免未建模的相关性带来的问题。若直接把逐细胞计数输入差异表达流程，就相当于把每个细胞当成独立生物学重复，这与实验设计不符。混合效应模型可以处理这种方差结构，但会带来额外的<a href="https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html">统计和计算复杂性</a>，收益有限，见 <span class="citation">Crowell 等人（<a href="#ref-crowell2019discovery" role="doc-biblioref">2019</a>）</span>。</span></li>
+<li class="parallel"><span class="english" lang="en">Variance between cells within each sample is masked, provided it does not affect variance across (replicate) samples.
+This avoids penalizing DEGs that are not uniformly up- or down-regulated for all cells in all samples of one condition.
+Masking is generally desirable as DEGs - unlike marker genes - do not need to have low within-sample variance to be interesting, e.g., if the treatment effect is consistent across replicate populations but heterogeneous on a per-cell basis.
+Of course, high per-cell variability will still result in weaker DE if it affects the variability across populations, while homogeneous per-cell responses will result in stronger DE due to a larger population-level log-fold change.
+These effects are also largely desirable.</span><span class="chinese" lang="zh-Hans">只要样本内细胞间的变异不影响重复样本之间的变异，对细胞求和就会掩盖样本内变异。这样，某个基因即使并非在同一条件下所有样本的所有细胞中一致上调或下调，也不会因此被低估。与标记基因不同，差异表达基因即使在样本内有较大变异也可能有意义，例如处理效应在各重复细胞群之间一致，但每个细胞的响应不同。若较大的逐细胞变异确实增加了群体之间的变异，差异表达证据仍会变弱。相反，细胞响应一致时，较大的群体层面对数倍数变化会带来更强的差异表达信号。这些影响总体也符合我们的分析目标。</span></li>
+</ul>
+</div>
+<div class="section level2 hasAnchor" id="performing-the-de-analysis">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.4</span> Performing the DE analysis<a aria-label="Anchor link to header" class="anchor-section" href="#performing-the-de-analysis"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.4</span> 进行差异表达分析</span></h2>
+<p class="parallel"><span class="english" lang="en">Our DE analysis will be performed using quasi-likelihood (QL) methods from the <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> package <span class="citation">(Robinson, McCarthy, and Smyth <a href="#ref-robinson2010edgeR" role="doc-biblioref">2010</a>; Chen, Lun, and Smyth <a href="#ref-chen2016reads" role="doc-biblioref">2016</a>)</span>.
+This uses a negative binomial generalized linear model (NB GLM) to handle overdispersed count data in experiments with limited replication.
+In our case, we have biological variation with three paired replicates per condition, so <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> or its contemporaries is a natural choice for the analysis.</span><span class="chinese" lang="zh-Hans">本例采用 <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 的准似然（QL）方法<span class="citation">（Robinson、McCarthy 和 Smyth，<a href="#ref-robinson2010edgeR" role="doc-biblioref">2010</a>；Chen、Lun 和 Smyth，<a href="#ref-chen2016reads" role="doc-biblioref">2016</a>）</span>。该方法使用负二项广义线性模型（NB GLM）处理过度离散的计数数据，适用于重复数有限的实验。本例存在生物学变异，两种条件各有 3 个样本，按批次组成三对重复，因此 <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 或类似工具都很合适。</span></p>
+<p class="parallel"><span class="english" lang="en">We do not use all labels for GLM fitting as the strong DE between labels makes it difficult to compute a sensible average abundance to model the mean-dispersion trend.
+Moreover, label-specific batch effects would not be easily handled with a single additive term in the design matrix for the batch.
+Instead, we arbitrarily pick one of the labels to use for this demonstration.</span><span class="chinese" lang="zh-Hans">我们不把所有标签放进同一个 GLM 拟合。标签之间的差异表达很强，难以计算一个适合建立均值–离散度趋势的平均丰度。此外，仅用设计矩阵中的一个加性批次项，也不容易处理标签特异的批次效应。因此先任选一个标签进行演示。</span></p>
+<div class="sourceCode" id="cb104"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1"></a>label &lt;-<span class="st"> "Mesenchyme"</span></span>
+<span id="cb104-2"><a href="#cb104-2"></a>current &lt;-<span class="st"> </span>summed[,label<span class="op">==</span>summed<span class="op">$</span>celltype.mapped]</span>
+<span id="cb104-3"><a href="#cb104-3"></a></span>
+<span id="cb104-4"><a href="#cb104-4"></a><span class="co"># Creating up a DGEList object for use in edgeR:</span></span>
+<span id="cb104-5"><a href="#cb104-5"></a><span class="kw">library</span>(edgeR)</span>
+<span id="cb104-6"><a href="#cb104-6"></a>y &lt;-<span class="st"> </span><span class="kw">DGEList</span>(<span class="kw">counts</span>(current), <span class="dt">samples=</span><span class="kw">colData</span>(current))</span>
+<span id="cb104-7"><a href="#cb104-7"></a>y</span></code></pre></div>
+<pre><code>## An object of class "DGEList"
+## $counts
+##        Sample1 Sample2 Sample3 Sample4 Sample5 Sample6
+## Xkr4         2       0       0       0       3       0
+## Rp1          0       0       1       0       0       0
+## Sox17        7       0       3       0      14       9
+## Mrpl15    1420     271    1009     379    1578     749
+## Rgs20        3       0       1       1       0       0
+## 14695 more rows ...
+## 
+## $samples
+##         group lib.size norm.factors batch cell barcode sample stage tomato pool
+## Sample1     1  4607113            1     5 &lt;NA&gt;    &lt;NA&gt;      5  E8.5   TRUE    3
+## Sample2     1  1064981            1     6 &lt;NA&gt;    &lt;NA&gt;      6  E8.5  FALSE    3
+## Sample3     1  2494039            1     7 &lt;NA&gt;    &lt;NA&gt;      7  E8.5   TRUE    4
+## Sample4     1  1028679            1     8 &lt;NA&gt;    &lt;NA&gt;      8  E8.5  FALSE    4
+## Sample5     1  4290259            1     9 &lt;NA&gt;    &lt;NA&gt;      9  E8.5   TRUE    5
+## Sample6     1  1950858            1    10 &lt;NA&gt;    &lt;NA&gt;     10  E8.5  FALSE    5
+##         stage.mapped celltype.mapped closest.cell doub.density sizeFactor label
+## Sample1         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample2         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample3         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample4         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample5         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample6         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+##         celltype.mapped.1 sample.1 ncells
+## Sample1        Mesenchyme        5    286
+## Sample2        Mesenchyme        6     55
+## Sample3        Mesenchyme        7    243
+## Sample4        Mesenchyme        8    134
+## Sample5        Mesenchyme        9    478
+## Sample6        Mesenchyme       10    299</code></pre>
+<p class="parallel"><span class="english" lang="en">A typical step in bulk RNA-seq data analyses is to remove samples with very low library sizes due to failed library preparation or sequencing.
+The very low counts in these samples can be troublesome in downstream steps such as normalization (<a href="normalization.html#normalization">Basic Chapter 2</a>) or for some statistical approximations used in the DE analysis.
+In our situation, this is equivalent to removing label-sample combinations that have very few or lowly-sequenced cells.
+The exact definition of “very low” will vary, but in this case, we remove combinations containing fewer than 10 cells <span class="citation">(Crowell et al. <a href="#ref-crowell2019discovery" role="doc-biblioref">2019</a>)</span>.
+Alternatively, we could apply the outlier-based strategy described in <a href="quality-control.html#quality-control">Basic Chapter 1</a>, but this makes the strong assumption that all label-sample combinations have similar numbers of cells that are sequenced to similar depth.
+We defer to the usual diagnostics for bulk DE analyses to decide whether a particular pseudo-bulk profile should be removed.</span><span class="chinese" lang="zh-Hans">整体 RNA-seq 分析的常见步骤之一，是去除因文库制备或测序失败而文库大小极低的样本。极低计数可能干扰后续归一化（<a href="normalization.html#normalization">Basics 第 2 章</a>）和差异表达分析所用的一些统计近似。在这里，相应做法是移除细胞极少或细胞测序深度很低的标签与样本组合。「极低」的定义视问题而变，本例移除少于 10 个细胞的组合<span class="citation">（Crowell 等，<a href="#ref-crowell2019discovery" role="doc-biblioref">2019</a>）</span>。也可用 <a href="quality-control.html#quality-control">Basics 第 1 章</a>基于离群值的策略，但这会假定所有标签与样本组合的细胞数和相应测序深度都相近。是否应移除某个伪汇总表达谱，可参照整体数据差异表达分析的常用诊断。</span></p>
+<div class="sourceCode" id="cb106"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1"></a>discarded &lt;-<span class="st"> </span>current<span class="op">$</span>ncells <span class="op">&lt;</span><span class="st"> </span><span class="dv">10</span></span>
+<span id="cb106-2"><a href="#cb106-2"></a>y &lt;-<span class="st"> </span>y[,<span class="op">!</span>discarded]</span>
+<span id="cb106-3"><a href="#cb106-3"></a><span class="kw">summary</span>(discarded)</span></code></pre></div>
+<pre><code>##    Mode   FALSE 
+## logical       6</code></pre>
+<p class="parallel"><span class="english" lang="en">Another typical step in bulk RNA-seq analyses is to remove genes that are lowly expressed.
+This reduces computational work, improves the accuracy of mean-variance trend modelling and decreases the severity of the multiple testing correction.
+Here, we use the <code>filterByExpr()</code> function from <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> to remove genes that are not expressed above a log-CPM threshold in a minimum number of samples (determined from the size of the smallest treatment group in the experimental design).</span><span class="chinese" lang="zh-Hans">整体 RNA-seq 分析的另一常见步骤是去除低表达基因。这能降低计算量，提高均值–方差趋势拟合的准确性，并减轻多重检验校正的负担。这里用 <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 的 <code>filterByExpr()</code> 函数去除表达不足的基因。保留的基因须在至少一定数量的样本中超过对数 CPM 阈值，所需样本数由实验设计中最小处理组的大小决定。</span></p>
+<div class="sourceCode" id="cb108"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1"></a>keep &lt;-<span class="st"> </span><span class="kw">filterByExpr</span>(y, <span class="dt">group=</span>current<span class="op">$</span>tomato)</span>
+<span id="cb108-2"><a href="#cb108-2"></a>y &lt;-<span class="st"> </span>y[keep,]</span>
+<span id="cb108-3"><a href="#cb108-3"></a><span class="kw">summary</span>(keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical    9011    5689</code></pre>
+<p class="parallel"><span class="english" lang="en">Finally, we correct for composition biases by computing normalization factors with the trimmed mean of M-values method <span class="citation">(Robinson and Oshlack <a href="#ref-robinson2010scaling" role="doc-biblioref">2010</a>)</span>.
+We do not need the bespoke single-cell methods described in <a href="normalization.html#normalization">Basic Chapter 2</a>, as the counts for our pseudo-bulk samples are large enough to apply bulk normalization methods.
+(Note that <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> normalization factors are closely related but <em>not the same</em> as the size factors described elsewhere in this book.
+Size factors are proportional to the <em>product</em> of the normalization factors and the library sizes.)</span><span class="chinese" lang="zh-Hans">最后用 M 值截尾均值法（TMM）计算归一化因子，校正组成偏倚<span class="citation">（Robinson 和 Oshlack，<a href="#ref-robinson2010scaling" role="doc-biblioref">2010</a>）</span>。伪汇总样本的计数已足以使用整体数据归一化方法，无需采用 <a href="normalization.html#normalization">Basics 第 2 章</a>所述的单细胞专用方法。<em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 的归一化因子与本书其他地方介绍的大小因子关系密切，但<em>定义不同</em>。大小因子正比于归一化因子与文库大小的<em>乘积</em>。</span></p>
+<div class="sourceCode" id="cb110"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1"></a>y &lt;-<span class="st"> </span><span class="kw">calcNormFactors</span>(y)</span>
+<span id="cb110-2"><a href="#cb110-2"></a>y<span class="op">$</span>samples</span></code></pre></div>
+<pre><code>##         group lib.size norm.factors batch cell barcode sample stage tomato pool
+## Sample1     1  4607113       1.0684     5 &lt;NA&gt;    &lt;NA&gt;      5  E8.5   TRUE    3
+## Sample2     1  1064981       1.0487     6 &lt;NA&gt;    &lt;NA&gt;      6  E8.5  FALSE    3
+## Sample3     1  2494039       0.9582     7 &lt;NA&gt;    &lt;NA&gt;      7  E8.5   TRUE    4
+## Sample4     1  1028679       0.9774     8 &lt;NA&gt;    &lt;NA&gt;      8  E8.5  FALSE    4
+## Sample5     1  4290259       0.9707     9 &lt;NA&gt;    &lt;NA&gt;      9  E8.5   TRUE    5
+## Sample6     1  1950858       0.9817    10 &lt;NA&gt;    &lt;NA&gt;     10  E8.5  FALSE    5
+##         stage.mapped celltype.mapped closest.cell doub.density sizeFactor label
+## Sample1         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample2         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample3         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample4         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample5         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+## Sample6         &lt;NA&gt;      Mesenchyme         &lt;NA&gt;           NA         NA  &lt;NA&gt;
+##         celltype.mapped.1 sample.1 ncells
+## Sample1        Mesenchyme        5    286
+## Sample2        Mesenchyme        6     55
+## Sample3        Mesenchyme        7    243
+## Sample4        Mesenchyme        8    134
+## Sample5        Mesenchyme        9    478
+## Sample6        Mesenchyme       10    299</code></pre>
+<p class="parallel"><span class="english" lang="en">As part of the usual diagnostics for a bulk RNA-seq DE analysis, we generate a mean-difference (MD) plot for each normalized pseudo-bulk profile (Figure <a href="#fig:md-embryo">4.3</a>).
+This should exhibit a trumpet shape centered at zero indicating that the normalization successfully removed systematic bias between profiles.
+Lack of zero-centering or dominant discrete patterns at low abundances may be symptomatic of deeper problems with normalization, possibly due to insufficient cells/reads/UMIs composing a particular pseudo-bulk profile.</span><span class="chinese" lang="zh-Hans">作为整体 RNA-seq 差异表达分析的常规诊断，我们为每个归一化后的伪汇总表达谱绘制均值–差值（MD）图（图 <a href="#fig:md-embryo">4.3</a>）。如果图形呈以零为中心的喇叭形，说明归一化成功去除了表达谱间的系统偏倚。图形不以零为中心，或在低丰度区域出现占主导的离散模式，可能提示进一步的归一化问题，例如某个伪汇总表达谱包含的细胞、读段或 UMI 太少。</span></p>
+<div class="sourceCode" id="cb112"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1"></a><span class="kw">par</span>(<span class="dt">mfrow=</span><span class="kw">c</span>(<span class="dv">2</span>,<span class="dv">3</span>))</span>
+<span id="cb112-2"><a href="#cb112-2"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="kw">seq_len</span>(<span class="kw">ncol</span>(y))) {</span>
+<span id="cb112-3"><a href="#cb112-3"></a>    <span class="kw">plotMD</span>(y, <span class="dt">column=</span>i)</span>
+<span id="cb112-4"><a href="#cb112-4"></a>}</span></code></pre></div>
+<div class="figure"><span id="fig:md-embryo" style="display:block;"></span>
+<img alt="Mean-difference plots of the normalized expression values for each pseudo-bulk sample against the average of all other samples." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/md-embryo-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.3: Mean-difference plots of the normalized expression values for each pseudo-bulk sample against the average of all other samples.
+</span><span class="chinese" lang="zh-Hans">图 4.3　各伪汇总样本的归一化表达值与其余所有样本的平均值比较所得的均值–差值图。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We also generate a multi-dimensional scaling (MDS) plot for the pseudo-bulk profiles (Figure <a href="#fig:mds-embryo">4.4</a>).
+This is closely related to PCA and allows us to visualize the structure of the data in a manner similar to that described in <a href="dimensionality-reduction.html#dimensionality-reduction">Basic Chapter 4</a> (though we rarely have enough pseudo-bulk profiles to make use of techniques like <var>t</var>-SNE).
+Here, the aim is to check whether samples separate by our known factors of interest - in this case, injection status.
+Strong separation foreshadows a large number of DEGs in the subsequent analysis.</span><span class="chinese" lang="zh-Hans">我们也为伪汇总表达谱绘制多维尺度分析（MDS）图（图 <a href="#fig:mds-embryo">4.4</a>）。MDS 与 PCA 关系密切，可按类似于 <a href="dimensionality-reduction.html#dimensionality-reduction">Basics 第 4 章</a>的方式观察数据结构，不过伪汇总样本通常没有多到需要 <var>t</var>-SNE 等技术。这里主要检查样本是否按关注的已知因素分离，即注入状态。如果分离明显，后续分析往往会得到较多差异表达基因。</span></p>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1"></a><span class="kw">plotMDS</span>(<span class="kw">cpm</span>(y, <span class="dt">log=</span><span class="ot">TRUE</span>), </span>
+<span id="cb113-2"><a href="#cb113-2"></a>    <span class="dt">col=</span><span class="kw">ifelse</span>(y<span class="op">$</span>samples<span class="op">$</span>tomato, <span class="st">"red"</span>, <span class="st">"blue"</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:mds-embryo" style="display:block;"></span>
+<img alt="MDS plot of the pseudo-bulk log-normalized CPMs, where each point represents a sample and is colored by the tomato status." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/mds-embryo-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.4: MDS plot of the pseudo-bulk log-normalized CPMs, where each point represents a sample and is colored by the tomato status.
+</span><span class="chinese" lang="zh-Hans">图 4.4　伪汇总样本对数归一化 CPM 的 MDS 图。每个点代表一个样本，按 td-Tomato 状态着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We set up the design matrix to block on the batch-to-batch differences across different embryo pools,
+while retaining an additive term that represents the effect of injection.
+The latter is represented in our model as the log-fold change in gene expression in td-Tomato-positive cells over their negative counterparts within the same label.
+Our aim is to test whether this log-fold change is significantly different from zero.</span><span class="chinese" lang="zh-Hans">构建设计矩阵时，对各胚胎池之间的批次差异分块，并保留代表注入效应的加性项。模型用同一标签内 td-Tomato 阳性细胞相对于阴性细胞的基因表达对数倍数变化来表示注入效应。我们要检验这个变化是否显著偏离零。</span></p>
+<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1"></a>design &lt;-<span class="st"> </span><span class="kw">model.matrix</span>(<span class="op">~</span><span class="kw">factor</span>(pool) <span class="op">+</span><span class="st"> </span><span class="kw">factor</span>(tomato), y<span class="op">$</span>samples)</span>
+<span id="cb114-2"><a href="#cb114-2"></a>design</span></code></pre></div>
+<pre><code>##         (Intercept) factor(pool)4 factor(pool)5 factor(tomato)TRUE
+## Sample1           1             0             0                  1
+## Sample2           1             0             0                  0
+## Sample3           1             1             0                  1
+## Sample4           1             1             0                  0
+## Sample5           1             0             1                  1
+## Sample6           1             0             1                  0
+## attr(,"assign")
+## [1] 0 1 1 2
+## attr(,"contrasts")
+## attr(,"contrasts")$`factor(pool)`
+## [1] "contr.treatment"
+## 
+## attr(,"contrasts")$`factor(tomato)`
+## [1] "contr.treatment"</code></pre>
+<p class="parallel"><span class="english" lang="en">We estimate the negative binomial (NB) dispersions with <code>estimateDisp()</code>.
+The role of the NB dispersion is to model the mean-variance trend (Figure <a href="#fig:bcvplot">4.5</a>),
+which is not easily accommodated by QL dispersions alone due to the quadratic nature of the NB mean-variance trend.</span><span class="chinese" lang="zh-Hans">用 <code>estimateDisp()</code> 估计负二项（NB）离散度。NB 离散度用于刻画均值–方差趋势（图 <a href="#fig:bcvplot">4.5</a>）。负二项分布的均值–方差关系为二次形式，单独用 QL 离散度不易拟合。</span></p>
+<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1"></a>y &lt;-<span class="st"> </span><span class="kw">estimateDisp</span>(y, design)</span>
+<span id="cb116-2"><a href="#cb116-2"></a><span class="kw">summary</span>(y<span class="op">$</span>trended.dispersion)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  0.0109  0.0169  0.0219  0.0201  0.0234  0.0251</code></pre>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1"></a><span class="kw">plotBCV</span>(y)</span></code></pre></div>
+<div class="figure"><span id="fig:bcvplot" style="display:block;"></span>
+<img alt="Biological coefficient of variation (BCV) for each gene as a function of the average abundance. The BCV is computed as the square root of the NB dispersion after empirical Bayes shrinkage towards the trend. Trended and common BCV estimates are shown in blue and red, respectively." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/bcvplot-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.5: Biological coefficient of variation (BCV) for each gene as a function of the average abundance. The BCV is computed as the square root of the NB dispersion after empirical Bayes shrinkage towards the trend. Trended and common BCV estimates are shown in blue and red, respectively.
+</span><span class="chinese" lang="zh-Hans">图 4.5　各基因的生物学变异系数（BCV）随平均丰度的变化。先用经验贝叶斯方法将负二项离散度向趋势收缩，再取平方根得到 BCV。蓝色和红色分别表示趋势 BCV 估计和共同 BCV 估计。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We also estimate the quasi-likelihood dispersions with <code>glmQLFit()</code> <span class="citation">(Chen, Lun, and Smyth <a href="#ref-chen2016reads" role="doc-biblioref">2016</a>)</span>.
+This fits a GLM to the counts for each gene and estimates the QL dispersion from the GLM deviance.
+We set <code>robust=TRUE</code> to avoid distortions from highly variable clusters <span class="citation">(Phipson et al. <a href="#ref-phipson2016robust" role="doc-biblioref">2016</a>)</span>.
+The QL dispersion models the uncertainty and variability of the per-gene variance (Figure <a href="#fig:qlplot">4.6</a>) - which is not well handled by the NB dispersions, so the two dispersion types complement each other in the final analysis.</span><span class="chinese" lang="zh-Hans">我们还用 <code>glmQLFit()</code> 估计准似然离散度<span class="citation">（Chen、Lun 和 Smyth，<a href="#ref-chen2016reads" role="doc-biblioref">2016</a>）</span>。该函数对每个基因的计数拟合一个 GLM，并用模型偏差估计准似然离散度。设置 <code>robust=TRUE</code> 可减轻少数高变异基因对离散度先验估计的影响<span class="citation">（Phipson 等，<a href="#ref-phipson2016robust" role="doc-biblioref">2016</a>）</span>。QL 离散度刻画各基因方差的不确定性和变化（图 <a href="#fig:qlplot">4.6</a>），这些难以由 NB 离散度充分描述，因此两种离散度在分析中相互补充。</span></p>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1"></a>fit &lt;-<span class="st"> </span><span class="kw">glmQLFit</span>(y, design, <span class="dt">robust=</span><span class="ot">TRUE</span>)</span>
+<span id="cb119-2"><a href="#cb119-2"></a><span class="kw">summary</span>(fit<span class="op">$</span>var.prior)</span></code></pre></div>
+<pre><code>## Length  Class   Mode 
+##      0   NULL   NULL</code></pre>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1"></a><span class="kw">summary</span>(fit<span class="op">$</span>df.prior)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   0.521   8.104   8.104   8.072   8.104   8.104</code></pre>
+<div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1"></a><span class="kw">plotQLDisp</span>(fit)</span></code></pre></div>
+<div class="figure"><span id="fig:qlplot" style="display:block;"></span>
+<img alt="QL dispersion estimates for each gene as a function of abundance. Raw estimates (black) are shrunk towards the trend (blue) to yield squeezed estimates (red)." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/qlplot-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.6: QL dispersion estimates for each gene as a function of abundance. Raw estimates (black) are shrunk towards the trend (blue) to yield squeezed estimates (red).
+</span><span class="chinese" lang="zh-Hans">图 4.6　各基因的准似然离散度估计随丰度的变化。原始估计（黑色）向趋势（蓝色）收缩，得到收缩估计（红色）。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We test for differences in expression due to injection using <code>glmQLFTest()</code>.
+DEGs are defined as those with non-zero log-fold changes at a false discovery rate of 5%.
+Very few genes are significantly DE, indicating that injection has little effect on the transcriptome of mesenchyme cells.
+(Note that this logic is somewhat circular,
+as a large transcriptional effect may have caused cells of this type to be re-assigned to a different label.
+We discuss this in more detail in Section <a href="differential-abundance.html#de-da-duality">6.4.1</a> below.)</span><span class="chinese" lang="zh-Hans">用 <code>glmQLFTest()</code> 检验注入导致的表达差异。将错误发现率（FDR）控制在 5%，把对数倍数变化显著偏离零的基因判为差异表达基因。显著差异表达的基因很少，提示注入对间充质细胞的转录组影响有限。这个推理有一定循环性：如果注入的转录影响很强，这些细胞可能已被分配到另一个标签。第 <a href="differential-abundance.html#de-da-duality">6.4.1</a> 节进一步讨论这一问题。</span></p>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1"></a>res &lt;-<span class="st"> </span><span class="kw">glmQLFTest</span>(fit, <span class="dt">coef=</span><span class="kw">ncol</span>(design))</span>
+<span id="cb124-2"><a href="#cb124-2"></a><span class="kw">summary</span>(<span class="kw">decideTests</span>(res))</span></code></pre></div>
+<pre><code>##        factor(tomato)TRUE
+## Down                    8
+## NotSig               5675
+## Up                      6</code></pre>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1"></a><span class="kw">topTags</span>(res)</span></code></pre></div>
+<pre><code>## Coefficient:  factor(tomato)TRUE 
+##           logFC logCPM       F    PValue       FDR
+## Phlda2   -4.387  9.934 1552.51 2.137e-12 1.216e-08
+## Erdr1     2.067  8.833  345.60 3.811e-09 1.084e-05
+## Xist     -5.582  7.522  380.11 2.071e-08 3.928e-05
+## Mid1      1.517  6.931  134.80 3.623e-07 5.153e-04
+## Akr1e1   -1.726  5.128   94.45 1.907e-06 2.133e-03
+## Cdkn1c   -5.968  8.678  270.63 2.249e-06 2.133e-03
+## H13      -1.060  7.540   85.13 3.070e-06 2.495e-03
+## Kcnq1ot1  1.382  7.242   80.65 3.926e-06 2.571e-03
+## Zdbf2     1.802  6.797   80.02 4.068e-06 2.571e-03
+## Impact    0.851  7.353   55.85 2.008e-05 1.102e-02</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="putting-it-all-together">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.5</span> Putting it all together<a aria-label="Anchor link to header" class="anchor-section" href="#putting-it-all-together"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.5</span> 将步骤组合起来</span></h2>
+<div class="section level3 hasAnchor" id="looping-across-labels">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.5.1</span> Looping across labels<a aria-label="Anchor link to header" class="anchor-section" href="#looping-across-labels"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.5.1</span> 遍历各标签</span></h3>
+<p class="parallel"><span class="english" lang="en">Now that we have laid out the theory underlying the DE analysis,
+we repeat this process for each of the labels to identify injection-induced DE in each cell type.
+This is conveniently done using the <code>pseudoBulkDGE()</code> function from <em><a href="https://bioconductor.org/packages/3.23/scran">scran</a></em>,
+which will loop over all labels and apply the exact analysis described above to each label.
+Users can also set <code>method="voom"</code> to perform an equivalent analysis using the <code>voom()</code> pipeline from <em><a href="https://bioconductor.org/packages/3.23/limma">limma</a></em> -
+see <a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-comparison">Workflow Section 8.9</a> for the full set of function calls.</span><span class="chinese" lang="zh-Hans">介绍差异表达分析的原理后，对每个标签重复该流程，找出各细胞类型中由注入引起的差异表达。<em><a href="https://bioconductor.org/packages/3.23/scran">scran</a></em> 的 <code>pseudoBulkDGE()</code> 函数可遍历所有标签，对每个标签执行上述完整分析。也可设置 <code>method="voom"</code>，用 <em><a href="https://bioconductor.org/packages/3.23/limma">limma</a></em> 的 <code>voom()</code> 流程做等价分析。完整调用示例见 <a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-comparison">Workflows 第 8.9 节</a>。</span></p>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1"></a><span class="co"># Removing all pseudo-bulk samples with 'insufficient' cells.</span></span>
+<span id="cb128-2"><a href="#cb128-2"></a>summed.filt &lt;-<span class="st"> </span>summed[,summed<span class="op">$</span>ncells <span class="op">&gt;=</span><span class="st"> </span><span class="dv">10</span>]</span>
+<span id="cb128-3"><a href="#cb128-3"></a></span>
+<span id="cb128-4"><a href="#cb128-4"></a><span class="kw">library</span>(scran)</span>
+<span id="cb128-5"><a href="#cb128-5"></a>de.results &lt;-<span class="st"> </span><span class="kw">pseudoBulkDGE</span>(summed.filt, </span>
+<span id="cb128-6"><a href="#cb128-6"></a>    <span class="dt">label=</span>summed.filt<span class="op">$</span>celltype.mapped,</span>
+<span id="cb128-7"><a href="#cb128-7"></a>    <span class="dt">design=</span><span class="op">~</span><span class="kw">factor</span>(pool) <span class="op">+</span><span class="st"> </span>tomato,</span>
+<span id="cb128-8"><a href="#cb128-8"></a>    <span class="dt">coef=</span><span class="st">"tomatoTRUE"</span>,</span>
+<span id="cb128-9"><a href="#cb128-9"></a>    <span class="dt">condition=</span>summed.filt<span class="op">$</span>tomato </span>
+<span id="cb128-10"><a href="#cb128-10"></a>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">The function returns a list of <code>DataFrame</code>s containing the DE results for each label.
+Each <code>DataFrame</code> also contains the intermediate <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> objects used in the DE analyses,
+which can be used to generate any of previously described diagnostic plots (Figure <a href="#fig:allantois-dispersion">4.7</a>).
+It is often wise to generate these plots to ensure that any interesting results are not compromised by technical issues.</span><span class="chinese" lang="zh-Hans">函数返回 <code>DataFrame</code> 列表，其中包含每个标签的差异表达结果。每个 <code>DataFrame</code> 还含有分析中的中间 <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 对象，可用于生成前面任何一种诊断图（图 <a href="#fig:allantois-dispersion">4.7</a>）。建议用这些图检查感兴趣的结果是否受技术问题影响。</span></p>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1"></a>cur.results &lt;-<span class="st"> </span>de.results[[<span class="st">"Allantois"</span>]]</span>
+<span id="cb129-2"><a href="#cb129-2"></a>cur.results[<span class="kw">order</span>(cur.results<span class="op">$</span>PValue),]</span></code></pre></div>
+<pre><code>## DataFrame with 14700 rows and 5 columns
+##                               logFC    logCPM         F      PValue         FDR
+##                           &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;   &lt;numeric&gt;   &lt;numeric&gt;
+## Phlda2                    -2.490057  12.58170  1179.959 2.80745e-14 1.35150e-10
+## Xist                      -7.980820   8.00187  1063.299 6.06812e-14 1.46060e-10
+## Erdr1                      1.942835   9.07313   281.010 2.87909e-10 4.61998e-07
+## Slc22a18                  -4.339181   4.04375   118.554 5.08864e-08 6.12417e-05
+## Slc38a4                    0.891411  10.24084   115.549 6.83180e-08 6.57765e-05
+## ...                             ...       ...       ...         ...         ...
+## Ccl27a_ENSMUSG00000095247        NA        NA        NA          NA          NA
+## CR974586.5                       NA        NA        NA          NA          NA
+## AC132444.6                       NA        NA        NA          NA          NA
+## Vmn2r122                         NA        NA        NA          NA          NA
+## CAAA01147332.1                   NA        NA        NA          NA          NA</code></pre>
+<div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="#cb131-1"></a>y.allantois &lt;-<span class="st"> </span><span class="kw">metadata</span>(cur.results)<span class="op">$</span>y</span>
+<span id="cb131-2"><a href="#cb131-2"></a><span class="kw">plotBCV</span>(y.allantois)</span></code></pre></div>
+<div class="figure"><span id="fig:allantois-dispersion" style="display:block;"></span>
+<img alt="Biological coefficient of variation (BCV) for each gene as a function of the average abundance for the allantois pseudo-bulk analysis. Trended and common BCV estimates are shown in blue and red, respectively." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/allantois-dispersion-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.7: Biological coefficient of variation (BCV) for each gene as a function of the average abundance for the allantois pseudo-bulk analysis. Trended and common BCV estimates are shown in blue and red, respectively.
+</span><span class="chinese" lang="zh-Hans">图 4.7　尿囊伪汇总分析中，各基因的生物学变异系数（BCV）随平均丰度的变化。蓝色和红色分别表示趋势 BCV 估计和共同 BCV 估计。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We list the labels that were skipped due to the absence of replicates or contrasts.
+If it is necessary to extract statistics in the absence of replicates, several strategies can be applied such as reducing the complexity of the model or using a predefined value for the NB dispersion.
+We refer readers to the <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> user’s guide for more details.</span><span class="chinese" lang="zh-Hans">这里列出因缺少重复或无法构造对比而跳过的标签。如果必须在没有重复的情况下计算统计量，可考虑降低模型复杂度或使用预先指定的负二项离散度。详情见 <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 用户手册。</span></p>
+<div class="sourceCode" id="cb132"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1"></a><span class="kw">metadata</span>(de.results)<span class="op">$</span>failed</span></code></pre></div>
+<pre><code>## [1] "Blood progenitors 1" "Caudal epiblast"     "Caudal neurectoderm"
+## [4] "ExE ectoderm"        "Parietal endoderm"   "Stripped"</code></pre>
+</div>
+<div class="section level3 hasAnchor" id="cross-label-meta-analyses">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.5.2</span> Cross-label meta-analyses<a aria-label="Anchor link to header" class="anchor-section" href="#cross-label-meta-analyses"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.5.2</span> 跨标签的汇总分析</span></h3>
+<p class="parallel"><span class="english" lang="en">We examine the numbers of DEGs at a FDR of 5% for each label using the <code>decideTestsPerLabel()</code> function.
+In general, there seems to be very little differential expression that is introduced by injection.
+Note that genes listed as <code>NA</code> were either filtered out as low-abundance genes for a given label’s analysis,
+or the comparison of interest was not possible for a particular label,
+e.g., due to lack of residual degrees of freedom or an absence of samples from both conditions.</span><span class="chinese" lang="zh-Hans">用 <code>decideTestsPerLabel()</code> 统计各标签在 FDR 为 5% 时的差异表达基因数。总体而言，注入引起的差异表达似乎很少。标记为 <code>NA</code> 的基因，在该标签的分析中可能因丰度过低而被过滤，也可能因为该标签无法做所需比较，例如没有残差自由度，或某个条件没有样本。</span></p>
+<div class="sourceCode" id="cb134"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1"></a>is.de &lt;-<span class="st"> </span><span class="kw">decideTestsPerLabel</span>(de.results, <span class="dt">threshold=</span><span class="fl">0.05</span>)</span>
+<span id="cb134-2"><a href="#cb134-2"></a><span class="kw">summarizeTestsPerLabel</span>(is.de)</span></code></pre></div>
+<pre><code>##                                -1    0  1    NA
+## Allantois                      20 4778 16  9886
+## Blood progenitors 2             8 2463  4 12225
+## Cardiomyocytes                  4 4364  5 10327
+## Caudal Mesoderm                 5 1736  3 12956
+## Def. endoderm                   5 1395  1 13299
+## Endothelium                     3 3219  9 11469
+## Erythroid1                      5 2793  6 11896
+## Erythroid2                      4 3390  9 11297
+## Erythroid3                     10 5058 10  9622
+## ExE mesoderm                    2 5098 10  9590
+## Forebrain/Midbrain/Hindbrain    8 6227 11  8454
+## Gut                             5 4483  6 10206
+## Haematoendothelial progenitors  5 4102 10 10583
+## Intermediate mesoderm           3 3073  4 11620
+## Mesenchyme                      8 5675  6  9011
+## NMP                             5 4108 11 10576
+## Neural crest                    6 3314  5 11375
+## Paraxial mesoderm               4 4757  5  9934
+## Pharyngeal mesoderm             3 5084  7  9606
+## Rostral neurectoderm            4 3336  3 11357
+## Somitic mesoderm                4 2959  5 11732
+## Spinal cord                     5 4595  6 10094
+## Surface ectoderm                4 5565  5  9126</code></pre>
+<p class="parallel"><span class="english" lang="en">For each gene, we compute the percentage of cell types in which that gene is upregulated or downregulated upon injection.
+Here, we consider a gene to be non-DE if it is not retained after filtering.
+We see that <em>Xist</em> is consistently downregulated in the injected cells;
+this is consistent with the fact that the injected cells are male while the background cells are derived from pools of male and female embryos, due to experimental difficulties with resolving sex at this stage.
+The consistent downregulation of <em>Phlda2</em> and <em>Cdkn1c</em> in the injected cells is also interesting given that both are imprinted genes.
+However, some of these commonalities may be driven by shared contamination from ambient RNA - we discuss this further in Section <a href="ambient-problems.html#ambient-problems">5</a>.</span><span class="chinese" lang="zh-Hans">对每个基因，计算在注入来源的细胞中表达上调或下调的细胞类型占比。汇总时，把该标签中因过滤而未参加检验的基因计为未检出差异。<em>Xist</em> 在注入细胞中一致下调，符合注入细胞为雄性、背景细胞来自雌雄混合胚胎池的情况。该阶段难以在实验中区分胚胎性别。印记基因 <em>Phlda2</em> 与 <em>Cdkn1c</em> 在注入细胞中也一致下调，值得关注。不过，这些共同趋势中的一部分可能由共同的环境 RNA 污染驱动，第 <a href="ambient-problems.html#ambient-problems">5</a> 章会进一步讨论。</span></p>
+<div class="sourceCode" id="cb136"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1"></a><span class="co"># Upregulated across most cell types.</span></span>
+<span id="cb136-2"><a href="#cb136-2"></a>up.de &lt;-<span class="st"> </span>is.de <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span> <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span><span class="kw">is.na</span>(is.de)</span>
+<span id="cb136-3"><a href="#cb136-3"></a><span class="kw">head</span>(<span class="kw">sort</span>(<span class="kw">rowMeans</span>(up.de), <span class="dt">decreasing=</span><span class="ot">TRUE</span>), <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>##    Erdr1     Mid1 Kcnq1ot1     Nnat    Mcts2     Hopx  Slc38a4   Impact 
+##   1.0000   0.9565   0.7391   0.5217   0.3913   0.3913   0.3913   0.3913 
+##    Zdbf2   Zfp985 
+##   0.3043   0.1304</code></pre>
+<div class="sourceCode" id="cb138"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1"></a><span class="co"># Downregulated across cell types.</span></span>
+<span id="cb138-2"><a href="#cb138-2"></a>down.de &lt;-<span class="st"> </span>is.de <span class="op">&lt;</span><span class="st"> </span><span class="dv">0</span> <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span><span class="kw">is.na</span>(is.de)</span>
+<span id="cb138-3"><a href="#cb138-3"></a><span class="kw">head</span>(<span class="kw">sort</span>(<span class="kw">rowMeans</span>(down.de), <span class="dt">decreasing=</span><span class="ot">TRUE</span>), <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>##  Cdkn1c    Xist  Phlda2  Akr1e1     H13   Wfdc2   Mfap2    Asb4    Dqx1 Gm15915 
+## 0.91304 0.82609 0.78261 0.69565 0.43478 0.17391 0.08696 0.08696 0.08696 0.08696</code></pre>
+<!--
+Here we have a look at the effects of contamination, for curiosity's sake.
+
+
+-->
+<p class="parallel"><span class="english" lang="en">To identify label-specific DE, we use the <code>pseudoBulkSpecific()</code> function to test for significant differences from the average log-fold change over all other labels.
+More specifically, the null hypothesis for each label and gene is that the log-fold change lies between zero and the average log-fold change of the other labels.
+If a gene rejects this null for our label of interest, we can conclude that it exhibits DE that is more extreme or of the opposite sign compared to that in the majority of other labels (Figure <a href="#fig:exprs-unique-de-allantois">4.8</a>).
+This approach is effectively a poor man’s interaction model that sacrifices the uncertainty of the average for an easier compute.
+We note that, while the difference from the average is a good heuristic, there is no guarantee that the top genes are truly label-specific; comparable DE in a subset of the other labels may be offset by weaker effects when computing the average.</span><span class="chinese" lang="zh-Hans">为寻找标签特异的差异表达，我们用 <code>pseudoBulkSpecific()</code> 检验目标标签的对数倍数变化是否超出由零和其余标签的平均值限定的范围。对每个基因与标签组合，零假设是该变化处于这个范围内。拒绝零假设表示，目标标签的差异表达强于其他标签的平均水平，或与该平均效应方向相反（图 <a href="#fig:exprs-unique-de-allantois">4.8</a>）。这相当于简化的交互模型，省去对平均值本身不确定性的估计，从而降低计算量。与平均值的差异可用来筛选候选基因。若部分其他标签的变化同样强，也可能在计算均值时被较弱的效应抵消。</span></p>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1"></a>de.specific &lt;-<span class="st"> </span><span class="kw">pseudoBulkSpecific</span>(summed.filt,</span>
+<span id="cb140-2"><a href="#cb140-2"></a>    <span class="dt">label=</span>summed.filt<span class="op">$</span>celltype.mapped,</span>
+<span id="cb140-3"><a href="#cb140-3"></a>    <span class="dt">design=</span><span class="op">~</span><span class="kw">factor</span>(pool) <span class="op">+</span><span class="st"> </span>tomato,</span>
+<span id="cb140-4"><a href="#cb140-4"></a>    <span class="dt">coef=</span><span class="st">"tomatoTRUE"</span>,</span>
+<span id="cb140-5"><a href="#cb140-5"></a>    <span class="dt">condition=</span>summed.filt<span class="op">$</span>tomato</span>
+<span id="cb140-6"><a href="#cb140-6"></a>)</span>
+<span id="cb140-7"><a href="#cb140-7"></a></span>
+<span id="cb140-8"><a href="#cb140-8"></a>cur.specific &lt;-<span class="st"> </span>de.specific[[<span class="st">"Allantois"</span>]]</span>
+<span id="cb140-9"><a href="#cb140-9"></a>cur.specific &lt;-<span class="st"> </span>cur.specific[<span class="kw">order</span>(cur.specific<span class="op">$</span>PValue),]</span>
+<span id="cb140-10"><a href="#cb140-10"></a>cur.specific</span></code></pre></div>
+<pre><code>## DataFrame with 14700 rows and 6 columns
+##                               logFC    logCPM         F      PValue         FDR
+##                           &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;   &lt;numeric&gt;   &lt;numeric&gt;
+## Slc22a18                  -4.339181   4.04375  118.5538 5.08864e-08 0.000244967
+## Acta2                     -0.832258   9.12478   49.7834 1.07506e-05 0.021517934
+## Mxd4                      -1.421795   5.64602   56.5738 1.34096e-05 0.021517934
+## Rbp4                       1.889804   4.35443   33.9050 5.42433e-05 0.065281829
+## Myl9                      -0.987835   6.24832   33.5800 1.47659e-04 0.135875736
+## ...                             ...       ...       ...         ...         ...
+## Ccl27a_ENSMUSG00000095247        NA        NA        NA          NA          NA
+## CR974586.5                       NA        NA        NA          NA          NA
+## AC132444.6                       NA        NA        NA          NA          NA
+## Vmn2r122                         NA        NA        NA          NA          NA
+## CAAA01147332.1                   NA        NA        NA          NA          NA
+##                           OtherAverage
+##                              &lt;numeric&gt;
+## Slc22a18                            NA
+## Acta2                       -0.0231969
+## Mxd4                        -0.1532086
+## Rbp4                        -0.0875043
+## Myl9                        -0.0920026
+## ...                                ...
+## Ccl27a_ENSMUSG00000095247           NA
+## CR974586.5                          NA
+## AC132444.6                          NA
+## Vmn2r122                            NA
+## CAAA01147332.1                      NA</code></pre>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1"></a><span class="kw">sizeFactors</span>(summed.filt) &lt;-<span class="st"> </span><span class="ot">NULL</span></span>
+<span id="cb142-2"><a href="#cb142-2"></a><span class="kw">plotExpression</span>(<span class="kw">logNormCounts</span>(summed.filt),</span>
+<span id="cb142-3"><a href="#cb142-3"></a>    <span class="dt">features=</span><span class="st">"Rbp4"</span>,</span>
+<span id="cb142-4"><a href="#cb142-4"></a>    <span class="dt">x=</span><span class="st">"tomato"</span>, <span class="dt">colour_by=</span><span class="st">"tomato"</span>,</span>
+<span id="cb142-5"><a href="#cb142-5"></a>    <span class="dt">other_fields=</span><span class="st">"celltype.mapped"</span>) <span class="op">+</span></span>
+<span id="cb142-6"><a href="#cb142-6"></a><span class="st">    </span><span class="kw">facet_wrap</span>(<span class="op">~</span>celltype.mapped)</span></code></pre></div>
+<div class="figure"><span id="fig:exprs-unique-de-allantois" style="display:block;"></span>
+<img alt="Distribution of summed log-expression values for _Rbp4_ in each label of the chimeric embryo dataset. Each facet represents a label with distributions stratified by injection status." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/exprs-unique-de-allantois-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.8: Distribution of summed log-expression values for <em>Rbp4</em> in each label of the chimeric embryo dataset. Each facet represents a label with distributions stratified by injection status.
+</span><span class="chinese" lang="zh-Hans">图 4.8　嵌合胚胎数据集中，先汇总计数再计算 <em>Rbp4</em> 的对数表达值，展示其在各标签中的分布。每个分面为一个标签，按注入状态分层显示。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">For greater control over the identification of label-specific DE, we can use the output of <code>decideTestsPerLabel()</code> to identify genes that are significant in our label of interest yet not DE in any other label.
+As hypothesis tests are not typically geared towards identifying genes that are not DE, we use an <em>ad hoc</em> approach where we consider a gene to be consistent with the null hypothesis for a label if it fails to be detected at a generous FDR threshold of 50%.
+We demonstrate this approach below by identifying injection-induced DE genes that are unique to the allantois.
+It is straightforward to tune the selection, e.g., to genes that are DE in no more than 90% of other labels by simply relaxing the threshold used to construct <code>not.de.other</code>, or to genes that are DE across multiple labels of interest but not in the rest, and so on.</span><span class="chinese" lang="zh-Hans">若要更细致地控制标签特异差异表达的筛选，可用 <code>decideTestsPerLabel()</code> 的结果识别在目标标签显著、在其他任何标签中均未检出差异的基因。假设检验通常并不用于识别无差异表达的基因，因此这里用一种<em>实用的经验做法</em>：若某基因即使在 50% 这一宽松的 FDR 阈值下也未检出，则认为它与该标签下的零假设相容。下面用这一方法识别注入引起的尿囊特异差异表达基因。也可灵活修改条件，例如放宽构建 <code>not.de.other</code> 的阈值，选择在不超过 90% 的其他标签中差异表达的基因，或选择在几个目标标签中都差异表达、而在其余标签中均未检出的基因。</span></p>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1"></a><span class="co"># Finding all genes that are not remotely DE in all other labels.</span></span>
+<span id="cb143-2"><a href="#cb143-2"></a>remotely.de &lt;-<span class="st"> </span><span class="kw">decideTestsPerLabel</span>(de.results, <span class="dt">threshold=</span><span class="fl">0.5</span>)</span>
+<span id="cb143-3"><a href="#cb143-3"></a>not.de &lt;-<span class="st"> </span>remotely.de<span class="op">==</span><span class="dv">0</span> <span class="op">|</span><span class="st"> </span><span class="kw">is.na</span>(remotely.de)</span>
+<span id="cb143-4"><a href="#cb143-4"></a>not.de.other &lt;-<span class="st"> </span><span class="kw">rowMeans</span>(not.de[,<span class="kw">colnames</span>(not.de)<span class="op">!=</span><span class="st">"Allantois"</span>])<span class="op">==</span><span class="dv">1</span></span>
+<span id="cb143-5"><a href="#cb143-5"></a></span>
+<span id="cb143-6"><a href="#cb143-6"></a><span class="co"># Intersecting with genes that are DE inthe allantois.</span></span>
+<span id="cb143-7"><a href="#cb143-7"></a>unique.degs &lt;-<span class="st"> </span>is.de[,<span class="st">"Allantois"</span>]<span class="op">!=</span><span class="dv">0</span> <span class="op">&amp;</span><span class="st"> </span>not.de.other</span>
+<span id="cb143-8"><a href="#cb143-8"></a>unique.degs &lt;-<span class="st"> </span><span class="kw">names</span>(<span class="kw">which</span>(unique.degs))</span>
+<span id="cb143-9"><a href="#cb143-9"></a></span>
+<span id="cb143-10"><a href="#cb143-10"></a><span class="co"># Inspecting the results.</span></span>
+<span id="cb143-11"><a href="#cb143-11"></a>de.allantois &lt;-<span class="st"> </span>de.results<span class="op">$</span>Allantois</span>
+<span id="cb143-12"><a href="#cb143-12"></a>de.allantois &lt;-<span class="st"> </span>de.allantois[unique.degs,]</span>
+<span id="cb143-13"><a href="#cb143-13"></a>de.allantois &lt;-<span class="st"> </span>de.allantois[<span class="kw">order</span>(de.allantois<span class="op">$</span>PValue),]</span>
+<span id="cb143-14"><a href="#cb143-14"></a>de.allantois</span></code></pre></div>
+<pre><code>## DataFrame with 5 rows and 5 columns
+##              logFC    logCPM         F      PValue         FDR
+##          &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;   &lt;numeric&gt;   &lt;numeric&gt;
+## Slc22a18 -4.339181   4.04375  118.5538 5.08864e-08 6.12417e-05
+## Mxd4     -1.421795   5.64602   56.5738 4.03603e-06 2.15883e-03
+## Rbp4      1.889804   4.35443   33.9050 5.42433e-05 1.26905e-02
+## Cfc1     -0.949492   5.74759   25.2747 2.22548e-04 3.51101e-02
+## Cryab    -0.984970   5.28419   23.0740 3.32505e-04 4.44634e-02</code></pre>
+<p class="parallel"><span class="english" lang="en">The main caveat is that differences in power between labels require some caution when interpreting label specificity.
+For example, Figure <a href="#fig:exprs-unique-de-allantois-more">4.9</a> shows that the top-ranked allantois-specific gene exhibits some evidence of DE in other labels but was not detected for various reasons like low abundance or insufficient replicates.
+A more correct but complex approach would be to fit a interaction model to the pseudo-bulk profiles for each pair of labels, where the interaction is between the coefficient of interest and the label identity; this is left as an exercise for the reader.</span><span class="chinese" lang="zh-Hans">解读标签特异性时，主要问题在于标签之间的检验功效可能不同。例如，图 <a href="#fig:exprs-unique-de-allantois-more">4.9</a> 中排名最高的尿囊特异基因，在其他标签中也能看到一定的差异表达迹象，但因为丰度偏低或重复不足等原因没有检出。更严谨但也更复杂的做法，是对每对标签的伪汇总表达谱拟合交互模型，在关注的系数与标签之间加入交互项。这留作读者练习。</span></p>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1"></a><span class="kw">plotExpression</span>(<span class="kw">logNormCounts</span>(summed.filt), </span>
+<span id="cb145-2"><a href="#cb145-2"></a>    <span class="dt">features=</span><span class="st">"Slc22a18"</span>,</span>
+<span id="cb145-3"><a href="#cb145-3"></a>    <span class="dt">x=</span><span class="st">"tomato"</span>, <span class="dt">colour_by=</span><span class="st">"tomato"</span>, </span>
+<span id="cb145-4"><a href="#cb145-4"></a>    <span class="dt">other_fields=</span><span class="st">"celltype.mapped"</span>) <span class="op">+</span><span class="st"> </span></span>
+<span id="cb145-5"><a href="#cb145-5"></a><span class="st">    </span><span class="kw">facet_wrap</span>(<span class="op">~</span>celltype.mapped)</span></code></pre></div>
+<div class="figure"><span id="fig:exprs-unique-de-allantois-more" style="display:block;"></span>
+<img alt="Distribution of summed log-expression values for each label in the chimeric embryo dataset. Each facet represents a label with distributions stratified by injection status." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/exprs-unique-de-allantois-more-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.9: Distribution of summed log-expression values for each label in the chimeric embryo dataset. Each facet represents a label with distributions stratified by injection status.
+</span><span class="chinese" lang="zh-Hans">图 4.9　嵌合胚胎数据集中，先汇总计数再计算对数表达值，展示其在各标签中的分布。每个分面为一个标签，按注入状态分层显示。</span></p>
+</div>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="testing-for-between-label-differences">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.6</span> Testing for between-label differences<a aria-label="Anchor link to header" class="anchor-section" href="#testing-for-between-label-differences"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.6</span> 检验标签之间的差异</span></h2>
+<p class="parallel"><span class="english" lang="en">The above examples focus on testing for differences in expression between conditions for the same cell type or label.
+However, the same methodology can be applied to test for differences between cell types across samples.
+This kind of DE analysis overcomes the lack of suitable replication discussed in <a href="marker-detection-redux.html#false-replicates">Advanced Section 6.4.2</a>.
+To demonstrate, say we want to test for DEGs between the neural crest and notochord samples.
+We subset our summed counts to those two cell types and we run the <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> workflow via <code>pseudoBulkDGE()</code>.</span><span class="chinese" lang="zh-Hans">前面的例子针对同一细胞类型或标签，检验不同条件之间的表达差异。也可以用同样的方法，利用跨样本的重复来检验细胞类型之间的差异，从而解决 <a href="marker-detection-redux.html#false-replicates">Advanced 第 6.4.2 节</a>所述缺乏合适重复的问题。例如，要检验神经嵴和脊索细胞之间的差异表达基因，可从汇总计数中取出这两个细胞类型，再通过 <code>pseudoBulkDGE()</code> 运行 <em><a href="https://bioconductor.org/packages/3.23/edgeR">edgeR</a></em> 流程。</span></p>
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1"></a>summed.sub &lt;-<span class="st"> </span>summed[,summed<span class="op">$</span>celltype.mapped <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">"Neural crest"</span>, <span class="st">"Notochord"</span>)]</span>
+<span id="cb146-2"><a href="#cb146-2"></a></span>
+<span id="cb146-3"><a href="#cb146-3"></a><span class="co"># Using a dummy value for the label to allow us to include multiple cell types</span></span>
+<span id="cb146-4"><a href="#cb146-4"></a><span class="co"># in the fitted model; otherwise, each cell type will be processed separately.</span></span>
+<span id="cb146-5"><a href="#cb146-5"></a>between.res &lt;-<span class="st"> </span><span class="kw">pseudoBulkDGE</span>(summed.sub,</span>
+<span id="cb146-6"><a href="#cb146-6"></a>    <span class="dt">label=</span><span class="kw">rep</span>(<span class="st">"dummy"</span>, <span class="kw">ncol</span>(summed.sub)),</span>
+<span id="cb146-7"><a href="#cb146-7"></a>    <span class="dt">design=</span><span class="op">~</span><span class="kw">factor</span>(sample) <span class="op">+</span><span class="st"> </span>celltype.mapped,</span>
+<span id="cb146-8"><a href="#cb146-8"></a>    <span class="dt">coef=</span><span class="st">"celltype.mappedNotochord"</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb146-9"><a href="#cb146-9"></a></span>
+<span id="cb146-10"><a href="#cb146-10"></a><span class="kw">table</span>(<span class="dt">Sig=</span>between.res<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.05</span>, <span class="dt">Sign=</span><span class="kw">sign</span>(between.res<span class="op">$</span>logFC))</span></code></pre></div>
+<pre><code>##        Sign
+## Sig       -1    1
+##   FALSE 2168 1605
+##   TRUE   767  237</code></pre>
+<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="#cb148-1"></a>between.res[<span class="kw">order</span>(between.res<span class="op">$</span>PValue),]</span></code></pre></div>
+<pre><code>## DataFrame with 14700 rows and 5 columns
+##                               logFC    logCPM         F       PValue
+##                           &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;    &lt;numeric&gt;
+## T                          10.87621   7.07425   551.739 4.18834e-118
+## Krt19                       8.16020   6.16367   358.865  2.37401e-78
+## Krt8                        4.39774   8.43123   282.104  2.90005e-62
+## Krt18                       4.71268   7.65059   269.008  1.67073e-59
+## Mest                       -4.86538  11.98807   243.688  3.74795e-54
+## ...                             ...       ...       ...          ...
+## Ccl27a_ENSMUSG00000095247        NA        NA        NA           NA
+## CR974586.5                       NA        NA        NA           NA
+## AC132444.6                       NA        NA        NA           NA
+## Vmn2r122                         NA        NA        NA           NA
+## CAAA01147332.1                   NA        NA        NA           NA
+##                                    FDR
+##                              &lt;numeric&gt;
+## T                         2.00077e-114
+## Krt19                      5.67031e-75
+## Krt8                       4.61784e-59
+## Krt18                      1.99527e-56
+## Mest                       3.58080e-51
+## ...                                ...
+## Ccl27a_ENSMUSG00000095247           NA
+## CR974586.5                          NA
+## AC132444.6                          NA
+## Vmn2r122                            NA
+## CAAA01147332.1                      NA</code></pre>
+<p class="parallel"><span class="english" lang="en">We inspect some of the top hits in more detail (Figure <a href="#fig:between-label-dge">4.10</a>).
+As one might expect, these two cell types are quite different.</span><span class="chinese" lang="zh-Hans">我们进一步查看排名靠前的基因（图 <a href="#fig:between-label-dge">4.10</a>）。正如预期，这两类细胞差异很大。</span></p>
+<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1"></a>summed.sub &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(summed.sub, <span class="dt">size.factors=</span><span class="ot">NULL</span>)</span>
+<span id="cb150-2"><a href="#cb150-2"></a><span class="kw">plotExpression</span>(summed.sub, </span>
+<span id="cb150-3"><a href="#cb150-3"></a>    <span class="dt">features=</span><span class="kw">head</span>(<span class="kw">rownames</span>(between.res)[<span class="kw">order</span>(between.res<span class="op">$</span>PValue)]),</span>
+<span id="cb150-4"><a href="#cb150-4"></a>    <span class="dt">x=</span><span class="st">"celltype.mapped"</span>, </span>
+<span id="cb150-5"><a href="#cb150-5"></a>    <span class="dt">colour_by=</span><span class="kw">I</span>(<span class="kw">factor</span>(summed.sub<span class="op">$</span>sample)))</span></code></pre></div>
+<div class="figure"><span id="fig:between-label-dge" style="display:block;"></span>
+<img alt="Distribution of the log-expression values for the top DEGs between the neural crest and notochord. Each point represents a pseudo-bulk profile and is colored by the sample of origin." src="assets/OSCA.multisample/pseudobulk-dge_files/figure-html/between-label-dge-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 4.10: Distribution of the log-expression values for the top DEGs between the neural crest and notochord. Each point represents a pseudo-bulk profile and is colored by the sample of origin.
+</span><span class="chinese" lang="zh-Hans">图 4.10　神经嵴和脊索之间，排名最靠前的差异表达基因的对数表达值分布。每个点代表一个伪汇总表达谱，按来源样本着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Whether or not this is a scientifically meaningful comparison depends on the nature of the labels.
+These particular labels were defined by clustering, which means that the presence of DEGs is a foregone conclusion (<a href="marker-detection-redux.html#p-value-invalidity">Advanced Section 6.4</a>).
+Nonetheless, it may have some utility for applications where the labels are defined using independent information, e.g., from FACS.</span><span class="chinese" lang="zh-Hans">这种比较是否有科学意义取决于标签的定义方式。这些标签由聚类定义，几乎必然会检出差异表达基因（<a href="marker-detection-redux.html#p-value-invalidity">Advanced 第 6.4 节</a>）。如果标签来自独立信息，例如荧光激活细胞分选（FACS），这样的比较仍可能有用。</span></p>
+<p class="parallel"><span class="english" lang="en">The same approach can also be used to test whether the log-fold changes between two labels are significantly different between conditions.
+This is equivalent to testing for a significant interaction between each cell’s label and the condition of its sample of origin.
+The <var>p</var>-values are likely to be more sensible here; any artificial differences induced by clustering should cancel out between conditions, leaving behind real (and interesting) differences.
+Some extra effort is usually required to obtain a full-rank design matrix -
+this is demonstrated below to test for a significant interaction between the notochord/neural crest separation and injection status (<code>tomato</code>).</span><span class="chinese" lang="zh-Hans">同样的方法还可检验两个标签间的对数倍数变化，在不同条件下是否显著改变。这等价于检验细胞标签与其来源样本条件的交互效应。此处的 <var>p</var> 值通常更有解释意义，因为聚类诱导的虚假差异应在不同条件之间抵消，从而留下真正的差异。构造满秩设计矩阵通常需要额外处理。下面演示如何检验脊索与神经嵴的表达差异是否随注入状态（<code>tomato</code>）而变化。</span></p>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="#cb151-1"></a>inter.res &lt;-<span class="st"> </span><span class="kw">pseudoBulkDGE</span>(summed.sub,</span>
+<span id="cb151-2"><a href="#cb151-2"></a>    <span class="dt">label=</span><span class="kw">rep</span>(<span class="st">"dummy"</span>, <span class="kw">ncol</span>(summed.sub)),</span>
+<span id="cb151-3"><a href="#cb151-3"></a>    <span class="dt">design=</span><span class="cf">function</span>(df) {</span>
+<span id="cb151-4"><a href="#cb151-4"></a>        combined &lt;-<span class="st"> </span><span class="kw">with</span>(df, <span class="kw">paste0</span>(tomato, <span class="st">"."</span>, celltype.mapped))</span>
+<span id="cb151-5"><a href="#cb151-5"></a>        combined &lt;-<span class="st"> </span><span class="kw">make.names</span>(combined)</span>
+<span id="cb151-6"><a href="#cb151-6"></a>        design &lt;-<span class="st"> </span><span class="kw">model.matrix</span>(<span class="op">~</span><span class="dv">0</span> <span class="op">+</span><span class="st"> </span><span class="kw">factor</span>(sample) <span class="op">+</span><span class="st"> </span>combined, df)</span>
+<span id="cb151-7"><a href="#cb151-7"></a>        design[,<span class="op">!</span><span class="kw">grepl</span>(<span class="st">"Notochord"</span>, <span class="kw">colnames</span>(design))]</span>
+<span id="cb151-8"><a href="#cb151-8"></a>    },</span>
+<span id="cb151-9"><a href="#cb151-9"></a>    <span class="dt">coef=</span><span class="st">"combinedTRUE.Neural.crest"</span></span>
+<span id="cb151-10"><a href="#cb151-10"></a>)[[<span class="dv">1</span>]]</span>
+<span id="cb151-11"><a href="#cb151-11"></a></span>
+<span id="cb151-12"><a href="#cb151-12"></a><span class="kw">table</span>(<span class="dt">Sig=</span>inter.res<span class="op">$</span>FDR <span class="op">&lt;=</span><span class="st"> </span><span class="fl">0.05</span>, <span class="dt">Sign=</span><span class="kw">sign</span>(inter.res<span class="op">$</span>logFC))</span></code></pre></div>
+<pre><code>##        Sign
+## Sig       -1    0    1
+##   FALSE 1443   13 3321</code></pre>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="#cb153-1"></a>inter.res[<span class="kw">order</span>(inter.res<span class="op">$</span>PValue),]</span></code></pre></div>
+<pre><code>## DataFrame with 14700 rows and 5 columns
+##                               logFC    logCPM         F      PValue       FDR
+##                           &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;   &lt;numeric&gt; &lt;numeric&gt;
+## Noto                      -11.28825   7.36866   15.3737 9.58638e-05  0.150922
+## Foxj1                     -10.98882   6.65952   15.3159 9.87901e-05  0.150922
+## Shh                       -10.74794   5.85831   15.1633 9.93906e-05  0.150922
+## Cyb561                    -10.45862   5.20446   14.6234 1.32253e-04  0.150922
+## Foxa2                      -8.48654   6.27993   13.8804 1.96141e-04  0.150922
+## ...                             ...       ...       ...         ...       ...
+## Ccl27a_ENSMUSG00000095247        NA        NA        NA          NA        NA
+## CR974586.5                       NA        NA        NA          NA        NA
+## AC132444.6                       NA        NA        NA          NA        NA
+## Vmn2r122                         NA        NA        NA          NA        NA
+## CAAA01147332.1                   NA        NA        NA          NA        NA</code></pre>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-3">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-3"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] scran_1.40.0                edgeR_4.10.0               
+ [3] limma_3.68.0                bluster_1.22.0             
+ [5] scater_1.40.0               ggplot2_4.0.3              
+ [7] scuttle_1.22.0              SingleCellExperiment_1.34.0
+ [9] SummarizedExperiment_1.42.0 Biobase_2.72.0             
+[11] GenomicRanges_1.64.0        Seqinfo_1.2.0              
+[13] IRanges_2.46.0              S4Vectors_0.50.0           
+[15] BiocGenerics_0.58.0         generics_0.1.4             
+[17] MatrixGenerics_1.24.0       matrixStats_1.5.0          
+[19] BiocStyle_2.40.0            rebook_1.22.0              
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1    viridisLite_0.4.3   dplyr_1.2.1        
+ [4] vipor_0.4.7         farver_2.1.2        filelock_1.0.3     
+ [7] viridis_0.6.5       S7_0.2.2            fastmap_1.2.0      
+[10] XML_3.99-0.23       digest_0.6.39       rsvd_1.0.5         
+[13] lifecycle_1.0.5     cluster_2.1.8.2     statmod_1.5.1      
+[16] magrittr_2.0.5      compiler_4.6.0      rlang_1.2.0        
+[19] sass_0.4.10         tools_4.6.0         igraph_2.3.0       
+[22] yaml_2.3.12         knitr_1.51          dqrng_0.4.1        
+[25] S4Arrays_1.12.0     labeling_0.4.3      DelayedArray_0.38.0
+[28] RColorBrewer_1.1-3  abind_1.4-8         BiocParallel_1.46.0
+[31] withr_3.0.2         CodeDepends_0.6.7   grid_4.6.0         
+[34] beachmat_2.28.0     scales_1.4.0        dichromat_2.0-0.1  
+[37] cli_3.6.6           rmarkdown_2.31      metapod_1.20.0     
+[40] otel_0.2.0          ggbeeswarm_0.7.3    cachem_1.1.0       
+[43] splines_4.6.0       parallel_4.6.0      BiocManager_1.30.27
+[46] XVector_0.52.0      vctrs_0.7.3         Matrix_1.7-5       
+[49] jsonlite_2.0.0      dir.expiry_1.20.0   bookdown_0.46      
+[52] BiocSingular_1.28.0 BiocNeighbors_2.6.0 ggrepel_0.9.8      
+[55] irlba_2.3.7         beeswarm_0.4.0      locfit_1.5-9.12    
+[58] jquerylib_0.1.4     glue_1.8.1          codetools_0.2-20   
+[61] cowplot_1.2.0       gtable_0.3.6        ScaledMatrix_1.20.0
+[64] tibble_3.3.1        pillar_1.11.1       htmltools_0.5.9    
+[67] graph_1.90.0        R6_2.6.1            evaluate_1.0.5     
+[70] lattice_0.22-9      pheatmap_1.0.13     bslib_0.10.0       
+[73] Rcpp_1.1.1-1.1      gridExtra_2.3       SparseArray_1.12.0 
+[76] xfun_0.57           pkgconfig_2.0.3    </code></pre>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-chen2016reads">
+<p>Chen, Y., A. T. Lun, and G. K. Smyth. 2016. “From reads to genes to pathways: differential expression analysis of RNA-Seq experiments using Rsubread and the edgeR quasi-likelihood pipeline.” <em>F1000Res</em> 5: 1438.</p>
+</div>
+<div id="ref-crowell2019discovery">
+<p>Crowell, H. L., C. Soneson, P.-L. Germain, D. Calini, L. Collin, C. Raposo, D. Malhotra, and M. D. Robinson. 2019. “On the Discovery of Population-Specific State Transitions from Multi-Sample Multi-Condition Single-Cell Rna Sequencing Data.” <em>bioRxiv</em>. <a href="https://doi.org/10.1101/713412">https://doi.org/10.1101/713412</a>.</p>
+</div>
+<div id="ref-lun2017overcoming">
+<p>Lun, A. T. L., and J. C. Marioni. 2017. “Overcoming confounding plate effects in differential expression analyses of single-cell RNA-seq data.” <em>Biostatistics</em> 18 (3): 451–64.</p>
+</div>
+<div id="ref-phipson2016robust">
+<p>Phipson, B., S. Lee, I. J. Majewski, W. S. Alexander, and G. K. Smyth. 2016. “Robust Hyperparameter Estimation Protects Against Hypervariable Genes and Improves Power to Detect Differential Expression.” <em>Ann. Appl. Stat.</em> 10 (2): 946–63.</p>
+</div>
+<div id="ref-pijuansala2019single">
+<p>Pijuan-Sala, B., J. A. Griffiths, C. Guibentif, T. W. Hiscock, W. Jawaid, F. J. Calero-Nieto, C. Mulas, et al. 2019. “A Single-Cell Molecular Map of Mouse Gastrulation and Early Organogenesis.” <em>Nature</em> 566 (7745): 490–95.</p>
+</div>
+<div id="ref-richard2018tcell">
+<p>Richard, A. C., A. T. L. Lun, W. W. Y. Lau, B. Gottgens, J. C. Marioni, and G. M. Griffiths. 2018. “T cell cytolytic capacity is independent of initial stimulation strength.” <em>Nat. Immunol.</em> 19 (8): 849–58.</p>
+</div>
+<div id="ref-robinson2010edgeR">
+<p>Robinson, M. D., D. J. McCarthy, and G. K. Smyth. 2010. “edgeR: a Bioconductor package for differential expression analysis of digital gene expression data.” <em>Bioinformatics</em> 26 (1): 139–40.</p>
+</div>
+<div id="ref-robinson2010scaling">
+<p>Robinson, M. D., and A. Oshlack. 2010. “A scaling normalization method for differential expression analysis of RNA-seq data.” <em>Genome Biol.</em> 11 (3): R25.</p>
+</div>
+<div id="ref-scialdone2016resolving">
+<p>Scialdone, A., Y. Tanaka, W. Jawaid, V. Moignard, N. K. Wilson, I. C. Macaulay, J. C. Marioni, and B. Gottgens. 2016. “Resolving early mesoderm diversification through single-cell expression profiling.” <em>Nature</em> 535 (7611): 289–93.</p>
+</div>
+<div id="ref-tung2017batch">
+<p>Tung, P. Y., J. D. Blischak, C. J. Hsiao, D. A. Knowles, J. E. Burnett, J. K. Pritchard, and Y. Gilad. 2017. “Batch effects and the effective design of single-cell gene expression studies.” <em>Sci. Rep.</em> 7 (January): 39921.</p>
+</div>
+<div id="ref-zheng2017massively">
+<p>Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. “Massively parallel digital transcriptional profiling of single cells.” <em>Nat Commun</em> 8 (January): 14049.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="using-corrected-values.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="ambient-problems.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/edit/master/inst/book/pseudobulk-dge.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/commits/master/inst/book/pseudobulk-dge.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/blob/master/inst/book/pseudobulk-dge.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>

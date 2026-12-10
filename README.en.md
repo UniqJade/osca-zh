@@ -8,7 +8,7 @@ This project is an unofficial, community-maintained Simplified Chinese translati
 
 ## Start reading
 
-[**Read online**](https://uniqjade.github.io/osca-zh/) · [Contents](https://uniqjade.github.io/osca-zh/book-contents.html) · [Glossary](https://uniqjade.github.io/osca-zh/glossary.html)
+[**Read the full edition online**](https://uniqjade.github.io/osca-zh/) · [Contents](https://uniqjade.github.io/osca-zh/book-contents.html) · [Glossary](https://uniqjade.github.io/osca-zh/glossary.html)
 
 Start by running the quick-start analysis, then use the quality control chapter to learn how to read QC plots and choose filtering thresholds. [Quick start §5.2](https://uniqjade.github.io/osca-zh/analysis-overview.html#quick-start-simple) · [Quality control](https://uniqjade.github.io/osca-zh/quality-control.html)
 
@@ -19,12 +19,13 @@ Start by running the quick-start analysis, then use the quality control chapter 
 | [Introduction](https://uniqjade.github.io/osca-zh/introduction.html) | Installation, learning R, `SingleCellExperiment`, datasets, and a quick start |
 | [Basics](https://uniqjade.github.io/osca-zh/basics.html) | Quality control, normalization, feature selection, dimensionality reduction, clustering, markers, and cell type annotation |
 | [Advanced](https://uniqjade.github.io/osca-zh/advanced.html) | Droplet processing, doublet detection, cell cycle assignment, trajectory analysis, and large datasets |
+| [Multi-sample](https://uniqjade.github.io/osca-zh/multi-sample.html) | Batch correction, differential expression between conditions, ambient RNA, and differential abundance of cell subpopulations |
 | [Workflows](https://uniqjade.github.io/osca-zh/workflows.html) | Worked analyses of single-cell datasets from different tissues and sequencing platforms |
 
 ## Reading notes
 
 - The site uses the original bookdown layout. English paragraphs, headings, and figure captions are followed by their Chinese translations. R code, saved output, figures, and equations are preserved.
-- The preview is based on Bioconductor 3.23. Each chapter links directly to the matching English page. The contents link to the English Multi-sample volume for this version. [Full contents](https://uniqjade.github.io/osca-zh/book-contents.html)
+- The full edition covers all five volumes and uses Bioconductor 3.23 as its source. Each chapter links directly to the matching English page. [Full contents](https://uniqjade.github.io/osca-zh/book-contents.html)
 - For help comparing methods and choosing them for an experimental design, see the companion site. [Single-Cell Best Practices in Simplified Chinese](https://uniqjade.github.io/single-cell-best-practices-zh/)
 
 ## Feedback and acknowledgements

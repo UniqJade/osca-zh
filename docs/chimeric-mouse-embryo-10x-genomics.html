@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>嵌合小鼠胚胎（10X Genomics） | OSCA 中文社区译本</title>
+<meta content="Chapter 10 Chimeric mouse embryo (10X Genomics) | Multi-Sample Single-Cell Analyses with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="嵌合小鼠胚胎（10X Genomics） | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.multisample" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="嵌合小鼠胚胎（10X Genomics） | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="merged-hsc.html" rel="prev"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.multisample/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="multi-sample.html">OSCA multi-sample</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="multi-sample.html"><a href="multi-sample.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="part"><span><b>I Dataset integration</b></span></li>
+<li class="chapter" data-level="1" data-path="integrating-datasets.html"><a href="integrating-datasets.html"><i class="fa fa-check"></i><b>1</b> 校正批次效应</a><ul>
+<li class="chapter" data-level="1.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要校正批次效应</a></li>
+<li class="chapter" data-level="1.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#quick-start"><i class="fa fa-check"></i><b>1.2</b> 快速上手</a></li>
+<li class="chapter" data-level="1.3" data-path="integrating-datasets.html"><a href="integrating-datasets.html#slower-setup"><i class="fa fa-check"></i><b>1.3</b> 数据准备做了哪些事</a></li>
+<li class="chapter" data-level="1.4" data-path="integrating-datasets.html"><a href="integrating-datasets.html#no-correction"><i class="fa fa-check"></i><b>1.4</b> 不做校正</a></li>
+<li class="chapter" data-level="1.5" data-path="integrating-datasets.html"><a href="integrating-datasets.html#linear-regression"><i class="fa fa-check"></i><b>1.5</b> 线性回归</a><ul>
+<li class="chapter" data-level="1.5.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-rescaling-the-counts"><i class="fa fa-check"></i><b>1.5.1</b> 重新缩放计数</a></li>
+<li class="chapter" data-level="1.5.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-fitting-a-linear-model"><i class="fa fa-check"></i><b>1.5.2</b> 拟合线性模型</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="integrating-datasets.html"><a href="integrating-datasets.html#mnn-correction"><i class="fa fa-check"></i><b>1.6</b> MNN 校正</a></li>
+<li class="chapter" data-level="1.7" data-path="integrating-datasets.html"><a href="integrating-datasets.html#further-options"><i class="fa fa-check"></i><b>1.7</b> 其他选项</a></li>
+<li class="chapter" data-level="" data-path="integrating-datasets.html"><a href="integrating-datasets.html#session-info"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html"><i class="fa fa-check"></i><b>2</b> 批次校正的诊断</a><ul>
+<li class="chapter" data-level="2.1" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#motivation-1"><i class="fa fa-check"></i><b>2.1</b> 为什么要检查校正效果</a></li>
+<li class="chapter" data-level="2.2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mixing-between-batches"><i class="fa fa-check"></i><b>2.2</b> 批次之间的混合</a></li>
+<li class="chapter" data-level="2.3" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#preserving-biological-heterogeneity"><i class="fa fa-check"></i><b>2.3</b> 保留生物学异质性</a></li>
+<li class="chapter" data-level="2.4" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mnn-specific-diagnostics"><i class="fa fa-check"></i><b>2.4</b> MNN 特有的诊断方法</a></li>
+<li class="chapter" data-level="" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#session-info-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="using-corrected-values.html"><a href="using-corrected-values.html"><i class="fa fa-check"></i><b>3</b> 使用校正后的值</a><ul>
+<li class="chapter" data-level="3.1" data-path="using-corrected-values.html"><a href="using-corrected-values.html#background"><i class="fa fa-check"></i><b>3.1</b> 背景</a></li>
+<li class="chapter" data-level="3.2" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-within-batch-comparisons"><i class="fa fa-check"></i><b>3.2</b> 批次内比较</a></li>
+<li class="chapter" data-level="3.3" data-path="using-corrected-values.html"><a href="using-corrected-values.html#after-blocking-on-the-batch"><i class="fa fa-check"></i><b>3.3</b> 将批次作为分块因素</a></li>
+<li class="chapter" data-level="3.4" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-between-batch-comparisons"><i class="fa fa-check"></i><b>3.4</b> 批次间比较</a></li>
+<li class="chapter" data-level="" data-path="using-corrected-values.html"><a href="using-corrected-values.html#session-info-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>II Differential expression</b></span></li>
+<li class="chapter" data-level="4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html"><i class="fa fa-check"></i><b>4</b> 条件间的差异表达分析</a><ul>
+<li class="chapter" data-level="4.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做条件间比较</a></li>
+<li class="chapter" data-level="4.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#setting-up-the-data"><i class="fa fa-check"></i><b>4.2</b> 准备数据</a></li>
+<li class="chapter" data-level="4.3" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#creating-pseudo-bulk-samples"><i class="fa fa-check"></i><b>4.3</b> 构建伪汇总样本</a></li>
+<li class="chapter" data-level="4.4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#performing-the-de-analysis"><i class="fa fa-check"></i><b>4.4</b> 进行差异表达分析</a></li>
+<li class="chapter" data-level="4.5" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#putting-it-all-together"><i class="fa fa-check"></i><b>4.5</b> 将步骤组合起来</a><ul>
+<li class="chapter" data-level="4.5.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#looping-across-labels"><i class="fa fa-check"></i><b>4.5.1</b> 遍历各标签</a></li>
+<li class="chapter" data-level="4.5.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#cross-label-meta-analyses"><i class="fa fa-check"></i><b>4.5.2</b> 跨标签的汇总分析</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#testing-for-between-label-differences"><i class="fa fa-check"></i><b>4.6</b> 检验标签之间的差异</a></li>
+<li class="chapter" data-level="" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#session-info-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="ambient-problems.html"><a href="ambient-problems.html"><i class="fa fa-check"></i><b>5</b> 环境 RNA 带来的问题</a><ul>
+<li class="chapter" data-level="5.1" data-path="ambient-problems.html"><a href="ambient-problems.html#background-1"><i class="fa fa-check"></i><b>5.1</b> 背景</a></li>
+<li class="chapter" data-level="5.2" data-path="ambient-problems.html"><a href="ambient-problems.html#filtering-out-affected-degs"><i class="fa fa-check"></i><b>5.2</b> 过滤受影响的差异表达基因</a><ul>
+<li class="chapter" data-level="5.2.1" data-path="ambient-problems.html"><a href="ambient-problems.html#by-estimating-ambient-contamination"><i class="fa fa-check"></i><b>5.2.1</b> 估计环境 RNA 污染</a></li>
+<li class="chapter" data-level="5.2.2" data-path="ambient-problems.html"><a href="ambient-problems.html#with-prior-knowledge"><i class="fa fa-check"></i><b>5.2.2</b> 利用先验知识</a></li>
+<li class="chapter" data-level="5.2.3" data-path="ambient-problems.html"><a href="ambient-problems.html#without-an-ambient-profile"><i class="fa fa-check"></i><b>5.2.3</b> 缺少环境 RNA 表达谱时</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="ambient-problems.html"><a href="ambient-problems.html#subtracting-ambient-counts"><i class="fa fa-check"></i><b>5.3</b> 扣除环境 RNA 计数</a></li>
+<li class="chapter" data-level="" data-path="ambient-problems.html"><a href="ambient-problems.html#session-info-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>III Differential abundance</b></span></li>
+<li class="chapter" data-level="6" data-path="differential-abundance.html"><a href="differential-abundance.html"><i class="fa fa-check"></i><b>6</b> 细胞群丰度的变化</a><ul>
+<li class="chapter" data-level="6.1" data-path="differential-abundance.html"><a href="differential-abundance.html#overview"><i class="fa fa-check"></i><b>6.1</b> 概述</a></li>
+<li class="chapter" data-level="6.2" data-path="differential-abundance.html"><a href="differential-abundance.html#performing-the-da-analysis"><i class="fa fa-check"></i><b>6.2</b> 进行差异丰度分析</a></li>
+<li class="chapter" data-level="6.3" data-path="differential-abundance.html"><a href="differential-abundance.html#composition-effects"><i class="fa fa-check"></i><b>6.3</b> 处理组成效应</a><ul>
+<li class="chapter" data-level="6.3.1" data-path="differential-abundance.html"><a href="differential-abundance.html#background-2"><i class="fa fa-check"></i><b>6.3.1</b> 背景</a></li>
+<li class="chapter" data-level="6.3.2" data-path="differential-abundance.html"><a href="differential-abundance.html#assuming-most-labels-do-not-change"><i class="fa fa-check"></i><b>6.3.2</b> 假定大多数标签的丰度不变</a></li>
+<li class="chapter" data-level="6.3.3" data-path="differential-abundance.html"><a href="differential-abundance.html#removing-the-offending-labels"><i class="fa fa-check"></i><b>6.3.3</b> 去掉造成偏倚的标签</a></li>
+<li class="chapter" data-level="6.3.4" data-path="differential-abundance.html"><a href="differential-abundance.html#testing-against-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>6.3.4</b> 以对数倍数变化阈值为基准检验</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="differential-abundance.html"><a href="differential-abundance.html#comments-on-interpretation"><i class="fa fa-check"></i><b>6.4</b> 如何解释结果</a><ul>
+<li class="chapter" data-level="6.4.1" data-path="differential-abundance.html"><a href="differential-abundance.html#de-da-duality"><i class="fa fa-check"></i><b>6.4.1</b> 差异表达与差异丰度是同一现象的两个方面</a></li>
+<li class="chapter" data-level="6.4.2" data-path="differential-abundance.html"><a href="differential-abundance.html#sacrificing-differences"><i class="fa fa-check"></i><b>6.4.2</b> 数据整合可能抹去生物学差异</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="differential-abundance.html"><a href="differential-abundance.html#session-info-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>IV Case studies</b></span></li>
+<li class="chapter" data-level="7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html"><i class="fa fa-check"></i><b>7</b> 人外周血单个核细胞（10X Genomics）</a><ul>
+<li class="chapter" data-level="7.1" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#introduction"><i class="fa fa-check"></i><b>7.1</b> 引言</a></li>
+<li class="chapter" data-level="7.2" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-loading"><i class="fa fa-check"></i><b>7.2</b> 载入数据</a></li>
+<li class="chapter" data-level="7.3" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#quality-control"><i class="fa fa-check"></i><b>7.3</b> 质量控制</a></li>
+<li class="chapter" data-level="7.4" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#normalization"><i class="fa fa-check"></i><b>7.4</b> 归一化</a></li>
+<li class="chapter" data-level="7.5" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#variance-modelling"><i class="fa fa-check"></i><b>7.5</b> 方差建模</a></li>
+<li class="chapter" data-level="7.6" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#dimensionality-reduction"><i class="fa fa-check"></i><b>7.6</b> 降维</a></li>
+<li class="chapter" data-level="7.7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#clustering"><i class="fa fa-check"></i><b>7.7</b> 聚类</a></li>
+<li class="chapter" data-level="7.8" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-integration"><i class="fa fa-check"></i><b>7.8</b> 数据整合</a></li>
+<li class="chapter" data-level="" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#session-info-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="merged-pancreas.html"><a href="merged-pancreas.html"><i class="fa fa-check"></i><b>8</b> 人胰腺（多种技术）</a><ul>
+<li class="chapter" data-level="8.1" data-path="merged-pancreas.html"><a href="merged-pancreas.html#introduction-1"><i class="fa fa-check"></i><b>8.1</b> 引言</a></li>
+<li class="chapter" data-level="8.2" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-good"><i class="fa fa-check"></i><b>8.2</b> 较简单的整合</a></li>
+<li class="chapter" data-level="8.3" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-bad"><i class="fa fa-check"></i><b>8.3</b> 更具挑战的整合</a></li>
+<li class="chapter" data-level="8.4" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-ugly"><i class="fa fa-check"></i><b>8.4</b> 同时校正两层效应</a></li>
+<li class="chapter" data-level="" data-path="merged-pancreas.html"><a href="merged-pancreas.html#session-info-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="merged-hsc.html"><a href="merged-hsc.html"><i class="fa fa-check"></i><b>9</b> 小鼠造血干细胞（多种技术）</a><ul>
+<li class="chapter" data-level="9.1" data-path="merged-hsc.html"><a href="merged-hsc.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> 引言</a></li>
+<li class="chapter" data-level="9.2" data-path="merged-hsc.html"><a href="merged-hsc.html#data-loading-1"><i class="fa fa-check"></i><b>9.2</b> 载入数据</a></li>
+<li class="chapter" data-level="9.3" data-path="merged-hsc.html"><a href="merged-hsc.html#setting-up-the-merge"><i class="fa fa-check"></i><b>9.3</b> 合并前的准备</a></li>
+<li class="chapter" data-level="9.4" data-path="merged-hsc.html"><a href="merged-hsc.html#merging-the-datasets"><i class="fa fa-check"></i><b>9.4</b> 合并数据集</a></li>
+<li class="chapter" data-level="9.5" data-path="merged-hsc.html"><a href="merged-hsc.html#combined-analyses"><i class="fa fa-check"></i><b>9.5</b> 合并后的分析</a></li>
+<li class="chapter" data-level="" data-path="merged-hsc.html"><a href="merged-hsc.html#session-info-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html"><i class="fa fa-check"></i><b>10</b> 嵌合小鼠胚胎（10X Genomics）</a><ul>
+<li class="chapter" data-level="10.1" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#introduction-3"><i class="fa fa-check"></i><b>10.1</b> 引言</a></li>
+<li class="chapter" data-level="10.2" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#data-loading-2"><i class="fa fa-check"></i><b>10.2</b> 载入数据</a></li>
+<li class="chapter" data-level="10.3" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#quality-control-1"><i class="fa fa-check"></i><b>10.3</b> 质量控制</a></li>
+<li class="chapter" data-level="10.4" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#normalization-1"><i class="fa fa-check"></i><b>10.4</b> 归一化</a></li>
+<li class="chapter" data-level="10.5" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#variance-modelling-1"><i class="fa fa-check"></i><b>10.5</b> 方差建模</a></li>
+<li class="chapter" data-level="10.6" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#merging"><i class="fa fa-check"></i><b>10.6</b> 合并</a></li>
+<li class="chapter" data-level="10.7" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#clustering-1"><i class="fa fa-check"></i><b>10.7</b> 聚类</a></li>
+<li class="chapter" data-level="10.8" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#dimensionality-reduction-1"><i class="fa fa-check"></i><b>10.8</b> 降维</a></li>
+<li class="chapter" data-level="" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#session-info-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.multisample/chimeric-mouse-embryo-10x-genomics.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="multi-sample.html">Multi-Sample Single-Cell Analyses with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="chimeric-mouse-embryo-10x-genomics">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 10</span> Chimeric mouse embryo (10X Genomics)<a aria-label="Anchor link to header" class="anchor-section" href="#chimeric-mouse-embryo-10x-genomics"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 10 章</span> 嵌合小鼠胚胎（10X Genomics）</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="introduction-3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.1</span> Introduction<a aria-label="Anchor link to header" class="anchor-section" href="#introduction-3"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.1</span> 引言</span></h2>
+<p class="parallel"><span class="english" lang="en">This performs an analysis of the <span class="citation">Pijuan-Sala et al. (<a href="#ref-pijuansala2019single" role="doc-biblioref">2019</a>)</span> dataset on mouse gastrulation.
+Here, we examine chimeric embryos at the E8.5 stage of development
+where td-Tomato-positive embryonic stem cells (ESCs) were injected into a wild-type blastocyst.</span><span class="chinese" lang="zh-Hans">本章分析 <span class="citation">Pijuan-Sala 等人（<a href="#ref-pijuansala2019single" role="doc-biblioref">2019</a>）</span>的小鼠原肠胚形成数据。这里研究发育至胚胎第 8.5 天（E8.5）的嵌合胚胎。这些胚胎来自注入 td-Tomato 阳性胚胎干细胞（ESC）的野生型囊胚。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="data-loading-2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.2</span> Data loading<a aria-label="Anchor link to header" class="anchor-section" href="#data-loading-2"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.2</span> 载入数据</span></h2>
+<div class="sourceCode" id="cb307"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb307-1"><a href="#cb307-1"></a><span class="kw">library</span>(MouseGastrulationData)</span>
+<span id="cb307-2"><a href="#cb307-2"></a>sce.chimera &lt;-<span class="st"> </span><span class="kw">WTChimeraData</span>(<span class="dt">samples=</span><span class="dv">5</span><span class="op">:</span><span class="dv">10</span>)</span>
+<span id="cb307-3"><a href="#cb307-3"></a>sce.chimera</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 29453 20935 
+## metadata(0):
+## assays(1): counts
+## rownames(29453): ENSMUSG00000051951 ENSMUSG00000089699 ...
+##   ENSMUSG00000095742 tomato-td
+## rowData names(2): ENSEMBL SYMBOL
+## colnames(20935): cell_9769 cell_9770 ... cell_30702 cell_30703
+## colData names(11): cell barcode ... doub.density sizeFactor
+## reducedDimNames(2): pca.corrected.E7.5 pca.corrected.E8.5
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<div class="sourceCode" id="cb309"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb309-1"><a href="#cb309-1"></a><span class="kw">library</span>(scater)</span>
+<span id="cb309-2"><a href="#cb309-2"></a><span class="kw">rownames</span>(sce.chimera) &lt;-<span class="st"> </span><span class="kw">uniquifyFeatureNames</span>(</span>
+<span id="cb309-3"><a href="#cb309-3"></a>    <span class="kw">rowData</span>(sce.chimera)<span class="op">$</span>ENSEMBL, <span class="kw">rowData</span>(sce.chimera)<span class="op">$</span>SYMBOL)</span></code></pre></div>
+</div>
+<div class="section level2 hasAnchor" id="quality-control-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.3</span> Quality control<a aria-label="Anchor link to header" class="anchor-section" href="#quality-control-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.3</span> 质量控制</span></h2>
+<p class="parallel"><span class="english" lang="en">Quality control on the cells has already been performed by the authors, so we will not repeat it here.
+We additionally remove cells that are labelled as stripped nuclei or doublets.</span><span class="chinese" lang="zh-Hans">原数据作者已对细胞做过质控，这里直接使用质控后的数据，并额外移除被标记为裸核或双细胞的细胞记录。</span></p>
+<div class="sourceCode" id="cb310"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb310-1"><a href="#cb310-1"></a>drop &lt;-<span class="st"> </span>sce.chimera<span class="op">$</span>celltype.mapped <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">"stripped"</span>, <span class="st">"Doublet"</span>)</span>
+<span id="cb310-2"><a href="#cb310-2"></a>sce.chimera &lt;-<span class="st"> </span>sce.chimera[,<span class="op">!</span>drop]</span></code></pre></div>
+</div>
+<div class="section level2 hasAnchor" id="normalization-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.4</span> Normalization<a aria-label="Anchor link to header" class="anchor-section" href="#normalization-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.4</span> 归一化</span></h2>
+<p class="parallel"><span class="english" lang="en">We use the pre-computed size factors in <code>sce.chimera</code>.</span><span class="chinese" lang="zh-Hans">我们使用 <code>sce.chimera</code> 中预先计算的大小因子。</span></p>
+<div class="sourceCode" id="cb311"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb311-1"><a href="#cb311-1"></a>sce.chimera &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.chimera)</span></code></pre></div>
+</div>
+<div class="section level2 hasAnchor" id="variance-modelling-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.5</span> Variance modelling<a aria-label="Anchor link to header" class="anchor-section" href="#variance-modelling-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.5</span> 方差建模</span></h2>
+<p class="parallel"><span class="english" lang="en">We retain all genes with any positive biological component, to preserve as much signal as possible across a very heterogeneous dataset.</span><span class="chinese" lang="zh-Hans">为尽可能保留这个高度异质的数据集中的信号，我们保留生物学方差分量大于零的所有基因。</span></p>
+<div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="#cb312-1"></a><span class="kw">library</span>(scran)</span>
+<span id="cb312-2"><a href="#cb312-2"></a>dec.chimera &lt;-<span class="st"> </span><span class="kw">modelGeneVar</span>(sce.chimera, <span class="dt">block=</span>sce.chimera<span class="op">$</span>sample)</span>
+<span id="cb312-3"><a href="#cb312-3"></a>chosen.hvgs &lt;-<span class="st"> </span>dec.chimera<span class="op">$</span>bio <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span></span></code></pre></div>
+<div class="sourceCode" id="cb313"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb313-1"><a href="#cb313-1"></a><span class="kw">par</span>(<span class="dt">mfrow=</span><span class="kw">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb313-2"><a href="#cb313-2"></a>blocked.stats &lt;-<span class="st"> </span>dec.chimera<span class="op">$</span>per.block</span>
+<span id="cb313-3"><a href="#cb313-3"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="kw">colnames</span>(blocked.stats)) {</span>
+<span id="cb313-4"><a href="#cb313-4"></a>    current &lt;-<span class="st"> </span>blocked.stats[[i]]</span>
+<span id="cb313-5"><a href="#cb313-5"></a>    <span class="kw">plot</span>(current<span class="op">$</span>mean, current<span class="op">$</span>total, <span class="dt">main=</span>i, <span class="dt">pch=</span><span class="dv">16</span>, <span class="dt">cex=</span><span class="fl">0.5</span>,</span>
+<span id="cb313-6"><a href="#cb313-6"></a>        <span class="dt">xlab=</span><span class="st">"Mean of log-expression"</span>, <span class="dt">ylab=</span><span class="st">"Variance of log-expression"</span>)</span>
+<span id="cb313-7"><a href="#cb313-7"></a>    curfit &lt;-<span class="st"> </span><span class="kw">metadata</span>(current)</span>
+<span id="cb313-8"><a href="#cb313-8"></a>    <span class="kw">curve</span>(curfit<span class="op">$</span><span class="kw">trend</span>(x), <span class="dt">col=</span><span class="st">'dodgerblue'</span>, <span class="dt">add=</span><span class="ot">TRUE</span>, <span class="dt">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb313-9"><a href="#cb313-9"></a>}</span></code></pre></div>
+<div class="figure"><span id="fig:unref-pijuan-var-1" style="display:block;"></span>
+<img alt="Per-gene variance as a function of the mean for the log-expression values in the Pijuan-Sala chimeric mouse embryo dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the variances." src="assets/OSCA.multisample/pijuan-embryo_files/figure-html/unref-pijuan-var-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 10.1: Per-gene variance as a function of the mean for the log-expression values in the Pijuan-Sala chimeric mouse embryo dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the variances.
+</span><span class="chinese" lang="zh-Hans">图 10.1　Pijuan-Sala 嵌合小鼠胚胎数据集中，每个基因的对数表达值方差随均值的变化。每个黑点代表一个基因，蓝线是拟合的均值–方差趋势。</span></p>
+</div>
+<div class="figure"><span id="fig:unref-pijuan-var-2" style="display:block;"></span>
+<img alt="Per-gene variance as a function of the mean for the log-expression values in the Pijuan-Sala chimeric mouse embryo dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the variances." src="assets/OSCA.multisample/pijuan-embryo_files/figure-html/unref-pijuan-var-2.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 10.2: Per-gene variance as a function of the mean for the log-expression values in the Pijuan-Sala chimeric mouse embryo dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the variances.
+</span><span class="chinese" lang="zh-Hans">图 10.2　Pijuan-Sala 嵌合小鼠胚胎数据集中，每个基因的对数表达值方差随均值的变化。每个黑点代表一个基因，蓝线是拟合的均值–方差趋势。</span></p>
+</div>
+<div class="figure"><span id="fig:unref-pijuan-var-3" style="display:block;"></span>
+<img alt="Per-gene variance as a function of the mean for the log-expression values in the Pijuan-Sala chimeric mouse embryo dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the variances." src="assets/OSCA.multisample/pijuan-embryo_files/figure-html/unref-pijuan-var-3.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 10.3: Per-gene variance as a function of the mean for the log-expression values in the Pijuan-Sala chimeric mouse embryo dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the variances.
+</span><span class="chinese" lang="zh-Hans">图 10.3　Pijuan-Sala 嵌合小鼠胚胎数据集中，每个基因的对数表达值方差随均值的变化。每个黑点代表一个基因，蓝线是拟合的均值–方差趋势。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="merging">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.6</span> Merging<a aria-label="Anchor link to header" class="anchor-section" href="#merging"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.6</span> 合并</span></h2>
+<p class="parallel"><span class="english" lang="en">We use a hierarchical merge to first merge together replicates with the same genotype,
+and then merge samples across different genotypes.</span><span class="chinese" lang="zh-Hans">我们采用分层合并，先合并同一基因型的重复样本，再合并不同基因型的样本。</span></p>
+<div class="sourceCode" id="cb314"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb314-1"><a href="#cb314-1"></a><span class="kw">library</span>(batchelor)</span>
+<span id="cb314-2"><a href="#cb314-2"></a><span class="kw">set.seed</span>(<span class="dv">01001001</span>)</span>
+<span id="cb314-3"><a href="#cb314-3"></a>merged &lt;-<span class="st"> </span><span class="kw">correctExperiments</span>(sce.chimera, </span>
+<span id="cb314-4"><a href="#cb314-4"></a>    <span class="dt">batch=</span>sce.chimera<span class="op">$</span>sample, </span>
+<span id="cb314-5"><a href="#cb314-5"></a>    <span class="dt">subset.row=</span>chosen.hvgs,</span>
+<span id="cb314-6"><a href="#cb314-6"></a>    <span class="dt">PARAM=</span><span class="kw">FastMnnParam</span>(</span>
+<span id="cb314-7"><a href="#cb314-7"></a>        <span class="dt">merge.order=</span><span class="kw">list</span>(</span>
+<span id="cb314-8"><a href="#cb314-8"></a>            <span class="kw">list</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">5</span>), <span class="co"># WT (3 replicates)</span></span>
+<span id="cb314-9"><a href="#cb314-9"></a>            <span class="kw">list</span>(<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">6</span>)  <span class="co"># td-Tomato (3 replicates)</span></span>
+<span id="cb314-10"><a href="#cb314-10"></a>        )</span>
+<span id="cb314-11"><a href="#cb314-11"></a>    )</span>
+<span id="cb314-12"><a href="#cb314-12"></a>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We use the percentage of variance lost as a diagnostic:</span><span class="chinese" lang="zh-Hans">我们用方差损失的百分比作为诊断指标。</span></p>
+<div class="sourceCode" id="cb315"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb315-1"><a href="#cb315-1"></a><span class="kw">metadata</span>(merged)<span class="op">$</span>merge.info<span class="op">$</span>lost.var</span></code></pre></div>
+<pre><code>##              5         6         7         8        9       10
+## [1,] 0.000e+00 0.0204238 0.000e+00 0.0169321 0.000000 0.000000
+## [2,] 0.000e+00 0.0007403 0.000e+00 0.0004431 0.000000 0.015455
+## [3,] 3.089e-02 0.0000000 2.012e-02 0.0000000 0.000000 0.000000
+## [4,] 9.042e-05 0.0000000 8.298e-05 0.0000000 0.018044 0.000000
+## [5,] 4.318e-03 0.0072489 4.123e-03 0.0078254 0.003827 0.007779</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="clustering-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.7</span> Clustering<a aria-label="Anchor link to header" class="anchor-section" href="#clustering-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.7</span> 聚类</span></h2>
+<div class="sourceCode" id="cb317"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb317-1"><a href="#cb317-1"></a>g &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(merged, <span class="dt">use.dimred=</span><span class="st">"corrected"</span>)</span>
+<span id="cb317-2"><a href="#cb317-2"></a>clusters &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_louvain</span>(g)</span>
+<span id="cb317-3"><a href="#cb317-3"></a><span class="kw">colLabels</span>(merged) &lt;-<span class="st"> </span><span class="kw">factor</span>(clusters<span class="op">$</span>membership)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We examine the distribution of cells across clusters and samples.</span><span class="chinese" lang="zh-Hans">我们检查细胞在各群和各样本间的分布。</span></p>
+<div class="sourceCode" id="cb318"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb318-1"><a href="#cb318-1"></a><span class="kw">table</span>(<span class="dt">Cluster=</span><span class="kw">colLabels</span>(merged), <span class="dt">Sample=</span>merged<span class="op">$</span>sample)</span></code></pre></div>
+<pre><code>##        Sample
+## Cluster   5   6   7   8   9  10
+##      1   87  20  62  53 151  73
+##      2  146  37 132 110 231 215
+##      3   96  16 162 124 364 272
+##      4  127  97 185 433 362 457
+##      5  103  41 284 362 145 195
+##      6  207  52 344 208 556 646
+##      7  153  73  86  89 166 383
+##      8  130  97 110  63 159 311
+##      9   82  20  75  33 165 203
+##      10  97  19  36  18  50  35
+##      11 114  43  43  38  39 154
+##      12 122  64  62  51  63 139
+##      13 150  75 128  99 134 391
+##      14 110  69  73  96 127 255
+##      15  99  54 195 408 255 682
+##      16  42  34  81  80  85 355
+##      17 180  47 225 182 212 384
+##      18  74  38 179 106 318 458
+##      19  50  27  94  62  98 158
+##      20  39  41  50  49 130 127
+##      21   1   5   0  84   0  66
+##      22  17   7  13  17  20  37
+##      23  50  24  76  63  75 179
+##      24   9   7  18  13  30  27
+##      25  11  16  20   9  47  57
+##      26   2   1   7   3  75 137
+##      27   0   2   0  51   0   5</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="dimensionality-reduction-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.8</span> Dimensionality reduction<a aria-label="Anchor link to header" class="anchor-section" href="#dimensionality-reduction-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.8</span> 降维</span></h2>
+<p class="parallel"><span class="english" lang="en">We use an external algorithm to compute nearest neighbors for greater speed.</span><span class="chinese" lang="zh-Hans">为了加快计算，使用外部算法搜索最近邻。</span></p>
+<div class="sourceCode" id="cb320"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb320-1"><a href="#cb320-1"></a>merged &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(merged, <span class="dt">dimred=</span><span class="st">"corrected"</span>, <span class="dt">external_neighbors=</span><span class="ot">TRUE</span>)</span>
+<span id="cb320-2"><a href="#cb320-2"></a>merged &lt;-<span class="st"> </span><span class="kw">runUMAP</span>(merged, <span class="dt">dimred=</span><span class="st">"corrected"</span>, <span class="dt">external_neighbors=</span><span class="ot">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb321"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb321-1"><a href="#cb321-1"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb321-2"><a href="#cb321-2"></a>    <span class="kw">plotTSNE</span>(merged, <span class="dt">colour_by=</span><span class="st">"label"</span>, <span class="dt">text_by=</span><span class="st">"label"</span>, <span class="dt">text_colour=</span><span class="st">"red"</span>),</span>
+<span id="cb321-3"><a href="#cb321-3"></a>    <span class="kw">plotTSNE</span>(merged, <span class="dt">colour_by=</span><span class="st">"batch"</span>)</span>
+<span id="cb321-4"><a href="#cb321-4"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-pijuan-tsne" style="display:block;"></span>
+<img alt="Obligatory $t$-SNE plots of the Pijuan-Sala chimeric mouse embryo dataset, where each point represents a cell and is colored according to the assigned cluster (top) or sample of origin (bottom)." src="assets/OSCA.multisample/pijuan-embryo_files/figure-html/unref-pijuan-tsne-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 10.4: Obligatory <var>t</var>-SNE plots of the Pijuan-Sala chimeric mouse embryo dataset, where each point represents a cell and is colored according to the assigned cluster (top) or sample of origin (bottom).
+</span><span class="chinese" lang="zh-Hans">图 10.4　Pijuan-Sala 嵌合小鼠胚胎数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，上下两图分别按所属的群和来源样本着色。</span></p>
+</div>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-9">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-9"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] batchelor_1.28.0             scran_1.40.0                
+ [3] scater_1.40.0                ggplot2_4.0.3               
+ [5] scuttle_1.22.0               MouseGastrulationData_1.25.0
+ [7] SpatialExperiment_1.22.0     SingleCellExperiment_1.34.0 
+ [9] SummarizedExperiment_1.42.0  Biobase_2.72.0              
+[11] GenomicRanges_1.64.0         Seqinfo_1.2.0               
+[13] IRanges_2.46.0               S4Vectors_0.50.0            
+[15] BiocGenerics_0.58.0          generics_0.1.4              
+[17] MatrixGenerics_1.24.0        matrixStats_1.5.0           
+[19] BiocStyle_2.40.0             rebook_1.22.0               
+
+loaded via a namespace (and not attached):
+  [1] RColorBrewer_1.1-3        jsonlite_2.0.0           
+  [3] CodeDepends_0.6.7         magrittr_2.0.5           
+  [5] ggbeeswarm_0.7.3          magick_2.9.1             
+  [7] farver_2.1.2              rmarkdown_2.31           
+  [9] vctrs_0.7.3               memoise_2.0.1            
+ [11] DelayedMatrixStats_1.34.0 htmltools_0.5.9          
+ [13] S4Arrays_1.12.0           AnnotationHub_4.2.0      
+ [15] curl_7.1.0                BiocNeighbors_2.6.0      
+ [17] SparseArray_1.12.0        sass_0.4.10              
+ [19] bslib_0.10.0              httr2_1.2.2              
+ [21] cachem_1.1.0              ResidualMatrix_1.22.0    
+ [23] igraph_2.3.0              lifecycle_1.0.5          
+ [25] pkgconfig_2.0.3           rsvd_1.0.5               
+ [27] Matrix_1.7-5              R6_2.6.1                 
+ [29] fastmap_1.2.0             digest_0.6.39            
+ [31] AnnotationDbi_1.74.0      dqrng_0.4.1              
+ [33] irlba_2.3.7               ExperimentHub_3.2.0      
+ [35] RSQLite_2.4.6             beachmat_2.28.0          
+ [37] filelock_1.0.3            labeling_0.4.3           
+ [39] httr_1.4.8                abind_1.4-8              
+ [41] compiler_4.6.0            bit64_4.8.0              
+ [43] withr_3.0.2               S7_0.2.2                 
+ [45] BiocParallel_1.46.0       viridis_0.6.5            
+ [47] DBI_1.3.0                 rappdirs_0.3.4           
+ [49] DelayedArray_0.38.0       rjson_0.2.23             
+ [51] bluster_1.22.0            tools_4.6.0              
+ [53] vipor_0.4.7               otel_0.2.0               
+ [55] beeswarm_0.4.0            glue_1.8.1               
+ [57] grid_4.6.0                Rtsne_0.17               
+ [59] cluster_2.1.8.2           gtable_0.3.6             
+ [61] BiocSingular_1.28.0       ScaledMatrix_1.20.0      
+ [63] metapod_1.20.0            XVector_0.52.0           
+ [65] ggrepel_0.9.8             BiocVersion_3.23.1       
+ [67] pillar_1.11.1             limma_3.68.0             
+ [69] BumpyMatrix_1.20.0        dplyr_1.2.1              
+ [71] BiocFileCache_3.2.0       lattice_0.22-9           
+ [73] bit_4.6.0                 tidyselect_1.2.1         
+ [75] locfit_1.5-9.12           Biostrings_2.80.0        
+ [77] knitr_1.51                gridExtra_2.3            
+ [79] bookdown_0.46             edgeR_4.10.0             
+ [81] xfun_0.57                 statmod_1.5.1            
+ [83] yaml_2.3.12               evaluate_1.0.5           
+ [85] codetools_0.2-20          tibble_3.3.1             
+ [87] BiocManager_1.30.27       graph_1.90.0             
+ [89] cli_3.6.6                 uwot_0.2.4               
+ [91] jquerylib_0.1.4           dichromat_2.0-0.1        
+ [93] Rcpp_1.1.1-1.1            dir.expiry_1.20.0        
+ [95] dbplyr_2.5.2              png_0.1-9                
+ [97] XML_3.99-0.23             parallel_4.6.0           
+ [99] blob_1.3.0                sparseMatrixStats_1.24.0 
+[101] viridisLite_0.4.3         scales_1.4.0             
+[103] purrr_1.2.2               crayon_1.5.3             
+[105] rlang_1.2.0               cowplot_1.2.0            
+[107] KEGGREST_1.52.0          </code></pre>
+</div>
+<div class="references" id="session-references-1">
+<div>
+<p>Butler, A., P. Hoffman, P. Smibert, E. Papalexi, and R. Satija. 2018. “Integrating single-cell transcriptomic data across different conditions, technologies, and species.” <em>Nat. Biotechnol.</em> 36 (5): 411–20.</p>
+</div>
+<div>
+<p>Büttner, Maren, Zhichao Miao, F Alexander Wolf, Sarah A Teichmann, and Fabian J Theis. 2019. “A Test Metric for Assessing Single-Cell Rna-Seq Batch Correction.” <em>Nature Methods</em> 16 (1): 43–49.</p>
+</div>
+<div>
+<p>Chen, Y., A. T. Lun, and G. K. Smyth. 2016. “From reads to genes to pathways: differential expression analysis of RNA-Seq experiments using Rsubread and the edgeR quasi-likelihood pipeline.” <em>F1000Res</em> 5: 1438.</p>
+</div>
+<div>
+<p>Crowell, H. L., C. Soneson, P.-L. Germain, D. Calini, L. Collin, C. Raposo, D. Malhotra, and M. D. Robinson. 2019. “On the Discovery of Population-Specific State Transitions from Multi-Sample Multi-Condition Single-Cell Rna Sequencing Data.” <em>bioRxiv</em>. <a href="https://doi.org/10.1101/713412">https://doi.org/10.1101/713412</a>.</p>
+</div>
+<div>
+<p>Finak, G., J. Frelinger, W. Jiang, E. W. Newell, J. Ramey, M. M. Davis, S. A. Kalams, S. C. De Rosa, and R. Gottardo. 2014. “OpenCyto: an open source infrastructure for scalable, robust, reproducible, and automated, end-to-end flow cytometry data analysis.” <em>PLoS Comput. Biol.</em> 10 (8): e1003806.</p>
+</div>
+<div>
+<p>Grun, D., M. J. Muraro, J. C. Boisset, K. Wiebrands, A. Lyubimova, G. Dharmadhikari, M. van den Born, et al. 2016. “De Novo Prediction of Stem Cell Identity using Single-Cell Transcriptome Data.” <em>Cell Stem Cell</em> 19 (2): 266–77.</p>
+</div>
+<div>
+<p>Haghverdi, L., A. T. L. Lun, M. D. Morgan, and J. C. Marioni. 2018. “Batch effects in single-cell RNA-sequencing data are corrected by matching mutual nearest neighbors.” <em>Nat. Biotechnol.</em> 36 (5): 421–27.</p>
+</div>
+<div>
+<p>Lawlor, N., J. George, M. Bolisetty, R. Kursawe, L. Sun, V. Sivakamasundari, I. Kycia, P. Robson, and M. L. Stitzel. 2017. “Single-cell transcriptomes identify human islet cell signatures and reveal cell-type-specific expression changes in type 2 diabetes.” <em>Genome Res.</em> 27 (2): 208–22.</p>
+</div>
+<div>
+<p>Leek, J. T., W. E. Johnson, H. S. Parker, A. E. Jaffe, and J. D. Storey. 2012. “The sva package for removing batch effects and other unwanted variation in high-throughput experiments.” <em>Bioinformatics</em> 28 (6): 882–83.</p>
+</div>
+<div>
+<p>Lin, Y., S. Ghazanfar, K. Y. X. Wang, J. A. Gagnon-Bartsch, K. K. Lo, X. Su, Z. G. Han, et al. 2019. “scMerge leverages factor analysis, stable expression, and pseudoreplication to merge multiple single-cell RNA-seq datasets.” <em>Proc. Natl. Acad. Sci. U.S.A.</em> 116 (20): 9775–84.</p>
+</div>
+<div>
+<p>Lun, A., S. Riesenfeld, T. Andrews, T. P. Dao, T. Gomes, participants in the 1<sup>st</sup> Human Cell Atlas Jamboree, and J. Marioni. 2019. “EmptyDrops: distinguishing cells from empty droplets in droplet-based single-cell RNA sequencing data.” <em>Genome Biol.</em> 20 (1): 63.</p>
+</div>
+<div>
+<p>Lun, A. T. L., and J. C. Marioni. 2017. “Overcoming confounding plate effects in differential expression analyses of single-cell RNA-seq data.” <em>Biostatistics</em> 18 (3): 451–64.</p>
+</div>
+<div>
+<p>Lun, A. T. L., A. C. Richard, and J. C. Marioni. 2017. “Testing for differential abundance in mass cytometry data.” <em>Nat. Methods</em> 14 (7): 707–9.</p>
+</div>
+<div>
+<p>McCarthy, D. J., and G. K. Smyth. 2009. “Testing significance relative to a fold-change threshold is a TREAT.” <em>Bioinformatics</em> 25 (6): 765–71.</p>
+</div>
+<div>
+<p>Muraro, M. J., G. Dharmadhikari, D. Grun, N. Groen, T. Dielen, E. Jansen, L. van Gurp, et al. 2016. “A Single-Cell Transcriptome Atlas of the Human Pancreas.” <em>Cell Syst</em> 3 (4): 385–94.</p>
+</div>
+<div>
+<p>Phipson, B., S. Lee, I. J. Majewski, W. S. Alexander, and G. K. Smyth. 2016. “Robust Hyperparameter Estimation Protects Against Hypervariable Genes and Improves Power to Detect Differential Expression.” <em>Ann. Appl. Stat.</em> 10 (2): 946–63.</p>
+</div>
+<div>
+<p>Pijuan-Sala, B., J. A. Griffiths, C. Guibentif, T. W. Hiscock, W. Jawaid, F. J. Calero-Nieto, C. Mulas, et al. 2019. “A Single-Cell Molecular Map of Mouse Gastrulation and Early Organogenesis.” <em>Nature</em> 566 (7745): 490–95.</p>
+</div>
+<div>
+<p>Richard, A. C., A. T. L. Lun, W. W. Y. Lau, B. Gottgens, J. C. Marioni, and G. M. Griffiths. 2018. “T cell cytolytic capacity is independent of initial stimulation strength.” <em>Nat. Immunol.</em> 19 (8): 849–58.</p>
+</div>
+<div>
+<p>Ritchie, M. E., B. Phipson, D. Wu, Y. Hu, C. W. Law, W. Shi, and G. K. Smyth. 2015. “limma powers differential expression analyses for RNA-sequencing and microarray studies.” <em>Nucleic Acids Res.</em> 43 (7): e47.</p>
+</div>
+<div>
+<p>Robinson, M. D., D. J. McCarthy, and G. K. Smyth. 2010. “edgeR: a Bioconductor package for differential expression analysis of digital gene expression data.” <em>Bioinformatics</em> 26 (1): 139–40.</p>
+</div>
+<div>
+<p>Robinson, M. D., and A. Oshlack. 2010. “A scaling normalization method for differential expression analysis of RNA-seq data.” <em>Genome Biol.</em> 11 (3): R25.</p>
+</div>
+<div>
+<p>Scialdone, A., Y. Tanaka, W. Jawaid, V. Moignard, N. K. Wilson, I. C. Macaulay, J. C. Marioni, and B. Gottgens. 2016. “Resolving early mesoderm diversification through single-cell expression profiling.” <em>Nature</em> 535 (7611): 289–93.</p>
+</div>
+<div>
+<p>Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. “Single-Cell Transcriptome Profiling of Human Pancreatic Islets in Health and Type 2 Diabetes.” <em>Cell Metab.</em> 24 (4): 593–607.</p>
+</div>
+<div>
+<p>Tung, P. Y., J. D. Blischak, C. J. Hsiao, D. A. Knowles, J. E. Burnett, J. K. Pritchard, and Y. Gilad. 2017. “Batch effects and the effective design of single-cell gene expression studies.” <em>Sci. Rep.</em> 7 (January): 39921.</p>
+</div>
+<div>
+<p>Young, M. D., and S. Behjati. 2018. “SoupX Removes Ambient RNA Contamination from Droplet Based Single Cell RNA Sequencing Data.” <em>bioRxiv</em>.</p>
+</div>
+<div>
+<p>Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. “Massively parallel digital transcriptional profiling of single cells.” <em>Nat Commun</em> 8 (January): 14049.</p>
+</div>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-pijuansala2019single">
+<p>Pijuan-Sala, B., J. A. Griffiths, C. Guibentif, T. W. Hiscock, W. Jawaid, F. J. Calero-Nieto, C. Mulas, et al. 2019. “A Single-Cell Molecular Map of Mouse Gastrulation and Early Organogenesis.” <em>Nature</em> 566 (7745): 490–95.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev navigation-unique" href="merged-hsc.html"><i class="fa fa-angle-left"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/edit/master/inst/book/pijuan-embryo.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/commits/master/inst/book/pijuan-embryo.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/blob/master/inst/book/pijuan-embryo.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>

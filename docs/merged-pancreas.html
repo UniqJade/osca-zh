@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>人胰腺（多种技术） | OSCA 中文社区译本</title>
+<meta content="Chapter 8 Human pancreas (multiple technologies) | Multi-Sample Single-Cell Analyses with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="人胰腺（多种技术） | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.multisample" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="人胰腺（多种技术） | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="human-pbmcs-10x-genomics.html" rel="prev"/>
+<link href="merged-hsc.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.multisample/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="multi-sample.html">OSCA multi-sample</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="multi-sample.html"><a href="multi-sample.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="part"><span><b>I Dataset integration</b></span></li>
+<li class="chapter" data-level="1" data-path="integrating-datasets.html"><a href="integrating-datasets.html"><i class="fa fa-check"></i><b>1</b> 校正批次效应</a><ul>
+<li class="chapter" data-level="1.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要校正批次效应</a></li>
+<li class="chapter" data-level="1.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#quick-start"><i class="fa fa-check"></i><b>1.2</b> 快速上手</a></li>
+<li class="chapter" data-level="1.3" data-path="integrating-datasets.html"><a href="integrating-datasets.html#slower-setup"><i class="fa fa-check"></i><b>1.3</b> 数据准备做了哪些事</a></li>
+<li class="chapter" data-level="1.4" data-path="integrating-datasets.html"><a href="integrating-datasets.html#no-correction"><i class="fa fa-check"></i><b>1.4</b> 不做校正</a></li>
+<li class="chapter" data-level="1.5" data-path="integrating-datasets.html"><a href="integrating-datasets.html#linear-regression"><i class="fa fa-check"></i><b>1.5</b> 线性回归</a><ul>
+<li class="chapter" data-level="1.5.1" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-rescaling-the-counts"><i class="fa fa-check"></i><b>1.5.1</b> 重新缩放计数</a></li>
+<li class="chapter" data-level="1.5.2" data-path="integrating-datasets.html"><a href="integrating-datasets.html#by-fitting-a-linear-model"><i class="fa fa-check"></i><b>1.5.2</b> 拟合线性模型</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="integrating-datasets.html"><a href="integrating-datasets.html#mnn-correction"><i class="fa fa-check"></i><b>1.6</b> MNN 校正</a></li>
+<li class="chapter" data-level="1.7" data-path="integrating-datasets.html"><a href="integrating-datasets.html#further-options"><i class="fa fa-check"></i><b>1.7</b> 其他选项</a></li>
+<li class="chapter" data-level="" data-path="integrating-datasets.html"><a href="integrating-datasets.html#session-info"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html"><i class="fa fa-check"></i><b>2</b> 批次校正的诊断</a><ul>
+<li class="chapter" data-level="2.1" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#motivation-1"><i class="fa fa-check"></i><b>2.1</b> 为什么要检查校正效果</a></li>
+<li class="chapter" data-level="2.2" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mixing-between-batches"><i class="fa fa-check"></i><b>2.2</b> 批次之间的混合</a></li>
+<li class="chapter" data-level="2.3" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#preserving-biological-heterogeneity"><i class="fa fa-check"></i><b>2.3</b> 保留生物学异质性</a></li>
+<li class="chapter" data-level="2.4" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#mnn-specific-diagnostics"><i class="fa fa-check"></i><b>2.4</b> MNN 特有的诊断方法</a></li>
+<li class="chapter" data-level="" data-path="correction-diagnostics.html"><a href="correction-diagnostics.html#session-info-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="using-corrected-values.html"><a href="using-corrected-values.html"><i class="fa fa-check"></i><b>3</b> 使用校正后的值</a><ul>
+<li class="chapter" data-level="3.1" data-path="using-corrected-values.html"><a href="using-corrected-values.html#background"><i class="fa fa-check"></i><b>3.1</b> 背景</a></li>
+<li class="chapter" data-level="3.2" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-within-batch-comparisons"><i class="fa fa-check"></i><b>3.2</b> 批次内比较</a></li>
+<li class="chapter" data-level="3.3" data-path="using-corrected-values.html"><a href="using-corrected-values.html#after-blocking-on-the-batch"><i class="fa fa-check"></i><b>3.3</b> 将批次作为分块因素</a></li>
+<li class="chapter" data-level="3.4" data-path="using-corrected-values.html"><a href="using-corrected-values.html#for-between-batch-comparisons"><i class="fa fa-check"></i><b>3.4</b> 批次间比较</a></li>
+<li class="chapter" data-level="" data-path="using-corrected-values.html"><a href="using-corrected-values.html#session-info-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>II Differential expression</b></span></li>
+<li class="chapter" data-level="4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html"><i class="fa fa-check"></i><b>4</b> 条件间的差异表达分析</a><ul>
+<li class="chapter" data-level="4.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做条件间比较</a></li>
+<li class="chapter" data-level="4.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#setting-up-the-data"><i class="fa fa-check"></i><b>4.2</b> 准备数据</a></li>
+<li class="chapter" data-level="4.3" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#creating-pseudo-bulk-samples"><i class="fa fa-check"></i><b>4.3</b> 构建伪汇总样本</a></li>
+<li class="chapter" data-level="4.4" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#performing-the-de-analysis"><i class="fa fa-check"></i><b>4.4</b> 进行差异表达分析</a></li>
+<li class="chapter" data-level="4.5" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#putting-it-all-together"><i class="fa fa-check"></i><b>4.5</b> 将步骤组合起来</a><ul>
+<li class="chapter" data-level="4.5.1" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#looping-across-labels"><i class="fa fa-check"></i><b>4.5.1</b> 遍历各标签</a></li>
+<li class="chapter" data-level="4.5.2" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#cross-label-meta-analyses"><i class="fa fa-check"></i><b>4.5.2</b> 跨标签的汇总分析</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#testing-for-between-label-differences"><i class="fa fa-check"></i><b>4.6</b> 检验标签之间的差异</a></li>
+<li class="chapter" data-level="" data-path="multi-sample-comparisons.html"><a href="multi-sample-comparisons.html#session-info-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="ambient-problems.html"><a href="ambient-problems.html"><i class="fa fa-check"></i><b>5</b> 环境 RNA 带来的问题</a><ul>
+<li class="chapter" data-level="5.1" data-path="ambient-problems.html"><a href="ambient-problems.html#background-1"><i class="fa fa-check"></i><b>5.1</b> 背景</a></li>
+<li class="chapter" data-level="5.2" data-path="ambient-problems.html"><a href="ambient-problems.html#filtering-out-affected-degs"><i class="fa fa-check"></i><b>5.2</b> 过滤受影响的差异表达基因</a><ul>
+<li class="chapter" data-level="5.2.1" data-path="ambient-problems.html"><a href="ambient-problems.html#by-estimating-ambient-contamination"><i class="fa fa-check"></i><b>5.2.1</b> 估计环境 RNA 污染</a></li>
+<li class="chapter" data-level="5.2.2" data-path="ambient-problems.html"><a href="ambient-problems.html#with-prior-knowledge"><i class="fa fa-check"></i><b>5.2.2</b> 利用先验知识</a></li>
+<li class="chapter" data-level="5.2.3" data-path="ambient-problems.html"><a href="ambient-problems.html#without-an-ambient-profile"><i class="fa fa-check"></i><b>5.2.3</b> 缺少环境 RNA 表达谱时</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="ambient-problems.html"><a href="ambient-problems.html#subtracting-ambient-counts"><i class="fa fa-check"></i><b>5.3</b> 扣除环境 RNA 计数</a></li>
+<li class="chapter" data-level="" data-path="ambient-problems.html"><a href="ambient-problems.html#session-info-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>III Differential abundance</b></span></li>
+<li class="chapter" data-level="6" data-path="differential-abundance.html"><a href="differential-abundance.html"><i class="fa fa-check"></i><b>6</b> 细胞群丰度的变化</a><ul>
+<li class="chapter" data-level="6.1" data-path="differential-abundance.html"><a href="differential-abundance.html#overview"><i class="fa fa-check"></i><b>6.1</b> 概述</a></li>
+<li class="chapter" data-level="6.2" data-path="differential-abundance.html"><a href="differential-abundance.html#performing-the-da-analysis"><i class="fa fa-check"></i><b>6.2</b> 进行差异丰度分析</a></li>
+<li class="chapter" data-level="6.3" data-path="differential-abundance.html"><a href="differential-abundance.html#composition-effects"><i class="fa fa-check"></i><b>6.3</b> 处理组成效应</a><ul>
+<li class="chapter" data-level="6.3.1" data-path="differential-abundance.html"><a href="differential-abundance.html#background-2"><i class="fa fa-check"></i><b>6.3.1</b> 背景</a></li>
+<li class="chapter" data-level="6.3.2" data-path="differential-abundance.html"><a href="differential-abundance.html#assuming-most-labels-do-not-change"><i class="fa fa-check"></i><b>6.3.2</b> 假定大多数标签的丰度不变</a></li>
+<li class="chapter" data-level="6.3.3" data-path="differential-abundance.html"><a href="differential-abundance.html#removing-the-offending-labels"><i class="fa fa-check"></i><b>6.3.3</b> 去掉造成偏倚的标签</a></li>
+<li class="chapter" data-level="6.3.4" data-path="differential-abundance.html"><a href="differential-abundance.html#testing-against-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>6.3.4</b> 以对数倍数变化阈值为基准检验</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="differential-abundance.html"><a href="differential-abundance.html#comments-on-interpretation"><i class="fa fa-check"></i><b>6.4</b> 如何解释结果</a><ul>
+<li class="chapter" data-level="6.4.1" data-path="differential-abundance.html"><a href="differential-abundance.html#de-da-duality"><i class="fa fa-check"></i><b>6.4.1</b> 差异表达与差异丰度是同一现象的两个方面</a></li>
+<li class="chapter" data-level="6.4.2" data-path="differential-abundance.html"><a href="differential-abundance.html#sacrificing-differences"><i class="fa fa-check"></i><b>6.4.2</b> 数据整合可能抹去生物学差异</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="differential-abundance.html"><a href="differential-abundance.html#session-info-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="part"><span><b>IV Case studies</b></span></li>
+<li class="chapter" data-level="7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html"><i class="fa fa-check"></i><b>7</b> 人外周血单个核细胞（10X Genomics）</a><ul>
+<li class="chapter" data-level="7.1" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#introduction"><i class="fa fa-check"></i><b>7.1</b> 引言</a></li>
+<li class="chapter" data-level="7.2" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-loading"><i class="fa fa-check"></i><b>7.2</b> 载入数据</a></li>
+<li class="chapter" data-level="7.3" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#quality-control"><i class="fa fa-check"></i><b>7.3</b> 质量控制</a></li>
+<li class="chapter" data-level="7.4" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#normalization"><i class="fa fa-check"></i><b>7.4</b> 归一化</a></li>
+<li class="chapter" data-level="7.5" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#variance-modelling"><i class="fa fa-check"></i><b>7.5</b> 方差建模</a></li>
+<li class="chapter" data-level="7.6" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#dimensionality-reduction"><i class="fa fa-check"></i><b>7.6</b> 降维</a></li>
+<li class="chapter" data-level="7.7" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#clustering"><i class="fa fa-check"></i><b>7.7</b> 聚类</a></li>
+<li class="chapter" data-level="7.8" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#data-integration"><i class="fa fa-check"></i><b>7.8</b> 数据整合</a></li>
+<li class="chapter" data-level="" data-path="human-pbmcs-10x-genomics.html"><a href="human-pbmcs-10x-genomics.html#session-info-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="merged-pancreas.html"><a href="merged-pancreas.html"><i class="fa fa-check"></i><b>8</b> 人胰腺（多种技术）</a><ul>
+<li class="chapter" data-level="8.1" data-path="merged-pancreas.html"><a href="merged-pancreas.html#introduction-1"><i class="fa fa-check"></i><b>8.1</b> 引言</a></li>
+<li class="chapter" data-level="8.2" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-good"><i class="fa fa-check"></i><b>8.2</b> 较简单的整合</a></li>
+<li class="chapter" data-level="8.3" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-bad"><i class="fa fa-check"></i><b>8.3</b> 更具挑战的整合</a></li>
+<li class="chapter" data-level="8.4" data-path="merged-pancreas.html"><a href="merged-pancreas.html#the-ugly"><i class="fa fa-check"></i><b>8.4</b> 同时校正两层效应</a></li>
+<li class="chapter" data-level="" data-path="merged-pancreas.html"><a href="merged-pancreas.html#session-info-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="merged-hsc.html"><a href="merged-hsc.html"><i class="fa fa-check"></i><b>9</b> 小鼠造血干细胞（多种技术）</a><ul>
+<li class="chapter" data-level="9.1" data-path="merged-hsc.html"><a href="merged-hsc.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> 引言</a></li>
+<li class="chapter" data-level="9.2" data-path="merged-hsc.html"><a href="merged-hsc.html#data-loading-1"><i class="fa fa-check"></i><b>9.2</b> 载入数据</a></li>
+<li class="chapter" data-level="9.3" data-path="merged-hsc.html"><a href="merged-hsc.html#setting-up-the-merge"><i class="fa fa-check"></i><b>9.3</b> 合并前的准备</a></li>
+<li class="chapter" data-level="9.4" data-path="merged-hsc.html"><a href="merged-hsc.html#merging-the-datasets"><i class="fa fa-check"></i><b>9.4</b> 合并数据集</a></li>
+<li class="chapter" data-level="9.5" data-path="merged-hsc.html"><a href="merged-hsc.html#combined-analyses"><i class="fa fa-check"></i><b>9.5</b> 合并后的分析</a></li>
+<li class="chapter" data-level="" data-path="merged-hsc.html"><a href="merged-hsc.html#session-info-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html"><i class="fa fa-check"></i><b>10</b> 嵌合小鼠胚胎（10X Genomics）</a><ul>
+<li class="chapter" data-level="10.1" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#introduction-3"><i class="fa fa-check"></i><b>10.1</b> 引言</a></li>
+<li class="chapter" data-level="10.2" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#data-loading-2"><i class="fa fa-check"></i><b>10.2</b> 载入数据</a></li>
+<li class="chapter" data-level="10.3" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#quality-control-1"><i class="fa fa-check"></i><b>10.3</b> 质量控制</a></li>
+<li class="chapter" data-level="10.4" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#normalization-1"><i class="fa fa-check"></i><b>10.4</b> 归一化</a></li>
+<li class="chapter" data-level="10.5" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#variance-modelling-1"><i class="fa fa-check"></i><b>10.5</b> 方差建模</a></li>
+<li class="chapter" data-level="10.6" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#merging"><i class="fa fa-check"></i><b>10.6</b> 合并</a></li>
+<li class="chapter" data-level="10.7" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#clustering-1"><i class="fa fa-check"></i><b>10.7</b> 聚类</a></li>
+<li class="chapter" data-level="10.8" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#dimensionality-reduction-1"><i class="fa fa-check"></i><b>10.8</b> 降维</a></li>
+<li class="chapter" data-level="" data-path="chimeric-mouse-embryo-10x-genomics.html"><a href="chimeric-mouse-embryo-10x-genomics.html#session-info-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.23/OSCA.multisample/merged-pancreas.html">英文原文</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="multi-sample.html">Multi-Sample Single-Cell Analyses with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="merged-pancreas">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 8</span> Human pancreas (multiple technologies)<a aria-label="Anchor link to header" class="anchor-section" href="#merged-pancreas"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 8 章</span> 人胰腺（多种技术）</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="introduction-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.1</span> Introduction<a aria-label="Anchor link to header" class="anchor-section" href="#introduction-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.1</span> 引言</span></h2>
+<p class="parallel"><span class="english" lang="en">For a period in 2016, there was a great deal of interest in using scRNA-seq to profile the human pancreas at cellular resolution
+<span class="citation">(Muraro et al. <a href="#ref-muraro2016singlecell" role="doc-biblioref">2016</a>; Grun et al. <a href="#ref-grun2016denovo" role="doc-biblioref">2016</a>; Lawlor et al. <a href="#ref-lawlor2017singlecell" role="doc-biblioref">2017</a>; Segerstolpe et al. <a href="#ref-segerstolpe2016singlecell" role="doc-biblioref">2016</a>)</span>.
+As a consequence, we have a surplus of human pancreas datasets generated by different authors with different technologies,
+which provides an ideal use case for demonstrating more complex data integration strategies.
+This represents a more challenging application than the PBMC dataset in Chapter <a href="integrating-datasets.html#integrating-datasets">1</a> as it involves different sequencing protocols and different patients, most likely with differences in cell type composition.</span><span class="chinese" lang="zh-Hans">2016 年前后，研究者对用单细胞 RNA-seq 在细胞分辨率下分析人胰腺很感兴趣<span class="citation">（Muraro 等，<a href="#ref-muraro2016singlecell" role="doc-biblioref">2016</a>；Grun 等，<a href="#ref-grun2016denovo" role="doc-biblioref">2016</a>；Lawlor 等，<a href="#ref-lawlor2017singlecell" role="doc-biblioref">2017</a>；Segerstolpe 等，<a href="#ref-segerstolpe2016singlecell" role="doc-biblioref">2016</a>）</span>。不同作者用不同技术生成了大量人胰腺数据集，正好可以演示更复杂的数据整合策略。与第 <a href="integrating-datasets.html#integrating-datasets">1</a> 章的 PBMC 数据相比，这里更有挑战，因为不仅测序方案和患者不同，细胞类型组成也很可能不同。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="the-good">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.2</span> The good<a aria-label="Anchor link to header" class="anchor-section" href="#the-good"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.2</span> 较简单的整合</span></h2>
+<p class="parallel"><span class="english" lang="en">We start by considering only two datasets from <span class="citation">Muraro et al. (<a href="#ref-muraro2016singlecell" role="doc-biblioref">2016</a>)</span> and <span class="citation">Grun et al. (<a href="#ref-grun2016denovo" role="doc-biblioref">2016</a>)</span>.
+This is a relatively simple scenario involving very similar protocols (CEL-seq and CEL-seq2) and a similar set of authors.</span><span class="chinese" lang="zh-Hans">首先只考虑 <span class="citation">Muraro 等人（<a href="#ref-muraro2016singlecell" role="doc-biblioref">2016</a>）</span>和 <span class="citation">Grun 等人（<a href="#ref-grun2016denovo" role="doc-biblioref">2016</a>）</span>的两个数据集。两者采用相近的方案（CEL-seq 和 CEL-seq2），作者团队也相近，因而是相对简单的情况。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="grun-human-pancreas-cel-seq2.html#grun-human-pancreas-cel-seq2">Workflow Chapter 5</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="grun-human-pancreas-cel-seq2.html#grun-human-pancreas-cel-seq2">Workflows 第 5 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb254"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb254-1"><a href="#cb254-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb254-2"><a href="#cb254-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb254-3"><a href="#cb254-3"></a>sce.grun &lt;-<span class="st"> </span><span class="kw">GrunPancreasData</span>()</span>
+<span id="cb254-4"><a href="#cb254-4"></a></span>
+<span id="cb254-5"><a href="#cb254-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb254-6"><a href="#cb254-6"></a><span class="kw">library</span>(org.Hs.eg.db)</span>
+<span id="cb254-7"><a href="#cb254-7"></a>gene.ids &lt;-<span class="st"> </span><span class="kw">mapIds</span>(org.Hs.eg.db, <span class="dt">keys=</span><span class="kw">rowData</span>(sce.grun)<span class="op">$</span>symbol,</span>
+<span id="cb254-8"><a href="#cb254-8"></a>    <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"ENSEMBL"</span>)</span>
+<span id="cb254-9"><a href="#cb254-9"></a></span>
+<span id="cb254-10"><a href="#cb254-10"></a>keep &lt;-<span class="st"> </span><span class="op">!</span><span class="kw">is.na</span>(gene.ids) <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span><span class="kw">duplicated</span>(gene.ids)</span>
+<span id="cb254-11"><a href="#cb254-11"></a>sce.grun &lt;-<span class="st"> </span>sce.grun[keep,]</span>
+<span id="cb254-12"><a href="#cb254-12"></a><span class="kw">rownames</span>(sce.grun) &lt;-<span class="st"> </span>gene.ids[keep]</span>
+<span id="cb254-13"><a href="#cb254-13"></a></span>
+<span id="cb254-14"><a href="#cb254-14"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb254-15"><a href="#cb254-15"></a><span class="kw">library</span>(scater)</span>
+<span id="cb254-16"><a href="#cb254-16"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.grun)</span>
+<span id="cb254-17"><a href="#cb254-17"></a></span>
+<span id="cb254-18"><a href="#cb254-18"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"altexps_ERCC_percent"</span>,</span>
+<span id="cb254-19"><a href="#cb254-19"></a>    <span class="dt">batch=</span>sce.grun<span class="op">$</span>donor,</span>
+<span id="cb254-20"><a href="#cb254-20"></a>    <span class="dt">subset=</span>sce.grun<span class="op">$</span>donor <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">"D17"</span>, <span class="st">"D7"</span>, <span class="st">"D2"</span>))</span>
+<span id="cb254-21"><a href="#cb254-21"></a></span>
+<span id="cb254-22"><a href="#cb254-22"></a>sce.grun &lt;-<span class="st"> </span>sce.grun[,<span class="op">!</span>qc<span class="op">$</span>discard]</span>
+<span id="cb254-23"><a href="#cb254-23"></a></span>
+<span id="cb254-24"><a href="#cb254-24"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb254-25"><a href="#cb254-25"></a><span class="kw">library</span>(scran)</span>
+<span id="cb254-26"><a href="#cb254-26"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>) <span class="co"># for irlba. </span></span>
+<span id="cb254-27"><a href="#cb254-27"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.grun)</span>
+<span id="cb254-28"><a href="#cb254-28"></a>sce.grun &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.grun, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb254-29"><a href="#cb254-29"></a>sce.grun &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.grun)</span>
+<span id="cb254-30"><a href="#cb254-30"></a></span>
+<span id="cb254-31"><a href="#cb254-31"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb254-32"><a href="#cb254-32"></a>block &lt;-<span class="st"> </span><span class="kw">paste0</span>(sce.grun<span class="op">$</span>sample, <span class="st">"_"</span>, sce.grun<span class="op">$</span>donor)</span>
+<span id="cb254-33"><a href="#cb254-33"></a>dec.grun &lt;-<span class="st"> </span><span class="kw">modelGeneVarWithSpikes</span>(sce.grun, <span class="dt">spikes=</span><span class="st">"ERCC"</span>, <span class="dt">block=</span>block)</span>
+<span id="cb254-34"><a href="#cb254-34"></a>top.grun &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.grun, <span class="dt">prop=</span><span class="fl">0.1</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb255"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb255-1"><a href="#cb255-1"></a>sce.grun</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 17106 1064 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(17106): ENSG00000268895 ENSG00000121410 ... ENSG00000074755
+##   ENSG00000036549
+## rowData names(2): symbol chr
+## colnames(1064): D2ex_1 D2ex_2 ... D17TGFB_94 D17TGFB_95
+## colData names(3): donor sample sizeFactor
+## reducedDimNames(0):
+## mainExpName: endogenous
+## altExpNames(1): ERCC</code></pre>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="muraro-human-pancreas-cel-seq.html#muraro-human-pancreas-cel-seq">Workflow Chapter 6</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="muraro-human-pancreas-cel-seq.html#muraro-human-pancreas-cel-seq">Workflows 第 6 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb257"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb257-1"><a href="#cb257-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb257-2"><a href="#cb257-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb257-3"><a href="#cb257-3"></a>sce.muraro &lt;-<span class="st"> </span><span class="kw">MuraroPancreasData</span>()</span>
+<span id="cb257-4"><a href="#cb257-4"></a></span>
+<span id="cb257-5"><a href="#cb257-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb257-6"><a href="#cb257-6"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb257-7"><a href="#cb257-7"></a>edb &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb257-8"><a href="#cb257-8"></a>gene.symb &lt;-<span class="st"> </span><span class="kw">sub</span>(<span class="st">"__chr.*$"</span>, <span class="st">""</span>, <span class="kw">rownames</span>(sce.muraro))</span>
+<span id="cb257-9"><a href="#cb257-9"></a>gene.ids &lt;-<span class="st"> </span><span class="kw">mapIds</span>(edb, <span class="dt">keys=</span>gene.symb, </span>
+<span id="cb257-10"><a href="#cb257-10"></a>    <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"GENEID"</span>)</span>
+<span id="cb257-11"><a href="#cb257-11"></a></span>
+<span id="cb257-12"><a href="#cb257-12"></a><span class="co"># Removing duplicated genes or genes without Ensembl IDs.</span></span>
+<span id="cb257-13"><a href="#cb257-13"></a>keep &lt;-<span class="st"> </span><span class="op">!</span><span class="kw">is.na</span>(gene.ids) <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span><span class="kw">duplicated</span>(gene.ids)</span>
+<span id="cb257-14"><a href="#cb257-14"></a>sce.muraro &lt;-<span class="st"> </span>sce.muraro[keep,]</span>
+<span id="cb257-15"><a href="#cb257-15"></a><span class="kw">rownames</span>(sce.muraro) &lt;-<span class="st"> </span>gene.ids[keep]</span>
+<span id="cb257-16"><a href="#cb257-16"></a></span>
+<span id="cb257-17"><a href="#cb257-17"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb257-18"><a href="#cb257-18"></a><span class="kw">library</span>(scater)</span>
+<span id="cb257-19"><a href="#cb257-19"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.muraro)</span>
+<span id="cb257-20"><a href="#cb257-20"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"altexps_ERCC_percent"</span>,</span>
+<span id="cb257-21"><a href="#cb257-21"></a>    <span class="dt">batch=</span>sce.muraro<span class="op">$</span>donor, <span class="dt">subset=</span>sce.muraro<span class="op">$</span>donor<span class="op">!=</span><span class="st">"D28"</span>)</span>
+<span id="cb257-22"><a href="#cb257-22"></a>sce.muraro &lt;-<span class="st"> </span>sce.muraro[,<span class="op">!</span>qc<span class="op">$</span>discard]</span>
+<span id="cb257-23"><a href="#cb257-23"></a></span>
+<span id="cb257-24"><a href="#cb257-24"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb257-25"><a href="#cb257-25"></a><span class="kw">library</span>(scran)</span>
+<span id="cb257-26"><a href="#cb257-26"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb257-27"><a href="#cb257-27"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.muraro)</span>
+<span id="cb257-28"><a href="#cb257-28"></a>sce.muraro &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.muraro, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb257-29"><a href="#cb257-29"></a>sce.muraro &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.muraro)</span>
+<span id="cb257-30"><a href="#cb257-30"></a></span>
+<span id="cb257-31"><a href="#cb257-31"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb257-32"><a href="#cb257-32"></a>block &lt;-<span class="st"> </span><span class="kw">paste0</span>(sce.muraro<span class="op">$</span>plate, <span class="st">"_"</span>, sce.muraro<span class="op">$</span>donor)</span>
+<span id="cb257-33"><a href="#cb257-33"></a>dec.muraro &lt;-<span class="st"> </span><span class="kw">modelGeneVarWithSpikes</span>(sce.muraro, <span class="st">"ERCC"</span>, <span class="dt">block=</span>block)</span>
+<span id="cb257-34"><a href="#cb257-34"></a>top.muraro &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.muraro, <span class="dt">prop=</span><span class="fl">0.1</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb258"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb258-1"><a href="#cb258-1"></a>sce.muraro</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 16940 2299 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(16940): ENSG00000268895 ENSG00000121410 ... ENSG00000159840
+##   ENSG00000074755
+## rowData names(2): symbol chr
+## colnames(2299): D28-1_1 D28-1_2 ... D30-8_93 D30-8_94
+## colData names(4): label donor plate sizeFactor
+## reducedDimNames(0):
+## mainExpName: endogenous
+## altExpNames(1): ERCC</code></pre>
+<p class="parallel"><span class="english" lang="en">We subset both batches to their common universe of genes;
+adjust their scaling to equalize sequencing coverage (not really necessary in this case, as the coverage is already similar, but we will do so anyway for consistency);
+and select those genes with positive average biological components for further use.</span><span class="chinese" lang="zh-Hans">我们在两个批次中取共有基因，调整缩放系数以对齐测序覆盖度。这里的覆盖度本来就相近，这一步主要是为了让处理流程一致。之后选择平均生物学方差分量为正的基因用于后续分析。</span></p>
+<div class="sourceCode" id="cb260"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb260-1"><a href="#cb260-1"></a>universe &lt;-<span class="st"> </span><span class="kw">intersect</span>(<span class="kw">rownames</span>(sce.grun), <span class="kw">rownames</span>(sce.muraro))</span>
+<span id="cb260-2"><a href="#cb260-2"></a>sce.grun2 &lt;-<span class="st"> </span>sce.grun[universe,]</span>
+<span id="cb260-3"><a href="#cb260-3"></a>dec.grun2 &lt;-<span class="st"> </span>dec.grun[universe,]</span>
+<span id="cb260-4"><a href="#cb260-4"></a>sce.muraro2 &lt;-<span class="st"> </span>sce.muraro[universe,]</span>
+<span id="cb260-5"><a href="#cb260-5"></a>dec.muraro2 &lt;-<span class="st"> </span>dec.muraro[universe,]</span>
+<span id="cb260-6"><a href="#cb260-6"></a></span>
+<span id="cb260-7"><a href="#cb260-7"></a><span class="kw">library</span>(batchelor)</span>
+<span id="cb260-8"><a href="#cb260-8"></a>normed.pancreas &lt;-<span class="st"> </span><span class="kw">multiBatchNorm</span>(sce.grun2, sce.muraro2)</span>
+<span id="cb260-9"><a href="#cb260-9"></a>sce.grun2 &lt;-<span class="st"> </span>normed.pancreas[[<span class="dv">1</span>]]</span>
+<span id="cb260-10"><a href="#cb260-10"></a>sce.muraro2 &lt;-<span class="st"> </span>normed.pancreas[[<span class="dv">2</span>]]</span>
+<span id="cb260-11"><a href="#cb260-11"></a></span>
+<span id="cb260-12"><a href="#cb260-12"></a><span class="kw">library</span>(scran)</span>
+<span id="cb260-13"><a href="#cb260-13"></a>combined.pan &lt;-<span class="st"> </span><span class="kw">combineVar</span>(dec.grun2, dec.muraro2)</span>
+<span id="cb260-14"><a href="#cb260-14"></a>chosen.genes &lt;-<span class="st"> </span><span class="kw">rownames</span>(combined.pan)[combined.pan<span class="op">$</span>bio <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span>]</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We observe that <code>rescaleBatches()</code> is unable to align cells from different batches in Figure <a href="#fig:tsne-pancreas-rescaled">8.1</a>.
+This is attributable to differences in population composition between batches, with additional complications from non-linearities in the batch effect, e.g., when the magnitude or direction of the batch effect differs between cell types.</span><span class="chinese" lang="zh-Hans">图 <a href="#fig:tsne-pancreas-rescaled">8.1</a> 显示，<code>rescaleBatches()</code> 未能对齐来自不同批次的细胞。这是由于批次间细胞群组成不同，批次效应的非线性又增加了难度。例如，批次效应的大小或方向可能随细胞类型而异。</span></p>
+<div class="sourceCode" id="cb261"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb261-1"><a href="#cb261-1"></a><span class="kw">library</span>(scater)</span>
+<span id="cb261-2"><a href="#cb261-2"></a>rescaled.pancreas &lt;-<span class="st"> </span><span class="kw">rescaleBatches</span>(sce.grun2, sce.muraro2)</span>
+<span id="cb261-3"><a href="#cb261-3"></a></span>
+<span id="cb261-4"><a href="#cb261-4"></a><span class="kw">set.seed</span>(<span class="dv">100101</span>)</span>
+<span id="cb261-5"><a href="#cb261-5"></a>rescaled.pancreas &lt;-<span class="st"> </span><span class="kw">runPCA</span>(rescaled.pancreas, <span class="dt">subset_row=</span>chosen.genes,</span>
+<span id="cb261-6"><a href="#cb261-6"></a>    <span class="dt">exprs_values=</span><span class="st">"corrected"</span>)</span>
+<span id="cb261-7"><a href="#cb261-7"></a></span>
+<span id="cb261-8"><a href="#cb261-8"></a>rescaled.pancreas &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(rescaled.pancreas, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb261-9"><a href="#cb261-9"></a><span class="kw">plotTSNE</span>(rescaled.pancreas, <span class="dt">colour_by=</span><span class="st">"batch"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-pancreas-rescaled" style="display:block;"></span>
+<img alt="$t$-SNE plot of the two pancreas datasets after correction with `rescaleBatches()`. Each point represents a cell and is colored according to the batch of origin." src="assets/OSCA.multisample/merged-pancreas_files/figure-html/tsne-pancreas-rescaled-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.1: <var>t</var>-SNE plot of the two pancreas datasets after correction with <code>rescaleBatches()</code>. Each point represents a cell and is colored according to the batch of origin.
+</span><span class="chinese" lang="zh-Hans">图 8.1　用 <code>rescaleBatches()</code> 校正后，两个胰腺数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，按来源批次着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Here, we use <code>fastMNN()</code> to merge together the two human pancreas datasets described earlier.
+Clustering on the merged datasets yields fewer batch-specific clusters, which is recapitulated as greater intermingling between batches in Figure <a href="#fig:tsne-pancreas-mnn">8.2</a>.
+This improvement over Figure <a href="#fig:tsne-pancreas-rescaled">8.1</a> represents the ability of <code>fastMNN()</code> to adapt to more complex situations involving differences in population composition between batches.</span><span class="chinese" lang="zh-Hans">这里用 <code>fastMNN()</code> 合并前述两个人胰腺数据集。合并后聚类，批次特有的群更少。图 <a href="#fig:tsne-pancreas-mnn">8.2</a> 同样显示了两个批次间更充分的混合。较图 <a href="#fig:tsne-pancreas-rescaled">8.1</a> 有所改善，说明 <code>fastMNN()</code> 能适应批次间细胞群组成不同的更复杂情形。</span></p>
+<div class="sourceCode" id="cb262"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb262-1"><a href="#cb262-1"></a><span class="kw">set.seed</span>(<span class="dv">1011011</span>)</span>
+<span id="cb262-2"><a href="#cb262-2"></a>mnn.pancreas &lt;-<span class="st"> </span><span class="kw">fastMNN</span>(sce.grun2, sce.muraro2, <span class="dt">subset.row=</span>chosen.genes)</span>
+<span id="cb262-3"><a href="#cb262-3"></a></span>
+<span id="cb262-4"><a href="#cb262-4"></a>snn.gr &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(mnn.pancreas, <span class="dt">use.dimred=</span><span class="st">"corrected"</span>)</span>
+<span id="cb262-5"><a href="#cb262-5"></a>clusters &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(snn.gr)<span class="op">$</span>membership</span>
+<span id="cb262-6"><a href="#cb262-6"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(<span class="dt">Cluster=</span>clusters, <span class="dt">Batch=</span>mnn.pancreas<span class="op">$</span>batch)</span>
+<span id="cb262-7"><a href="#cb262-7"></a>tab</span></code></pre></div>
+<pre><code>##        Batch
+## Cluster   1   2
+##      1  243 281
+##      2  306 253
+##      3   36   1
+##      4  203 843
+##      5   57 194
+##      6   24 108
+##      7  108 386
+##      8   64  82
+##      9   18 115
+##      10   0  17
+##      11   5  19</code></pre>
+<div class="sourceCode" id="cb264"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb264-1"><a href="#cb264-1"></a>mnn.pancreas &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(mnn.pancreas, <span class="dt">dimred=</span><span class="st">"corrected"</span>)</span>
+<span id="cb264-2"><a href="#cb264-2"></a><span class="kw">plotTSNE</span>(mnn.pancreas, <span class="dt">colour_by=</span><span class="st">"batch"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-pancreas-mnn" style="display:block;"></span>
+<img alt="$t$-SNE plot of the two pancreas datasets after correction with `fastMNN()`. Each point represents a cell and is colored according to the batch of origin." src="assets/OSCA.multisample/merged-pancreas_files/figure-html/tsne-pancreas-mnn-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.2: <var>t</var>-SNE plot of the two pancreas datasets after correction with <code>fastMNN()</code>. Each point represents a cell and is colored according to the batch of origin.
+</span><span class="chinese" lang="zh-Hans">图 8.2　用 <code>fastMNN()</code> 校正后，两个胰腺数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，按来源批次着色。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="the-bad">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.3</span> The bad<a aria-label="Anchor link to header" class="anchor-section" href="#the-bad"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.3</span> 更具挑战的整合</span></h2>
+<p class="parallel"><span class="english" lang="en">Flushed with our previous success, we now attempt to merge the other datasets from <span class="citation">Lawlor et al. (<a href="#ref-lawlor2017singlecell" role="doc-biblioref">2017</a>)</span> and <span class="citation">Segerstolpe et al. (<a href="#ref-segerstolpe2016singlecell" role="doc-biblioref">2016</a>)</span>.
+This is a more challenging task as it involves different technologies, mixtures of UMI and read count data and a more diverse set of authors (presumably with greater differences in the patient population).</span><span class="chinese" lang="zh-Hans">在前一节的基础上，再把 <span class="citation">Lawlor 等人（<a href="#ref-lawlor2017singlecell" role="doc-biblioref">2017</a>）</span>和 <span class="citation">Segerstolpe 等人（<a href="#ref-segerstolpe2016singlecell" role="doc-biblioref">2016</a>）</span>的数据集纳入整合。这一步更难，因为技术不同，数据混合了 UMI 计数和读段计数，作者团队也更多样，患者群体之间的差异可能因而更大。</span></p>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="lawlor-human-pancreas-smarter.html#lawlor-human-pancreas-smarter">Workflow Chapter 7</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="lawlor-human-pancreas-smarter.html#lawlor-human-pancreas-smarter">Workflows 第 7 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb265"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb265-1"><a href="#cb265-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb265-2"><a href="#cb265-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb265-3"><a href="#cb265-3"></a>sce.lawlor &lt;-<span class="st"> </span><span class="kw">LawlorPancreasData</span>()</span>
+<span id="cb265-4"><a href="#cb265-4"></a></span>
+<span id="cb265-5"><a href="#cb265-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb265-6"><a href="#cb265-6"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb265-7"><a href="#cb265-7"></a>edb &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb265-8"><a href="#cb265-8"></a>anno &lt;-<span class="st"> </span><span class="kw">select</span>(edb, <span class="dt">keys=</span><span class="kw">rownames</span>(sce.lawlor), <span class="dt">keytype=</span><span class="st">"GENEID"</span>, </span>
+<span id="cb265-9"><a href="#cb265-9"></a>    <span class="dt">columns=</span><span class="kw">c</span>(<span class="st">"SYMBOL"</span>, <span class="st">"SEQNAME"</span>))</span>
+<span id="cb265-10"><a href="#cb265-10"></a><span class="kw">rowData</span>(sce.lawlor) &lt;-<span class="st"> </span>anno[<span class="kw">match</span>(<span class="kw">rownames</span>(sce.lawlor), anno[,<span class="dv">1</span>]),<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb265-11"><a href="#cb265-11"></a></span>
+<span id="cb265-12"><a href="#cb265-12"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb265-13"><a href="#cb265-13"></a><span class="kw">library</span>(scater)</span>
+<span id="cb265-14"><a href="#cb265-14"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.lawlor, </span>
+<span id="cb265-15"><a href="#cb265-15"></a>    <span class="dt">subsets=</span><span class="kw">list</span>(<span class="dt">Mito=</span><span class="kw">which</span>(<span class="kw">rowData</span>(sce.lawlor)<span class="op">$</span>SEQNAME<span class="op">==</span><span class="st">"MT"</span>)))</span>
+<span id="cb265-16"><a href="#cb265-16"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"subsets_Mito_percent"</span>,</span>
+<span id="cb265-17"><a href="#cb265-17"></a>    <span class="dt">batch=</span>sce.lawlor<span class="op">$</span><span class="st">`</span><span class="dt">islet unos id</span><span class="st">`</span>)</span>
+<span id="cb265-18"><a href="#cb265-18"></a>sce.lawlor &lt;-<span class="st"> </span>sce.lawlor[,<span class="op">!</span>qc<span class="op">$</span>discard]</span>
+<span id="cb265-19"><a href="#cb265-19"></a></span>
+<span id="cb265-20"><a href="#cb265-20"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb265-21"><a href="#cb265-21"></a><span class="kw">library</span>(scran)</span>
+<span id="cb265-22"><a href="#cb265-22"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb265-23"><a href="#cb265-23"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.lawlor)</span>
+<span id="cb265-24"><a href="#cb265-24"></a>sce.lawlor &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.lawlor, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb265-25"><a href="#cb265-25"></a>sce.lawlor &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.lawlor)</span>
+<span id="cb265-26"><a href="#cb265-26"></a></span>
+<span id="cb265-27"><a href="#cb265-27"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb265-28"><a href="#cb265-28"></a>dec.lawlor &lt;-<span class="st"> </span><span class="kw">modelGeneVar</span>(sce.lawlor, <span class="dt">block=</span>sce.lawlor<span class="op">$</span><span class="st">`</span><span class="dt">islet unos id</span><span class="st">`</span>)</span>
+<span id="cb265-29"><a href="#cb265-29"></a>chosen.genes &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.lawlor, <span class="dt">n=</span><span class="dv">2000</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb266"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb266-1"><a href="#cb266-1"></a>sce.lawlor</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 26616 604 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(26616): ENSG00000229483 ENSG00000232849 ... ENSG00000251576
+##   ENSG00000082898
+## rowData names(2): SYMBOL SEQNAME
+## colnames(604): 10th_C11_S96 10th_C13_S61 ... 9th-C96_S81 9th-C9_S13
+## colData names(8): age bmi ... Sex sizeFactor
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View set-up code (<a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-human-pancreas-smart-seq2">Workflow Chapter 8</a>)
+</span><span class="chinese" lang="zh-Hans">查看准备代码（<a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-human-pancreas-smart-seq2">Workflows 第 8 章</a>）</span></button>
+<div class="rebook-content">
+<div class="sourceCode" id="cb268"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb268-1"><a href="#cb268-1"></a><span class="co">#--- loading ---#</span></span>
+<span id="cb268-2"><a href="#cb268-2"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb268-3"><a href="#cb268-3"></a>sce.seger &lt;-<span class="st"> </span><span class="kw">SegerstolpePancreasData</span>()</span>
+<span id="cb268-4"><a href="#cb268-4"></a></span>
+<span id="cb268-5"><a href="#cb268-5"></a><span class="co">#--- gene-annotation ---#</span></span>
+<span id="cb268-6"><a href="#cb268-6"></a><span class="kw">library</span>(AnnotationHub)</span>
+<span id="cb268-7"><a href="#cb268-7"></a>edb &lt;-<span class="st"> </span><span class="kw">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb268-8"><a href="#cb268-8"></a>symbols &lt;-<span class="st"> </span><span class="kw">rowData</span>(sce.seger)<span class="op">$</span>symbol</span>
+<span id="cb268-9"><a href="#cb268-9"></a>ens.id &lt;-<span class="st"> </span><span class="kw">mapIds</span>(edb, <span class="dt">keys=</span>symbols, <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"GENEID"</span>)</span>
+<span id="cb268-10"><a href="#cb268-10"></a>ens.id &lt;-<span class="st"> </span><span class="kw">ifelse</span>(<span class="kw">is.na</span>(ens.id), symbols, ens.id)</span>
+<span id="cb268-11"><a href="#cb268-11"></a></span>
+<span id="cb268-12"><a href="#cb268-12"></a><span class="co"># Removing duplicated rows.</span></span>
+<span id="cb268-13"><a href="#cb268-13"></a>keep &lt;-<span class="st"> </span><span class="op">!</span><span class="kw">duplicated</span>(ens.id)</span>
+<span id="cb268-14"><a href="#cb268-14"></a>sce.seger &lt;-<span class="st"> </span>sce.seger[keep,]</span>
+<span id="cb268-15"><a href="#cb268-15"></a><span class="kw">rownames</span>(sce.seger) &lt;-<span class="st"> </span>ens.id[keep]</span>
+<span id="cb268-16"><a href="#cb268-16"></a></span>
+<span id="cb268-17"><a href="#cb268-17"></a><span class="co">#--- sample-annotation ---#</span></span>
+<span id="cb268-18"><a href="#cb268-18"></a>emtab.meta &lt;-<span class="st"> </span><span class="kw">colData</span>(sce.seger)[,<span class="kw">c</span>(<span class="st">"cell type"</span>, <span class="st">"disease"</span>,</span>
+<span id="cb268-19"><a href="#cb268-19"></a>    <span class="st">"individual"</span>, <span class="st">"single cell well quality"</span>)]</span>
+<span id="cb268-20"><a href="#cb268-20"></a><span class="kw">colnames</span>(emtab.meta) &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="st">"CellType"</span>, <span class="st">"Disease"</span>, <span class="st">"Donor"</span>, <span class="st">"Quality"</span>)</span>
+<span id="cb268-21"><a href="#cb268-21"></a><span class="kw">colData</span>(sce.seger) &lt;-<span class="st"> </span>emtab.meta</span>
+<span id="cb268-22"><a href="#cb268-22"></a></span>
+<span id="cb268-23"><a href="#cb268-23"></a>sce.seger<span class="op">$</span>CellType &lt;-<span class="st"> </span><span class="kw">gsub</span>(<span class="st">" cell"</span>, <span class="st">""</span>, sce.seger<span class="op">$</span>CellType)</span>
+<span id="cb268-24"><a href="#cb268-24"></a>sce.seger<span class="op">$</span>CellType &lt;-<span class="st"> </span><span class="kw">paste0</span>(</span>
+<span id="cb268-25"><a href="#cb268-25"></a>    <span class="kw">toupper</span>(<span class="kw">substr</span>(sce.seger<span class="op">$</span>CellType, <span class="dv">1</span>, <span class="dv">1</span>)),</span>
+<span id="cb268-26"><a href="#cb268-26"></a>    <span class="kw">substring</span>(sce.seger<span class="op">$</span>CellType, <span class="dv">2</span>))</span>
+<span id="cb268-27"><a href="#cb268-27"></a></span>
+<span id="cb268-28"><a href="#cb268-28"></a><span class="co">#--- quality-control ---#</span></span>
+<span id="cb268-29"><a href="#cb268-29"></a>low.qual &lt;-<span class="st"> </span>sce.seger<span class="op">$</span>Quality <span class="op">==</span><span class="st"> "OK, filtered"</span></span>
+<span id="cb268-30"><a href="#cb268-30"></a></span>
+<span id="cb268-31"><a href="#cb268-31"></a><span class="kw">library</span>(scater)</span>
+<span id="cb268-32"><a href="#cb268-32"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.seger)</span>
+<span id="cb268-33"><a href="#cb268-33"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="st">"altexps_ERCC_percent"</span>,</span>
+<span id="cb268-34"><a href="#cb268-34"></a>    <span class="dt">batch=</span>sce.seger<span class="op">$</span>Donor,</span>
+<span id="cb268-35"><a href="#cb268-35"></a>    <span class="dt">subset=</span><span class="op">!</span>sce.seger<span class="op">$</span>Donor <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">"H6"</span>, <span class="st">"H5"</span>))</span>
+<span id="cb268-36"><a href="#cb268-36"></a></span>
+<span id="cb268-37"><a href="#cb268-37"></a>sce.seger &lt;-<span class="st"> </span>sce.seger[,<span class="op">!</span>(qc<span class="op">$</span>discard <span class="op">|</span><span class="st"> </span>low.qual)]</span>
+<span id="cb268-38"><a href="#cb268-38"></a></span>
+<span id="cb268-39"><a href="#cb268-39"></a><span class="co">#--- normalization ---#</span></span>
+<span id="cb268-40"><a href="#cb268-40"></a><span class="kw">library</span>(scran)</span>
+<span id="cb268-41"><a href="#cb268-41"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.seger)</span>
+<span id="cb268-42"><a href="#cb268-42"></a>sce.seger &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.seger, <span class="dt">clusters=</span>clusters)</span>
+<span id="cb268-43"><a href="#cb268-43"></a>sce.seger &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.seger) </span>
+<span id="cb268-44"><a href="#cb268-44"></a></span>
+<span id="cb268-45"><a href="#cb268-45"></a><span class="co">#--- variance-modelling ---#</span></span>
+<span id="cb268-46"><a href="#cb268-46"></a>for.hvg &lt;-<span class="st"> </span>sce.seger[,<span class="kw">librarySizeFactors</span>(<span class="kw">altExp</span>(sce.seger)) <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span> <span class="op">&amp;</span><span class="st"> </span>sce.seger<span class="op">$</span>Donor<span class="op">!=</span><span class="st">"H1"</span>]</span>
+<span id="cb268-47"><a href="#cb268-47"></a>dec.seger &lt;-<span class="st"> </span><span class="kw">modelGeneVarWithSpikes</span>(for.hvg, <span class="st">"ERCC"</span>, <span class="dt">block=</span>for.hvg<span class="op">$</span>Donor)</span>
+<span id="cb268-48"><a href="#cb268-48"></a>chosen.hvgs &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.seger, <span class="dt">n=</span><span class="dv">2000</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb269"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb269-1"><a href="#cb269-1"></a>sce.seger</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 25454 2090 
+## metadata(0):
+## assays(2): counts logcounts
+## rownames(25454): ENSG00000118473 ENSG00000142920 ... ENSG00000278306
+##   eGFP
+## rowData names(2): refseq symbol
+## colnames(2090): HP1502401_H13 HP1502401_J14 ... HP1526901T2D_N8
+##   HP1526901T2D_A8
+## colData names(5): CellType Disease Donor Quality sizeFactor
+## reducedDimNames(0):
+## mainExpName: endogenous
+## altExpNames(1): ERCC</code></pre>
+<p class="parallel"><span class="english" lang="en">We perform the usual routine to obtain re-normalized values and a set of HVGs.
+Here, we put all the objects into a list to avoid having to explicitly type their names separately.</span><span class="chinese" lang="zh-Hans">我们沿用通常的流程重新归一化并选出高变基因。这里把所有对象装进同一个列表，避免逐一写出对象名。</span></p>
+<div class="sourceCode" id="cb271"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb271-1"><a href="#cb271-1"></a>all.sce &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">Grun=</span>sce.grun, <span class="dt">Muraro=</span>sce.muraro, </span>
+<span id="cb271-2"><a href="#cb271-2"></a>    <span class="dt">Lawlor=</span>sce.lawlor, <span class="dt">Seger=</span>sce.seger)</span>
+<span id="cb271-3"><a href="#cb271-3"></a>all.dec &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">Grun=</span>dec.grun, <span class="dt">Muraro=</span>dec.muraro, </span>
+<span id="cb271-4"><a href="#cb271-4"></a>    <span class="dt">Lawlor=</span>dec.lawlor, <span class="dt">Seger=</span>dec.seger)</span>
+<span id="cb271-5"><a href="#cb271-5"></a></span>
+<span id="cb271-6"><a href="#cb271-6"></a>universe &lt;-<span class="st"> </span><span class="kw">Reduce</span>(intersect, <span class="kw">lapply</span>(all.sce, rownames))</span>
+<span id="cb271-7"><a href="#cb271-7"></a>all.sce &lt;-<span class="st"> </span><span class="kw">lapply</span>(all.sce, <span class="st">"["</span>, <span class="dt">i=</span>universe,)</span>
+<span id="cb271-8"><a href="#cb271-8"></a>all.dec &lt;-<span class="st"> </span><span class="kw">lapply</span>(all.dec, <span class="st">"["</span>, <span class="dt">i=</span>universe,)</span>
+<span id="cb271-9"><a href="#cb271-9"></a></span>
+<span id="cb271-10"><a href="#cb271-10"></a>normed.pancreas &lt;-<span class="st"> </span><span class="kw">do.call</span>(multiBatchNorm, all.sce)</span>
+<span id="cb271-11"><a href="#cb271-11"></a>combined.pan &lt;-<span class="st"> </span><span class="kw">do.call</span>(combineVar, all.dec)</span>
+<span id="cb271-12"><a href="#cb271-12"></a>chosen.genes &lt;-<span class="st"> </span><span class="kw">rownames</span>(combined.pan)[combined.pan<span class="op">$</span>bio <span class="op">&gt;</span><span class="st"> </span><span class="dv">0</span>]</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We observe that the merge is generally successful, with many clusters containing contributions from each batch (Figure <a href="#fig:tsne-pancreas-mnn-many">8.3</a>).
+There are few clusters that are specific to the Segerstolpe dataset, and if we were naive, we might consider them to represent interesting subpopulations that are not present in the other datasets.</span><span class="chinese" lang="zh-Hans">总体而言，合并效果不错，许多群都有各批次的细胞（图 <a href="#fig:tsne-pancreas-mnn-many">8.3</a>）。少数群只含 Segerstolpe 数据集的细胞，乍看之下，它们似乎是其他数据集中不存在、值得研究的亚群。</span></p>
+<div class="sourceCode" id="cb272"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb272-1"><a href="#cb272-1"></a><span class="kw">set.seed</span>(<span class="dv">1011110</span>)</span>
+<span id="cb272-2"><a href="#cb272-2"></a>mnn.pancreas &lt;-<span class="st"> </span><span class="kw">fastMNN</span>(normed.pancreas)</span>
+<span id="cb272-3"><a href="#cb272-3"></a></span>
+<span id="cb272-4"><a href="#cb272-4"></a><span class="co"># Bumping up 'k' to get broader clusters for this demonstration. </span></span>
+<span id="cb272-5"><a href="#cb272-5"></a>snn.gr &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(mnn.pancreas, <span class="dt">use.dimred=</span><span class="st">"corrected"</span>, <span class="dt">k=</span><span class="dv">20</span>)</span>
+<span id="cb272-6"><a href="#cb272-6"></a>clusters &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(snn.gr)<span class="op">$</span>membership</span>
+<span id="cb272-7"><a href="#cb272-7"></a>clusters &lt;-<span class="st"> </span><span class="kw">factor</span>(clusters)</span>
+<span id="cb272-8"><a href="#cb272-8"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(<span class="dt">Cluster=</span>clusters, <span class="dt">Batch=</span>mnn.pancreas<span class="op">$</span>batch)</span>
+<span id="cb272-9"><a href="#cb272-9"></a>tab</span></code></pre></div>
+<pre><code>##        Batch
+## Cluster Grun Lawlor Muraro Seger
+##      1   312     28    255   384
+##      2    46      5    540   388
+##      3   228     17    251   152
+##      4   117    250    416   195
+##      5     0      0      0    42
+##      6     0      0      0    41
+##      7   152    230    289   127
+##      8    57     17    195   108
+##      9     0      0      0    50
+##      10   24     18    107    55
+##      11   26      0      1     0
+##      12    0      1     16     4
+##      13   19     18    118   156
+##      14   20      5     30    36
+##      15   57      5     57     2
+##      16    0      0      0    26
+##      17    1      2      5    11
+##      18    0      0      0   110
+##      19    0      0      0   186
+##      20    5      8     19    17</code></pre>
+<div class="sourceCode" id="cb274"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb274-1"><a href="#cb274-1"></a>mnn.pancreas &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(mnn.pancreas, <span class="dt">dimred=</span><span class="st">"corrected"</span>)</span>
+<span id="cb274-2"><a href="#cb274-2"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb274-3"><a href="#cb274-3"></a>    <span class="kw">plotTSNE</span>(mnn.pancreas, <span class="dt">colour_by=</span><span class="st">"batch"</span>, <span class="dt">text_by=</span><span class="kw">I</span>(clusters)),</span>
+<span id="cb274-4"><a href="#cb274-4"></a>    <span class="kw">plotTSNE</span>(mnn.pancreas, <span class="dt">colour_by=</span><span class="kw">I</span>(clusters), <span class="dt">text_by=</span><span class="kw">I</span>(clusters)),</span>
+<span id="cb274-5"><a href="#cb274-5"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb274-6"><a href="#cb274-6"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-pancreas-mnn-many" style="display:block;"></span>
+<img alt="$t$-SNE plots of the four pancreas datasets after correction with `fastMNN()`. Each point represents a cell and is colored according to the batch of origin (left) or the assigned cluster (right). The cluster label is shown at the median location across all cells in the cluster." src="assets/OSCA.multisample/merged-pancreas_files/figure-html/tsne-pancreas-mnn-many-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.3: <var>t</var>-SNE plots of the four pancreas datasets after correction with <code>fastMNN()</code>. Each point represents a cell and is colored according to the batch of origin (left) or the assigned cluster (right). The cluster label is shown at the median location across all cells in the cluster.
+</span><span class="chinese" lang="zh-Hans">图 8.3　用 <code>fastMNN()</code> 校正后，四个胰腺数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，左图按来源批次着色，右图按所属的群着色。群标签位于该群所有细胞坐标的中位数位置。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Fortunately, we are battle-hardened and cynical, so we are sure to check for other sources of variation.
+The most obvious candidate is the donor of origin for each cell (Figure <a href="#fig:tsne-pancreas-mnn-donor">8.4</a>), which correlates strongly to these Segerstolpe-only clusters.
+This is not surprising given the large differences between humans in the wild, but donor-level variation is not interesting for the purposes of cell type characterization.
+(That said, preservation of the within-dataset donor effects is the technically correct course of action here, as a batch correction method should try to avoid removing heterogeneity within each of its defined batches.)</span><span class="chinese" lang="zh-Hans">有必要检查其他变异来源。一个明显的候选因素是细胞的来源供者（图 <a href="#fig:tsne-pancreas-mnn-donor">8.4</a>），它与仅含 Segerstolpe 细胞的这些群密切相关。人群中个体差异较大，这并不意外。对细胞类型鉴定而言，供者间变异并非分析所关注的信号。不过，就本次设定的批次而言，保留数据集内的供者效应符合批次校正的原理，因为该方法应尽量保留各指定批次内的异质性。</span></p>
+<div class="sourceCode" id="cb275"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb275-1"><a href="#cb275-1"></a>donors &lt;-<span class="st"> </span><span class="kw">c</span>(</span>
+<span id="cb275-2"><a href="#cb275-2"></a>    normed.pancreas<span class="op">$</span>Grun<span class="op">$</span>donor, </span>
+<span id="cb275-3"><a href="#cb275-3"></a>    normed.pancreas<span class="op">$</span>Muraro<span class="op">$</span>donor,</span>
+<span id="cb275-4"><a href="#cb275-4"></a>    normed.pancreas<span class="op">$</span>Lawlor<span class="op">$</span><span class="st">`</span><span class="dt">islet unos id</span><span class="st">`</span>, </span>
+<span id="cb275-5"><a href="#cb275-5"></a>    normed.pancreas<span class="op">$</span>Seger<span class="op">$</span>Donor</span>
+<span id="cb275-6"><a href="#cb275-6"></a>)</span>
+<span id="cb275-7"><a href="#cb275-7"></a></span>
+<span id="cb275-8"><a href="#cb275-8"></a>seger.donors &lt;-<span class="st"> </span>donors</span>
+<span id="cb275-9"><a href="#cb275-9"></a>seger.donors[mnn.pancreas<span class="op">$</span>batch<span class="op">!=</span><span class="st">"Seger"</span>] &lt;-<span class="st"> </span><span class="ot">NA</span></span>
+<span id="cb275-10"><a href="#cb275-10"></a><span class="kw">plotTSNE</span>(mnn.pancreas, <span class="dt">colour_by=</span><span class="kw">I</span>(seger.donors))</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-pancreas-mnn-donor" style="display:block;"></span>
+<img alt="$t$-SNE plots of the four pancreas datasets after correction with `fastMNN()`. Each point represents a cell and is colored according to the donor of origin for the Segerstolpe dataset." src="assets/OSCA.multisample/merged-pancreas_files/figure-html/tsne-pancreas-mnn-donor-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.4: <var>t</var>-SNE plots of the four pancreas datasets after correction with <code>fastMNN()</code>. Each point represents a cell and is colored according to the donor of origin for the Segerstolpe dataset.
+</span><span class="chinese" lang="zh-Hans">图 8.4　用 <code>fastMNN()</code> 校正后，四个胰腺数据集的 <var>t</var>-SNE 图。对 Segerstolpe 数据集的细胞，按来源供者着色。每个点代表一个细胞。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="the-ugly">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.4</span> The ugly<a aria-label="Anchor link to header" class="anchor-section" href="#the-ugly"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.4</span> 同时校正两层效应</span></h2>
+<p class="parallel"><span class="english" lang="en">Given these results, the most prudent course of action is to remove the donor effects within each dataset in addition to the batch effects across datasets.
+This involves a bit more work to properly specify the two levels of unwanted heterogeneity.
+To make our job a bit easier, we use the <code>noCorrect()</code> utility to combine all batches into a single <code>SingleCellExperiment</code> object.</span><span class="chinese" lang="zh-Hans">基于以上结果，除了校正数据集之间的批次效应，还应去除各数据集内部的供者效应。我们需要正确指定这两层不希望保留的异质性。为简化操作，先用 <code>noCorrect()</code> 将各批次合并为一个 <code>SingleCellExperiment</code> 对象。</span></p>
+<div class="sourceCode" id="cb276"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb276-1"><a href="#cb276-1"></a>combined &lt;-<span class="st"> </span><span class="kw">noCorrect</span>(normed.pancreas)</span>
+<span id="cb276-2"><a href="#cb276-2"></a><span class="kw">assayNames</span>(combined) &lt;-<span class="st"> "logcounts"</span></span>
+<span id="cb276-3"><a href="#cb276-3"></a>combined<span class="op">$</span>donor &lt;-<span class="st"> </span>donors</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We then call <code>fastMNN()</code> on the combined object with our chosen HVGs, using the <code>batch=</code> argument to specify which cells belong to which donors.
+This will progressively merge cells from each donor in each batch until all cells are mapped onto a common coordinate space.
+For some extra sophistication, we also set the <code>weights=</code> argument to ensure that each batch contributes equally to the PCA, regardless of the number of donors present in that batch; see <code>?multiBatchPCA</code> for more details.</span><span class="chinese" lang="zh-Hans">接着用选定的高变基因，对合并对象调用 <code>fastMNN()</code>，并用 <code>batch=</code> 指定每个细胞属于哪个供者。它会逐一合并各批次、各供者的细胞，直至将所有细胞映射到共同坐标空间。再设定 <code>weights=</code>，使每个批次对 PCA 的贡献相同，即使各批次的供者数不同。详见 <code>?multiBatchPCA</code>。</span></p>
+<div class="sourceCode" id="cb277"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb277-1"><a href="#cb277-1"></a>donors.per.batch &lt;-<span class="st"> </span><span class="kw">split</span>(combined<span class="op">$</span>donor, combined<span class="op">$</span>batch)</span>
+<span id="cb277-2"><a href="#cb277-2"></a>donors.per.batch &lt;-<span class="st"> </span><span class="kw">lapply</span>(donors.per.batch, unique)</span>
+<span id="cb277-3"><a href="#cb277-3"></a>donors.per.batch</span></code></pre></div>
+<pre><code>## $Grun
+## [1] "D2"  "D3"  "D7"  "D10" "D17"
+## 
+## $Lawlor
+## [1] "ACIW009"  "ACJV399"  "ACCG268"  "ACCR015A" "ACEK420A" "ACEL337"  "ACHY057" 
+## [8] "ACIB065" 
+## 
+## $Muraro
+## [1] "D28" "D29" "D31" "D30"
+## 
+## $Seger
+##  [1] "H2"   "T2D1" "H1"   "T2D2" "H3"   "H4"   "H5"   "H6"   "T2D3" "T2D4"</code></pre>
+<div class="sourceCode" id="cb279"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb279-1"><a href="#cb279-1"></a><span class="kw">set.seed</span>(<span class="dv">1010100</span>)</span>
+<span id="cb279-2"><a href="#cb279-2"></a>multiout &lt;-<span class="st"> </span><span class="kw">fastMNN</span>(combined, <span class="dt">batch=</span>combined<span class="op">$</span>donor, </span>
+<span id="cb279-3"><a href="#cb279-3"></a>    <span class="dt">subset.row=</span>chosen.genes, <span class="dt">weights=</span>donors.per.batch)</span>
+<span id="cb279-4"><a href="#cb279-4"></a></span>
+<span id="cb279-5"><a href="#cb279-5"></a><span class="co"># Renaming metadata fields for easier communication later.</span></span>
+<span id="cb279-6"><a href="#cb279-6"></a>multiout<span class="op">$</span>dataset &lt;-<span class="st"> </span>combined<span class="op">$</span>batch</span>
+<span id="cb279-7"><a href="#cb279-7"></a>multiout<span class="op">$</span>donor &lt;-<span class="st"> </span>multiout<span class="op">$</span>batch</span>
+<span id="cb279-8"><a href="#cb279-8"></a>multiout<span class="op">$</span>batch &lt;-<span class="st"> </span><span class="ot">NULL</span></span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">With this approach, we see that the Segerstolpe-only clusters have disappeared (Figure <a href="#fig:tsne-pancreas-mnn-donor-all">8.5</a>).
+Visually, there also seems to be much greater mixing between cells from different Segerstolpe donors.
+This suggests that we have removed most of the donor effect, which simplifies the interpretation of our clusters.</span><span class="chinese" lang="zh-Hans">这样处理后，Segerstolpe 数据独有的群消失了（图 <a href="#fig:tsne-pancreas-mnn-donor-all">8.5</a>）。从图中也可以看到，Segerstolpe 的不同供者之间混合得更充分。这表明大部分供者效应已被移除，细胞群也更容易解释。</span></p>
+<div class="sourceCode" id="cb280"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb280-1"><a href="#cb280-1"></a><span class="kw">library</span>(scater)</span>
+<span id="cb280-2"><a href="#cb280-2"></a>g &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(multiout, <span class="dt">use.dimred=</span><span class="dv">1</span>, <span class="dt">k=</span><span class="dv">50</span>)</span>
+<span id="cb280-3"><a href="#cb280-3"></a>clusters &lt;-<span class="st"> </span>igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(g)<span class="op">$</span>membership</span>
+<span id="cb280-4"><a href="#cb280-4"></a>tab &lt;-<span class="st"> </span><span class="kw">table</span>(clusters, multiout<span class="op">$</span>dataset)</span>
+<span id="cb280-5"><a href="#cb280-5"></a>tab</span></code></pre></div>
+<pre><code>##         
+## clusters Grun Lawlor Muraro Seger
+##        1  247     20    274   184
+##        2  202    241    846   881
+##        3  337     29    281   392
+##        4  171    253    459   276
+##        5   24     17    106    55
+##        6    5      8     19    17
+##        7   19     19    118   174
+##        8   59     17    196   111</code></pre>
+<div class="sourceCode" id="cb282"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb282-1"><a href="#cb282-1"></a>multiout &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(multiout, <span class="dt">dimred=</span><span class="st">"corrected"</span>)</span>
+<span id="cb282-2"><a href="#cb282-2"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb282-3"><a href="#cb282-3"></a>    <span class="kw">plotTSNE</span>(multiout, <span class="dt">colour_by=</span><span class="st">"dataset"</span>, <span class="dt">text_by=</span><span class="kw">I</span>(clusters)),</span>
+<span id="cb282-4"><a href="#cb282-4"></a>    <span class="kw">plotTSNE</span>(multiout, <span class="dt">colour_by=</span><span class="kw">I</span>(seger.donors)),</span>
+<span id="cb282-5"><a href="#cb282-5"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb282-6"><a href="#cb282-6"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-pancreas-mnn-donor-all" style="display:block;"></span>
+<img alt="$t$-SNE plots of the four pancreas datasets after donor-level correction with `fastMNN()`. Each point represents a cell and is colored according to the batch of origin (left) or the donor of origin for the Segerstolpe-derived cells (right). The cluster label is shown at the median location across all cells in the cluster." src="assets/OSCA.multisample/merged-pancreas_files/figure-html/tsne-pancreas-mnn-donor-all-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.5: <var>t</var>-SNE plots of the four pancreas datasets after donor-level correction with <code>fastMNN()</code>. Each point represents a cell and is colored according to the batch of origin (left) or the donor of origin for the Segerstolpe-derived cells (right). The cluster label is shown at the median location across all cells in the cluster.
+</span><span class="chinese" lang="zh-Hans">图 8.5　使用 <code>fastMNN()</code> 在供者层面校正后，四个胰腺数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，左图按来源批次着色，右图对 Segerstolpe 来源的细胞按供者着色。群标签位于该群所有细胞坐标的中位数位置。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Our clusters compare well to the published annotations, indicating that we did not inadvertently discard important factors of variation during correction.
+(Though in this case, the cell types are so well defined, it would be quite a feat to fail to separate them!)</span><span class="chinese" lang="zh-Hans">我们得到的细胞群与已发表的注释吻合，支持校正后仍能区分这些主要细胞类型。在这个例子中，这些细胞类型本身也相当容易区分。</span></p>
+<div class="sourceCode" id="cb283"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb283-1"><a href="#cb283-1"></a>proposed &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="kw">rep</span>(<span class="ot">NA</span>, <span class="kw">ncol</span>(sce.grun)), </span>
+<span id="cb283-2"><a href="#cb283-2"></a>    sce.muraro<span class="op">$</span>label,</span>
+<span id="cb283-3"><a href="#cb283-3"></a>    sce.lawlor<span class="op">$</span><span class="st">`</span><span class="dt">cell type</span><span class="st">`</span>,</span>
+<span id="cb283-4"><a href="#cb283-4"></a>    sce.seger<span class="op">$</span>CellType)</span>
+<span id="cb283-5"><a href="#cb283-5"></a></span>
+<span id="cb283-6"><a href="#cb283-6"></a>proposed &lt;-<span class="st"> </span><span class="kw">tolower</span>(proposed)</span>
+<span id="cb283-7"><a href="#cb283-7"></a>proposed[proposed<span class="op">==</span><span class="st">"gamma/pp"</span>] &lt;-<span class="st"> "gamma"</span></span>
+<span id="cb283-8"><a href="#cb283-8"></a>proposed[proposed<span class="op">==</span><span class="st">"pp"</span>] &lt;-<span class="st"> "gamma"</span></span>
+<span id="cb283-9"><a href="#cb283-9"></a>proposed[proposed<span class="op">==</span><span class="st">"duct"</span>] &lt;-<span class="st"> "ductal"</span></span>
+<span id="cb283-10"><a href="#cb283-10"></a>proposed[proposed<span class="op">==</span><span class="st">"psc"</span>] &lt;-<span class="st"> "stellate"</span></span>
+<span id="cb283-11"><a href="#cb283-11"></a><span class="kw">table</span>(proposed, clusters)</span></code></pre></div>
+<pre><code>##                         clusters
+## proposed                    1    2    3    4    5    6    7    8
+##   acinar                  417    1    6    0    0    1    0    0
+##   alpha                     1 1865    6   10    0    1    2    2
+##   beta                      3    3    5  920    2    0    7    0
+##   co-expression             0   12    0   26    0    0    0    1
+##   delta                     0    1    2    3    0    1    0  309
+##   ductal                    5    1  624    4    5    0    1    0
+##   endothelial               0    0    0    0    1   33    0    0
+##   epsilon                   0    1    0    0    0    0    7    0
+##   gamma                     2    0    0    0    0    0  280    0
+##   mesenchymal               0    0    1    0   79    0    0    0
+##   mhc class ii              0    0    4    0    0    0    0    0
+##   nana                      2   13    8    1    0    1    0    1
+##   none/other                0    2    4    1    0    4    1    0
+##   stellate                  0    0    1    0   70    1    0    0
+##   unclassified              0    0    0    0    2    0    0    0
+##   unclassified endocrine    0    3    0    2    0    0    0    1
+##   unclear                   0    0    4    0    0    0    0    0</code></pre>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-7">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-7"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.23-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] bluster_1.22.0              scater_1.40.0              
+ [3] ggplot2_4.0.3               scran_1.40.0               
+ [5] scuttle_1.22.0              batchelor_1.28.0           
+ [7] SingleCellExperiment_1.34.0 SummarizedExperiment_1.42.0
+ [9] Biobase_2.72.0              GenomicRanges_1.64.0       
+[11] Seqinfo_1.2.0               IRanges_2.46.0             
+[13] S4Vectors_0.50.0            BiocGenerics_0.58.0        
+[15] generics_0.1.4              MatrixGenerics_1.24.0      
+[17] matrixStats_1.5.0           BiocStyle_2.40.0           
+[19] rebook_1.22.0              
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1          ResidualMatrix_1.22.0    
+ [3] viridisLite_0.4.3         vipor_0.4.7              
+ [5] dplyr_1.2.1               farver_2.1.2             
+ [7] viridis_0.6.5             filelock_1.0.3           
+ [9] S7_0.2.2                  fastmap_1.2.0            
+[11] XML_3.99-0.23             digest_0.6.39            
+[13] rsvd_1.0.5                lifecycle_1.0.5          
+[15] cluster_2.1.8.2           statmod_1.5.1            
+[17] magrittr_2.0.5            compiler_4.6.0           
+[19] rlang_1.2.0               sass_0.4.10              
+[21] tools_4.6.0               igraph_2.3.0             
+[23] yaml_2.3.12               knitr_1.51               
+[25] labeling_0.4.3            S4Arrays_1.12.0          
+[27] dqrng_0.4.1               DelayedArray_0.38.0      
+[29] RColorBrewer_1.1-3        abind_1.4-8              
+[31] BiocParallel_1.46.0       Rtsne_0.17               
+[33] withr_3.0.2               CodeDepends_0.6.7        
+[35] grid_4.6.0                beachmat_2.28.0          
+[37] edgeR_4.10.0              scales_1.4.0             
+[39] dichromat_2.0-0.1         cli_3.6.6                
+[41] rmarkdown_2.31            otel_0.2.0               
+[43] metapod_1.20.0            DelayedMatrixStats_1.34.0
+[45] ggbeeswarm_0.7.3          cachem_1.1.0             
+[47] parallel_4.6.0            BiocManager_1.30.27      
+[49] XVector_0.52.0            vctrs_0.7.3              
+[51] Matrix_1.7-5              jsonlite_2.0.0           
+[53] dir.expiry_1.20.0         bookdown_0.46            
+[55] BiocSingular_1.28.0       BiocNeighbors_2.6.0      
+[57] ggrepel_0.9.8             beeswarm_0.4.0           
+[59] irlba_2.3.7               locfit_1.5-9.12          
+[61] limma_3.68.0              jquerylib_0.1.4          
+[63] glue_1.8.1                codetools_0.2-20         
+[65] cowplot_1.2.0             gtable_0.3.6             
+[67] ScaledMatrix_1.20.0       tibble_3.3.1             
+[69] pillar_1.11.1             rappdirs_0.3.4           
+[71] htmltools_0.5.9           graph_1.90.0             
+[73] R6_2.6.1                  sparseMatrixStats_1.24.0 
+[75] evaluate_1.0.5            lattice_0.22-9           
+[77] bslib_0.10.0              Rcpp_1.1.1-1.1           
+[79] gridExtra_2.3             SparseArray_1.12.0       
+[81] xfun_0.57                 pkgconfig_2.0.3          </code></pre>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-grun2016denovo">
+<p>Grun, D., M. J. Muraro, J. C. Boisset, K. Wiebrands, A. Lyubimova, G. Dharmadhikari, M. van den Born, et al. 2016. “De Novo Prediction of Stem Cell Identity using Single-Cell Transcriptome Data.” <em>Cell Stem Cell</em> 19 (2): 266–77.</p>
+</div>
+<div id="ref-lawlor2017singlecell">
+<p>Lawlor, N., J. George, M. Bolisetty, R. Kursawe, L. Sun, V. Sivakamasundari, I. Kycia, P. Robson, and M. L. Stitzel. 2017. “Single-cell transcriptomes identify human islet cell signatures and reveal cell-type-specific expression changes in type 2 diabetes.” <em>Genome Res.</em> 27 (2): 208–22.</p>
+</div>
+<div id="ref-muraro2016singlecell">
+<p>Muraro, M. J., G. Dharmadhikari, D. Grun, N. Groen, T. Dielen, E. Jansen, L. van Gurp, et al. 2016. “A Single-Cell Transcriptome Atlas of the Human Pancreas.” <em>Cell Syst</em> 3 (4): 385–94.</p>
+</div>
+<div id="ref-segerstolpe2016singlecell">
+<p>Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. “Single-Cell Transcriptome Profiling of Human Pancreatic Islets in Health and Type 2 Diabetes.” <em>Cell Metab.</em> 24 (4): 593–607.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="human-pbmcs-10x-genomics.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="merged-hsc.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/edit/master/inst/book/merged-pancreas.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/commits/master/inst/book/merged-pancreas.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.multisample/blob/master/inst/book/merged-pancreas.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+</body>
+</html>
