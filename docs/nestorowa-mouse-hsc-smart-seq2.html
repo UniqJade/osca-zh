@@ -385,7 +385,7 @@ Figure 10.1: Distribution of each QC metric across cells in the Nestorowa HSC da
 <span id="cb239-3"><a href="#cb239-3"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.nest)</span>
 <span id="cb239-4"><a href="#cb239-4"></a>sce.nest &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.nest, <span class="dt">clusters=</span>clusters)</span>
 <span id="cb239-5"><a href="#cb239-5"></a>sce.nest &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.nest)</span></code></pre></div>
-<p class="parallel"><span class="english" lang="en">We examine some key metrics for the distribution of size factors, and compare it to the library sizes as a sanity check (Figure <a href="#fig:unref-nest-norm">10.2</a>).</span><span class="chinese" lang="zh-Hans">查看大小因子分布的关键指标，并用文库大小作对照，检查结果是否合理（图 <a href="#fig:unref-nest-norm">10.2</a>）。</span></p>
+<p class="parallel"><span class="english" lang="en">We examine some key metrics for the distribution of size factors, and compare it to the library sizes as a sanity check (Figure <a href="#fig:unref-nest-norm">10.2</a>).</span><span class="chinese" lang="zh-Hans">查看尺寸因子分布的关键指标，并用文库大小作对照，检查结果是否合理（图 <a href="#fig:unref-nest-norm">10.2</a>）。</span></p>
 <div class="sourceCode" id="cb240"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb240-1"><a href="#cb240-1"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(sce.nest))</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 ##  0.0388  0.4202  0.7430  1.0000  1.2490 16.7890</code></pre>
@@ -395,7 +395,7 @@ Figure 10.1: Distribution of each QC metric across cells in the Nestorowa HSC da
 <img alt="Relationship between the library size factors and the deconvolution size factors in the Nestorowa HSC dataset." src="assets/OSCA.workflows/nestorowa-hsc_files/figure-html/unref-nest-norm-1.png" width="672"/>
 <p class="caption parallel"><span class="english" lang="en">
 Figure 10.2: Relationship between the library size factors and the deconvolution size factors in the Nestorowa HSC dataset.
-</span><span class="chinese" lang="zh-Hans">图 10.2　Nestorowa 造血干细胞数据的文库大小因子与解卷积大小因子的关系。</span></p>
+</span><span class="chinese" lang="zh-Hans">图 10.2　Nestorowa 造血干细胞数据的基于文库大小的尺寸因子与解卷积尺寸因子的关系。</span></p>
 </div>
 </div>
 <div class="section level2 hasAnchor" id="variance-modelling-8">

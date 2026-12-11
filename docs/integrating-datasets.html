@@ -419,7 +419,7 @@ more difficult integrations will require some mapping of identifiers using packa
 <p class="parallel"><span class="english" lang="en">The second step is to rescale each batch to adjust for differences in sequencing depth between batches.
 The <code>multiBatchNorm()</code> function recomputes log-normalized expression values after adjusting the size factors for systematic differences in coverage between <code>SingleCellExperiment</code> objects.
 (Size factors only remove biases between cells <em>within</em> a single batch.)
-This improves the quality of the correction by removing one aspect of the technical differences between batches.</span><span class="chinese" lang="zh-Hans">第二步，重新缩放各批次的表达值，校正批次间测序深度差异。<code>multiBatchNorm()</code> 会按 <code>SingleCellExperiment</code> 对象之间的系统性测序覆盖度差异调整大小因子，再重新计算对数归一化表达值。原有大小因子只消除单一批次<em>内部</em>各细胞之间的偏倚。消除这部分批次间技术差异，有助于提高后续校正的质量。</span></p>
+This improves the quality of the correction by removing one aspect of the technical differences between batches.</span><span class="chinese" lang="zh-Hans">第二步，重新缩放各批次的表达值，校正批次间测序深度差异。<code>multiBatchNorm()</code> 会按 <code>SingleCellExperiment</code> 对象之间的系统性测序覆盖度差异调整尺寸因子，再重新计算对数归一化表达值。原有尺寸因子只消除单一批次<em>内部</em>各细胞之间的偏倚。消除这部分批次间技术差异，有助于提高后续校正的质量。</span></p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a>rescaled &lt;-<span class="st"> </span><span class="kw">multiBatchNorm</span>(pbmc3k, pbmc4k)</span>
 <span id="cb13-2"><a href="#cb13-2"></a>pbmc3k &lt;-<span class="st"> </span>rescaled[[<span class="dv">1</span>]]</span>
 <span id="cb13-3"><a href="#cb13-3"></a>pbmc4k &lt;-<span class="st"> </span>rescaled[[<span class="dv">2</span>]]</span></code></pre></div>

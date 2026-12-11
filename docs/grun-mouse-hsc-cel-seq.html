@@ -390,7 +390,7 @@ Figure 9.1: Distribution of each QC metric across cells in the Grun HSC dataset.
 <span id="cb214-3"><a href="#cb214-3"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.grun.hsc)</span>
 <span id="cb214-4"><a href="#cb214-4"></a>sce.grun.hsc &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.grun.hsc, <span class="dt">clusters=</span>clusters)</span>
 <span id="cb214-5"><a href="#cb214-5"></a>sce.grun.hsc &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.grun.hsc)</span></code></pre></div>
-<p class="parallel"><span class="english" lang="en">We examine some key metrics for the distribution of size factors, and compare it to the library sizes as a sanity check (Figure <a href="#fig:unref-hgrun-norm">9.2</a>).</span><span class="chinese" lang="zh-Hans">检查大小因子分布的几个关键指标，并与文库大小对照，判断是否合理（图 <a href="#fig:unref-hgrun-norm">9.2</a>）。</span></p>
+<p class="parallel"><span class="english" lang="en">We examine some key metrics for the distribution of size factors, and compare it to the library sizes as a sanity check (Figure <a href="#fig:unref-hgrun-norm">9.2</a>).</span><span class="chinese" lang="zh-Hans">检查尺寸因子分布的几个关键指标，并与文库大小对照，判断是否合理（图 <a href="#fig:unref-hgrun-norm">9.2</a>）。</span></p>
 <div class="sourceCode" id="cb215"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb215-1"><a href="#cb215-1"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(sce.grun.hsc))</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 ##  0.0275  0.2897  0.6032  1.0000  1.2011 16.4333</code></pre>
@@ -400,7 +400,7 @@ Figure 9.1: Distribution of each QC metric across cells in the Grun HSC dataset.
 <img alt="Relationship between the library size factors and the deconvolution size factors in the Grun HSC dataset." src="assets/OSCA.workflows/grun-hsc_files/figure-html/unref-hgrun-norm-1.png" width="672"/>
 <p class="caption parallel"><span class="english" lang="en">
 Figure 9.2: Relationship between the library size factors and the deconvolution size factors in the Grun HSC dataset.
-</span><span class="chinese" lang="zh-Hans">图 9.2　Grun 造血干细胞数据的文库大小因子与解卷积大小因子之间的关系。</span></p>
+</span><span class="chinese" lang="zh-Hans">图 9.2　Grun 造血干细胞数据的基于文库大小的尺寸因子与解卷积尺寸因子之间的关系。</span></p>
 </div>
 </div>
 <div class="section level2 hasAnchor" id="variance-modelling-7">

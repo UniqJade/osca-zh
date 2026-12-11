@@ -391,7 +391,7 @@ Figure 4.2: Percentage of UMIs mapped to mitochondrial genes against the totalco
 </div>
 <div class="section level2 hasAnchor" id="normalization-3">
 <h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">4.4</span> Normalization<a aria-label="Anchor link to header" class="anchor-section" href="#normalization-3"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">4.4</span> 归一化</span></h2>
-<p class="parallel"><span class="english" lang="en">Computing size factors for the gene expression and ADT counts.</span><span class="chinese" lang="zh-Hans">分别计算基因表达计数和 ADT 计数的大小因子。</span></p>
+<p class="parallel"><span class="english" lang="en">Computing size factors for the gene expression and ADT counts.</span><span class="chinese" lang="zh-Hans">分别计算基因表达计数和 ADT 计数的尺寸因子。</span></p>
 <div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1"></a><span class="kw">library</span>(scran)</span>
 <span id="cb92-2"><a href="#cb92-2"></a></span>
 <span id="cb92-3"><a href="#cb92-3"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
@@ -399,14 +399,14 @@ Figure 4.2: Percentage of UMIs mapped to mitochondrial genes against the totalco
 <span id="cb92-5"><a href="#cb92-5"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.pbmc, <span class="dt">cluster=</span>clusters)</span>
 <span id="cb92-6"><a href="#cb92-6"></a><span class="kw">altExp</span>(sce.pbmc) &lt;-<span class="st"> </span><span class="kw">computeMedianFactors</span>(<span class="kw">altExp</span>(sce.pbmc))</span>
 <span id="cb92-7"><a href="#cb92-7"></a>sce.pbmc &lt;-<span class="st"> </span><span class="kw">applySCE</span>(sce.pbmc, logNormCounts)</span></code></pre></div>
-<p class="parallel"><span class="english" lang="en">We generate some summary statistics for both sets of size factors:</span><span class="chinese" lang="zh-Hans">汇总两套大小因子的统计量。</span></p>
+<p class="parallel"><span class="english" lang="en">We generate some summary statistics for both sets of size factors:</span><span class="chinese" lang="zh-Hans">汇总两套尺寸因子的统计量。</span></p>
 <div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(sce.pbmc))</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 ##   0.074   0.717   0.909   1.000   1.128   9.100</code></pre>
 <div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(<span class="kw">altExp</span>(sce.pbmc)))</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 ##   0.101   0.698   0.828   1.000   1.028 227.356</code></pre>
-<p class="parallel"><span class="english" lang="en">We also look at the distribution of size factors compared to the library size for each set of features (Figure <a href="#fig:unref-norm-pbmc-adt">4.3</a>).</span><span class="chinese" lang="zh-Hans">还可比较各组特征的大小因子与其文库大小的关系（图 <a href="#fig:unref-norm-pbmc-adt">4.3</a>）。</span></p>
+<p class="parallel"><span class="english" lang="en">We also look at the distribution of size factors compared to the library size for each set of features (Figure <a href="#fig:unref-norm-pbmc-adt">4.3</a>).</span><span class="chinese" lang="zh-Hans">还可比较各组特征的尺寸因子与其文库大小的关系（图 <a href="#fig:unref-norm-pbmc-adt">4.3</a>）。</span></p>
 <div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1"></a><span class="kw">par</span>(<span class="dt">mfrow=</span><span class="kw">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
 <span id="cb97-2"><a href="#cb97-2"></a><span class="kw">plot</span>(<span class="kw">librarySizeFactors</span>(sce.pbmc), <span class="kw">sizeFactors</span>(sce.pbmc), <span class="dt">pch=</span><span class="dv">16</span>,</span>
 <span id="cb97-3"><a href="#cb97-3"></a>    <span class="dt">xlab=</span><span class="st">"Library size factors"</span>, <span class="dt">ylab=</span><span class="st">"Deconvolution factors"</span>, </span>
@@ -418,7 +418,7 @@ Figure 4.2: Percentage of UMIs mapped to mitochondrial genes against the totalco
 <img alt="Plot of the deconvolution size factors for the gene expression values (left) or the median-based size factors for the ADT expression values (right) compared to the library size-derived factors for the corresponding set of features. Each point represents a cell." src="assets/OSCA.workflows/tenx-repertoire-pbmc8k_files/figure-html/unref-norm-pbmc-adt-1.png" width="672"/>
 <p class="caption parallel"><span class="english" lang="en">
 Figure 4.3: Plot of the deconvolution size factors for the gene expression values (left) or the median-based size factors for the ADT expression values (right) compared to the library size-derived factors for the corresponding set of features. Each point represents a cell.
-</span><span class="chinese" lang="zh-Hans">图 4.3　将基因表达值的解卷积大小因子（左）和 ADT 表达值的基于中位数的大小因子（右），分别与对应特征集按文库大小计算的因子比较。每个点代表一个细胞。</span></p>
+</span><span class="chinese" lang="zh-Hans">图 4.3　将基因表达值的解卷积尺寸因子（左）和 ADT 表达值的基于中位数的尺寸因子（右），分别与对应特征集按文库大小计算的因子比较。每个点代表一个细胞。</span></p>
 </div>
 </div>
 <div class="section level2 hasAnchor" id="dimensionality-reduction-3">

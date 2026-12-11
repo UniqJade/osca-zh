@@ -405,7 +405,7 @@ Figure 1.2: Percentage of mitochondrial reads in each cell in the 416B dataset, 
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 ##   0.347   0.711   0.921   1.000   1.152   3.604</code></pre>
 <p class="parallel"><span class="english" lang="en">We see that the induced cells have size factors that are systematically shifted from the uninduced cells,
-consistent with the presence of a composition bias (Figure <a href="#fig:unref-416b-norm">1.3</a>).</span><span class="chinese" lang="zh-Hans">与未诱导细胞相比，诱导细胞的大小因子发生系统性偏移，这与存在组成偏倚的情形一致（图 <a href="#fig:unref-416b-norm">1.3</a>）。</span></p>
+consistent with the presence of a composition bias (Figure <a href="#fig:unref-416b-norm">1.3</a>).</span><span class="chinese" lang="zh-Hans">与未诱导细胞相比，诱导细胞的尺寸因子发生系统性偏移，这与存在组成偏倚的情形一致（图 <a href="#fig:unref-416b-norm">1.3</a>）。</span></p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="kw">plot</span>(<span class="kw">librarySizeFactors</span>(sce<span class="fl">.416</span>b), <span class="kw">sizeFactors</span>(sce<span class="fl">.416</span>b), <span class="dt">pch=</span><span class="dv">16</span>,</span>
 <span id="cb12-2"><a href="#cb12-2"></a>    <span class="dt">xlab=</span><span class="st">"Library size factors"</span>, <span class="dt">ylab=</span><span class="st">"Deconvolution factors"</span>, </span>
 <span id="cb12-3"><a href="#cb12-3"></a>    <span class="dt">col=</span><span class="kw">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>)[<span class="kw">grepl</span>(<span class="st">"induced"</span>, sce<span class="fl">.416</span>b<span class="op">$</span>phenotype)<span class="op">+</span><span class="dv">1</span>],</span>
@@ -414,7 +414,7 @@ consistent with the presence of a composition bias (Figure <a href="#fig:unref-4
 <img alt="Relationship between the library size factors and the deconvolution size factors in the 416B dataset. Each cell is colored according to its oncogene induction status." src="assets/OSCA.workflows/lun-416b_files/figure-html/unref-416b-norm-1.png" width="672"/>
 <p class="caption parallel"><span class="english" lang="en">
 Figure 1.3: Relationship between the library size factors and the deconvolution size factors in the 416B dataset. Each cell is colored according to its oncogene induction status.
-</span><span class="chinese" lang="zh-Hans">图 1.3　416B 数据集中文库大小因子与解卷积所得大小因子的关系。按细胞的癌基因诱导状态着色。</span></p>
+</span><span class="chinese" lang="zh-Hans">图 1.3　416B 数据集中基于文库大小的尺寸因子与解卷积所得尺寸因子的关系。按细胞的癌基因诱导状态着色。</span></p>
 </div>
 </div>
 <div class="section level2 hasAnchor" id="variance-modelling">
