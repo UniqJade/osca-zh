@@ -8,7 +8,7 @@ This project is an unofficial, community-maintained Simplified Chinese translati
 
 ## Start reading
 
-[**Read the Bioconductor 3.24 edition**](https://uniqjade.github.io/osca-zh/3.24/) · [Read scrapbook](https://uniqjade.github.io/osca-zh/3.24/scrapbook.html) · [Glossary](https://uniqjade.github.io/osca-zh/3.24/glossary.html)
+[**Read the Bioconductor 3.24 edition**](https://uniqjade.github.io/osca-zh/) · [Read scrapbook](https://uniqjade.github.io/osca-zh/3.24/scrapbook.html) · [Glossary](https://uniqjade.github.io/osca-zh/3.24/glossary.html)
 
 Start by running the quick-start analysis, then use the quality control chapter to learn how to read QC plots and choose filtering thresholds. [Quick start §5.2](https://uniqjade.github.io/osca-zh/3.24/analysis-overview.html#quick-start-simple) · [Quality control](https://uniqjade.github.io/osca-zh/3.24/scrapbook-quality-control.html)
 
@@ -16,7 +16,7 @@ The 3.24 edition includes OSCA's Introduction and Workflows and all 12 chapters 
 
 ## Complete 3.23 archive
 
-[3.23 contents](https://uniqjade.github.io/osca-zh/book-contents.html)
+[3.23 archive home](https://uniqjade.github.io/osca-zh/archive-3.23.html) · [Contents](https://uniqjade.github.io/osca-zh/book-contents.html)
 
 | Volume | Coverage |
 | --- | --- |

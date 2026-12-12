@@ -8,7 +8,7 @@
 
 ## 开始阅读
 
-[**在线阅读 3.24**](https://uniqjade.github.io/osca-zh/3.24/) · [scrapbook 全书](https://uniqjade.github.io/osca-zh/3.24/scrapbook.html) · [术语表](https://uniqjade.github.io/osca-zh/3.24/glossary.html)
+[**在线阅读 3.24**](https://uniqjade.github.io/osca-zh/) · [scrapbook 全书](https://uniqjade.github.io/osca-zh/3.24/scrapbook.html) · [术语表](https://uniqjade.github.io/osca-zh/3.24/glossary.html)
 
 初次阅读可以先跟着「快速上手」做一遍完整分析，再用「质量控制」学习怎么读质控图和判断过滤阈值。 [快速上手 §5.2](https://uniqjade.github.io/osca-zh/3.24/analysis-overview.html#quick-start-simple) · [质量控制](https://uniqjade.github.io/osca-zh/3.24/scrapbook-quality-control.html)
 
@@ -16,7 +16,7 @@
 
 ## 3.23 完整存档
 
-[3.23 全书目录](https://uniqjade.github.io/osca-zh/book-contents.html)
+[3.23 存档首页](https://uniqjade.github.io/osca-zh/archive-3.23.html) · [全书目录](https://uniqjade.github.io/osca-zh/book-contents.html)
 
 | 分册 | 内容 |
 | --- | --- |
