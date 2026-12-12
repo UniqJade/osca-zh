@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>导言 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="导言 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="导言 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-quality-control.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/index.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div id="header">
+<h1 class="title parallel"><span class="english" lang="en">Single-cell RNA-seq analysis with scrapper</span><span class="chinese" lang="zh-Hans">用 scrapper 分析单细胞 RNA-seq 数据</span></h1>
+<p class="author multi-author"><em>Aaron Lun</em></p>
+<p class="date"><em>Version: 1.2.0<br/>Last updated: 2026-11-04<br/>Last built: 2026-11-25</em></p>
+</div>
+<div class="section level1 unnumbered hasAnchor" id="introduction">
+<h1 class="parallel"><span class="english" lang="en">Introduction<a aria-label="Anchor link to header" class="anchor-section" href="#introduction"></a></span><span class="chinese" lang="zh-Hans">导言</span></h1>
+<p><a href="https://bioconductor.org"><img align="right" alt="Bioconductor Sticker" src="assets/web/Bioconductor-serial.gif" style="margin: 0 1em 0 1em" width="200"/></a></p>
+<p class="parallel"><span class="english" lang="en">Single-cell RNA-sequencing (scRNA-seq) - the name says it all, really.
+Long story short, we isolate single cells and we sequence their transcriptomes to quantify the expression of each gene in each cell <span class="citation">(<a href="#ref-kolodziejczyk2015technology">Kołodziejczyk et al. 2015</a>)</span>.
+Our aim is to explore heterogeneity in a cell population at the resolution of individual cells,
+typically to identify subpopulations or states that would not be apparent from population-level (i.e., “bulk”) assays.
+Since its inception, scRNA-seq has emerged as one of the premier techniques for publishing genomics papers.
+Occasionally, it is even used to do some actual science.</span><span class="chinese" lang="zh-Hans">单细胞 RNA 测序（scRNA-seq），顾名思义，就是分离单个细胞并测定其转录组，从而量化每个细胞中各基因的表达量<span class="citation">（<a href="#ref-kolodziejczyk2015technology">Kołodziejczyk et al. 2015</a>）</span>。我们希望在单细胞分辨率下探索细胞群体的异质性，通常是为了找出在群体水平测定（即 bulk 测定）中难以察觉的细胞亚群或状态。自问世以来，scRNA-seq 已成了发表基因组学论文的热门技术。偶尔，人们也真拿它来做点科学研究。</span></p>
+<p class="parallel"><span class="english" lang="en">This book describes a computational workflow for analyzing scRNA-seq data using the <a href="https://bioconductor.org">R/Bioconductor</a> ecosystem <span class="citation">(<a href="#ref-huber2015orchestrating">Huber et al. 2015</a>)</span>.
+Most of the heavy lifting is performed using the <em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em> package, while <em><a href="https://bioconductor.org/packages/3.24/scater">scater</a></em> handles the plotting <span class="citation">(<a href="#ref-mccarthy2017scater">McCarthy et al. 2017</a>)</span>.
+We rely heavily on Bioconductor data structures like the <code>SingleCellExperiment</code> class,
+so readers should check out the <a href="https://bioconductor.org/packages/3.24/SingleCellExperiment/vignettes/intro.html">associated documentation</a> if they haven’t already.
+Each chapter is devoted to a particular step in the analysis where we provide its theoretical rationale, the associated code, and some typical results from real public datasets.
+This includes:</span><span class="chinese" lang="zh-Hans">本书介绍如何在 <a href="https://bioconductor.org">R/Bioconductor</a> 生态中分析 scRNA-seq 数据<span class="citation">（<a href="#ref-huber2015orchestrating">Huber et al. 2015</a>）</span>。大部分计算由 <em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em> 包完成，绘图则由 <em><a href="https://bioconductor.org/packages/3.24/scater">scater</a></em> 包负责<span class="citation">（<a href="#ref-mccarthy2017scater">McCarthy et al. 2017</a>）</span>。书中广泛使用 Bioconductor 的数据结构，例如 <code>SingleCellExperiment</code> 类。还不熟悉这些结构的读者，可以先查阅<a href="https://bioconductor.org/packages/3.24/SingleCellExperiment/vignettes/intro.html">相关文档</a>。每章讲解分析流程中的一个环节，说明其理论依据、对应代码，以及真实公开数据中的典型结果。内容包括以下环节。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Quality control, to filter out cells that were damaged or not properly sequenced.</span><span class="chinese" lang="zh-Hans">质量控制，滤除受损或测序质量不佳的细胞。</span></li>
+<li class="parallel"><span class="english" lang="en">Normalization, to remove cell-specific biases.</span><span class="chinese" lang="zh-Hans">归一化，消除细胞间的系统性偏差。</span></li>
+<li class="parallel"><span class="english" lang="en">Feature selection, to identify genes with interesting biologial variation.</span><span class="chinese" lang="zh-Hans">特征选择，找出生物学变异值得关注的基因。</span></li>
+<li class="parallel"><span class="english" lang="en">Principal components analysis, to compact and denoise the data.</span><span class="chinese" lang="zh-Hans">主成分分析，压缩数据并降低噪声。</span></li>
+<li class="parallel"><span class="english" lang="en">Visualization, to generate the all-important Figure 1 of our manuscript.</span><span class="chinese" lang="zh-Hans">可视化，生成论文里举足轻重的图 1。</span></li>
+<li class="parallel"><span class="english" lang="en">Clustering, to summarize the data into groups of similar cells.</span><span class="chinese" lang="zh-Hans">聚类，将相似的细胞归为一组。</span></li>
+<li class="parallel"><span class="english" lang="en">Marker detection, to assign biological meaning to each cluster based on its upregulated genes.</span><span class="chinese" lang="zh-Hans">标记基因检测，根据每个细胞簇中上调的基因为该簇赋予生物学含义。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">Much of this content was scraped together from the <a href="https://bioconductor.org/books/release/OSCA/">“Orchestrating Single-Cell Analysis with Bioconductor”</a> (OSCA)
+series of books <span class="citation">(<a href="#ref-amezquita2020orchestrating">Amezquita et al. 2020</a>)</span> that were primarily based on the older <em><a href="https://bioconductor.org/packages/3.24/scran">scran</a></em> package.
+<em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em> is just a rewrite of the most important parts of <em><a href="https://bioconductor.org/packages/3.24/scran">scran</a></em> with improved efficiency and less historical baggage.
+Similarly, this book is a more streamlined rewrite of OSCA books that (hopefully) will be easier to read and run.</span><span class="chinese" lang="zh-Hans">本书的大量内容整理自 <a href="https://bioconductor.org/books/release/OSCA/">《用 Bioconductor 做单细胞分析》</a>（OSCA）系列<span class="citation">（<a href="#ref-amezquita2020orchestrating">Amezquita et al. 2020</a>）</span>。该系列主要使用较早的 <em><a href="https://bioconductor.org/packages/3.24/scran">scran</a></em> 包。<em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em> 重写了 <em><a href="https://bioconductor.org/packages/3.24/scran">scran</a></em> 的核心部分，提高了效率，也减少了历史遗留负担。同样，本书精简并重写了 OSCA 的内容，希望读者读起来更顺畅，运行示例也更轻松。</span></p>
+<p class="parallel"><span class="english" lang="en">Truth be told, you don’t actually need to read this book if you don’t care about how/why things are done.
+Just copy and paste the following into your R session:</span><span class="chinese" lang="zh-Hans">说实话，如果你对每一步怎么做、为什么这么做都不感兴趣，只需把下面的代码复制到 R 会话中运行。</span></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># Pulling out an example dataset.</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>()</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co"># Running the full analysis pipeline.</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>is.mito.zeisel <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^mt-"</span>, <span class="fu">rownames</span>(sce.zeisel))</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>res.zeisel <span class="ot">&lt;-</span> <span class="fu">analyze.se</span>(sce.zeisel, <span class="at">rna.qc.subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.zeisel))</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co"># Visualizing the cluster assignments for each cell:</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="fu">plotReducedDim</span>(res.zeisel<span class="sc">$</span>x, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"graph.cluster"</span>)</span></code></pre></div>
+<p><img alt="" src="assets/scrapbook/index_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Looking at the top markers for cluster 1:</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">previewMarkers</span>(res.zeisel<span class="sc">$</span>markers<span class="sc">$</span>rna[[<span class="st">"1"</span>]])</span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 3 columns
+##              mean  detected       lfc
+##         &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## Gad1      4.79147  1.000000   4.56894
+## Gad2      4.43598  0.996516   4.25707
+## Ndrg4     4.39878  0.996516   2.58375
+## Vstm2a    2.94032  0.965157   2.68276
+## Stmn3     4.71522  0.993031   2.65050
+## Slc6a1    3.75305  0.993031   3.09017
+## Tspyl4    3.36333  1.000000   2.14494
+## Nap1l5    4.32540  1.000000   3.09401
+## Rab3c     3.91254  0.982578   2.98132
+## Slc32a1   2.03484  0.909408   2.00515</code></pre>
+<p class="parallel"><span class="english" lang="en">And that’s it.
+Sometimes, ignorance is bliss, and it’s better to not know how the sausage is made.
+But hey - you’re already here, so why not keep reading?</span><span class="chinese" lang="zh-Hans">这就完成了。有时候无知也是福，吃香肠未必想知道香肠怎么做。既然已经读到这里，何不继续往下看？</span></p>
+<p class="parallel"><span class="english" lang="en">Any questions can be posted at <a href="https://support.bioconductor.org">Bioconductor support site</a> or the <a href="https://github.com/libscran/scrapbook">GitHub page for this book</a>.</span><span class="chinese" lang="zh-Hans">有问题可以到 <a href="https://support.bioconductor.org">Bioconductor 支持站</a>或<a href="https://github.com/libscran/scrapbook">本书的 GitHub 页面</a>提问。</span></p>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-amezquita2020orchestrating">
+Amezquita, R. A., A. T. L. Lun, E. Becht, V. J. Carey, L. N. Carpp, L. Geistlinger, F. Marini, et al. 2020. <span>“<span class="nocase"><span>O</span>rchestrating single-cell analysis with <span>B</span>ioconductor</span>.”</span> <em>Nat. Methods</em> 17 (2): 137–45.
+</div>
+<div class="csl-entry" id="ref-huber2015orchestrating">
+Huber, W., V. J. Carey, R. Gentleman, S. Anders, M. Carlson, B. S. Carvalho, H. C. Bravo, et al. 2015. <span>“<span class="nocase"><span>O</span>rchestrating high-throughput genomic analysis with <span>B</span>ioconductor</span>.”</span> <em>Nat. Methods</em> 12 (2): 115–21.
+</div>
+<div class="csl-entry" id="ref-kolodziejczyk2015technology">
+Kołodziejczyk, A. A., J. K. Kim, V. Svensson, J. C. Marioni, and S. A. Teichmann. 2015. <span>“<span class="nocase"><span>T</span>he technology and biology of single-cell <span>R</span><span>N</span><span>A</span> sequencing</span>.”</span> <em>Mol. Cell</em> 58 (4): 610–20.
+</div>
+<div class="csl-entry" id="ref-mccarthy2017scater">
+McCarthy, D. J., K. R. Campbell, A. T. Lun, and Q. F. Wills. 2017. <span>“<span class="nocase"><span>S</span>cater: pre-processing, quality control, normalization and visualization of single-cell <span>R</span><span>N</span><span>A</span>-seq data in <span>R</span></span>.”</span> <em>Bioinformatics</em> 33 (8): 1179–86.
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Next page" class="navigation navigation-next navigation-unique" href="scrapbook-quality-control.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/index.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/index.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

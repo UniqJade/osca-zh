@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>特征选择 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="特征选择 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="特征选择 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-normalization.html" rel="prev"/>
+<link href="scrapbook-principal-components-analysis.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/feature-selection.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="feature-selection" number="3">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 3</span> Feature selection<a aria-label="Anchor link to header" class="anchor-section" href="#feature-selection"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 3 章</span> 特征选择</span></h1>
+<div class="section level2 hasAnchor" id="motivation-1" number="3.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.1</span> 为什么要做特征选择</span></h2>
+<p class="parallel"><span class="english" lang="en">We often use scRNA-seq data in exploratory analyses to characterize heterogeneity across the cell population.
+Procedures like clustering (Chapter <a href="scrapbook-clustering.html#clustering">6</a>) and dimensionality reduction (Chapter <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a>) compare cells based on their gene expression profiles,
+typically by aggregating per-gene differences into a single (dis)similarity metric between a pair of cells.
+The choice of genes in this calculation has a major impact on the behavior of the metric and the performance of downstream methods.
+We want to select genes that contain useful information about the biology of the system while removing genes that contain random noise.
+In addition to improving signal, this reduces the size of the data to improve computational efficiency of later steps.</span><span class="chinese" lang="zh-Hans">我们常用 scRNA-seq 数据做探索性分析，刻画细胞群体的异质性。聚类（第 <a href="scrapbook-clustering.html#clustering">6</a> 章）和降维（第 <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a> 章）等步骤根据基因表达谱比较细胞，通常把各基因的表达差异汇总成一个衡量两细胞相似或相异程度的指标。选入哪些基因会显著影响该指标的表现以及下游方法的效果。我们希望保留含有生物学信息的基因，滤掉主要反映随机噪声的基因。这样既能突出信号，也能缩小数据规模，提高后续步骤的计算效率。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="selecting-highly-variable-genes" number="3.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.2</span> Selecting highly variable genes<a aria-label="Anchor link to header" class="anchor-section" href="#selecting-highly-variable-genes"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.2</span> 选择高变基因</span></h2>
+<div class="section level3 hasAnchor" id="modelling-the-mean-variance-trend" number="3.2.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.2.1</span> Modelling the mean-variance trend<a aria-label="Anchor link to header" class="anchor-section" href="#modelling-the-mean-variance-trend"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.2.1</span> 拟合均值与方差的趋势</span></h3>
+<p class="parallel"><span class="english" lang="en">Our aim is to select the most highly variable genes (HVGs) based on their expression across the population.
+This assumes that genuine biological differences will manifest as increased variation in the affected genes,
+compared to other genes that are only affected by technical noise or a baseline level of “uninteresting” biological variation (e.g., from transcriptional bursting).
+To demonstrate, we’ll load the classic PBMC dataset from 10X Genomics <span class="citation">(<a href="#ref-zheng2017massively">Zheng et al. 2017</a>)</span>:</span><span class="chinese" lang="zh-Hans">我们的目标是根据表达在整个群体中的变化程度，选出变化最大的基因，即高变基因（HVG）。这里假设，真正的生物学差异会增大相关基因的表达变异，幅度高于仅受技术噪声或背景生物学变异（例如转录爆发）影响的基因。下面载入 10X Genomics 的经典 PBMC 数据集演示<span class="citation">（<a href="#ref-zheng2017massively">Zheng et al. 2017</a>）</span>。</span></p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" tabindex="-1"></a><span class="co"># Loading in raw data from the 10X output files.</span></span>
+<span id="cb78-2"><a href="#cb78-2" tabindex="-1"></a><span class="fu">library</span>(DropletTestFiles)</span>
+<span id="cb78-3"><a href="#cb78-3" tabindex="-1"></a>raw.path<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">getTestFile</span>(<span class="st">"tenx-2.1.0-pbmc4k/1.0.0/filtered.tar.gz"</span>)</span>
+<span id="cb78-4"><a href="#cb78-4" tabindex="-1"></a>dir.path<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">"pbmc4k"</span>)</span>
+<span id="cb78-5"><a href="#cb78-5" tabindex="-1"></a><span class="fu">untar</span>(raw.path<span class="fl">.10</span>x, <span class="at">exdir=</span>dir.path<span class="fl">.10</span>x)</span>
+<span id="cb78-6"><a href="#cb78-6" tabindex="-1"></a></span>
+<span id="cb78-7"><a href="#cb78-7" tabindex="-1"></a><span class="fu">library</span>(DropletUtils)</span>
+<span id="cb78-8"><a href="#cb78-8" tabindex="-1"></a>fname<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">file.path</span>(dir.path<span class="fl">.10</span>x, <span class="st">"filtered_gene_bc_matrices/GRCh38"</span>)</span>
+<span id="cb78-9"><a href="#cb78-9" tabindex="-1"></a>sce<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">read10xCounts</span>(fname<span class="fl">.10</span>x, <span class="at">col.names=</span><span class="cn">TRUE</span>)</span>
+<span id="cb78-10"><a href="#cb78-10" tabindex="-1"></a></span>
+<span id="cb78-11"><a href="#cb78-11" tabindex="-1"></a><span class="co"># Applying our default QC with outlier-based thresholds.</span></span>
+<span id="cb78-12"><a href="#cb78-12" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb78-13"><a href="#cb78-13" tabindex="-1"></a>is.mito<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">"^MT-"</span>, <span class="fu">rowData</span>(sce<span class="fl">.10</span>x)<span class="sc">$</span>Symbol)</span>
+<span id="cb78-14"><a href="#cb78-14" tabindex="-1"></a>sce.qc<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce<span class="fl">.10</span>x, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito<span class="fl">.10</span>x))</span>
+<span id="cb78-15"><a href="#cb78-15" tabindex="-1"></a>sce.qc<span class="fl">.10</span>x <span class="ot">&lt;-</span> sce.qc<span class="fl">.10</span>x[,sce.qc<span class="fl">.10</span>x<span class="sc">$</span>keep]</span>
+<span id="cb78-16"><a href="#cb78-16" tabindex="-1"></a></span>
+<span id="cb78-17"><a href="#cb78-17" tabindex="-1"></a><span class="co"># Computing log-normalized expression values.</span></span>
+<span id="cb78-18"><a href="#cb78-18" tabindex="-1"></a>sce.norm<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc<span class="fl">.10</span>x, <span class="at">size.factors=</span>sce.qc<span class="fl">.10</span>x<span class="sc">$</span>sum)</span>
+<span id="cb78-19"><a href="#cb78-19" tabindex="-1"></a>sce.norm<span class="fl">.10</span>x</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 33694 4147 
+## metadata(2): Samples qc
+## assays(2): counts logcounts
+## rownames(33694): ENSG00000243485 ENSG00000237613 ... ENSG00000277475
+##   ENSG00000268674
+## rowData names(2): ID Symbol
+## colnames(4147): AAACCTGAGACAGACC-1 AAACCTGAGCGCCTCA-1 ...
+##   TTTGTCAGTTAAGACA-1 TTTGTCATCCCAAGAT-1
+## colData names(7): Sample Barcode ... keep sizeFactor
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">We quantify per-gene variation by computing the variance of the log-normalized expression values for each gene across all cells <span class="citation">(<a href="#ref-lun2016step">A. T. L. Lun, McCarthy, and Marioni 2016</a>)</span>.
+This is motivated by the use of log-transformed values for quantifying differences between cells in downstream steps like clustering and dimensionality reduction (Section <a href="scrapbook-normalization.html#norm-transformation">2.3.1</a>).
+Genes with the largest variances in log-space will contribute most to these differences and thus be most informative for distinguishing subpopulations.
+Alternatively, other metrics based on untransformed data (e.g., the coefficient of variation) could be used here but may focus on genes with smaller average log-fold changes.</span><span class="chinese" lang="zh-Hans">计算每个基因在所有细胞中的对数归一化表达值的方差，以量化其变异<span class="citation">（<a href="#ref-lun2016step">A. T. L. Lun、McCarthy 和 Marioni 2016</a>）</span>。下游的聚类和降维等步骤也使用对数变换后的值来衡量细胞间差异（第 <a href="scrapbook-normalization.html#norm-transformation">2.3.1</a> 节）。对数尺度上的方差越大，该基因对差异的贡献就越大，也更有助于区分亚群。也可以使用基于未变换数据的其他指标，例如变异系数，但它们可能偏向平均对数倍数变化较小的基因。</span></p>
+<p class="parallel"><span class="english" lang="en">To account the mean-variance relationship in the log-transformed expression values, we fit a trend to the variances with respect to the mean (Figure <a href="#fig:trend-plot-pbmc">3.1</a>).
+The hump-like shape of this trend is typical of log-transformed RNA-seq counts.
+Specifically, the variance increases linearly as the mean increases from zero, as larger variances are obviously possible when the counts are not all equal to zero.
+On the other hand, the relative contribution of sampling noise decreases at high abundances, resulting in a downward trend to a plateau <span class="citation">(<a href="#ref-law2014voom">Law et al. 2014</a>)</span>.
+The peak represents the point at which these two competing effects cancel each other out.</span><span class="chinese" lang="zh-Hans">为了考虑对数表达值中均值与方差的关系，我们对方差随均值的变化拟合一条趋势曲线（图 <a href="#fig:trend-plot-pbmc">3.1</a>）。这种先升后降的形状在对数变换后的 RNA-seq 计数中很典型。均值从零增大时，方差先近似线性增长，因为计数开始出现非零值，较大方差成为可能。到了高丰度区，抽样噪声的相对贡献下降，曲线随之下行并趋于平坦<span class="citation">（<a href="#ref-law2014voom">Law et al. 2014</a>）</span>。峰值对应两种效应相互抵消的位置。</span></p>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" tabindex="-1"></a>sce.var<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(sce.norm<span class="fl">.10</span>x)</span>
+<span id="cb80-2"><a href="#cb80-2" tabindex="-1"></a></span>
+<span id="cb80-3"><a href="#cb80-3" tabindex="-1"></a><span class="co"># Let's have a peek at the statistics for the top HVGs.</span></span>
+<span id="cb80-4"><a href="#cb80-4" tabindex="-1"></a>rd<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.var<span class="fl">.10</span>x)</span>
+<span id="cb80-5"><a href="#cb80-5" tabindex="-1"></a>ordered.residual<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">order</span>(rd<span class="fl">.10</span>x<span class="sc">$</span>residuals, <span class="at">decreasing=</span><span class="cn">TRUE</span>)</span>
+<span id="cb80-6"><a href="#cb80-6" tabindex="-1"></a>rd<span class="fl">.10</span>x[<span class="fu">head</span>(ordered.residual<span class="fl">.10</span>x),<span class="fu">c</span>(<span class="st">"Symbol"</span>, <span class="st">"means"</span>, <span class="st">"variances"</span>, <span class="st">"fitted"</span>, <span class="st">"residuals"</span>, <span class="st">"hvg"</span>)]</span></code></pre></div>
+<pre><code>## DataFrame with 6 rows and 6 columns
+##                      Symbol     means variances    fitted residuals       hvg
+##                 &lt;character&gt; &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt; &lt;logical&gt;
+## ENSG00000090382         LYZ   1.86235   4.92849  0.757074   4.17141      TRUE
+## ENSG00000163220      S100A9   1.82739   4.34678  0.759089   3.58769      TRUE
+## ENSG00000143546      S100A8   1.60171   4.18943  0.762348   3.42708      TRUE
+## ENSG00000204287     HLA-DRA   2.08390   3.74121  0.735784   3.00542      TRUE
+## ENSG00000019582        CD74   2.89021   3.41935  0.608014   2.81134      TRUE
+## ENSG00000101439        CST3   1.40312   2.89004  0.753198   2.13684      TRUE</code></pre>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" tabindex="-1"></a><span class="co"># Look at the number of top HVGs.</span></span>
+<span id="cb82-2"><a href="#cb82-2" tabindex="-1"></a>is.hvg<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.var<span class="fl">.10</span>x)<span class="sc">$</span>hvg</span>
+<span id="cb82-3"><a href="#cb82-3" tabindex="-1"></a><span class="fu">sum</span>(is.hvg<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## [1] 4000</code></pre>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" tabindex="-1"></a><span class="fu">plot</span>(rd<span class="fl">.10</span>x<span class="sc">$</span>means, rd<span class="fl">.10</span>x<span class="sc">$</span>variances,</span>
+<span id="cb84-2"><a href="#cb84-2" tabindex="-1"></a>    <span class="at">col=</span><span class="fu">ifelse</span>(is.hvg<span class="fl">.10</span>x, <span class="st">"black"</span>, <span class="st">"grey"</span>), <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span><span class="dv">1</span>,</span>
+<span id="cb84-3"><a href="#cb84-3" tabindex="-1"></a>    <span class="at">xlab=</span><span class="st">"Mean of log-expression"</span>, <span class="at">ylab=</span><span class="st">"Variance of log-expression"</span>)</span>
+<span id="cb84-4"><a href="#cb84-4" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">col=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"grey"</span>), <span class="at">pch=</span><span class="dv">16</span>, <span class="at">legend=</span><span class="fu">c</span>(<span class="st">"HVG"</span>, <span class="st">"not HVG"</span>))</span>
+<span id="cb84-5"><a href="#cb84-5" tabindex="-1"></a></span>
+<span id="cb84-6"><a href="#cb84-6" tabindex="-1"></a><span class="co"># Just using approxfun() to make a nice-looking curve for us.</span></span>
+<span id="cb84-7"><a href="#cb84-7" tabindex="-1"></a>trend<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">approxfun</span>(rd<span class="fl">.10</span>x<span class="sc">$</span>means, rd<span class="fl">.10</span>x<span class="sc">$</span>fitted)</span>
+<span id="cb84-8"><a href="#cb84-8" tabindex="-1"></a><span class="fu">curve</span>(trend<span class="fl">.10</span>x, <span class="at">add=</span><span class="cn">TRUE</span>, <span class="at">col=</span><span class="st">"dodgerblue"</span>, <span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:trend-plot-pbmc" style="display:block;"></span>
+<img alt="Variance of the log-normalized expression values across all genes in the PBMC data set, as a function of the mean. Each point represents a gene, colored according to whether it was chosen as a HVG. The blue line represents the trend fitted to all genes." src="assets/scrapbook/feature-selection_files/figure-html/trend-plot-pbmc-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 3.1: Variance of the log-normalized expression values across all genes in the PBMC data set, as a function of the mean. Each point represents a gene, colored according to whether it was chosen as a HVG. The blue line represents the trend fitted to all genes.
+</span><span class="chinese" lang="zh-Hans">图 3.1。PBMC 数据集中，各基因对数归一化表达值的方差随均值的变化。每个点代表一个基因，颜色表示它是否入选高变基因。蓝线是对全部基因拟合的趋势。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We define HVGs as the top <var>H</var> genes with the largest residuals above the trend, where <var>H</var> is typically between 1000 and 5000 (defaulting to 4000).
+Our assumption is that, at any given mean, the variation in expression for most genes is driven by uninteresting processes like sampling noise.
+The fitted value of the trend at any given gene’s mean represents a mean-dependent estimate of its uninteresting variation,
+while the residuals represent the “interesting” variation for each gene and can be used as the metric for HVG selection.
+By comparison, if we just used each gene’s variance directly, the choice of HVGs would be driven more by the gene’s abundance than its biological heterogeneity.
+(In other words, the log-transformation is not a variance-stabilizing transformation<a class="footnote-ref" href="#fn7" id="fnref7"><sup>7</sup></a>.)
+This would bias us against lower-abundance genes that exhibit increased biological variation.</span><span class="chinese" lang="zh-Hans">把趋势曲线上方残差最大的前 <var>H</var> 个基因定义为高变基因。<var>H</var> 通常取 1,000 到 5,000，默认值为 4,000。我们假定，在给定均值下，大部分基因的表达变异由抽样噪声等非目标过程主导。将曲线在某基因均值处的拟合值作为背景变异的估计，再将残差视为该基因中值得关注的变异，用来筛选高变基因。如果直接按方差筛选，基因的丰度会比其生物学异质性更能左右入选结果。这反映出对数变换后方差仍随均值变化<a class="footnote-ref" href="#fn7"><sup>7</sup></a>，会使存在明显生物学变异的低丰度基因较难入选。</span></p>
+<p class="parallel"><span class="english" lang="en">Once we have our top HVGs, we can use them in downstream steps like principal components analysis.
+We’ll discuss this more in Chapter <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a>, but it’s as simple as using only the subset of HVGs in the analysis:</span><span class="chinese" lang="zh-Hans">得到排名靠前的高变基因后，就可用它们做主成分分析等下游步骤。第 <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a> 章会进一步讨论，做法很简单，只需把分析限定在这组高变基因上。</span></p>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" tabindex="-1"></a>sce.pcs<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(sce.var<span class="fl">.10</span>x, <span class="at">features=</span>is.hvg<span class="fl">.10</span>x)</span></code></pre></div>
+</div>
+<div class="section level3 hasAnchor" id="choosing-the-number-of-hvgs" number="3.2.2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.2.2</span> Choosing the number of HVGs<a aria-label="Anchor link to header" class="anchor-section" href="#choosing-the-number-of-hvgs"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.2.2</span> 确定高变基因的数量</span></h3>
+<p class="parallel"><span class="english" lang="en">How many HVGs should we use in our downstream analyses, i.e., what is the “best” value of <var>H</var>?
+A larger set of HVGs will reduce the risk of discarding interesting biological signal by retaining more potentially relevant genes,
+at the cost of adding noise from irrelevant genes that might obscure that signal.
+It’s difficult to determine the optimal trade-off for any given application as the distinction between noise and signal is context-dependent.
+For example, variation in the activation status of certain immune cells may not be interesting when we only want to identify the cell types;
+the former can even interfere with the latter by encouraging the formation of clusters based on activation strength instead.</span><span class="chinese" lang="zh-Hans">下游分析该使用多少个高变基因，也就是 <var>H</var> 取什么值「最好」？保留更多高变基因，可纳入更多潜在相关的基因，降低丢失有意义的生物学信号的风险。代价是引入无关基因的噪声，可能掩盖目标信号。信号和噪声的界限随研究问题而变，很难为某个应用找到最优折中。例如，若只想区分细胞类型，某些免疫细胞的激活状态变化可能并非研究所需，甚至会使细胞按激活强度聚成簇，干扰对细胞类型的识别。</span></p>
+<p class="parallel"><span class="english" lang="en">Our recommendation is to simply pick a “reasonable” <var>H</var> - usually somewhere between 1000 and 5000 - and proceed with the rest of the analysis.
+If we can answer our scientific question, then our choice is good enough; if not, we can just try another value.
+There’s nothing wrong with trying different parameters during data exploration<a class="footnote-ref" href="#fn8" id="fnref8"><sup>8</sup></a>.
+In fact, different choices of <var>H</var> can provide new perspectives of the same dataset by changing the balance between signal and noise,
+so we might discover new population structure that would not be apparent with other parameters.
+Don’t spend too much time worrying about obtaining the “optimal” value.</span><span class="chinese" lang="zh-Hans">我们建议先选一个合理的 <var>H</var>，通常在 1,000 到 5,000 之间，再继续分析。如果足以回答研究问题，就可以沿用。否则可以试试别的取值。探索数据时，多试几组参数无妨<a class="footnote-ref" href="#fn8"><sup>8</sup></a>。不同的 <var>H</var> 会改变信号与噪声的相对贡献，使我们从不同角度观察同一个数据集，有时还能发现用其他参数时难以察觉的群体结构。无需花太多时间追求「最优」取值。</span></p>
+<p class="parallel"><span class="english" lang="en">If we really want to ensure that all biological structure is preserved, we could define the set of HVGs as all genes with variances above the trend.
+This avoids any judgement calls about the definition of “interesting” variation, giving an opportunity for weaker population structure to manifest.
+It is most useful for rare and/or weakly-separated subpopulations where the relevant marker genes are not variable enough to sneak into the top <var>H</var> genes.
+The obvious cost is that more noise is also captured, which can reduce the resolution of subpopulations;
+and we need to perform more computational work in each downstream step, as more genes are involved.</span><span class="chinese" lang="zh-Hans">若希望尽可能保留所有生物学结构，可以把方差高于趋势曲线的所有基因定义为高变基因。这样无需主观判断多大的变异才值得关注，也给较弱的群体结构显现的机会。对于稀有或边界不清的亚群尤其有用，因为相应标记基因的变异程度可能不足以进入前 <var>H</var> 名。代价是纳入更多噪声，可能降低亚群的分辨率，而且基因数更多，增加各下游步骤的计算量。</span></p>
+<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" tabindex="-1"></a><span class="co"># Setting top=Inf to select all genes with positive residuals.</span></span>
+<span id="cb86-2"><a href="#cb86-2" tabindex="-1"></a>hvgs.all<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">chooseHighlyVariableGenes</span>(rd<span class="fl">.10</span>x<span class="sc">$</span>residuals, <span class="at">top=</span><span class="cn">Inf</span>)</span>
+<span id="cb86-3"><a href="#cb86-3" tabindex="-1"></a><span class="fu">length</span>(hvgs.all<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## [1] 4738</code></pre>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" tabindex="-1"></a><span class="co"># This can be used just like our other HVGs.</span></span>
+<span id="cb88-2"><a href="#cb88-2" tabindex="-1"></a>sce.all<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(sce.var<span class="fl">.10</span>x, <span class="at">features=</span>hvgs.all<span class="fl">.10</span>x)</span></code></pre></div>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="variance-block" number="3.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.3</span> Blocking on uninteresting factors<a aria-label="Anchor link to header" class="anchor-section" href="#variance-block"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.3</span> 按非目标因素分组</span></h2>
+<p class="parallel"><span class="english" lang="en">Larger datasets may contain multiple blocks of cells that exhibit uninteresting differences in gene expression, e.g., batch effects, variability between donors.
+We are not interested in HVGs that are driven by these differences; instead, we want to focus on genes that are highly variable within each block.
+Let’s demonstrate using some trophoblast scRNA-seq data generated across two plates <span class="citation">(<a href="#ref-lun2017assessing">A. T. L. Lun et al. 2017</a>)</span>:</span><span class="chinese" lang="zh-Hans">较大的数据集可能包含多个细胞分组。分组之间可能有不关心的表达差异，例如批次效应或供体间变异。此时我们要找的是各组内部变化大的基因，并排除由这些组间差异驱动的基因。下面用分两块板生成的滋养层细胞 scRNA-seq 数据作演示<span class="citation">（<a href="#ref-lun2017assessing">A. T. L. Lun et al. 2017</a>）</span>。</span></p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb89-2"><a href="#cb89-2" tabindex="-1"></a>sce.tropho <span class="ot">&lt;-</span> <span class="fu">LunSpikeInData</span>(<span class="st">"tropho"</span>)</span>
+<span id="cb89-3"><a href="#cb89-3" tabindex="-1"></a><span class="fu">table</span>(sce.tropho<span class="sc">$</span>block) <span class="co"># i.e., the plate of origin. </span></span></code></pre></div>
+<pre><code>## 
+## 20160906 20170201 
+##       96       96</code></pre>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" tabindex="-1"></a><span class="co"># Computing the QC metrics.</span></span>
+<span id="cb91-2"><a href="#cb91-2" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb91-3"><a href="#cb91-3" tabindex="-1"></a>is.mito.tropho <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">any</span>(<span class="fu">seqnames</span>(<span class="fu">rowRanges</span>(sce.tropho))<span class="sc">==</span><span class="st">"MT"</span>))</span>
+<span id="cb91-4"><a href="#cb91-4" tabindex="-1"></a>sce.qc.tropho <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb91-5"><a href="#cb91-5" tabindex="-1"></a>    sce.tropho,</span>
+<span id="cb91-6"><a href="#cb91-6" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.tropho),</span>
+<span id="cb91-7"><a href="#cb91-7" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>,</span>
+<span id="cb91-8"><a href="#cb91-8" tabindex="-1"></a>    <span class="at">block=</span>sce.tropho<span class="sc">$</span>block</span>
+<span id="cb91-9"><a href="#cb91-9" tabindex="-1"></a>)</span>
+<span id="cb91-10"><a href="#cb91-10" tabindex="-1"></a>sce.qc.tropho <span class="ot">&lt;-</span> sce.qc.tropho[,sce.qc.tropho<span class="sc">$</span>keep]</span>
+<span id="cb91-11"><a href="#cb91-11" tabindex="-1"></a></span>
+<span id="cb91-12"><a href="#cb91-12" tabindex="-1"></a><span class="co"># Computing log-normalized expression values.</span></span>
+<span id="cb91-13"><a href="#cb91-13" tabindex="-1"></a>sce.norm.tropho <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(</span>
+<span id="cb91-14"><a href="#cb91-14" tabindex="-1"></a>    sce.qc.tropho,</span>
+<span id="cb91-15"><a href="#cb91-15" tabindex="-1"></a>    <span class="at">size.factors=</span>sce.qc.tropho<span class="sc">$</span>sum,</span>
+<span id="cb91-16"><a href="#cb91-16" tabindex="-1"></a>    <span class="at">block=</span>sce.qc.tropho<span class="sc">$</span>block</span>
+<span id="cb91-17"><a href="#cb91-17" tabindex="-1"></a>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">Setting <code>block=</code> instructs <code>chooseRnaHvgs.se()</code> to compute the mean and variance for each gene within each plate.
+This ensures that any systematic technical differences between plates (e.g., in sequencing depth) will not inflate the variance estimates.
+It will also fit a separate trend for each plate, which accommodates differences in the mean-variance relationships between plates.
+In this case, we observe only minor differences between the trends in Figure <a href="#fig:trend-plot-tropho">3.2</a>, which indicates that the experiment was tightly replicated across plates.</span><span class="chinese" lang="zh-Hans">设置 <code>block=</code> 后，<code>chooseRnaHvgs.se()</code> 会在每块板内计算各基因的均值和方差，避免测序深度等板间系统性技术差异抬高方差估计。它还会分别对每块板拟合趋势，以处理板间均值与方差关系的差异。图 <a href="#fig:trend-plot-tropho">3.2</a> 中，两条趋势只有细微差异，表明跨板实验的重复性很好。</span></p>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" tabindex="-1"></a>sce.var.tropho <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(</span>
+<span id="cb92-2"><a href="#cb92-2" tabindex="-1"></a>    sce.norm.tropho,</span>
+<span id="cb92-3"><a href="#cb92-3" tabindex="-1"></a>    <span class="at">block=</span>sce.qc.tropho<span class="sc">$</span>block,</span>
+<span id="cb92-4"><a href="#cb92-4" tabindex="-1"></a>    <span class="at">include.per.block=</span><span class="cn">TRUE</span> <span class="co"># only needed for plotting.</span></span>
+<span id="cb92-5"><a href="#cb92-5" tabindex="-1"></a>)</span>
+<span id="cb92-6"><a href="#cb92-6" tabindex="-1"></a></span>
+<span id="cb92-7"><a href="#cb92-7" tabindex="-1"></a>per.block <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.var.tropho)<span class="sc">$</span>per.block</span>
+<span id="cb92-8"><a href="#cb92-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb92-9"><a href="#cb92-9" tabindex="-1"></a><span class="cf">for</span> (block <span class="cf">in</span> <span class="fu">colnames</span>(per.block)) {</span>
+<span id="cb92-10"><a href="#cb92-10" tabindex="-1"></a>    current <span class="ot">&lt;-</span> per.block[[block]]</span>
+<span id="cb92-11"><a href="#cb92-11" tabindex="-1"></a>    <span class="fu">plot</span>(current<span class="sc">$</span>means, current<span class="sc">$</span>variances,</span>
+<span id="cb92-12"><a href="#cb92-12" tabindex="-1"></a>        <span class="at">xlab=</span><span class="st">"Mean of log-expression"</span>,</span>
+<span id="cb92-13"><a href="#cb92-13" tabindex="-1"></a>        <span class="at">ylab=</span><span class="st">"Variance of log-expression"</span>,</span>
+<span id="cb92-14"><a href="#cb92-14" tabindex="-1"></a>        <span class="at">main=</span>block, <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span><span class="fl">0.5</span>)</span>
+<span id="cb92-15"><a href="#cb92-15" tabindex="-1"></a>    trend <span class="ot">&lt;-</span> <span class="fu">approxfun</span>(current<span class="sc">$</span>means, current<span class="sc">$</span>fitted)</span>
+<span id="cb92-16"><a href="#cb92-16" tabindex="-1"></a>    <span class="fu">curve</span>(trend, <span class="at">add=</span><span class="cn">TRUE</span>, <span class="at">col=</span><span class="st">"dodgerblue"</span>, <span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb92-17"><a href="#cb92-17" tabindex="-1"></a>}</span></code></pre></div>
+<div class="figure"><span id="fig:trend-plot-tropho" style="display:block;"></span>
+<img alt="Variance of the log-normalized expression values across all genes in the trophoblast data set, as a function of the mean after blocking on the plate of origin. Each plot represents the results for a single plate. Each point represents a gene and the fitted trend is shown in blue." src="assets/scrapbook/feature-selection_files/figure-html/trend-plot-tropho-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 3.2: Variance of the log-normalized expression values across all genes in the trophoblast data set, as a function of the mean after blocking on the plate of origin. Each plot represents the results for a single plate. Each point represents a gene and the fitted trend is shown in blue.
+</span><span class="chinese" lang="zh-Hans">图 3.2。按来源板分组后，滋养层细胞数据集各基因的对数归一化表达值方差随均值的变化。每幅图对应一块板的结果，每个点代表一个基因，蓝线为拟合趋势。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en"><code>chooseRnaHVgs.se()</code> also combines information across blocks by reporting the weighted mean of each statistic,
+where the weight is determined by the size of number of cells in each plate.
+We use the mean residuals to select our top HVGs as described previously.
+This ensures that each block contributes some information about the variability of each gene.
+High variability in any block can increase the residual for a gene, giving it an opportunity to be selected as a HVG.</span><span class="chinese" lang="zh-Hans"><code>chooseRnaHVgs.se()</code> 还会汇总各分组的信息，报告每项统计量的加权均值。权重由每块板的细胞数决定。再按前述方法，根据残差的加权均值筛选排名靠前的高变基因。每个分组都会为各基因变异程度的估计提供信息。在任一组中变异较大，都可能提高某基因的汇总残差，增加其入选机会。</span></p><p class="translator-note"><strong>译注</strong>　此处的函数名以示例代码中的 <code>chooseRnaHvgs.se()</code> 为准。</p>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" tabindex="-1"></a><span class="fu">rowData</span>(sce.var.tropho)[,<span class="fu">c</span>(<span class="st">"means"</span>, <span class="st">"variances"</span>, <span class="st">"fitted"</span>, <span class="st">"residuals"</span>)] <span class="co"># mean across blocks.</span></span></code></pre></div>
+<pre><code>## DataFrame with 46603 rows and 4 columns
+##                        means variances    fitted residuals
+##                    &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## ENSMUSG00000102693 0.0000000  0.000000  0.000000  0.000000
+## ENSMUSG00000064842 0.0000000  0.000000  0.000000  0.000000
+## ENSMUSG00000051951 0.0351964  0.190773  0.141455  0.049318
+## ENSMUSG00000102851 0.0000000  0.000000  0.000000  0.000000
+## ENSMUSG00000103377 0.0993010  0.536793  0.380165  0.156627
+## ...                      ...       ...       ...       ...
+## ENSMUSG00000094431         0         0         0         0
+## ENSMUSG00000094621         0         0         0         0
+## ENSMUSG00000098647         0         0         0         0
+## ENSMUSG00000096730         0         0         0         0
+## ENSMUSG00000095742         0         0         0         0</code></pre>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" tabindex="-1"></a>hvgs.tropho <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.var.tropho)<span class="sc">$</span>hvg</span>
+<span id="cb95-2"><a href="#cb95-2" tabindex="-1"></a><span class="fu">sum</span>(hvgs.tropho)</span></code></pre></div>
+<pre><code>## [1] 4000</code></pre>
+<p class="parallel"><span class="english" lang="en">Alternatively, we could focus on genes that are consistently variable within each block.
+We do so by asking <code>chooseRnaHvgs.se()</code> to compute a quantile instead of a weighted mean across blocks.
+For example, we could report the minimum residual across blocks, which means that genes will only be considered as HVGs if they have large positive residuals in each block.
+This tends to scale poorly as it becomes too stringent with a large number of blocks.</span><span class="chinese" lang="zh-Hans">也可以寻找在各组内均表现出较高变异的基因。这时让 <code>chooseRnaHvgs.se()</code> 计算跨组分位数。例如，报告各组残差中的最小值，要求基因在每组都有较大的正残差才有机会入选。分组很多时，这个条件往往过严。</span></p>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" tabindex="-1"></a>sce.var.min.tropho <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(</span>
+<span id="cb97-2"><a href="#cb97-2" tabindex="-1"></a>    sce.norm.tropho,</span>
+<span id="cb97-3"><a href="#cb97-3" tabindex="-1"></a>    <span class="at">block=</span>sce.qc.tropho<span class="sc">$</span>block,</span>
+<span id="cb97-4"><a href="#cb97-4" tabindex="-1"></a>    <span class="at">more.var.args=</span><span class="fu">list</span>(</span>
+<span id="cb97-5"><a href="#cb97-5" tabindex="-1"></a>        <span class="at">block.average.policy=</span><span class="st">"quantile"</span>,</span>
+<span id="cb97-6"><a href="#cb97-6" tabindex="-1"></a>        <span class="at">block.quantile=</span><span class="dv">0</span> <span class="co"># i.e., minimum.</span></span>
+<span id="cb97-7"><a href="#cb97-7" tabindex="-1"></a>    )</span>
+<span id="cb97-8"><a href="#cb97-8" tabindex="-1"></a>)</span>
+<span id="cb97-9"><a href="#cb97-9" tabindex="-1"></a><span class="fu">rowData</span>(sce.var.min.tropho)[,<span class="fu">c</span>(<span class="st">"means"</span>, <span class="st">"variances"</span>, <span class="st">"fitted"</span>, <span class="st">"residuals"</span>)] <span class="co"># minimum across blocks.</span></span></code></pre></div>
+<pre><code>## DataFrame with 46603 rows and 4 columns
+##                        means variances    fitted residuals
+##                    &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## ENSMUSG00000102693 0.0000000  0.000000  0.000000    0.0000
+## ENSMUSG00000064842 0.0000000  0.000000  0.000000    0.0000
+## ENSMUSG00000051951 0.0000000  0.000000  0.000000    0.0000
+## ENSMUSG00000102851 0.0000000  0.000000  0.000000    0.0000
+## ENSMUSG00000103377 0.0780524  0.469098  0.311943    0.1561
+## ...                      ...       ...       ...       ...
+## ENSMUSG00000094431         0         0         0         0
+## ENSMUSG00000094621         0         0         0         0
+## ENSMUSG00000098647         0         0         0         0
+## ENSMUSG00000096730         0         0         0         0
+## ENSMUSG00000095742         0         0         0         0</code></pre>
+<p class="parallel"><span class="english" lang="en">It is generally expected that <code>block=</code> will be used for uninteresting factors of variation.
+In this case, the plate of origin is a technical factor that should be ignored.
+However, imagine instead that each plate corresponds to a different treatment condition.
+In such cases, we might not use <code>block=</code> to ensure that our variance estimates can capture the differences between treatments.
+This decision is discussed in more detail in Chapter <a href="scrapbook-batch-correction.html#batch-correction">8</a>.</span><span class="chinese" lang="zh-Hans"><code>block=</code> 通常用于控制我们不关心的变异因素。本例中，细胞来自哪块板是个应该忽略的技术因素。如果每块板对应不同的处理条件，则可以考虑省去 <code>block=</code>，让方差估计也捕捉处理间差异。第 <a href="scrapbook-batch-correction.html#batch-correction">8</a> 章会进一步讨论。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="customizing-the-trend-fit" number="3.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.4</span> Customizing the trend fit<a aria-label="Anchor link to header" class="anchor-section" href="#customizing-the-trend-fit"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.4</span> 调整趋势拟合</span></h2>
+<p class="parallel"><span class="english" lang="en">The trend fit in <code>chooseRnaHvgs.se()</code> is based on the LOWESS non-parametric smoother <span class="citation">(<a href="#ref-cleveland1979robust">Cleveland 1979</a>)</span> with some modifications.
+LOWESS slides a window across the x-coordinates and performs a linear regression within each window to obtain the fitted value for the point at the window’s center.
+The size of the window varies between points, expanding or contracting until it contains a specified number/proportion of all points in the dataset.
+Standard LOWESS mostly works well but is suboptimal in x-axis intervals that contain very few points - hence, the modifications.
+To demonstrate, let’s have a look at a human pancreas dataset from <span class="citation">Segerstolpe et al. (<a href="#ref-segerstolpe2016singlecell">2016</a>)</span>:</span><span class="chinese" lang="zh-Hans"><code>chooseRnaHvgs.se()</code> 中的趋势拟合以非参数 LOWESS 平滑<span class="citation">（<a href="#ref-cleveland1979robust">Cleveland 1979</a>）</span>为基础，并做了一些调整。LOWESS 沿 x 坐标移动窗口，在各窗口内拟合线性回归，得到窗口中心点的拟合值。窗口大小随位置变化，扩展或收缩到恰好纳入指定数量或比例的数据点为止。标准 LOWESS 通常适用，但在横轴上点很少的区间表现较差，因此需要调整。下面看 <span class="citation">Segerstolpe et al.（<a href="#ref-segerstolpe2016singlecell">2016</a>）</span> 的一个人胰腺数据集。</span></p>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb99-2"><a href="#cb99-2" tabindex="-1"></a>sce.seger <span class="ot">&lt;-</span> <span class="fu">SegerstolpePancreasData</span>()</span>
+<span id="cb99-3"><a href="#cb99-3" tabindex="-1"></a></span>
+<span id="cb99-4"><a href="#cb99-4" tabindex="-1"></a><span class="co"># For simplicity, we'll focus on one of the donors. </span></span>
+<span id="cb99-5"><a href="#cb99-5" tabindex="-1"></a>sce.seger <span class="ot">&lt;-</span> sce.seger[,sce.seger<span class="sc">$</span>individual<span class="sc">==</span><span class="st">"H2"</span>]</span>
+<span id="cb99-6"><a href="#cb99-6" tabindex="-1"></a></span>
+<span id="cb99-7"><a href="#cb99-7" tabindex="-1"></a><span class="co"># For reasons unknown to us, the data supplied by the authors contain</span></span>
+<span id="cb99-8"><a href="#cb99-8" tabindex="-1"></a><span class="co"># duplicated row names, so we'll just get rid of those to avoid confusion.</span></span>
+<span id="cb99-9"><a href="#cb99-9" tabindex="-1"></a>sce.seger <span class="ot">&lt;-</span> sce.seger[<span class="sc">!</span><span class="fu">duplicated</span>(<span class="fu">rownames</span>(sce.seger)),]</span>
+<span id="cb99-10"><a href="#cb99-10" tabindex="-1"></a></span>
+<span id="cb99-11"><a href="#cb99-11" tabindex="-1"></a><span class="co"># Running QC. Seems like they don't have any data for the mitochondrial genes,</span></span>
+<span id="cb99-12"><a href="#cb99-12" tabindex="-1"></a><span class="co"># unfortunately, but they do have spike-ins so we'll just use those instead.</span></span>
+<span id="cb99-13"><a href="#cb99-13" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb99-14"><a href="#cb99-14" tabindex="-1"></a>sce.qc.seger <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.seger, <span class="at">subsets=</span><span class="fu">list</span>(), <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>)</span>
+<span id="cb99-15"><a href="#cb99-15" tabindex="-1"></a></span>
+<span id="cb99-16"><a href="#cb99-16" tabindex="-1"></a><span class="co"># Computing log-normalized expression values.</span></span>
+<span id="cb99-17"><a href="#cb99-17" tabindex="-1"></a>sce.norm.seger <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc.seger, <span class="at">size.factors=</span>sce.qc.seger<span class="sc">$</span>sum)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">The drawbacks of standard LOWESS manifest in typical scRNA-seq datasets where there are very few genes at high abundances.
+This forces the LOWESS window to expand to contain more points, reducing sensitivity of the fitted trend to the behavior of the high-abundance genes (Figure <a href="#fig:trend-plot-seger">3.3</a>).
+In <code>chooseRnaHvgs.se()</code>, we modify the definition of each window to (i) contain fewer points and (ii) have a minimum width along the x-axis.
+The former improves sensitivity in sparse intervals while the latter reduces the risk of overfitting in dense intervals.
+This results in a fitted trend that is more faithful to the high-abundance genes.</span><span class="chinese" lang="zh-Hans">典型的 scRNA-seq 数据中，高丰度基因很少，恰好会暴露标准 LOWESS 的弱点。为了纳入更多点，窗口不得不扩大，使拟合趋势对高丰度基因的变化不够敏感（图 <a href="#fig:trend-plot-seger">3.3</a>）。在 <code>chooseRnaHvgs.se()</code> 中，我们调整窗口设置，使其纳入的点更少，并保证沿 x 轴有一个最小宽度。前一项提高稀疏区间的敏感性，后一项降低密集区间过拟合的风险。这样拟合出的趋势更能反映高丰度基因的表现。</span></p>
+<div class="sourceCode" id="cb100"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" tabindex="-1"></a>sce.var.seger <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(sce.norm.seger)</span>
+<span id="cb100-2"><a href="#cb100-2" tabindex="-1"></a></span>
+<span id="cb100-3"><a href="#cb100-3" tabindex="-1"></a>rd.seger <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.var.seger)</span>
+<span id="cb100-4"><a href="#cb100-4" tabindex="-1"></a><span class="fu">plot</span>(rd.seger<span class="sc">$</span>means, rd.seger<span class="sc">$</span>variances,</span>
+<span id="cb100-5"><a href="#cb100-5" tabindex="-1"></a>    <span class="at">xlab=</span><span class="st">"Mean of log-expression"</span>, <span class="at">ylab=</span><span class="st">"Variance of log-expression"</span>, <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span><span class="fl">0.5</span>)</span>
+<span id="cb100-6"><a href="#cb100-6" tabindex="-1"></a>trend.seger <span class="ot">&lt;-</span> <span class="fu">approxfun</span>(rd.seger<span class="sc">$</span>means, rd.seger<span class="sc">$</span>fitted)</span>
+<span id="cb100-7"><a href="#cb100-7" tabindex="-1"></a><span class="fu">curve</span>(trend.seger, <span class="at">add=</span><span class="cn">TRUE</span>, <span class="at">col=</span><span class="st">"dodgerblue"</span>, <span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb100-8"><a href="#cb100-8" tabindex="-1"></a></span>
+<span id="cb100-9"><a href="#cb100-9" tabindex="-1"></a><span class="co"># fitVarianceTrend() is the underlying function used by chooseRnaHvgs.se() to</span></span>
+<span id="cb100-10"><a href="#cb100-10" tabindex="-1"></a><span class="co"># fit the trend; we set use.min.width=FALSE to forcibly use standard LOWESS.</span></span>
+<span id="cb100-11"><a href="#cb100-11" tabindex="-1"></a>fit.standard.seger <span class="ot">&lt;-</span> <span class="fu">fitVarianceTrend</span>(rd.seger<span class="sc">$</span>means, rd.seger<span class="sc">$</span>variances, <span class="at">use.min.width=</span><span class="cn">FALSE</span>)</span>
+<span id="cb100-12"><a href="#cb100-12" tabindex="-1"></a>trend.standard.seger <span class="ot">&lt;-</span> <span class="fu">approxfun</span>(rd.seger<span class="sc">$</span>means, fit.standard.seger<span class="sc">$</span>fitted)</span>
+<span id="cb100-13"><a href="#cb100-13" tabindex="-1"></a><span class="fu">curve</span>(trend.standard.seger, <span class="at">add=</span><span class="cn">TRUE</span>, <span class="at">col=</span><span class="st">"salmon"</span>, <span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb100-14"><a href="#cb100-14" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">lwd=</span><span class="dv">2</span>, <span class="at">col=</span><span class="fu">c</span>(<span class="st">"dodgerblue"</span>, <span class="st">"salmon"</span>), <span class="at">legend=</span><span class="fu">c</span>(<span class="st">"modified"</span>, <span class="st">"standard"</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:trend-plot-seger" style="display:block;"></span>
+<img alt="Variance of the log-normalized expression values across all genes in one donor of the Segerstople pancreas data set, as a function of the mean. Each point represents a gene while the lines represent trends fitted with standard (red) or modified LOWESS (blue)." src="assets/scrapbook/feature-selection_files/figure-html/trend-plot-seger-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 3.3: Variance of the log-normalized expression values across all genes in one donor of the Segerstople pancreas data set, as a function of the mean. Each point represents a gene while the lines represent trends fitted with standard (red) or modified LOWESS (blue).
+</span><span class="chinese" lang="zh-Hans">图 3.3。Segerstolpe 胰腺数据集中一名供体的各基因对数归一化表达值方差随均值的变化。每个点代表一个基因。红线为标准 LOWESS 的拟合趋势，蓝线为调整后 LOWESS 的趋势。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">It’s worth noting that many of the default settings in <code>chooseRnaHvgs.se()</code> are specifically tuned for scRNA-seq data.
+In particular, we assume that the input data is on the same scale as the log-transformed counts, and that the number of available genes is on the order of several thousands or more.
+These assumptions may not be valid in other contexts where standard LOWESS may be more appropriate.
+For example, we use standard LOWESS to fit a mean-variance trend to spike-in data in Section <a href="#technical-variance">3.6</a>,
+where the <code>chooseRnaHvgs.se()</code> defaults are not suitable due to the lower number of spike-in transcripts.</span><span class="chinese" lang="zh-Hans"><code>chooseRnaHvgs.se()</code> 中许多默认设置专为 scRNA-seq 数据调过。具体来说，假定输入数据与对数变换后的计数处在同一尺度，并且有数千个或更多基因。其他场景可能不满足这些假设，标准 LOWESS 可能更合适。例如，第 <a href="#technical-variance">3.6</a> 节用标准 LOWESS 拟合外源加标数据的均值与方差趋势。外源加标转录本较少，因而不适合使用 <code>chooseRnaHvgs.se()</code> 的默认设置。</span></p>
+<p class="parallel"><span class="english" lang="en">All that said, the precise parametrization of the trend fitting doesn’t actually matter all that much.
+There are so few genes in these sparse intervals that their (lack of) selection as HVGs won’t have a major effect on downstream analyses.
+But sometimes it’s just nice to look at some well-fitted curves.</span><span class="chinese" lang="zh-Hans">实际分析中，趋势拟合参数的精确取值影响并不大。这些稀疏区间里的基因很少，它们入选与否一般不会显著影响下游分析。不过，有时看看拟合得很好的曲线也挺愉快。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="selecting-a-priori-genes-of-interest" number="3.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.5</span> Selecting <em>a priori</em> genes of interest<a aria-label="Anchor link to header" class="anchor-section" href="#selecting-a-priori-genes-of-interest"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.5</span> 按<em>先验知识</em>选择关注的基因</span></h2>
+<p class="parallel"><span class="english" lang="en">A blunt yet effective feature selection strategy is to use pre-defined sets of interesting genes.
+The aim is to focus on specific aspects of biological heterogeneity that may be masked by other factors when using unsupervised methods for HVG selection.
+For example, to study transcriptional changes during the earliest stages of cell fate commitment <span class="citation">(<a href="#ref-messmer2019transcriptional">Messmer et al. 2019</a>)</span>,
+we might focus only on lineage markers to avoid interference from variability in other pathways (e.g., cell cycle, metabolism).
+Using scRNA-seq data in this manner is conceptually equivalent to a fluorescence activated cell sorting (FACS) experiment,
+with the convenience of being able to (re)define the features of interest at any time.
+We provide some examples of <em>a priori</em> selection based on MSigDB gene sets <span class="citation">(<a href="#ref-liberzon2015msigdb">Liberzon et al. 2015</a>)</span> below:</span><span class="chinese" lang="zh-Hans">一种直接而有效的特征选择策略是使用事先定义的感兴趣基因集。这样可以聚焦于某些生物学异质性，因为无监督筛选高变基因时，这些异质性可能被其他因素掩盖。例如，要研究细胞命运决定最早期的转录变化<span class="citation">（<a href="#ref-messmer2019transcriptional">Messmer et al. 2019</a>）</span>，可以只分析谱系标记，避免细胞周期、代谢等其他通路的变异干扰。这样使用 scRNA-seq 数据，在概念上类似荧光激活细胞分选（FACS）实验，同时可以随时重新定义所关心的特征。下面给出按 MSigDB 基因集<span class="citation">（<a href="#ref-liberzon2015msigdb">Liberzon et al. 2015</a>）</span>做<em>先验</em>筛选的例子。</span></p>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" tabindex="-1"></a><span class="fu">library</span>(msigdbr)</span>
+<span id="cb101-2"><a href="#cb101-2" tabindex="-1"></a>c7.sets <span class="ot">&lt;-</span> <span class="fu">msigdbr</span>(<span class="at">species =</span> <span class="st">"Homo sapiens"</span>, <span class="at">category =</span> <span class="st">"C7"</span>)</span>
+<span id="cb101-3"><a href="#cb101-3" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">unique</span>(c7.sets<span class="sc">$</span>gs_name))</span></code></pre></div>
+<pre><code>## [1] "ANDERSON_BLOOD_CN54GP140_ADJUVANTED_WITH_GLA_AF_AGE_18_45YO_1DY_DN"
+## [2] "ANDERSON_BLOOD_CN54GP140_ADJUVANTED_WITH_GLA_AF_AGE_18_45YO_1DY_UP"
+## [3] "ANDERSON_BLOOD_CN54GP140_ADJUVANTED_WITH_GLA_AF_AGE_18_45YO_3DY_DN"
+## [4] "ANDERSON_BLOOD_CN54GP140_ADJUVANTED_WITH_GLA_AF_AGE_18_45YO_3DY_UP"
+## [5] "ANDERSON_BLOOD_CN54GP140_ADJUVANTED_WITH_GLA_AF_AGE_18_45YO_6HR_DN"
+## [6] "ANDERSON_BLOOD_CN54GP140_ADJUVANTED_WITH_GLA_AF_AGE_18_45YO_6HR_UP"</code></pre>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" tabindex="-1"></a><span class="co"># Using the Goldrath sets to distinguish CD8 subtypes</span></span>
+<span id="cb103-2"><a href="#cb103-2" tabindex="-1"></a>cd8.sets <span class="ot">&lt;-</span> c7.sets[<span class="fu">grep</span>(<span class="st">"GOLDRATH"</span>, c7.sets<span class="sc">$</span>gs_name),]</span>
+<span id="cb103-3"><a href="#cb103-3" tabindex="-1"></a>cd8.genes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(sce<span class="fl">.10</span>x) <span class="sc">%in%</span> cd8.sets<span class="sc">$</span>ensembl_gene</span>
+<span id="cb103-4"><a href="#cb103-4" tabindex="-1"></a><span class="fu">summary</span>(cd8.genes)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical   32851     843</code></pre>
+<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" tabindex="-1"></a><span class="co"># Using GSE11924 to distinguish between T helper subtypes</span></span>
+<span id="cb105-2"><a href="#cb105-2" tabindex="-1"></a>th.sets <span class="ot">&lt;-</span> c7.sets[<span class="fu">grep</span>(<span class="st">"GSE11924"</span>, c7.sets<span class="sc">$</span>gs_name),]</span>
+<span id="cb105-3"><a href="#cb105-3" tabindex="-1"></a>th.genes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(sce<span class="fl">.10</span>x) <span class="sc">%in%</span> th.sets<span class="sc">$</span>ensembl_gene</span>
+<span id="cb105-4"><a href="#cb105-4" tabindex="-1"></a><span class="fu">summary</span>(th.genes)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical   31722    1972</code></pre>
+<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" tabindex="-1"></a><span class="co"># Using GSE11961 to distinguish between B cell subtypes</span></span>
+<span id="cb107-2"><a href="#cb107-2" tabindex="-1"></a>b.sets <span class="ot">&lt;-</span> c7.sets[<span class="fu">grep</span>(<span class="st">"GSE11961"</span>, c7.sets<span class="sc">$</span>gs_name),]</span>
+<span id="cb107-3"><a href="#cb107-3" tabindex="-1"></a>b.genes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(sce<span class="fl">.10</span>x) <span class="sc">%in%</span> b.sets<span class="sc">$</span>ensembl_gene</span>
+<span id="cb107-4"><a href="#cb107-4" tabindex="-1"></a><span class="fu">summary</span>(b.genes)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical   27995    5699</code></pre>
+<p class="parallel"><span class="english" lang="en">Don’t be ashamed to take advantage of prior biological knowledge during feature selection to address specific hypotheses!
+We say this because a common refrain in genomics is that the data analysis should be “unbiased”, i.e., free from any biological preconceptions.
+Which is fine and all, but such “biases” are already present at every stage, starting with experimental design and ending with the interpretation of the data.
+So if we already know what we’re looking for, why not make life simpler and just go for it?
+Of course, the downside of focusing on pre-defined genes is that it will limit our capacity to detect novel or unexpected aspects of variation.
+Thus, this kind of focused analysis should be complementary to (rather than a replacement for) the unsupervised feature selection strategies discussed above.</span><span class="chinese" lang="zh-Hans">为了检验特定假设，尽管在特征选择时利用已有的生物学知识。基因组学中常有人说，数据分析应当「无偏」，也就是不带生物学成见。这个愿望可以理解，但从实验设计到数据解读，先验判断早已贯穿其中。既然知道自己想找什么，直接聚焦可以简化分析。聚焦于预先定义的基因，也会限制发现新的或出乎意料的变异。因此，这种聚焦分析适合用来补充上面的无监督特征选择策略。</span></p>
+<p class="parallel"><span class="english" lang="en">We can also invert this reasoning to remove genes that are unlikely to be of interest prior to downstream analyses.
+This eliminates unwanted variation that could mask relevant biology and interfere with interpretation of the results.
+Ribosomal protein genes or mitochondrial genes are common candidates for removal, especially in situations with varying levels of cell damage within a population.
+For immune cell subsets, we might also be inclined to remove immunoglobulin genes and T cell receptor genes for which clonal expression introduces irrelevant population structure.</span><span class="chinese" lang="zh-Hans">也可以反过来思考，在下游分析前滤掉不太可能相关的基因。这可以消除非目标变异，以免掩盖相关生物学信号并干扰结果解读。核糖体蛋白基因和线粒体基因是常见的候选，尤其在群体中细胞受损程度不一时。对于免疫细胞亚群，也可能去掉免疫球蛋白基因和 T 细胞受体基因，因为它们的克隆特异性表达会引入与研究问题无关的群体结构。</span></p>
+<div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" tabindex="-1"></a><span class="co"># Identifying ribosomal proteins:</span></span>
+<span id="cb109-2"><a href="#cb109-2" tabindex="-1"></a>ribo.discard <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">"^RP[SL]</span><span class="sc">\\</span><span class="st">d+"</span>, <span class="fu">rowData</span>(sce<span class="fl">.10</span>x)<span class="sc">$</span>Symbol)</span>
+<span id="cb109-3"><a href="#cb109-3" tabindex="-1"></a><span class="fu">sum</span>(ribo.discard)</span></code></pre></div>
+<pre><code>## [1] 99</code></pre>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" tabindex="-1"></a><span class="co"># A more curated approach for identifying ribosomal protein genes:</span></span>
+<span id="cb111-2"><a href="#cb111-2" tabindex="-1"></a>c2.sets <span class="ot">&lt;-</span> <span class="fu">msigdbr</span>(<span class="at">species =</span> <span class="st">"Homo sapiens"</span>, <span class="at">category =</span> <span class="st">"C2"</span>)</span>
+<span id="cb111-3"><a href="#cb111-3" tabindex="-1"></a>ribo.set <span class="ot">&lt;-</span> c2.sets[c2.sets<span class="sc">$</span>gs_name<span class="sc">==</span><span class="st">"KEGG_RIBOSOME"</span>,]<span class="sc">$</span>ensembl_gene</span>
+<span id="cb111-4"><a href="#cb111-4" tabindex="-1"></a>ribo.discard <span class="ot">&lt;-</span> <span class="fu">rownames</span>(sce<span class="fl">.10</span>x) <span class="sc">%in%</span> ribo.set</span>
+<span id="cb111-5"><a href="#cb111-5" tabindex="-1"></a><span class="fu">sum</span>(ribo.discard)</span></code></pre></div>
+<pre><code>## [1] 87</code></pre>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" tabindex="-1"></a><span class="fu">library</span>(AnnotationHub)</span>
+<span id="cb113-2"><a href="#cb113-2" tabindex="-1"></a>edb <span class="ot">&lt;-</span> <span class="fu">AnnotationHub</span>()[[<span class="st">"AH73881"</span>]]</span>
+<span id="cb113-3"><a href="#cb113-3" tabindex="-1"></a>anno <span class="ot">&lt;-</span> <span class="fu">select</span>(edb, <span class="at">keys=</span><span class="fu">rowData</span>(sce<span class="fl">.10</span>x)<span class="sc">$</span>ID, <span class="at">keytype=</span><span class="st">"GENEID"</span>, </span>
+<span id="cb113-4"><a href="#cb113-4" tabindex="-1"></a>    <span class="at">columns=</span><span class="st">"TXBIOTYPE"</span>)</span>
+<span id="cb113-5"><a href="#cb113-5" tabindex="-1"></a></span>
+<span id="cb113-6"><a href="#cb113-6" tabindex="-1"></a><span class="co"># Removing immunoglobulin variable chains:</span></span>
+<span id="cb113-7"><a href="#cb113-7" tabindex="-1"></a>igv.set <span class="ot">&lt;-</span> anno<span class="sc">$</span>GENEID[anno<span class="sc">$</span>TXBIOTYPE <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"IG_V_gene"</span>, <span class="st">"IG_V_pseudogene"</span>)]</span>
+<span id="cb113-8"><a href="#cb113-8" tabindex="-1"></a>igv.discard <span class="ot">&lt;-</span> <span class="fu">rownames</span>(sce<span class="fl">.10</span>x) <span class="sc">%in%</span> igv.set</span>
+<span id="cb113-9"><a href="#cb113-9" tabindex="-1"></a><span class="fu">sum</span>(igv.discard)</span></code></pre></div>
+<pre><code>## [1] 326</code></pre>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" tabindex="-1"></a><span class="co"># Removing TCR variable chains:</span></span>
+<span id="cb115-2"><a href="#cb115-2" tabindex="-1"></a>tcr.set <span class="ot">&lt;-</span> anno<span class="sc">$</span>GENEID[anno<span class="sc">$</span>TXBIOTYPE <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"TR_V_gene"</span>, <span class="st">"TR_V_pseudogene"</span>)]</span>
+<span id="cb115-3"><a href="#cb115-3" tabindex="-1"></a>tcr.discard <span class="ot">&lt;-</span> <span class="fu">rownames</span>(sce<span class="fl">.10</span>x) <span class="sc">%in%</span> tcr.set</span>
+<span id="cb115-4"><a href="#cb115-4" tabindex="-1"></a><span class="fu">sum</span>(tcr.discard)</span></code></pre></div>
+<pre><code>## [1] 138</code></pre>
+<p class="parallel"><span class="english" lang="en">We tend to err on the side of caution and abstain from preemptive filtering on biological function until these genes are demonstrably problematic in downstream analyses.</span><span class="chinese" lang="zh-Hans">我们通常先保留这些基因，等到确认它们确实给下游分析带来问题，再考虑按生物学功能过滤。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="technical-variance" number="3.6">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">3.6</span> Quantifying technical noise<a aria-label="Anchor link to header" class="anchor-section" href="#technical-variance"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">3.6</span> 量化技术噪声</span></h2>
+<p class="parallel"><span class="english" lang="en">Back in the old days, everyone was obsessed with modelling the gene-wise variability in scRNA-seq data <span class="citation">(<a href="#ref-brennecke2013accounting">Brennecke et al. 2013</a>; <a href="#ref-vallejos2015basics">Vallejos, Marioni, and Richardson 2015</a>; <a href="#ref-kim2015characterizing">Kim et al. 2015</a>)</span>.
+Spike-in transcripts were critical to this effort as they allowed us to decompose each gene’s variance into technical and biological components.
+As spike-ins should not be subject to biological effects, the variance in spike-in expression could be used as an estimate of the technical component.
+Subtracting the spike-in variance from the variance of an endogenous gene at a similar abundance would yield an estimate of the biological component.
+Sadly, those days are gone and people don’t care about variance decomposition anymore.
+But for old times’ sake, we’ll demonstrate how to do this with the <span class="citation">Zeisel et al. (<a href="#ref-zeisel2015brain">2015</a>)</span> dataset:</span><span class="chinese" lang="zh-Hans">从前，很多人热衷于为 scRNA-seq 数据中各基因的变异建模<span class="citation">（<a href="#ref-brennecke2013accounting">Brennecke et al. 2013</a>；<a href="#ref-vallejos2015basics">Vallejos、Marioni 和 Richardson 2015</a>；<a href="#ref-kim2015characterizing">Kim et al. 2015</a>）</span>。外源加标转录本是关键，因为它们使我们能把各基因的方差分解成技术成分和生物学成分。外源加标原则上不受生物学效应影响，所以外源加标表达量的方差可估计技术成分。用某一内源基因的方差减去丰度相近的加标转录本的方差，可估计生物学成分。如今方差分解已经没有从前那么热门了。为回顾当年的方法，我们用 <span class="citation">Zeisel et al.（<a href="#ref-zeisel2015brain">2015</a>）</span> 数据集做一次演示。</span></p>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb117-2"><a href="#cb117-2" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>()</span>
+<span id="cb117-3"><a href="#cb117-3" tabindex="-1"></a>is.mito.zeisel <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.zeisel)<span class="sc">$</span>featureType<span class="sc">==</span><span class="st">"mito"</span></span>
+<span id="cb117-4"><a href="#cb117-4" tabindex="-1"></a></span>
+<span id="cb117-5"><a href="#cb117-5" tabindex="-1"></a><span class="co"># Performing some QC to set up the dataset prior to normalization.</span></span>
+<span id="cb117-6"><a href="#cb117-6" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb117-7"><a href="#cb117-7" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.zeisel, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.zeisel), <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>)</span>
+<span id="cb117-8"><a href="#cb117-8" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> sce.qc.zeisel[,sce.qc.zeisel<span class="sc">$</span>keep]</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We compute log-normalized expression values for endogenous genes and spike-in transcripts with their respective size factors.
+Unlike Section <a href="scrapbook-normalization.html#normalization-by-spike-ins">2.5</a>, we still use the library size factors for the endogenous genes as we are not currently interested in changes in total RNA content.
+Both sets of size factors are centered to preserve the scale of the original counts, ensuring that normalized abundances are comparable between genes and spike-ins.
+(This is a bit more complicated with blocking, as the mean of the spike-in factors within each block must be scaled to the mean of the library size factors in that block;
+this is handled by setting <code>block=</code> in <code>normalizeRnaCountsWithSpikeIns.se()</code>, but for brevity, we won’t show that here.)</span><span class="chinese" lang="zh-Hans">分别用内源基因和外源加标转录本各自的尺寸因子，计算其对数归一化表达值。此处关注的目标与第 <a href="scrapbook-normalization.html#normalization-by-spike-ins">2.5</a> 节不同，我们无需保留总 RNA 含量变化，因而内源基因仍用基于文库大小的尺寸因子。两组尺寸因子都做中心化，保留原始计数尺度，让基因与外源加标的归一化丰度可以互比。若按组计算会稍复杂，需要将每组外源加标尺寸因子的均值缩放到该组基于文库大小的尺寸因子的均值。可在 <code>normalizeRnaCountsWithSpikeIns.se()</code> 中设置 <code>block=</code> 完成，为简洁起见这里略去。</span></p>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" tabindex="-1"></a>sce.norm.zeisel <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCountsWithSpikeIns.se</span>(</span>
+<span id="cb118-2"><a href="#cb118-2" tabindex="-1"></a>    sce.qc.zeisel,</span>
+<span id="cb118-3"><a href="#cb118-3" tabindex="-1"></a>    <span class="at">spike.altexps=</span><span class="st">"ERCC"</span>,</span>
+<span id="cb118-4"><a href="#cb118-4" tabindex="-1"></a>    <span class="at">use.spike.ins.for.endogenous=</span><span class="cn">FALSE</span> <span class="co"># spike-in factors only used to normalize spike-in counts.</span></span>
+<span id="cb118-5"><a href="#cb118-5" tabindex="-1"></a>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We fit a mean-dependent trend to the variances of the spike-in transcripts (Figure <a href="#fig:trend-plot-spike-in">3.4</a>).
+At any given mean, the fitted value of the spike-in trend represents an estimate of the techical component of the variance.
+This assumes that an endogenous gene is subject to the same technical noise as a spike-in transcript of the same abundance.
+The residual from the trend represents each gene’s biological component of variation, which can be used to select HVGs as previously described.</span><span class="chinese" lang="zh-Hans">将外源加标转录本的方差拟合为均值的函数（图 <a href="#fig:trend-plot-spike-in">3.4</a>）。在给定均值处，外源加标曲线的拟合值估计方差的技术成分。这里假定同等丰度的内源基因与外源加标转录本受到相同的技术噪声。各基因相对于这条曲线的残差代表生物学变异成分，可按前面的方法用来筛选高变基因。</span></p>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" tabindex="-1"></a>sce.var.zeisel <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgsWithSpikeIns.se</span>(sce.norm.zeisel, <span class="at">spike.altexp=</span><span class="st">"ERCC"</span>)</span>
+<span id="cb119-2"><a href="#cb119-2" tabindex="-1"></a>var.gene.zeisel <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.var.zeisel)</span>
+<span id="cb119-3"><a href="#cb119-3" tabindex="-1"></a><span class="fu">summary</span>(var.gene.zeisel<span class="sc">$</span>residuals)</span></code></pre></div>
+<pre><code>##       Min.    1st Qu.     Median       Mean    3rd Qu.       Max. 
+## -0.0439129 -0.0003047  0.0155817  0.1348219  0.1285275 15.0815244</code></pre>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" tabindex="-1"></a><span class="fu">summary</span>(var.gene.zeisel<span class="sc">$</span>hvg)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical   16006    4000</code></pre>
+<div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" tabindex="-1"></a><span class="fu">plot</span>(var.gene.zeisel<span class="sc">$</span>means, var.gene.zeisel<span class="sc">$</span>variances,</span>
+<span id="cb123-2"><a href="#cb123-2" tabindex="-1"></a>    <span class="at">col=</span><span class="fu">ifelse</span>(var.gene.zeisel<span class="sc">$</span>hvg, <span class="st">"black"</span>, <span class="st">"grey"</span>), </span>
+<span id="cb123-3"><a href="#cb123-3" tabindex="-1"></a>    <span class="at">xlab=</span><span class="st">"Mean of log-expression"</span>, <span class="at">ylab=</span><span class="st">"Variance of log-expression"</span>, <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span><span class="fl">0.5</span>)</span>
+<span id="cb123-4"><a href="#cb123-4" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">col=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"grey"</span>), <span class="at">pch=</span><span class="dv">16</span>, <span class="at">legend=</span><span class="fu">c</span>(<span class="st">"HVG"</span>, <span class="st">"not HVG"</span>))</span>
+<span id="cb123-5"><a href="#cb123-5" tabindex="-1"></a></span>
+<span id="cb123-6"><a href="#cb123-6" tabindex="-1"></a>var.spike.zeisel <span class="ot">&lt;-</span> <span class="fu">rowData</span>(<span class="fu">altExp</span>(sce.var.zeisel, <span class="st">"ERCC"</span>))</span>
+<span id="cb123-7"><a href="#cb123-7" tabindex="-1"></a><span class="fu">points</span>(var.spike.zeisel<span class="sc">$</span>means, var.spike.zeisel<span class="sc">$</span>variances, <span class="at">col=</span><span class="st">"dodgerblue"</span>, <span class="at">pch=</span><span class="dv">4</span>)</span>
+<span id="cb123-8"><a href="#cb123-8" tabindex="-1"></a></span>
+<span id="cb123-9"><a href="#cb123-9" tabindex="-1"></a>trend.spike.zeisel <span class="ot">&lt;-</span> <span class="fu">approxfun</span>(var.spike.zeisel<span class="sc">$</span>means, var.spike.zeisel<span class="sc">$</span>fitted)</span>
+<span id="cb123-10"><a href="#cb123-10" tabindex="-1"></a><span class="fu">curve</span>(trend.spike.zeisel, <span class="at">add=</span><span class="cn">TRUE</span>, <span class="at">col=</span><span class="st">"dodgerblue"</span>, <span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb123-11"><a href="#cb123-11" tabindex="-1"></a></span>
+<span id="cb123-12"><a href="#cb123-12" tabindex="-1"></a><span class="co"># Fit a trend to the endogenous genes for comparison.</span></span>
+<span id="cb123-13"><a href="#cb123-13" tabindex="-1"></a>fit.endogenous.zeisel <span class="ot">&lt;-</span> <span class="fu">fitVarianceTrend</span>(var.gene.zeisel<span class="sc">$</span>means, var.gene.zeisel<span class="sc">$</span>variances)</span>
+<span id="cb123-14"><a href="#cb123-14" tabindex="-1"></a>trend.endogenous.zeisel <span class="ot">&lt;-</span> <span class="fu">approxfun</span>(var.gene.zeisel<span class="sc">$</span>means, fit.endogenous.zeisel<span class="sc">$</span>fitted)</span>
+<span id="cb123-15"><a href="#cb123-15" tabindex="-1"></a><span class="fu">curve</span>(trend.endogenous.zeisel, <span class="at">add=</span><span class="cn">TRUE</span>, <span class="at">col=</span><span class="st">"salmon"</span>, <span class="at">lwd=</span><span class="dv">2</span>, <span class="at">lty=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:trend-plot-spike-in" style="display:block;"></span>
+<img alt="Variance of endogenous genes (black for HVGs, grey otherwise) and spike-in transcripts (blue crosses) in the Zeisel brain dataset, as a function of the mean. Trends are fitted to the spike-in transcripts (blue full) and endogenous genes (red dashed)." src="assets/scrapbook/feature-selection_files/figure-html/trend-plot-spike-in-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 3.4: Variance of endogenous genes (black for HVGs, grey otherwise) and spike-in transcripts (blue crosses) in the Zeisel brain dataset, as a function of the mean. Trends are fitted to the spike-in transcripts (blue full) and endogenous genes (red dashed).
+</span><span class="chinese" lang="zh-Hans">图 3.4。Zeisel 脑数据集中内源基因与外源加标转录本的方差随均值的变化。黑点为高变基因，灰点为其余内源基因，蓝色叉号为外源加标转录本。蓝色实线为外源加标转录本的拟合趋势，红色虚线为内源基因的拟合趋势。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">In practice, using the biological component from the spike-in trend doesn’t provide much benefit over the residuals from the trend fitted to the endogenous genes.
+Oh well.</span><span class="chinese" lang="zh-Hans">实践中，比起用内源基因拟合趋势后的残差，用加标趋势估计的生物学成分来选高变基因，并没有多少额外收益。也就这样了。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-2">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-2"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] AnnotationHub_4.4.0         BiocFileCache_3.4.0        
+##  [3] dbplyr_2.6.0                msigdbr_26.1.1             
+##  [5] ensembldb_2.38.0            AnnotationFilter_1.38.0    
+##  [7] GenomicFeatures_1.66.0      AnnotationDbi_1.76.0       
+##  [9] scRNAseq_2.27.0             scrapper_1.8.0             
+## [11] DropletUtils_1.34.0         SingleCellExperiment_1.36.0
+## [13] SummarizedExperiment_1.44.0 Biobase_2.74.0             
+## [15] GenomicRanges_1.66.0        Seqinfo_1.4.0              
+## [17] IRanges_2.48.0              S4Vectors_0.52.0           
+## [19] BiocGenerics_0.60.0         generics_0.1.4             
+## [21] MatrixGenerics_1.26.0       matrixStats_1.5.0          
+## [23] DropletTestFiles_1.23.0    
+## 
+## loaded via a namespace (and not attached):
+##   [1] DBI_1.3.0                 bitops_1.1-0             
+##   [3] httr2_1.3.0               rlang_1.3.0              
+##   [5] magrittr_2.0.5            otel_0.3.0               
+##   [7] gypsum_1.10.0             compiler_4.6.1           
+##   [9] RSQLite_3.53.3            DelayedMatrixStats_1.36.0
+##  [11] png_0.1-9                 vctrs_0.7.3              
+##  [13] ProtGenerics_1.46.0       pkgconfig_2.0.3          
+##  [15] crayon_1.5.3              fastmap_1.2.0            
+##  [17] XVector_0.54.0            scuttle_1.24.0           
+##  [19] Rsamtools_2.30.0          rmarkdown_2.32           
+##  [21] UCSC.utils_1.10.0         purrr_1.2.2              
+##  [23] bit_4.6.0                 xfun_0.62                
+##  [25] cachem_1.1.0              beachmat_2.30.0          
+##  [27] cigarillo_1.4.0           GenomeInfoDb_1.50.0      
+##  [29] jsonlite_2.0.0            blob_1.3.0               
+##  [31] rhdf5filters_1.26.0       DelayedArray_0.40.0      
+##  [33] Rhdf5lib_2.2.0            BiocParallel_1.48.0      
+##  [35] parallel_4.6.1            R6_2.6.1                 
+##  [37] bslib_0.12.0              limma_4.0.0              
+##  [39] rtracklayer_1.74.0        jquerylib_0.1.4          
+##  [41] assertthat_0.2.1          Rcpp_1.1.2               
+##  [43] bookdown_0.48             knitr_1.52               
+##  [45] R.utils_2.13.0            BiocBaseUtils_1.16.0     
+##  [47] Matrix_1.7-6              tidyselect_1.2.1         
+##  [49] abind_1.4-8               yaml_2.3.12              
+##  [51] codetools_0.2-20          curl_8.2.0               
+##  [53] alabaster.sce_1.14.0      lattice_0.23-1           
+##  [55] tibble_3.3.1              withr_3.0.3              
+##  [57] KEGGREST_1.54.0           evaluate_1.0.5           
+##  [59] alabaster.schemas_1.14.0  ExperimentHub_3.4.0      
+##  [61] Biostrings_2.82.0         pillar_1.11.1            
+##  [63] BiocManager_1.30.27       filelock_1.0.3           
+##  [65] RCurl_1.98-1.20           BiocVersion_3.24.0       
+##  [67] alabaster.base_1.14.0     sparseMatrixStats_1.26.0 
+##  [69] alabaster.ranges_1.14.0   glue_1.8.1               
+##  [71] lazyeval_0.2.3            alabaster.matrix_1.14.0  
+##  [73] tools_4.6.1               BiocIO_1.24.0            
+##  [75] BiocNeighbors_2.8.0       GenomicAlignments_1.50.0 
+##  [77] XML_3.99-0.25             rhdf5_2.58.0             
+##  [79] grid_4.6.1                edgeR_5.0.0              
+##  [81] HDF5Array_1.42.1          restfulr_0.0.17          
+##  [83] cli_3.6.6                 rappdirs_0.3.4           
+##  [85] S4Arrays_1.14.0           dplyr_1.2.1              
+##  [87] alabaster.se_1.14.0       R.methodsS3_1.8.2        
+##  [89] sass_0.5.0                digest_0.6.39            
+##  [91] SparseArray_1.14.0        dqrng_0.4.1              
+##  [93] rjson_0.2.23              memoise_2.0.1            
+##  [95] htmltools_0.5.9           R.oo_1.27.1              
+##  [97] lifecycle_1.0.5           h5mread_1.6.0            
+##  [99] httr_1.4.9                statmod_1.5.2            
+## [101] bit64_4.8.6</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-brennecke2013accounting">
+Brennecke, P., S. Anders, J. K. Kim, A. A. Kołodziejczyk, X. Zhang, V. Proserpio, B. Baying, et al. 2013. <span>“<span class="nocase"><span>A</span>ccounting for technical noise in single-cell <span>R</span><span>N</span><span>A</span>-seq experiments</span>.”</span> <em>Nat. Methods</em> 10 (11): 1093–95.
+</div>
+<div class="csl-entry" id="ref-cleveland1979robust">
+Cleveland, W. S. 1979. <span>“Robust Locally Weighted Regression and Smoothing Scatterplots.”</span> <em>J. Am. Stat. Assoc.</em> 74 (368): 829–36.
+</div>
+<div class="csl-entry" id="ref-kim2015characterizing">
+Kim, J. K., A. A. Kołodziejczyk, T. Illicic, S. A. Teichmann, and J. C. Marioni. 2015. <span>“<span class="nocase"><span>C</span>haracterizing noise structure in single-cell <span>R</span><span>N</span><span>A</span>-seq distinguishes genuine from technical stochastic allelic expression</span>.”</span> <em>Nat. Commun.</em> 6: 8687.
+</div>
+<div class="csl-entry" id="ref-law2014voom">
+Law, C. W., Y. Chen, W. Shi, and G. K. Smyth. 2014. <span>“<span class="nocase">voom: <span>P</span>recision weights unlock linear model analysis tools for <span>R</span><span>N</span><span>A</span>-seq read counts</span>.”</span> <em>Genome Biol.</em> 15 (2): R29.
+</div>
+<div class="csl-entry" id="ref-liberzon2015msigdb">
+Liberzon, A., C. Birger, H. Thorvaldsdóttir, M. Ghandi, J. P. Mesirov, and P. Tamayo. 2015. <span>“<span class="nocase"><span>T</span>he <span>M</span>olecular <span>S</span>ignatures <span>D</span>atabase (<span>M</span><span>S</span>ig<span>D</span><span>B</span>) hallmark gene set collection</span>.”</span> <em>Cell. Syst.</em> 1 (6): 417–25.
+</div>
+<div class="csl-entry" id="ref-lun2017assessing">
+Lun, A. T. L., F. J. Calero-Nieto, L. Haim-Vilmovsky, B. Gottgens, and J. C. Marioni. 2017. <span>“<span class="nocase"><span>A</span>ssessing the reliability of spike-in normalization for analyses of single-cell <span>R</span><span>N</span><span>A</span> sequencing data</span>.”</span> <em>Genome Res.</em> 27 (11): 1795–1806.
+</div>
+<div class="csl-entry" id="ref-lun2016step">
+Lun, A. T. L., D. J. McCarthy, and J. C. Marioni. 2016. <span>“<span class="nocase"><span>A</span> step-by-step workflow for low-level analysis of single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>F1000Res.</em> 5 (August).
+</div>
+<div class="csl-entry" id="ref-messmer2019transcriptional">
+Messmer, T., F. von Meyenn, A. Savino, F. Santos, H. Mohammed, A. T. L. Lun, J. C. Marioni, and W. Reik. 2019. <span>“<span class="nocase"><span>T</span>ranscriptional heterogeneity in naive and primed human pluripotent stem cells at single-cell resolution</span>.”</span> <em>Cell. Rep.</em> 26 (4): 815–24.
+</div>
+<div class="csl-entry" id="ref-segerstolpe2016singlecell">
+Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. <span>“<span class="nocase"><span>S</span>ingle-cell transcriptome profiling of human pancreatic islets in health and type 2 diabetes</span>.”</span> <em>Cell Metab.</em> 24 (4): 593–607.
+</div>
+<div class="csl-entry" id="ref-vallejos2015basics">
+Vallejos, C. A., J. C. Marioni, and S. Richardson. 2015. <span>“<span class="nocase"><span>B</span><span>A</span><span>S</span>i<span>C</span><span>S</span>: Bayesian analysis of single-cell sequencing data</span>.”</span> <em>PLoS Comput. Biol.</em> 11 (6): e1004333.
+</div>
+<div class="csl-entry" id="ref-zeisel2015brain">
+Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. <span>“<span class="nocase"><span>B</span>rain structure. <span>C</span>ell types in the mouse cortex and hippocampus revealed by single-cell <span>R</span><span>N</span><span>A</span>-seq</span>.”</span> <em>Science</em> 347 (6226): 1138–42.
+</div>
+<div class="csl-entry" id="ref-zheng2017massively">
+Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. <span>“<span class="nocase"><span>M</span>assively parallel digital transcriptional profiling of single cells</span>.”</span> <em>Nat. Commun.</em> 8 (January): 14049.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="7">
+<li id="fn7"><p class="parallel"><span class="english" lang="en">
+And even VSTs need to deal with a trend at small counts.
+A gene with a mean of zero will also have a variance of zero, and the variance has to become positive with increasing mean, so at some point, a trend will manifest.<a class="footnote-back" href="#fnref7">↩︎</a></span><span class="chinese" lang="zh-Hans">即使是方差稳定变换（VST），也得面对低计数区间的趋势。一个基因的均值为零时，方差也为零。随着均值升高，方差会从零变为正，因此终会出现趋势。<a class="footnote-back" href="#fnref7">↩︎</a></span></p></li>
+<li id="fn8"><p class="parallel"><span class="english" lang="en">
+It would be another story if we were doing some confirmatory analysis with rigorous hypothesis testing.
+In such cases, it would be improper to shop around for the best parameters that gives us the result that we want.
+Fortunately, single-cell analyses have looser standards as we often don’t know what we’re looking for.<a class="footnote-back" href="#fnref8">↩︎</a></span><span class="chinese" lang="zh-Hans">如果是在做严格检验假设的验证性分析，情况就不同了。此时，反复挑选参数以求得到预想的结果并不恰当。单细胞探索性分析往往还没有明确想找什么，因此在参数选择上宽松些。<a class="footnote-back" href="#fnref8">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-normalization.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-principal-components-analysis.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/feature-selection.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/feature-selection.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/feature-selection.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

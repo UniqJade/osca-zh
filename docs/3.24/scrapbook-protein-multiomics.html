@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>蛋白质多组学 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="蛋白质多组学 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="蛋白质多组学 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-ambient-contamination.html" rel="prev"/>
+<link href="scrapbook-nuclei-only-analysis.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/protein-multiomics.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="protein-multiomics" number="11">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 11</span> Protein multiomics<a aria-label="Anchor link to header" class="anchor-section" href="#protein-multiomics"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 11 章</span> 蛋白质多组学</span></h1>
+<div class="section level2 hasAnchor" id="motivation-9" number="11.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">11.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-9"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">11.1</span> 为什么联合分析 RNA 和蛋白质</span></h2>
+<p class="parallel"><span class="english" lang="en">Cellular indexing of transcriptomes and epitopes by sequencing (CITE-seq) simultaneously quantifies gene expression and surface protein abundance in each cell <span class="citation">(<a href="#ref-stoeckius2017simultaneous">Stoeckius et al. 2017</a>)</span>.
+First, we create antibodies against the proteins of interest and conjugate them to synthetic RNA tags, i.e., antibody-derived tags (ADTs)<a class="footnote-ref" href="#fn41" id="fnref41"><sup>41</sup></a>.
+Cells are labelled with these antibodies and processed with single-cell technologies like 10X Genomics.
+For each cell, both ADTs and endogenous transcripts are reverse-transcribed into cDNA and sequenced.
+This yields a set of counts for the ADTs, to quantify the abundance of each selected protein; and another set of counts for the genes, as in scRNA-seq.
+We can then examine aspects of the proteome (e.g., post-translational modifications) and other cellular features that would normally be overlooked in transcriptomic studies.</span><span class="chinese" lang="zh-Hans">转录组与表位的细胞索引测序（CITE-seq）可在每个细胞中同时量化基因表达和表面蛋白丰度<span class="citation">（<a href="#ref-stoeckius2017simultaneous">Stoeckius et al. 2017</a>）</span>。用偶联了合成寡核苷酸的抗体标记目标蛋白。抗体携带的序列称为抗体衍生标签（ADT）<a class="footnote-ref" href="#fn41"><sup>41</sup></a>。用这些抗体标记细胞后，再用 10X Genomics 等单细胞技术处理。制备文库时，内源转录本经逆转录形成 cDNA，ADT 的序列信息也被记录下来，随后分别进行测序定量。这样得到两套计数，一套用 ADT 量化各个目标蛋白的丰度，另一套像 scRNA-seq 一样量化基因表达。由此可以考察蛋白质组的特征（如翻译后修饰），以及通常难以通过转录组研究看到的其他细胞特征。</span></p><p class="translator-note"><strong>译注</strong>　Stoeckius 等人的 CITE-seq 原始论文采用 DNA 寡核苷酸标签，见论文图 1a。此处译文用「寡核苷酸」表示抗体标签。<a href="https://doi.org/10.1038/nmeth.4380">CITE-seq 原始论文</a></p>
+<p class="parallel"><span class="english" lang="en">To analyze CITE-seq data, we split the dataset into the RNA and ADT counts and apply usual steps (quality control, normalization, etc.) to each modality.
+For the RNA modality, we can re-use the same functions from the previous chapters as if the data were generated from an scRNA-seq experiment.
+For ADTs, some tweaks are necessary to account for unique aspects of the ADT counts -
+specifically, fewer features are available as the proteins of interest were chosen by the reseacher,
+and the coverage of each ADT is much deeper as the sequencing resources are concentrated into a smaller number of features.
+Once modality-specific processing is complete, we combine the ADT and RNA data so that information in both modalities are used in downstream steps like clustering.</span><span class="chinese" lang="zh-Hans">分析 CITE-seq 数据时，将数据拆成 RNA 和 ADT 两类计数，并分别对各模态进行质控、归一化等常规步骤。对 RNA 模态，可把它当作普通 scRNA-seq 数据，沿用前几章的函数。对 ADT 模态，需要针对 ADT 计数的特点做一些调整。目标蛋白由研究者选定，所以可用特征数量较少，测序资源集中在这些特征上，各 ADT 的测序覆盖度也更深。各模态分别处理完毕后，再合并 ADT 与 RNA 数据，以便在聚类等下游环节利用两种模态的信息。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="quality-control-1" number="11.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">11.2</span> Quality control<a aria-label="Anchor link to header" class="anchor-section" href="#quality-control-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">11.2</span> 质量控制</span></h2>
+<p class="parallel"><span class="english" lang="en">As in the RNA-based analysis, we want to remove cells in which ADTs were not efficiently captured or sequenced.
+This involves similar QC metrics to those described in Chapter <a href="scrapbook-quality-control.html#quality-control">1</a>, specifically:</span><span class="chinese" lang="zh-Hans">与 RNA 分析类似，需要剔除 ADT 捕获效率低或测序质量差的细胞。为此使用与第 <a href="scrapbook-quality-control.html#quality-control">1</a> 章相近的质控指标，具体包括以下两项。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">The number of ADTs detected (i.e., with non-zero counts) in each cell.
+We expect non-zero counts for most ADTs in each cell, even if the corresponding protein target is not present on the cell surface.
+This is due to deeper sequencing coverage that detects up free-floating antibodies in the ambient solution or antibodies that are non-specifically bound to the cell membrance.
+An unusually low number of detected features is indicative of a failure in library preparation or sequencing.</span><span class="chinese" lang="zh-Hans">每个细胞检出的 ADT 数，即计数非零的 ADT 数量。即使细胞表面没有对应的目标蛋白，我们也预期多数 ADT 在每个细胞中会有非零计数。较深的测序覆盖度能检出环境溶液中游离的抗体，或非特异性结合在细胞膜上的抗体。检出的特征数异常偏低，提示文库制备或测序可能出了问题。</span></li>
+<li class="parallel"><span class="english" lang="en">The sum of counts for isotype control (IgG) antibodies.
+IgG controls lack a specific target in the cell but otherwise have similar properties to the primary antibodies against the proteins of interest.
+The coverage of these control ADTs serves as a measure of non-specific binding in each cell.
+A large sum for the controls is indicative of a problem with specificity, possibly even the formation of undesirable protein aggregates.</span><span class="chinese" lang="zh-Hans">同型对照（IgG）抗体的总计数。IgG 对照在细胞中没有特异性靶标，其余性质则与识别目标蛋白的一抗相近。用这些对照 ADT 的计数衡量每个细胞的非特异性结合。对照总计数偏高提示特异性有问题，甚至可能形成了不需要的蛋白质聚集体。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">We demonstrate using a PBMC dataset from 10X Genomics <span class="citation">(<a href="#ref-zheng2017massively">Zheng et al. 2017</a>)</span> that contains quantified abundances for a number of interesting surface proteins.</span><span class="chinese" lang="zh-Hans">这里用 10X Genomics 的 PBMC 数据集演示<span class="citation">（<a href="#ref-zheng2017massively">Zheng et al. 2017</a>）</span>，其中量化了多种值得关注的表面蛋白丰度。</span></p>
+<div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="#cb312-1" tabindex="-1"></a><span class="fu">library</span>(DropletTestFiles)</span>
+<span id="cb312-2"><a href="#cb312-2" tabindex="-1"></a>path.pbmc <span class="ot">&lt;-</span> <span class="fu">getTestFile</span>(<span class="st">"tenx-3.0.0-pbmc_10k_protein_v3/1.0.0/filtered.tar.gz"</span>)</span>
+<span id="cb312-3"><a href="#cb312-3" tabindex="-1"></a>dir.pbmc <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span id="cb312-4"><a href="#cb312-4" tabindex="-1"></a><span class="fu">untar</span>(path.pbmc, <span class="at">exdir=</span>dir.pbmc)</span>
+<span id="cb312-5"><a href="#cb312-5" tabindex="-1"></a></span>
+<span id="cb312-6"><a href="#cb312-6" tabindex="-1"></a><span class="co"># Loading it in as a SingleCellExperiment object.</span></span>
+<span id="cb312-7"><a href="#cb312-7" tabindex="-1"></a><span class="fu">library</span>(DropletUtils)</span>
+<span id="cb312-8"><a href="#cb312-8" tabindex="-1"></a>sce.pbmc <span class="ot">&lt;-</span> <span class="fu">read10xCounts</span>(<span class="fu">file.path</span>(dir.pbmc, <span class="st">"filtered_feature_bc_matrix"</span>))</span>
+<span id="cb312-9"><a href="#cb312-9" tabindex="-1"></a></span>
+<span id="cb312-10"><a href="#cb312-10" tabindex="-1"></a><span class="co"># Splitting off the ADTs into an alternative experiment for separate</span></span>
+<span id="cb312-11"><a href="#cb312-11" tabindex="-1"></a><span class="co"># processing, otherwise they'd be treated as genes.</span></span>
+<span id="cb312-12"><a href="#cb312-12" tabindex="-1"></a>sce.pbmc <span class="ot">&lt;-</span> <span class="fu">splitAltExps</span>(sce.pbmc, <span class="fu">rowData</span>(sce.pbmc)<span class="sc">$</span>Type)</span>
+<span id="cb312-13"><a href="#cb312-13" tabindex="-1"></a>sce.pbmc</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 33538 7865 
+## metadata(1): Samples
+## assays(1): counts
+## rownames(33538): ENSG00000243485 ENSG00000237613 ... ENSG00000277475
+##   ENSG00000268674
+## rowData names(3): ID Symbol Type
+## colnames: NULL
+## colData names(2): Sample Barcode
+## reducedDimNames(0):
+## mainExpName: Gene Expression
+## altExpNames(1): Antibody Capture</code></pre>
+<div class="sourceCode" id="cb314"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb314-1"><a href="#cb314-1" tabindex="-1"></a><span class="co"># Here, the "main" experiment contains the RNA data, while the alternative</span></span>
+<span id="cb314-2"><a href="#cb314-2" tabindex="-1"></a><span class="co"># experiment contains the antibody data.</span></span>
+<span id="cb314-3"><a href="#cb314-3" tabindex="-1"></a><span class="fu">mainExpName</span>(sce.pbmc)</span></code></pre></div>
+<pre><code>## [1] "Gene Expression"</code></pre>
+<div class="sourceCode" id="cb316"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb316-1"><a href="#cb316-1" tabindex="-1"></a>sce.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">altExp</span>(sce.pbmc, <span class="st">"Antibody Capture"</span>)</span>
+<span id="cb316-2"><a href="#cb316-2" tabindex="-1"></a>sce.adt.pbmc</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 17 7865 
+## metadata(1): Samples
+## assays(1): counts
+## rownames(17): CD3 CD4 ... IgG1 IgG2b
+## rowData names(3): ID Symbol Type
+## colnames: NULL
+## colData names(0):
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<div class="sourceCode" id="cb318"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb318-1"><a href="#cb318-1" tabindex="-1"></a><span class="co"># Taking a sneak peak at the ADT counts.</span></span>
+<span id="cb318-2"><a href="#cb318-2" tabindex="-1"></a><span class="fu">counts</span>(sce.adt.pbmc)[,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div>
+<pre><code>## 17 x 10 sparse Matrix of class "dgCMatrix"
+##                                                       
+## CD3     18  30   18   18    5   21   34   48 4522 2910
+## CD4    138 119  207   11   14 1014  324 1127 3479 2900
+## CD8a    13  19   10   17   14   29   27   43   38   28
+## CD14   491 472 1289   20   19 2428 1958 2189   55   41
+## CD15    61 102  128  124  156  204  607  128  111  130
+## CD16    17 155   72 1227 1873  148  676   75   44   37
+## CD56    17 248   26  491  458   29   29   29   30   15
+## CD19     3   3    8    5    4    7   15    4    6    6
+## CD25     9   5   15   15   16   52   85   17   13   18
+## CD45RA 110 125 5268 4743 4108  227  175  523 4044 1081
+## CD45RO  74 156   28   28   21  492  517  316   26   43
+## PD-1     9   9   20   25   28   16   26   16   28   16
+## TIGIT    4   9   11   59   76   11   12   12    9    8
+## CD127    7   8   12   16   17   15   11   10  231  179
+## IgG2a    5   4   12   12    7    9    6    3   19   14
+## IgG1     2   8   19   16   14   10   12    7   16   10
+## IgG2b    3   3    6    4    9    8   50    2    8    2</code></pre>
+<p class="parallel"><span class="english" lang="en">We compute each of the QC metrics described above from the ADT count matrix.
+We also compute the sum of counts across all ADTs for each cell, but this is strictly for informational purposes only as it is not an effective QC metric.
+Specifically, the presence of a targeted protein can lead to a several-fold increase in the total ADT count, given the binary nature of most surface markers.
+Removing cells with low total ADT counts could inadvertently eliminate cell types that do not express many - or indeed, any - of the selected protein targets.
+Similarly, we prefer to use the sum of IgG counts instead of the proportion as the latter relies on the total count and is more affected by the biology.
+For example, a cell that does not express any of the targets would have a lower total and thus a higher IgG proportion, making it unfairly susceptible to removal.</span><span class="chinese" lang="zh-Hans">从 ADT 计数矩阵计算上述各项质控指标。还会对每个细胞计算所有 ADT 的计数总和，仅作为参考。多数表面标记物近似表现为有或无，某个目标蛋白的存在就可能使 ADT 总计数增加数倍，因此总计数不适合作为质控指标。按低 ADT 总计数去除细胞，可能误删只表达很少目标蛋白、甚至一个目标蛋白都不表达的细胞类型。同样，我们优先用 IgG 总计数，因为 IgG 比例以总计数为分母，更易受到生物学差异的影响。例如，一个不表达任何靶标的细胞总计数往往较低，IgG 比例因此较高，更容易被误删。</span></p>
+<div class="sourceCode" id="cb320"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb320-1"><a href="#cb320-1" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb320-2"><a href="#cb320-2" tabindex="-1"></a>is.igg.pbmc <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^IgG"</span>, <span class="fu">rownames</span>(sce.adt.pbmc))</span>
+<span id="cb320-3"><a href="#cb320-3" tabindex="-1"></a>sce.qc.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">quickAdtQc.se</span>(sce.adt.pbmc, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">IgG=</span>is.igg.pbmc))</span>
+<span id="cb320-4"><a href="#cb320-4" tabindex="-1"></a><span class="fu">summary</span>(sce.qc.adt.pbmc<span class="sc">$</span>sum)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##       0    3332    5816    6509    8166  147076</code></pre>
+<div class="sourceCode" id="cb322"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb322-1"><a href="#cb322-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc.adt.pbmc<span class="sc">$</span>detected)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##    0.00   17.00   17.00   16.94   17.00   17.00</code></pre>
+<div class="sourceCode" id="cb324"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb324-1"><a href="#cb324-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc.adt.pbmc<span class="sc">$</span>subset.sum.IgG)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##    0.00   18.00   23.00   27.41   30.00 2113.00</code></pre>
+<p class="parallel"><span class="english" lang="en">The <code>quickAdtQc.se()</code> function computes thresholds using the outlier-based strategy described in Section <a href="scrapbook-quality-control.html#qc-outlier">1.3.1</a> (Figure <a href="#fig:qc-dist-adt-pbmc">11.1</a>).
+We use a log-transformation for the number of detected features and the IgG sum to avoid negative thresholds and improve normality.
+We also perform a minor adjustment to relax the threshold for the number of detected ADTs if the MAD is zero.</span><span class="chinese" lang="zh-Hans"><code>quickAdtQc.se()</code> 函数使用第 <a href="scrapbook-quality-control.html#qc-outlier">1.3.1</a> 节所述的离群检测策略计算阈值（图 <a href="#fig:qc-dist-adt-pbmc">11.1</a>）。检出特征数和 IgG 总计数会先取对数，以避免负阈值并使分布更接近正态。如果中位数绝对偏差（MAD）为零，还会略微放宽检出 ADT 数的阈值。</span></p>
+<div class="sourceCode" id="cb326"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb326-1"><a href="#cb326-1" tabindex="-1"></a>qc.thresh.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.qc.adt.pbmc)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb326-2"><a href="#cb326-2" tabindex="-1"></a>qc.thresh.adt.pbmc</span></code></pre></div>
+<pre><code>## $detected
+## [1] 15.3
+## 
+## $subset.sum
+## $subset.sum$IgG
+## [1] 74.98505</code></pre>
+<div class="sourceCode" id="cb328"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb328-1"><a href="#cb328-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb328-2"><a href="#cb328-2" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb328-3"><a href="#cb328-3" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.adt.pbmc, <span class="at">y=</span><span class="st">"detected"</span>) <span class="sc">+</span></span>
+<span id="cb328-4"><a href="#cb328-4" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh.adt.pbmc<span class="sc">$</span>detected, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb328-5"><a href="#cb328-5" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Detected features"</span>),</span>
+<span id="cb328-6"><a href="#cb328-6" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.adt.pbmc, <span class="at">y=</span><span class="st">"subset.sum.IgG"</span>) <span class="sc">+</span> </span>
+<span id="cb328-7"><a href="#cb328-7" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh.adt.pbmc<span class="sc">$</span>subset.sum<span class="sc">$</span>IgG, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb328-8"><a href="#cb328-8" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb328-9"><a href="#cb328-9" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"IgG sum"</span>),</span>
+<span id="cb328-10"><a href="#cb328-10" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb328-11"><a href="#cb328-11" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-dist-adt-pbmc" style="display:block;"></span>
+<img alt="Distribution of ADT-based QC metrics in the PBMC dataset. Each point represents a cell, while dashed lines represent thresholds for each metric." src="assets/scrapbook/cite-seq_files/figure-html/qc-dist-adt-pbmc-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 11.1: Distribution of ADT-based QC metrics in the PBMC dataset. Each point represents a cell, while dashed lines represent thresholds for each metric.
+</span><span class="chinese" lang="zh-Hans">图 11.1。PBMC 数据集中基于 ADT 的质控指标分布。每个点代表一个细胞，虚线表示各项指标的阈值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We then apply these thresholds to our metrics to identify high-quality cells.
+If we wanted to use custom thresholds, we could set <code>thresholds=</code> in the same manner as described in Section <a href="scrapbook-quality-control.html#qc-fixed">1.3.2</a>.
+Similarly, if our dataset contained multiple experimental batches, we could sset <code>block=</code> as described in Section <a href="scrapbook-quality-control.html#qc-block">1.5</a>.</span><span class="chinese" lang="zh-Hans">接着用这些阈值从各质控指标中识别高质量细胞。要使用自定义阈值，可按照第 <a href="scrapbook-quality-control.html#qc-fixed">1.3.2</a> 节的方法设置 <code>thresholds=</code>。同样，若数据包含多个实验批次，可按第 <a href="scrapbook-quality-control.html#qc-block">1.5</a> 节的方式设置 <code>block=</code>。</span></p>
+<div class="sourceCode" id="cb329"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb329-1"><a href="#cb329-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc.adt.pbmc<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     158    7707</code></pre>
+<p class="parallel"><span class="english" lang="en">If we were only interested in the ADT data, we could subset our <code>SingleCellExperiment</code> with <code>qc.keep.adt.pbmc</code> and proceed to the next step.
+However, the entire purpose of CITE-seq is to examine both protein abundance and gene expression for the same cell.
+Thus, we need to apply quality control to the RNA counts as described in Chapter <a href="scrapbook-quality-control.html#quality-control">1</a>.
+We only keep cells that are considered to be of high quality in both of the ADT and RNA modalities.</span><span class="chinese" lang="zh-Hans">如果只关注 ADT 数据，可用 <code>qc.keep.adt.pbmc</code> 筛选 <code>SingleCellExperiment</code>，然后继续下一步。CITE-seq 的目的在于同时查看同一细胞的蛋白质丰度和基因表达，所以还要按第 <a href="scrapbook-quality-control.html#quality-control">1</a> 章的方法对 RNA 计数做质控。只保留在 ADT 与 RNA 两个模态都判定为高质量的细胞。</span></p>
+<div class="sourceCode" id="cb331"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb331-1"><a href="#cb331-1" tabindex="-1"></a>is.mito.pbmc <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^MT-"</span>, <span class="fu">rowData</span>(sce.pbmc)<span class="sc">$</span>Symbol)</span>
+<span id="cb331-2"><a href="#cb331-2" tabindex="-1"></a>sce.qc.pbmc <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.pbmc, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.pbmc))</span>
+<span id="cb331-3"><a href="#cb331-3" tabindex="-1"></a></span>
+<span id="cb331-4"><a href="#cb331-4" tabindex="-1"></a><span class="co"># Seeing how many cells pass both, one or neither QC filters. </span></span>
+<span id="cb331-5"><a href="#cb331-5" tabindex="-1"></a><span class="fu">table</span>(<span class="at">RNA=</span>sce.qc.pbmc<span class="sc">$</span>keep, <span class="at">ADT=</span>sce.qc.adt.pbmc<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##        ADT
+## RNA     FALSE TRUE
+##   FALSE    41  296
+##   TRUE    117 7411</code></pre>
+<div class="sourceCode" id="cb333"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb333-1"><a href="#cb333-1" tabindex="-1"></a><span class="co"># Only keeping cells that pass both filters.</span></span>
+<span id="cb333-2"><a href="#cb333-2" tabindex="-1"></a>qc.keep.combined.pbmc <span class="ot">&lt;-</span> sce.qc.pbmc<span class="sc">$</span>keep <span class="sc">&amp;</span> sce.qc.adt.pbmc<span class="sc">$</span>keep</span>
+<span id="cb333-3"><a href="#cb333-3" tabindex="-1"></a>sce.qc.pbmc <span class="ot">&lt;-</span> sce.qc.pbmc[,qc.keep.combined.pbmc]</span>
+<span id="cb333-4"><a href="#cb333-4" tabindex="-1"></a>sce.qc.adt.pbmc <span class="ot">&lt;-</span> sce.qc.adt.pbmc[,qc.keep.combined.pbmc]</span>
+<span id="cb333-5"><a href="#cb333-5" tabindex="-1"></a><span class="fu">ncol</span>(sce.qc.pbmc)</span></code></pre></div>
+<pre><code>## [1] 7411</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="normalization-1" number="11.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">11.3</span> Normalization<a aria-label="Anchor link to header" class="anchor-section" href="#normalization-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">11.3</span> 归一化</span></h2>
+<p class="parallel"><span class="english" lang="en">As with RNA, we performing scaling normalization to remove cell-specific biases due to differences in library preparation and sequencing efficiency (Chapter <a href="scrapbook-normalization.html#normalization">2</a>).
+Unfortunately, we can’t just take the size factors for the RNA counts and re-use them for the ADTs.
+The two modalities will be subject to different biases due to differences in biophysical properties between endogenous transcripts and ADTs, e.g., length, sequence composition.
+Some aspects of the library preparation and sequencing are also unique to each modality, providing more opportunities for differences in the biases.
+So, instead, we need to compute ADT-specific size factors to normalize the ADT counts.</span><span class="chinese" lang="zh-Hans">与 RNA 相同，ADT 也用比例缩放归一化，以消除文库制备和测序效率差异带来的细胞特异性偏差（第 <a href="scrapbook-normalization.html#normalization">2</a> 章）。内源转录本和 ADT 的长度、序列组成等生物物理性质不同，两个模态受到的偏差也不同。部分文库制备和测序步骤也是模态特异的，进一步带来不同偏差。因此，ADT 需要另行计算专用的尺寸因子来归一化计数。</span></p>
+<p class="parallel"><span class="english" lang="en">The simplest choice of size factor is to use the total sum of ADT counts, i.e., the library size for the ADTs.
+Unfortunately, this is highly susceptible to composition biases caused by differences in protein abundance between cells.
+Composition biases are much more pronounced in ADT data compared to RNA due to (i) the binary nature of target protein abundances,
+where any increase in protein abundance manifests as a large increase to the total ADT count;
+and (ii) the <em>a priori</em> selection of interesting protein targets, which enriches for features that are more likely to be differentially abundant across the population.
+These composition biases are strong enough to interfere with interpretation of fold-changes in protein abundance between clusters.</span><span class="chinese" lang="zh-Hans">最简单的尺寸因子由 ADT 计数总和，也就是 ADT 文库大小得到。这种做法很容易受到细胞间蛋白质丰度差异所引起的组成偏倚影响。ADT 数据中的组成偏倚比 RNA 中明显得多，有两个原因。首先，目标蛋白丰度往往近似有或无，因此蛋白质丰度的增加会使 ADT 总计数大幅上升。其次，目标蛋白是<em>预先</em>选定的，容易富集在细胞群体中存在差异丰度的特征。这些组成偏倚足以干扰簇间蛋白丰度倍数变化的解读。</span></p>
+<p class="parallel"><span class="english" lang="en">Instead, we use the geometric mean of all counts as the size factor for each cell <span class="citation">(<a href="#ref-stoeckius2017simultaneous">Stoeckius et al. 2017</a>)</span>,
+which is based on the centered log-ratio (CLR) transformation for handling compositional data.
+The geometric mean is a reasonable estimator of the scaling biases for large counts,
+with the added benefit that it mitigates the effects of composition biases by dampening the impact of one or two highly abundant ADTs.
+<em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em> implements a slightly more accurate variant of this approach named <a href="https://github.com/libscran/clrm1/">“CLRm1”</a>,
+which accounts for the bias introduced by adding a pseudo-count during the calculation of the geometric mean.
+We center the size factors to ensure that the scaling normalization preserves the magnitude of the original counts,
+and we compute log-normalized abundance values for ADTs as described in Section <a href="scrapbook-normalization.html#norm-transformation">2.3.1</a>.</span><span class="chinese" lang="zh-Hans">这里采用各细胞所有 ADT 计数的几何均值作为尺寸因子<span class="citation">（<a href="#ref-stoeckius2017simultaneous">Stoeckius et al. 2017</a>）</span>，思路来自用于组成数据的中心化对数比（CLR）变换。计数较大时，几何均值可以合理估计缩放偏差。此外，它能减弱一两个高丰度 ADT 的影响，缓解组成偏倚。<em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em> 实现了一个稍精确的变体 <a href="https://github.com/libscran/clrm1/">CLRm1</a>，考虑了计算几何均值时添加伪计数引入的偏差。将尺寸因子中心化，以保留原始计数的数量尺度，再按第 <a href="scrapbook-normalization.html#norm-transformation">2.3.1</a> 节的方法计算 ADT 的对数归一化丰度值。</span></p>
+<div class="sourceCode" id="cb335"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb335-1"><a href="#cb335-1" tabindex="-1"></a>sce.norm.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">normalizeAdtCounts.se</span>(sce.qc.adt.pbmc)</span>
+<span id="cb335-2"><a href="#cb335-2" tabindex="-1"></a><span class="fu">summary</span>(sce.norm.adt.pbmc<span class="sc">$</span>sizeFactor)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  0.2041  0.7042  0.9094  1.0000  1.1486  6.7457</code></pre>
+<p class="parallel"><span class="english" lang="en">We observe some deviation between the CLRm1 size factors and their library size-derived counterparts (Figure <a href="#fig:cite-sf">11.2</a>).
+This is consistent with the presence of strong composition biases in the latter that are dampened in the former.
+Of course, the geometric mean is not foolproof and will progressively become less accurate with more upregulated ADTs in each cell.
+It is also more sensitive to noise at low counts, though this should be less problematic for ADT data due to its deeper sequencing coverage compared to RNA.</span><span class="chinese" lang="zh-Hans">CLRm1 尺寸因子与基于文库大小的尺寸因子之间有一定偏离（图 <a href="#fig:cite-sf">11.2</a>）。这与后者受较强组成偏倚影响、前者减轻了这种偏差的预期一致。随着每个细胞中上调的 ADT 越来越多，几何均值也会逐渐失准。计数较低时它对噪声也更敏感，但 ADT 的测序覆盖度通常高于 RNA，这个问题相对较小。</span></p>
+<div class="sourceCode" id="cb337"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb337-1"><a href="#cb337-1" tabindex="-1"></a>lib.sf.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">centerSizeFactors</span>(sce.norm.adt.pbmc<span class="sc">$</span>sum)</span>
+<span id="cb337-2"><a href="#cb337-2" tabindex="-1"></a><span class="fu">plot</span>(sce.norm.adt.pbmc<span class="sc">$</span>sizeFactor, lib.sf.adt.pbmc, <span class="at">log=</span><span class="st">"xy"</span>, <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span><span class="fl">0.5</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:cite-sf" style="display:block;"></span>
+<img alt="Comparison between the CLRm1 size factors and the library size-derived factors for the ADT modality of the PBMC dataset." src="assets/scrapbook/cite-seq_files/figure-html/cite-sf-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 11.2: Comparison between the CLRm1 size factors and the library size-derived factors for the ADT modality of the PBMC dataset.
+</span><span class="chinese" lang="zh-Hans">图 11.2。比较 PBMC 数据集 ADT 模态的 CLRm1 尺寸因子与基于 ADT 文库大小的尺寸因子。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="feature-selection-and-pca" number="11.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">11.4</span> Feature selection and PCA<a aria-label="Anchor link to header" class="anchor-section" href="#feature-selection-and-pca"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">11.4</span> 特征选择和主成分分析</span></h2>
+<p class="parallel"><span class="english" lang="en">Feature selection for ADTs is generally unnecessary as it was already performed during the design of the antibody panel.
+The manual choice of target proteins means that all ADTs already correspond to “interesting” features.
+In addition, there is little scope for further filtering when the number of ADTs is low.
+Here, we have fewer than 20 ADTs, and even for the larger datasets, the panel will usually have less than 200 features.
+These are small numbers compared to our previous selections of 1000-5000 HVGs in Chapter <a href="scrapbook-feature-selection.html#feature-selection">3</a>.</span><span class="chinese" lang="zh-Hans">ADT 通常无需另做特征选择，因为设计抗体面板时就已选过特征。人工筛选目标蛋白后，所有 ADT 都已对应值得关注的特征。此外，ADT 本来就不多，进一步过滤的余地很小。本例不到 20 个 ADT。即使在更大的数据集中，面板通常也不到 200 个特征。与第 <a href="scrapbook-feature-selection.html#feature-selection">3</a> 章选择 1,000 到 5,000 个高变基因相比，这些数量都很小。</span></p>
+<p class="parallel"><span class="english" lang="en">We might consider removing the IgG controls as we know that they will not be biologically interesting.
+This probably won’t make much difference as the controls are unlikely to exhibit strong variation that might intefere with downstream steps.
+But it probably won’t hurt either, so we might as well do it:</span><span class="chinese" lang="zh-Hans">IgG 对照不代表关注的生物学特征，可以考虑去掉。这样做的影响可能不大，因为对照不太可能有足以干扰下游步骤的强烈变异。去掉它们也不太可能带来问题，所以这里将它们去除。</span></p>
+<div class="sourceCode" id="cb338"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb338-1"><a href="#cb338-1" tabindex="-1"></a>selected.adt.pbmc <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">grepl</span>(<span class="st">"^IgG"</span>, <span class="fu">rownames</span>(sce.norm.adt.pbmc))</span>
+<span id="cb338-2"><a href="#cb338-2" tabindex="-1"></a><span class="fu">rowData</span>(sce.norm.adt.pbmc)<span class="sc">$</span>of.interest <span class="ot">&lt;-</span> selected.adt.pbmc</span>
+<span id="cb338-3"><a href="#cb338-3" tabindex="-1"></a><span class="fu">summary</span>(selected.adt.pbmc)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical       3      14</code></pre>
+<p class="parallel"><span class="english" lang="en">We also perform a PCA on the ADT log-abundance matrix as described in Chapter <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a>.
+This is mostly useful for datasets with larger panels to compact the data from ~200 ADTs to 10-20 PCs.
+For smaller datasets, PCA is unnecessary as the number of ADTs is comparable to the typical number of PCs.
+Regardless, it doesn’t hurt to run a PCA in such cases -
+if the number of ADTs is lower than the requested number of PCs, the PC scores will simply be a rotation of the log-abundance data.</span><span class="chinese" lang="zh-Hans">也按第 <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a> 章的方法，对 ADT 的对数丰度矩阵做 PCA。这主要适用于抗体面板较大的数据集，可将约 200 个 ADT 压缩为 10 到 20 个主成分。在较小的数据集中，ADT 数量与主成分的常用数量相近，PCA 并非必需。仍可做 PCA。如果 ADT 数比请求的主成分数还少，主成分得分只是对对数丰度做了一次坐标旋转。</span></p>
+<div class="sourceCode" id="cb340"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb340-1"><a href="#cb340-1" tabindex="-1"></a>sce.pca.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(</span>
+<span id="cb340-2"><a href="#cb340-2" tabindex="-1"></a>    sce.norm.adt.pbmc,</span>
+<span id="cb340-3"><a href="#cb340-3" tabindex="-1"></a>    <span class="at">features=</span>selected.adt.pbmc,</span>
+<span id="cb340-4"><a href="#cb340-4" tabindex="-1"></a>    <span class="at">number=</span><span class="dv">20</span></span>
+<span id="cb340-5"><a href="#cb340-5" tabindex="-1"></a>)</span>
+<span id="cb340-6"><a href="#cb340-6" tabindex="-1"></a><span class="fu">dim</span>(<span class="fu">reducedDim</span>(sce.pca.adt.pbmc, <span class="st">"PCA"</span>))</span></code></pre></div>
+<pre><code>## [1] 7411   14</code></pre>
+<p class="parallel"><span class="english" lang="en">If we don’t want to run a PCA, we could instead use the log-normalized abundance matrix directly in downstream analyses.</span><span class="chinese" lang="zh-Hans">如果不做 PCA，可以在下游分析中直接用对数归一化丰度矩阵。</span></p>
+<div class="sourceCode" id="cb342"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb342-1"><a href="#cb342-1" tabindex="-1"></a><span class="co"># Transpose to make it look like a reducedDim entry, so that we could plug it</span></span>
+<span id="cb342-2"><a href="#cb342-2" tabindex="-1"></a><span class="co"># into downstream algorithms by just setting reddim.type=.</span></span>
+<span id="cb342-3"><a href="#cb342-3" tabindex="-1"></a>norm.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">assay</span>(sce.norm.adt.pbmc, <span class="st">"logcounts"</span>)[selected.adt.pbmc,])</span>
+<span id="cb342-4"><a href="#cb342-4" tabindex="-1"></a><span class="fu">reducedDim</span>(sce.pca.adt.pbmc, <span class="st">"selected"</span>) <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(norm.adt.pbmc)</span>
+<span id="cb342-5"><a href="#cb342-5" tabindex="-1"></a></span>
+<span id="cb342-6"><a href="#cb342-6" tabindex="-1"></a><span class="co"># For example...</span></span>
+<span id="cb342-7"><a href="#cb342-7" tabindex="-1"></a>sce.kmeans.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">clusterKmeans.se</span>(sce.pca.adt.pbmc, <span class="at">k=</span><span class="dv">10</span>, <span class="at">reddim.type=</span><span class="st">"selected"</span>)</span>
+<span id="cb342-8"><a href="#cb342-8" tabindex="-1"></a><span class="fu">summary</span>(sce.kmeans.adt.pbmc<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>##    1    2    3    4    5    6    7    8    9   10 
+##  916 1232  698  490  615 1249  160  549  682  820</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="cite-rest" number="11.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">11.5</span> The rest of the analysis<a aria-label="Anchor link to header" class="anchor-section" href="#cite-rest"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">11.5</span> 后续分析</span></h2>
+<p class="parallel"><span class="english" lang="en">Once we have the PCs, we can use them for clustering and visualization in the same manner as described in Chapters <a href="scrapbook-visualization.html#visualization">5</a> and <a href="scrapbook-clustering.html#clustering">6</a>.
+This summarizes the heterogeneity specific to the ADT modality (Figure <a href="#fig:cite-tsne">11.3</a>).</span><span class="chinese" lang="zh-Hans">得到主成分后，可按第 <a href="scrapbook-visualization.html#visualization">5</a> 章和第 <a href="scrapbook-clustering.html#clustering">6</a> 章的方法进行可视化和聚类，从而概括 ADT 模态特有的异质性（图 <a href="#fig:cite-tsne">11.3</a>）。</span></p>
+<div class="sourceCode" id="cb344"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb344-1"><a href="#cb344-1" tabindex="-1"></a>sce.nn.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">runAllNeighborSteps.se</span>(sce.pca.adt.pbmc)</span>
+<span id="cb344-2"><a href="#cb344-2" tabindex="-1"></a><span class="fu">table</span>(sce.nn.adt.pbmc<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16 
+##  702  886  956 1017  208  640  570  416  409  312  292  482  135   82  160  144</code></pre>
+<div class="sourceCode" id="cb346"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb346-1"><a href="#cb346-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb346-2"><a href="#cb346-2" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.nn.adt.pbmc, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"clusters"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:cite-tsne" style="display:block;"></span>
+<img alt="$t$-SNE plot generated from the log-normalized abundance of each ADT in the PBMC dataset. Each point is a cell and is colored according to its assigned cluster." src="assets/scrapbook/cite-seq_files/figure-html/cite-tsne-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 11.3: <var>t</var>-SNE plot generated from the log-normalized abundance of each ADT in the PBMC dataset. Each point is a cell and is colored according to its assigned cluster.
+</span><span class="chinese" lang="zh-Hans">图 11.3。根据 PBMC 数据集中各 ADT 的对数归一化丰度生成的 <var>t</var>-SNE 图。每个点代表一个细胞，按其所属的簇着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We then identify markers from the log-abundance matrix, as described in Chapter <a href="scrapbook-marker-detection.html#marker-detection">7</a>.
+For the top ADTs, we usually observe very large effect sizes due to the binary nature of surface targets.
+However, there are also strong composition biases in this data so some caution is required when interpreting the smaller log-fold changes.</span><span class="chinese" lang="zh-Hans">随后按第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章的办法，从对数丰度矩阵中识别标记。表面靶标的丰度常近似有或无，排名靠前的 ADT 通常具有很大的效应量。这类数据中组成偏倚也较强，解读较小的对数倍数变化时要谨慎。</span></p>
+<div class="sourceCode" id="cb347"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb347-1"><a href="#cb347-1" tabindex="-1"></a>markers.adt.pbmc <span class="ot">&lt;-</span> <span class="fu">scoreMarkers.se</span>(sce.nn.adt.pbmc, sce.nn.adt.pbmc<span class="sc">$</span>clusters)</span>
+<span id="cb347-2"><a href="#cb347-2" tabindex="-1"></a><span class="fu">previewMarkers</span>(markers.adt.pbmc[[<span class="st">"1"</span>]]) <span class="co"># Looking at the top marker tags for cluster 1.</span></span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 3 columns
+##             mean  detected       lfc
+##        &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## CD14    10.47980  1.000000  4.815979
+## CD4      8.93075  1.000000  1.263068
+## CD15     7.23453  1.000000  0.430545
+## CD56     5.42423  1.000000  0.474958
+## CD45RO   7.52737  1.000000  0.355057
+## IgG2a    3.28407  0.994302  0.209745
+## CD16     6.25177  1.000000  0.029543
+## CD25     4.45000  1.000000  0.131739
+## IgG1     3.67019  0.998575  0.123389
+## IgG2b    2.49592  0.961538  0.170127</code></pre>
+<p class="parallel"><span class="english" lang="en">We can also use the ADT-derived clusters to identify marker genes from the log-expression matrix for the RNA modality.
+This is analogous to performing FACS to isolate cell types before differential expression analyses with bulk RNA-seq.</span><span class="chinese" lang="zh-Hans">还可以根据由 ADT 划定的簇，从 RNA 模态的对数表达矩阵中识别标记基因。这类似先用 FACS 分选细胞类型，再用 bulk RNA-seq 做差异表达分析。</span></p>
+<div class="sourceCode" id="cb349"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb349-1"><a href="#cb349-1" tabindex="-1"></a><span class="co"># Computing log-normalized expression values from the RNA counts.</span></span>
+<span id="cb349-2"><a href="#cb349-2" tabindex="-1"></a>sce.norm.pbmc <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc.pbmc)</span>
+<span id="cb349-3"><a href="#cb349-3" tabindex="-1"></a></span>
+<span id="cb349-4"><a href="#cb349-4" tabindex="-1"></a><span class="co"># Computing markers for RNA data but using the ADT-derived clusters!</span></span>
+<span id="cb349-5"><a href="#cb349-5" tabindex="-1"></a>markers.adt2rna.pbmc <span class="ot">&lt;-</span> <span class="fu">scoreMarkers.se</span>(sce.norm.pbmc, sce.nn.adt.pbmc<span class="sc">$</span>clusters, <span class="at">extra.columns=</span><span class="st">"Symbol"</span>)</span>
+<span id="cb349-6"><a href="#cb349-6" tabindex="-1"></a></span>
+<span id="cb349-7"><a href="#cb349-7" tabindex="-1"></a><span class="co"># Now looking at the top marker genes for cluster 1.</span></span>
+<span id="cb349-8"><a href="#cb349-8" tabindex="-1"></a><span class="fu">previewMarkers</span>(markers.adt2rna.pbmc[[<span class="st">"1"</span>]], <span class="at">pre.columns=</span><span class="st">"Symbol"</span>)</span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 4 columns
+##                      Symbol      mean  detected       lfc
+##                 &lt;character&gt; &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## ENSG00000090382         LYZ   6.09956  1.000000   5.04224
+## ENSG00000101439        CST3   3.88405  1.000000   3.14760
+## ENSG00000011600      TYROBP   3.76942  1.000000   2.72675
+## ENSG00000158869      FCER1G   3.16000  0.998575   2.36430
+## ENSG00000163220      S100A9   5.93046  1.000000   4.89871
+## ENSG00000085265        FCN1   3.07327  0.994302   2.55797
+## ENSG00000163563        MNDA   2.71558  0.997151   2.26325
+## ENSG00000163131        CTSS   3.62322  0.998575   2.64997
+## ENSG00000143546      S100A8   5.24883  0.994302   4.37216
+## ENSG00000025708        TYMP   2.66359  0.995726   2.12287</code></pre>
+<p class="parallel"><span class="english" lang="en">Conversely, we could derive clusters from the RNA data and test for differential abundance of ADTs between clusters.
+This is most relevant when the ADTs represent some kind of functional readout (e.g., binding activity) instead of cell type identity.</span><span class="chinese" lang="zh-Hans">也可反过来用 RNA 数据得到的簇，检验各簇之间 ADT 的丰度差异。如果 ADT 反映的是某项功能读出，例如结合活性，这样做尤其有意义。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="combining-modalities" number="11.6">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">11.6</span> Combining modalities<a aria-label="Anchor link to header" class="anchor-section" href="#combining-modalities"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">11.6</span> 合并多个模态</span></h2>
+<p class="parallel"><span class="english" lang="en">A more efficient use of our CITE-seq data would consider heterogeneity in both modalities simultaneously.
+In other words, the ADT and RNA data are combined in some manner prior to clustering and visualisations.
+This ensures that any unique variation in either modality will be captured in the cluster definitions.
+For example, if the antibody panel captures transient post-translation modifications like phosphorylation, this will not show up in the RNA data;
+conversely, biological processes without a surface target will not be represented in the ADT data.
+To demonstrate, let’s continue the analysis of the RNA modality of our PBMC dataset:</span><span class="chinese" lang="zh-Hans">若想更充分利用 CITE-seq 数据，可以同时考虑两个模态的异质性。具体做法是在聚类与可视化前，以某种方式合并 ADT 和 RNA 数据，使两个模态各自特有的变异都能体现在簇的定义中。例如，抗体面板检测到磷酸化等短暂的翻译后修饰，这些信号在 RNA 数据中难以直接观察到。反过来，没有相应表面靶标的生物学过程，也无法体现在 ADT 数据中。下面继续分析 PBMC 数据集的 RNA 模态。</span></p>
+<div class="sourceCode" id="cb351"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb351-1"><a href="#cb351-1" tabindex="-1"></a>sce.var.pbmc <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(sce.norm.pbmc)</span>
+<span id="cb351-2"><a href="#cb351-2" tabindex="-1"></a>sce.pca.pbmc <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(sce.var.pbmc, <span class="at">features=</span><span class="fu">rowData</span>(sce.var.pbmc)<span class="sc">$</span>hvg, <span class="at">number=</span><span class="dv">20</span>)</span>
+<span id="cb351-3"><a href="#cb351-3" tabindex="-1"></a><span class="fu">ncol</span>(<span class="fu">reducedDim</span>(sce.pca.pbmc))</span></code></pre></div>
+<pre><code>## [1] 20</code></pre>
+<p class="parallel"><span class="english" lang="en">We’ll start by considering the simplest possible method of combining information across modalities, i.e., literally combining their PC score matrices.
+(If we didn’t perform PCA on the ADTs, the log-abundance matrix could be used instead.)
+The combined matrix contains both sets of PCs, ensuring that heterogeneity from both modalities will be considered, e.g., when computing distances and finding neighbors.
+However, naively combining the two matrices is not ideal as the number of genes is typically several orders of magnitude greater than the number of ADTs.
+This would cause the RNA modality to dominate the variance in the combined matrix, effectively sidelining any contributions from the ADT modality.</span><span class="chinese" lang="zh-Hans">先考虑最简单的跨模态信息整合方式，直接拼接两个模态的主成分得分矩阵。如果没对 ADT 做 PCA，也可用其对数丰度矩阵。合并矩阵含有两套主成分，计算距离和寻找近邻时都能考虑两个模态的异质性。不过，直接拼接并不理想，因为基因数量通常比 ADT 多几个数量级。这会使 RNA 模态主导合并矩阵的方差，ADT 模态的贡献随之减小。</span></p>
+<p class="parallel"><span class="english" lang="en">To balance the contributions of each modality to the combined matrix, we scale their respective matrices with the <code>scaleByNeighbors.se()</code> function.
+For each modality, we compute the median distance from each cell to its <var>k</var>-nearest neighbor, which we treat as a proxy for the uninteresting variation within subpopulations.
+Each matrix of PCs is then scaled according to its median distance, equalizing the magnitude of uninteresting variation across modalities.
+This ensures that high baseline variation in one modality will not drown out interesting biological variation in another modality in the combined matrix.
+We use the nearest neighbor distance to avoid capturing genuine biological differences between subpopulations -
+otherwise, if we scaled on total variance, we would penalize the most informative modalities with the strongest heterogeneity.</span><span class="chinese" lang="zh-Hans">为平衡各模态对合并矩阵的贡献，用 <code>scaleByNeighbors.se()</code> 函数分别缩放它们的矩阵。对每个模态，计算每个细胞到其第 <var>k</var> 个最近邻的距离，再取这些距离的中位数，作为亚群内部非目标变异的近似。按各模态的中位距离缩放其主成分矩阵，使不同模态的背景变异规模相当。这样，在合并矩阵中，一个模态较高的背景变异不会掩盖另一个模态中有意义的生物学变异。使用近邻距离可减少纳入真实亚群间生物学差异。如果按总方差缩放，异质性最强、信息量最大的模态反而会被过度压低。</span></p>
+<div class="sourceCode" id="cb353"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb353-1"><a href="#cb353-1" tabindex="-1"></a><span class="co"># We put our ADT experiment back inside the parent object so that</span></span>
+<span id="cb353-2"><a href="#cb353-2" tabindex="-1"></a><span class="co"># scaleByNeighbors.se can see both sets of PCs at once.</span></span>
+<span id="cb353-3"><a href="#cb353-3" tabindex="-1"></a><span class="fu">altExp</span>(sce.pca.pbmc, <span class="st">"Antibody Capture"</span>) <span class="ot">&lt;-</span> sce.pca.adt.pbmc</span>
+<span id="cb353-4"><a href="#cb353-4" tabindex="-1"></a></span>
+<span id="cb353-5"><a href="#cb353-5" tabindex="-1"></a>sce.combined.pbmc <span class="ot">&lt;-</span> <span class="fu">scaleByNeighbors.se</span>(</span>
+<span id="cb353-6"><a href="#cb353-6" tabindex="-1"></a>    sce.pca.pbmc,</span>
+<span id="cb353-7"><a href="#cb353-7" tabindex="-1"></a>    <span class="at">main.reddims=</span><span class="st">"PCA"</span>,</span>
+<span id="cb353-8"><a href="#cb353-8" tabindex="-1"></a>    <span class="at">altexp.reddims=</span><span class="fu">c</span>(<span class="st">`</span><span class="at">Antibody Capture</span><span class="st">`</span><span class="ot">=</span><span class="st">"PCA"</span>)</span>
+<span id="cb353-9"><a href="#cb353-9" tabindex="-1"></a>)</span>
+<span id="cb353-10"><a href="#cb353-10" tabindex="-1"></a><span class="fu">dim</span>(<span class="fu">reducedDim</span>(sce.combined.pbmc, <span class="st">"combined"</span>))</span></code></pre></div>
+<pre><code>## [1] 7411   34</code></pre>
+<div class="sourceCode" id="cb355"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb355-1"><a href="#cb355-1" tabindex="-1"></a><span class="co"># Scaling applied to PCs from the main experiment, i.e., the RNA.</span></span>
+<span id="cb355-2"><a href="#cb355-2" tabindex="-1"></a><span class="fu">metadata</span>(sce.combined.pbmc)<span class="sc">$</span>combined<span class="sc">$</span>main.scaling</span></code></pre></div>
+<pre><code>## PCA 
+##   1</code></pre>
+<div class="sourceCode" id="cb357"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb357-1"><a href="#cb357-1" tabindex="-1"></a><span class="co"># Scaling applied to PCs from the alternative experiment, i.e., the ADTs.</span></span>
+<span id="cb357-2"><a href="#cb357-2" tabindex="-1"></a><span class="fu">metadata</span>(sce.combined.pbmc)<span class="sc">$</span>combined<span class="sc">$</span>altexp.scaling</span></code></pre></div>
+<pre><code>## $`Antibody Capture`
+##      PCA 
+## 2.248813</code></pre>
+<p class="parallel"><span class="english" lang="en">The combined matrix of PCs is convenient as it can be used in the same functions that accept a regular matrix of PCs.
+Now, we can easily accommodate multiple modalities in downstream steps like clustering and visualization (Figure <a href="#fig:cite-combined">11.4</a>).</span><span class="chinese" lang="zh-Hans">合并的主成分矩阵可以传给原本接受普通主成分矩阵的函数，因此下游聚类与可视化都可以方便地纳入多个模态（图 <a href="#fig:cite-combined">11.4</a>）。</span></p>
+<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="#cb359-1" tabindex="-1"></a>sce.nn.combined.pbmc <span class="ot">&lt;-</span> <span class="fu">runAllNeighborSteps.se</span>(sce.combined.pbmc, <span class="at">reddim.type=</span><span class="st">"combined"</span>)</span>
+<span id="cb359-2"><a href="#cb359-2" tabindex="-1"></a><span class="fu">table</span>(sce.nn.combined.pbmc<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16 
+## 1649  720 1003  261 1110  510  410  375  425  302   91   93  164  167   82   34 
+##   17 
+##   15</code></pre>
+<div class="sourceCode" id="cb361"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb361-1"><a href="#cb361-1" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.nn.combined.pbmc, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"clusters"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:cite-combined" style="display:block;"></span>
+<img alt="$t$-SnE plot of the PBMC data generated from combined ADT and RNA PCs. Each point is a cell and is colored according to the assigned cluster." src="assets/scrapbook/cite-seq_files/figure-html/cite-combined-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 11.4: <var>t</var>-SnE plot of the PBMC data generated from combined ADT and RNA PCs. Each point is a cell and is colored according to the assigned cluster.
+</span><span class="chinese" lang="zh-Hans">图 11.4。根据 ADT 与 RNA 两种模态合并后的主成分，绘制 PBMC 数据的 <var>t</var>-SNE 图。每个点代表一个细胞，按其所属的簇着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">In practice, the RNA and ADT modalities are often strongly correlated when the antibody panel targets cell type-related proteins.
+Using a combined matrix does not offer much benefit in these cases - in fact, we would say that a well-designed panel is more than enough for cell type identification<a class="footnote-ref" href="#fn42" id="fnref42"><sup>42</sup></a>, without any help from gene expression at all.
+Combining modalities may even be detrimental if one of the modalities has little biological variation, e.g., if no antibodies are bound, the ADT matrix will only be contributing noise.
+So, what should we do?
+Well, our usual advice for single-cell analysis applies, a.k.a., see if we get interesting results and try something else if we don’t.</span><span class="chinese" lang="zh-Hans">实际中，如果抗体面板针对细胞类型相关蛋白，RNA 与 ADT 模态常高度相关。这时合并矩阵能带来的好处不多。设计合理的抗体面板本身就足够鉴定细胞类型<a class="footnote-ref" href="#fn42"><sup>42</sup></a>。若某个模态几乎没有生物学变异，合并甚至可能使结果变差。例如，没有抗体结合时，ADT 矩阵只会引入噪声。怎么取舍？仍可沿用单细胞探索性分析里的老办法，先看结果有没有意义，必要时再试其他方法。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-10">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-10"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb362"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb362-1"><a href="#cb362-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] scater_1.42.0               ggplot2_4.0.4              
+##  [3] scuttle_1.24.0              scrapper_1.8.0             
+##  [5] DropletUtils_1.34.0         SingleCellExperiment_1.36.0
+##  [7] SummarizedExperiment_1.44.0 Biobase_2.74.0             
+##  [9] GenomicRanges_1.66.0        Seqinfo_1.4.0              
+## [11] IRanges_2.48.0              S4Vectors_0.52.0           
+## [13] BiocGenerics_0.60.0         generics_0.1.4             
+## [15] MatrixGenerics_1.26.0       matrixStats_1.5.0          
+## [17] DropletTestFiles_1.23.0     BiocStyle_2.42.0           
+## 
+## loaded via a namespace (and not attached):
+##   [1] DBI_1.3.0                 gridExtra_2.3.1          
+##   [3] httr2_1.3.0               rlang_1.3.0              
+##   [5] magrittr_2.0.5            otel_0.3.0               
+##   [7] compiler_4.6.1            RSQLite_3.53.3           
+##   [9] DelayedMatrixStats_1.36.0 png_0.1-9                
+##  [11] vctrs_0.7.3               pkgconfig_2.0.3          
+##  [13] crayon_1.5.3              fastmap_1.2.0            
+##  [15] dbplyr_2.6.0              XVector_0.54.0           
+##  [17] labeling_0.4.3            rmarkdown_2.32           
+##  [19] ggbeeswarm_0.7.3          purrr_1.2.2              
+##  [21] bit_4.6.0                 xfun_0.62                
+##  [23] cachem_1.1.0              beachmat_2.30.0          
+##  [25] jsonlite_2.0.0            blob_1.3.0               
+##  [27] rhdf5filters_1.26.0       DelayedArray_0.40.0      
+##  [29] Rhdf5lib_2.2.0            BiocParallel_1.48.0      
+##  [31] irlba_2.4.1               parallel_4.6.1           
+##  [33] R6_2.6.1                  bslib_0.12.0             
+##  [35] RColorBrewer_1.1-3        limma_4.0.0              
+##  [37] jquerylib_0.1.4           Rcpp_1.1.2               
+##  [39] bookdown_0.48             knitr_1.52               
+##  [41] R.utils_2.13.0            BiocBaseUtils_1.16.0     
+##  [43] Matrix_1.7-6              tidyselect_1.2.1         
+##  [45] viridis_0.6.5             dichromat_2.0-1          
+##  [47] abind_1.4-8               yaml_2.3.12              
+##  [49] codetools_0.2-20          curl_8.2.0               
+##  [51] lattice_0.23-1            tibble_3.3.1             
+##  [53] withr_3.0.3               KEGGREST_1.54.0          
+##  [55] S7_1.0.0                  evaluate_1.0.5           
+##  [57] BiocFileCache_3.4.0       ExperimentHub_3.4.0      
+##  [59] Biostrings_2.82.0         pillar_1.11.1            
+##  [61] BiocManager_1.30.27       filelock_1.0.3           
+##  [63] BiocVersion_3.24.0        sparseMatrixStats_1.26.0 
+##  [65] scales_1.4.0              glue_1.8.1               
+##  [67] tools_4.6.1               AnnotationHub_4.4.0      
+##  [69] BiocNeighbors_2.8.0       ScaledMatrix_1.22.0      
+##  [71] cowplot_1.2.0             rhdf5_2.58.0             
+##  [73] grid_4.6.1                AnnotationDbi_1.76.0     
+##  [75] edgeR_5.0.0               beeswarm_0.4.0           
+##  [77] BiocSingular_1.30.0       HDF5Array_1.42.1         
+##  [79] vipor_0.4.7               rsvd_2.0.0               
+##  [81] cli_3.6.6                 rappdirs_0.3.4           
+##  [83] viridisLite_0.4.3         S4Arrays_1.14.0          
+##  [85] dplyr_1.2.1               gtable_0.3.6             
+##  [87] R.methodsS3_1.8.2         sass_0.5.0               
+##  [89] digest_0.6.39             ggrepel_0.9.8            
+##  [91] SparseArray_1.14.0        dqrng_0.4.1              
+##  [93] farver_2.1.2              memoise_2.0.1            
+##  [95] htmltools_0.5.9           R.oo_1.27.1              
+##  [97] lifecycle_1.0.5           h5mread_1.6.0            
+##  [99] httr_1.4.9                statmod_1.5.2            
+## [101] bit64_4.8.6</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-stoeckius2017simultaneous">
+Stoeckius, M., C. Hafemeister, W. Stephenson, B. Houck-Loomis, P. K. Chattopadhyay, H. Swerdlow, R. Satija, and P. Smibert. 2017. <span>“<span class="nocase"><span>S</span>imultaneous epitope and transcriptome measurement in single cells</span>.”</span> <em>Nat. Methods</em> 14 (9): 865–68.
+</div>
+<div class="csl-entry" id="ref-zheng2017massively">
+Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. <span>“<span class="nocase"><span>M</span>assively parallel digital transcriptional profiling of single cells</span>.”</span> <em>Nat. Commun.</em> 8 (January): 14049.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="41">
+<li id="fn41"><p class="parallel"><span class="english" lang="en">
+In theory, we could conjugate RNA to almost anything that sticks to a cell, e.g., cholesterol, peptides, small molecule drugs… and maybe even my old friend, <em>Malat1</em>.
+Counts from these tags are analyzed in the same way as ADTs, so we’ll refer to all of them as ADTs for convenience.<a class="footnote-back" href="#fnref41">↩︎</a></span><span class="chinese" lang="zh-Hans">原则上，可以把 RNA 与几乎任何能附着在细胞上的东西偶联，例如胆固醇、肽、小分子药物，也许甚至包括我们的老朋友 <em>Malat1</em>。这些标签的计数和 ADT 一样分析，为方便起见这里统称为 ADT。<a class="footnote-back" href="#fnref41">↩︎</a></span></p></li>
+<li id="fn42"><p class="parallel"><span class="english" lang="en">
+At least for blood, which has been FACS’d to death.<a class="footnote-back" href="#fnref42">↩︎</a></span><span class="chinese" lang="zh-Hans">至少在血液中是如此，毕竟血液早已被用 FACS 研究得非常充分。<a class="footnote-back" href="#fnref42">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-ambient-contamination.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/cite-seq.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/cite-seq.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/cite-seq.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

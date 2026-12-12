@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>可视化 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="可视化 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="可视化 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-principal-components-analysis.html" rel="prev"/>
+<link href="scrapbook-clustering.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/visualization.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="visualization" number="5">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 5</span> Visualization<a aria-label="Anchor link to header" class="anchor-section" href="#visualization"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 5 章</span> 可视化</span></h1>
+<div class="section level2 hasAnchor" id="motivation-3" number="5.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">5.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-3"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">5.1</span> 为什么要做可视化</span></h2>
+<p class="parallel"><span class="english" lang="en">One of the major aims of scRNA-seq data analysis is to generate a pretty figure that visualizes the distribution of cells<a class="footnote-ref" href="#fn12" id="fnref12"><sup>12</sup></a>
+This is not straightforward as our data contains too many dimensions, even after PCA (Chapter <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a>).
+We can’t just create FACS-style biaxial plots of each gene/PC against another as there would be too many plots to examine.
+Instead, we use more aggressive dimensionality reduction methods that can represent our population structure in a two-dimensional embedding.
+The idea is to facilitate interpretation of the data by creating a visual “map” of its heterogeneity,
+where similar cells are placed next to each other in the embedding while dissimilar cells are further apart.</span><span class="chinese" lang="zh-Hans">scRNA-seq 数据分析的一个主要目标，是画一张漂亮的图来展示细胞的分布<a class="footnote-ref" href="#fn12"><sup>12</sup></a>。这并不简单，即使做过 PCA（第 <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a> 章），数据的维度仍然太多。若像 FACS 一样把各基因或主成分两两配对作双轴图，图会多到看不过来。因此，我们采用更强的降维方法，用二维嵌入呈现群体结构。目标是绘制一张展示细胞异质性的「地图」，让相似细胞在嵌入中相邻，差异较大的细胞离得更远，从而帮助解读数据。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="t-stochastic-neighbor-embedding" number="5.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">5.2</span> <var>t</var>-stochastic neighbor embedding<a aria-label="Anchor link to header" class="anchor-section" href="#t-stochastic-neighbor-embedding"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">5.2</span> <var>t</var> 分布随机近邻嵌入</span></h2>
+<p class="parallel"><span class="english" lang="en">Historically, scRNA-seq data analyses were synonymous with <var>t</var>-stochastic neighbor embedding (<var>t</var>-SNE) <span class="citation">(<a href="#ref-van2008visualizing">Van der Maaten and Hinton 2008</a>)</span>.
+This method attempts to find a low-dimensional representation of the data that preserves the relationships between each point and its neighbors in the high-dimensional space.
+Unlike PCA, <var>t</var>-SNE is not restricted to linear transformations, nor is it obliged to accurately represent distances between distant populations.
+This means that it has much more freedom in how it arranges cells in low-dimensional space, enabling it to separate many distinct clusters in a complex population.
+To demonstrate, let’s pull out the <span class="citation">Zeisel et al. (<a href="#ref-zeisel2015brain">2015</a>)</span> dataset again:</span><span class="chinese" lang="zh-Hans">早期的 scRNA-seq 数据分析几乎与 <var>t</var> 分布随机近邻嵌入（<var>t</var>-SNE）形影不离<span class="citation">（<a href="#ref-van2008visualizing">van der Maaten 和 Hinton 2008</a>）</span>。这种方法尝试寻找低维表示，保留高维空间中各点与其近邻的关系。<var>t</var>-SNE 可采用非线性变换，也允许远处群体之间的距离发生变形。因此，它在低维空间中安排细胞时有更大的自由度，能在复杂群体中分开许多不同的簇。仍用 <span class="citation">Zeisel et al.（<a href="#ref-zeisel2015brain">2015</a>）</span> 的数据集演示。</span></p>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb140-2"><a href="#cb140-2" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>()</span>
+<span id="cb140-3"><a href="#cb140-3" tabindex="-1"></a>is.mito.zeisel <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.zeisel)<span class="sc">$</span>featureType<span class="sc">==</span><span class="st">"mito"</span></span>
+<span id="cb140-4"><a href="#cb140-4" tabindex="-1"></a></span>
+<span id="cb140-5"><a href="#cb140-5" tabindex="-1"></a><span class="co"># Performing some QC to set up the dataset prior to normalization.</span></span>
+<span id="cb140-6"><a href="#cb140-6" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb140-7"><a href="#cb140-7" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.zeisel, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.zeisel), <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>)</span>
+<span id="cb140-8"><a href="#cb140-8" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> sce.qc.zeisel[,sce.qc.zeisel<span class="sc">$</span>keep]</span>
+<span id="cb140-9"><a href="#cb140-9" tabindex="-1"></a></span>
+<span id="cb140-10"><a href="#cb140-10" tabindex="-1"></a><span class="co"># Computing log-normalized expression values.</span></span>
+<span id="cb140-11"><a href="#cb140-11" tabindex="-1"></a>sce.norm.zeisel <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc.zeisel, <span class="at">size.factors=</span>sce.qc.zeisel<span class="sc">$</span>sum)</span>
+<span id="cb140-12"><a href="#cb140-12" tabindex="-1"></a></span>
+<span id="cb140-13"><a href="#cb140-13" tabindex="-1"></a><span class="co"># Computing the variances and choosing top HVGs.</span></span>
+<span id="cb140-14"><a href="#cb140-14" tabindex="-1"></a>sce.var.zeisel <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(</span>
+<span id="cb140-15"><a href="#cb140-15" tabindex="-1"></a>    sce.norm.zeisel,</span>
+<span id="cb140-16"><a href="#cb140-16" tabindex="-1"></a>    <span class="at">more.var.args=</span><span class="fu">list</span>(<span class="at">use.min.width=</span><span class="cn">TRUE</span>),</span>
+<span id="cb140-17"><a href="#cb140-17" tabindex="-1"></a>    <span class="at">more.choose.args=</span><span class="fu">list</span>(<span class="at">top=</span><span class="dv">2000</span>)</span>
+<span id="cb140-18"><a href="#cb140-18" tabindex="-1"></a>)</span>
+<span id="cb140-19"><a href="#cb140-19" tabindex="-1"></a></span>
+<span id="cb140-20"><a href="#cb140-20" tabindex="-1"></a><span class="co"># Performing the PCA.</span></span>
+<span id="cb140-21"><a href="#cb140-21" tabindex="-1"></a>sce.pcs.zeisel <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(sce.var.zeisel, <span class="at">features=</span><span class="fu">rowData</span>(sce.var.zeisel)<span class="sc">$</span>hvg, <span class="at">number=</span><span class="dv">25</span>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We compute the <var>t</var>-SNE from the PC scores to take advantage of the data compaction and noise removal of the PCA.
+Specifically, we calculate distances in the PC space<a class="footnote-ref" href="#fn13" id="fnref13"><sup>13</sup></a>
+to identify the nearest neighbors for each cell, which are then used for <var>t</var>-SNE layout optimization.
+This yields a 2-dimensional embedding in which neighboring cells have similar expression profiles.
+In Figure <a href="#fig:tsne-brain">5.1</a>, we see that cells organize into distinct subpopulations corresponding to their cell types.</span><span class="chinese" lang="zh-Hans">基于主成分得分计算 <var>t</var>-SNE，可以利用 PCA 已完成的数据压缩和降噪。具体做法是在主成分空间中计算距离<a class="footnote-ref" href="#fn13"><sup>13</sup></a>，找出每个细胞的最近邻，再用这些近邻优化 <var>t</var>-SNE 的布局。结果是一个二维嵌入，其中相邻细胞具有相似的表达谱。如图 <a href="#fig:tsne-brain">5.1</a> 所示，细胞形成了与其细胞类型对应的不同亚群。</span></p>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="#cb141-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb141-2"><a href="#cb141-2" tabindex="-1"></a>sce.tsne.zeisel <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.pcs.zeisel)</span>
+<span id="cb141-3"><a href="#cb141-3" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.tsne.zeisel, <span class="at">dimred=</span><span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-brain" style="display:block;"></span>
+<img alt="$t$-SNE plot constructed from the top PCs in the Zeisel brain dataset. Each point represents a cell, colored according to the authors' published annotation." src="assets/scrapbook/visualization_files/figure-html/tsne-brain-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 5.1: <var>t</var>-SNE plot constructed from the top PCs in the Zeisel brain dataset. Each point represents a cell, colored according to the authors’ published annotation.
+</span><span class="chinese" lang="zh-Hans">图 5.1。根据 Zeisel 脑数据集排名靠前的主成分绘制的 <var>t</var>-SNE 图。每个点代表一个细胞，按作者发表的注释着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">As with everything in scRNA-seq, <var>t</var>-SNE is sensitive to a variety of different parameter choices (discussed <a href="http://distill.pub/2016/misread-tsne/">here</a> in some depth).
+One obvious parameter is the random seed used to initialize the coordinates for each cell in the two-dimensional space.
+Changing the seed will yield a different embedding (Figure <a href="#fig:tsne-brain-seed">5.2</a>),
+though they usually have enough qualitative similarities that the interpretation of the plot is unaffected.</span><span class="chinese" lang="zh-Hans">和 scRNA-seq 的其他分析一样，<var>t</var>-SNE 对多种参数设置敏感，<a href="http://distill.pub/2016/misread-tsne/">这里</a>有较详细的讨论。一个明显的参数是用于初始化各细胞二维坐标的随机种子。更换种子会得到不同的嵌入（图 <a href="#fig:tsne-brain-seed">5.2</a>），不过定性特征通常足够相似，基本不影响图的解读。</span></p>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1" tabindex="-1"></a>sce.tsne.seed.zeisel <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.pcs.zeisel, <span class="at">more.tsne.args=</span><span class="fu">list</span>(<span class="at">seed=</span><span class="dv">123456</span>))</span>
+<span id="cb142-2"><a href="#cb142-2" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.tsne.seed.zeisel, <span class="at">dimred=</span><span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-brain-seed" style="display:block;"></span>
+<img alt="$t$-SNE plot constructed from the top PCs in the Zeisel brain dataset with a different seed. Each point represents a cell, colored according to the authors' published annotation." src="assets/scrapbook/visualization_files/figure-html/tsne-brain-seed-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 5.2: <var>t</var>-SNE plot constructed from the top PCs in the Zeisel brain dataset with a different seed. Each point represents a cell, colored according to the authors’ published annotation.
+</span><span class="chinese" lang="zh-Hans">图 5.2。根据 Zeisel 脑数据集排名靠前的主成分，用不同随机种子生成的 <var>t</var>-SNE 图。每个点代表一个细胞，按作者发表的注释着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">The perplexity is another important parameter that determines the granularity of the visualization.
+Low perplexities will favor resolution of finer structure while higher values focus on the broad organization of subpopulations.
+We can test different perplexity values to obtain different perspectives of the data (Figure <a href="#fig:tsne-perplexity">5.3</a>),
+depending on whether we are interested in local or global structure.</span><span class="chinese" lang="zh-Hans">困惑度（perplexity）是决定可视化粒度的另一个重要参数。较低的困惑度有利于分辨更细的局部结构，较高的困惑度则更着重亚群的整体排列。根据我们关注局部还是全局结构，可以尝试不同的困惑度，从不同角度观察数据（图 <a href="#fig:tsne-perplexity">5.3</a>）。</span></p>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" tabindex="-1"></a>sce.tsne.p5.zeisel <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.pcs.zeisel, <span class="at">perplexity=</span><span class="dv">5</span>)</span>
+<span id="cb143-2"><a href="#cb143-2" tabindex="-1"></a>sce.tsne.p50.zeisel <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.pcs.zeisel, <span class="at">perplexity=</span><span class="dv">50</span>)</span>
+<span id="cb143-3"><a href="#cb143-3" tabindex="-1"></a></span>
+<span id="cb143-4"><a href="#cb143-4" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb143-5"><a href="#cb143-5" tabindex="-1"></a>    <span class="fu">plotReducedDim</span>(sce.tsne.p5.zeisel, <span class="at">dimred=</span><span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"perplexity = 5"</span>),</span>
+<span id="cb143-6"><a href="#cb143-6" tabindex="-1"></a>    <span class="fu">plotReducedDim</span>(sce.tsne.p50.zeisel, <span class="at">dimred=</span><span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"perplexity = 50"</span>),</span>
+<span id="cb143-7"><a href="#cb143-7" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb143-8"><a href="#cb143-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-perplexity" style="display:block;"></span>
+<img alt="$t$-SNE plots constructed from the top PCs in the Zeisel brain dataset, using a range of perplexity values. Each point represents a cell, coloured according to its annotation." src="assets/scrapbook/visualization_files/figure-html/tsne-perplexity-1.png" width="1152"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 5.3: <var>t</var>-SNE plots constructed from the top PCs in the Zeisel brain dataset, using a range of perplexity values. Each point represents a cell, coloured according to its annotation.
+</span><span class="chinese" lang="zh-Hans">图 5.3。根据 Zeisel 脑数据集排名靠前的主成分，用一系列困惑度生成的 <var>t</var>-SNE 图。每个点代表一个细胞，按注释着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We’d recommend interpreting these <var>t</var>-SNE plots with a grain of salt.
+<var>t</var>-SNE will inflate dense clusters and compress sparse ones, so we cannot use the relative size on the plot as a measure of subpopulation heterogeneity.
+The algorithm is not obliged to preserve the relative locations of non-neighboring clusters, so we cannot use their positions to determine relationships between distant clusters.
+Many liberties were taken with the data in order to squish it into a two-dimensional representation, so it’s worth being skeptical of the fidelity of that representation.
+That said, the <var>t</var>-SNE plots are pretty and historically popular so get used to seeing them<a class="footnote-ref" href="#fn14" id="fnref14"><sup>14</sup></a>.</span><span class="chinese" lang="zh-Hans">解读这些 <var>t</var>-SNE 图时需要谨慎。<var>t</var>-SNE 会把密集的簇放大、把稀疏的簇压缩，因此图上相对大小无法衡量亚群异质性。算法可以改变相隔较远的簇之间的相对位置，因此这些位置无法用来判断远处簇之间的关系。为了把数据压进二维空间，算法允许多处变形，应谨慎看待图对原始结构的还原程度。<var>t</var>-SNE 图画出来很好看，也流行了很久，自然会经常见到<a class="footnote-ref" href="#fn14"><sup>14</sup></a>。</span></p>
+<div class="section level3 hasAnchor" id="uniform-manifold-approximation-and-projection" number="5.2.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">5.2.1</span> Uniform manifold approximation and projection<a aria-label="Anchor link to header" class="anchor-section" href="#uniform-manifold-approximation-and-projection"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">5.2.1</span> 统一流形近似与投影</span></h3>
+<p class="parallel"><span class="english" lang="en">These days, <var>t</var>-SNE has largely been supplanted in the community’s consciousness by uniform manifold approximation and projection (UMAP) <span class="citation">(<a href="#ref-mcInnes2018umap">McInnes and Healy 2018</a>)</span>.
+UMAP is roughly similar to <var>t</var>-SNE in that it also tries to find a low-dimensional representation that preserves relationships between neighbors in high-dimensional space.
+However, the two methods are based on different theoretical principles that manifest as different visualizations.
+Compared to <var>t</var>-SNE, UMAP tends to produce more compact visual clusters with more empty space between them.
+We demonstrate on the Zeisel dataset where the UMAP is calculated on nearest neighbors identified from the PCs (Figure <a href="#fig:umap-brain">5.4</a>).</span><span class="chinese" lang="zh-Hans">如今，研究社区更多使用统一流形近似与投影（UMAP）<span class="citation">（<a href="#ref-mcInnes2018umap">McInnes 和 Healy 2018</a>）</span>，<var>t</var>-SNE 的使用相对少了。UMAP 与 <var>t</var>-SNE 的总体目标相近，都试图寻找能保留高维近邻关系的低维表示。两者的理论基础不同，画出来的图也不同。与 <var>t</var>-SNE 相比，UMAP 的可视化簇往往更紧凑，簇之间的留白更多。以下用 Zeisel 数据集演示，基于从主成分找到的最近邻计算 UMAP（图 <a href="#fig:umap-brain">5.4</a>）。</span></p>
+<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="#cb144-1" tabindex="-1"></a>sce.umap.zeisel <span class="ot">&lt;-</span> <span class="fu">runUmap.se</span>(sce.pcs.zeisel)</span>
+<span id="cb144-2"><a href="#cb144-2" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.umap.zeisel, <span class="at">dimred=</span><span class="st">"UMAP"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:umap-brain" style="display:block;"></span>
+<img alt="UMAP plot constructed from the top PCs in the Zeisel brain dataset. Each point represents a cell, coloured according to the published annotation." src="assets/scrapbook/visualization_files/figure-html/umap-brain-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 5.4: UMAP plot constructed from the top PCs in the Zeisel brain dataset. Each point represents a cell, coloured according to the published annotation.
+</span><span class="chinese" lang="zh-Hans">图 5.4。根据 Zeisel 脑数据集排名靠前的主成分绘制的 UMAP 图。每个点代表一个细胞，按已发表的注释着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Like <var>t</var>-SNE, UMAP has its own suite of parameters that affect the visualization (see the documentation <a href="https://umap-learn.readthedocs.io/en/latest/parameters.html">here</a>).
+The number of neighbors is most analogous to <var>t</var>-SNE’s perplexity, where lower values focus on the local structure around each cell (Figure <a href="#fig:umap-neighbors">5.5</a>).</span><span class="chinese" lang="zh-Hans">和 <var>t</var>-SNE 一样，UMAP 也有一组影响可视化的参数，见<a href="https://umap-learn.readthedocs.io/en/latest/parameters.html">相关文档</a>。其中最接近 <var>t</var>-SNE 困惑度的是近邻数，数值越小，越关注各细胞周围的局部结构（图 <a href="#fig:umap-neighbors">5.5</a>）。</span></p>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" tabindex="-1"></a>sce.umap.n3.zeisel <span class="ot">&lt;-</span> <span class="fu">runUmap.se</span>(sce.pcs.zeisel, <span class="at">num.neighbors=</span><span class="dv">3</span>)</span>
+<span id="cb145-2"><a href="#cb145-2" tabindex="-1"></a>sce.umap.n30.zeisel <span class="ot">&lt;-</span> <span class="fu">runUmap.se</span>(sce.pcs.zeisel, <span class="at">num.neighbors=</span><span class="dv">30</span>)</span>
+<span id="cb145-3"><a href="#cb145-3" tabindex="-1"></a></span>
+<span id="cb145-4"><a href="#cb145-4" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb145-5"><a href="#cb145-5" tabindex="-1"></a>    <span class="fu">plotReducedDim</span>(sce.umap.n3.zeisel, <span class="at">dimred=</span><span class="st">"UMAP"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"neighbors = 3"</span>),</span>
+<span id="cb145-6"><a href="#cb145-6" tabindex="-1"></a>    <span class="fu">plotReducedDim</span>(sce.umap.n30.zeisel, <span class="at">dimred=</span><span class="st">"UMAP"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"neighbors = 30"</span>),</span>
+<span id="cb145-7"><a href="#cb145-7" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb145-8"><a href="#cb145-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:umap-neighbors" style="display:block;"></span>
+<img alt="UMAP plots constructed from the top PCs in the Zeisel brain dataset, using a range of neighbors. Each point represents a cell, coloured according to its annotation." src="assets/scrapbook/visualization_files/figure-html/umap-neighbors-1.png" width="1152"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 5.5: UMAP plots constructed from the top PCs in the Zeisel brain dataset, using a range of neighbors. Each point represents a cell, coloured according to its annotation.
+</span><span class="chinese" lang="zh-Hans">图 5.5。根据 Zeisel 脑数据集排名靠前的主成分，用一系列近邻数生成的 UMAP 图。每个点代表一个细胞，按注释着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Another influential parameter is the minimum distance between points in the embedding.
+Larger values will generally inflate the visual clusters and reduce the amount of whitespace in the plot (Figure <a href="#fig:umap-mindist">5.6</a>).
+Sometimes it’s worth fiddling around with some of these parameters to get a prettier plot.</span><span class="chinese" lang="zh-Hans">嵌入中点与点之间的最小距离也是一个有影响的参数。值越大，图上的簇通常越分散，图中的留白也越少（图 <a href="#fig:umap-mindist">5.6</a>）。有时可以调整这些参数，让图更美观。</span></p>
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1" tabindex="-1"></a>sce.umap.d01.zeisel <span class="ot">&lt;-</span> <span class="fu">runUmap.se</span>(sce.pcs.zeisel, <span class="at">min.dist=</span><span class="fl">0.01</span>)</span>
+<span id="cb146-2"><a href="#cb146-2" tabindex="-1"></a>sce.umap.d5.zeisel <span class="ot">&lt;-</span> <span class="fu">runUmap.se</span>(sce.pcs.zeisel, <span class="at">min.dist=</span><span class="fl">0.5</span>)</span>
+<span id="cb146-3"><a href="#cb146-3" tabindex="-1"></a></span>
+<span id="cb146-4"><a href="#cb146-4" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb146-5"><a href="#cb146-5" tabindex="-1"></a>    <span class="fu">plotReducedDim</span>(sce.umap.d01.zeisel, <span class="at">dimred=</span><span class="st">"UMAP"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"mindist = 0.01"</span>),</span>
+<span id="cb146-6"><a href="#cb146-6" tabindex="-1"></a>    <span class="fu">plotReducedDim</span>(sce.umap.d5.zeisel, <span class="at">dimred=</span><span class="st">"UMAP"</span>, <span class="at">colour_by=</span><span class="st">"level1class"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"mindist = 0.5"</span>),</span>
+<span id="cb146-7"><a href="#cb146-7" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb146-8"><a href="#cb146-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:umap-mindist" style="display:block;"></span>
+<img alt="UMAP plots constructed from the top PCs in the Zeisel brain dataset, using a range of minimum distances. Each point represents a cell, coloured according to its annotation." src="assets/scrapbook/visualization_files/figure-html/umap-mindist-1.png" width="1152"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 5.6: UMAP plots constructed from the top PCs in the Zeisel brain dataset, using a range of minimum distances. Each point represents a cell, coloured according to its annotation.
+</span><span class="chinese" lang="zh-Hans">图 5.6。根据 Zeisel 脑数据集排名靠前的主成分，用一系列最小距离生成的 UMAP 图。每个点代表一个细胞，按注释着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">The choice between UMAP or <var>t</var>-SNE is mostly down to personal preference.
+It seems that most people find the UMAP to be nicer to look at, possibly because of the cleaner separation between clusters.
+UMAP also has an advantage in that its default initialization (derived from the nearest-neighbors graph) is better at capturing the global structure <span class="citation">(<a href="#ref-kobak2021initialization">Kobak and Linderman 2021</a>)</span>;
+however, this is not applicable when distant subpopulations are completely disconnected in the graph.
+From a practical perspective, UMAP is often faster than <var>t</var>-SNE, which is an important consideration for large datasets.
+In any case, much of the same skepticism that we expressed for <var>t</var>-SNE is still applicable to UMAP, as a great deal of information is lost when flattening the data into two dimensions.</span><span class="chinese" lang="zh-Hans">选择 UMAP 还是 <var>t</var>-SNE，多半取决于个人偏好。很多人觉得 UMAP 更好看，可能因为簇之间分隔得更清楚。UMAP 还有一个优势，基于最近邻图的默认初始化更善于捕捉全局结构<span class="citation">（<a href="#ref-kobak2021initialization">Kobak 和 Linderman 2021</a>）</span>。这一点要求远处的亚群在图中仍然连通。从实际计算看，UMAP 通常比 <var>t</var>-SNE 快，这对大型数据尤为重要。无论采用哪种方法，把数据压到二维都会丢失大量信息，因此解读 <var>t</var>-SNE 时的许多注意事项同样适用于 UMAP。</span></p>
+<p class="parallel"><span class="english" lang="en">If we can’t decide between a UMAP and a <var>t</var>-SNE, we can just compute them both<a class="footnote-ref" href="#fn15" id="fnref15"><sup>15</sup></a> via the <code>runAllNeighborSteps.se()</code> function.
+This runs both functions in parallel, along with the graph-based clustering described in Chapter <a href="scrapbook-clustering.html#clustering">6</a>.
+It also optimizes the nearest neighbor search by performing it once and re-using the results across multiple graph-related functions.</span><span class="chinese" lang="zh-Hans">如果拿不定主意用 UMAP 还是 <var>t</var>-SNE，可以调用 <code>runAllNeighborSteps.se()</code> 两种都算<a class="footnote-ref" href="#fn15"><sup>15</sup></a>。该函数会并行运行这两种方法及第 <a href="scrapbook-clustering.html#clustering">6</a> 章的基于图的聚类。最近邻只搜索一次，多个与图相关的函数会复用同一结果，提高效率。</span></p>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1" tabindex="-1"></a>sce.nn.zeisel <span class="ot">&lt;-</span> <span class="fu">runAllNeighborSteps.se</span>(sce.pcs.zeisel)</span>
+<span id="cb147-2"><a href="#cb147-2" tabindex="-1"></a><span class="fu">reducedDimNames</span>(sce.nn.zeisel)</span></code></pre></div>
+<pre><code>## [1] "PCA"  "TSNE" "UMAP"</code></pre>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="more-comments-on-interpretation" number="5.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">5.3</span> More comments on interpretation<a aria-label="Anchor link to header" class="anchor-section" href="#more-comments-on-interpretation"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">5.3</span> 如何解读降维图</span></h2>
+<p class="parallel"><span class="english" lang="en">All of these visualizations necessarily distort the relationships between cells to fit high-dimensional data into a 2-dimensional space.
+It’s fair to question whether the results of such distortions can be trusted.
+As a general rule, focusing on local neighborhoods provides the safest interpretation of <var>t</var>-SNE and UMAP plots.
+These methods spend considerable effort to ensure that each cell’s nearest neighbors in the input high-dimensional space are still its neighbors in the output two-dimensional embedding.
+Thus, if we see multiple cell types or clusters in a single unbroken “island” in the embedding, we could infer that those populations were also close neighbors in higher-dimensional space.</span><span class="chinese" lang="zh-Hans">为了把高维数据放进二维空间，这些可视化都会改变细胞间的部分关系。这样的结果该怎样解读？一般来说，解读 <var>t</var>-SNE 和 UMAP 图时，关注局部近邻最稳妥。这些方法尽可能让输入的高维空间中每个细胞的最近邻，在输出的二维嵌入里仍然相邻。因此，如果多种细胞类型或多个簇出现在图中同一个连续的「岛」上，可以推测它们在高维空间中也彼此相近。</span></p>
+<p class="parallel"><span class="english" lang="en">Less can be said about non-neighboring cells/clusters as there is no guarantee that large distances are faithfully recapitulated in the embedding.
+We can conclude that cells in distinct visual clusters are indeed different, but comparing distances between clusters is usually pointless<a class="footnote-ref" href="#fn16" id="fnref16"><sup>16</sup></a>.
+As a thought exercise, imagine a dataset with 4 cell types arranged in three-dimensional space as a regular tetrahedron<a class="footnote-ref" href="#fn17" id="fnref17"><sup>17</sup></a>.
+All cell types are equally distant from each other, but it is impossible to preserve this property in a two-dimensional embedding.
+This can lead to some incorrect conclusions about the relative (dis)similarity of the different cell types if we are not careful with our interpretation of the plot.</span><span class="chinese" lang="zh-Hans">对于彼此不相邻的细胞或簇，能得出的结论更少，因为二维嵌入未必如实反映较远的距离。可视化中分开的簇通常提示细胞表达存在差异，但比较簇之间在图上的距离通常意义不大<a class="footnote-ref" href="#fn16"><sup>16</sup></a>。想象四种细胞类型在三维空间中排列成一个正四面体<a class="footnote-ref" href="#fn17"><sup>17</sup></a>。任意两种类型之间的距离都相等，却无法在二维嵌入中保留这一点。解读不慎，就可能错误判断各细胞类型之间的相对相似程度。</span></p>
+<p class="parallel"><span class="english" lang="en">Personally, we only use the <var>t</var>-SNE/UMAP coordinates for visualization.
+Other steps like clustering still use the higher-rank representation (i.e., the PCs)
+to leverage all of the information in the data without any of the compromises required to obtain a two-dimensional embedding.
+In theory, we could use the <var>t</var>-SNE/UMAP coordinates directly for clustering to ensure that any results are directly consistent with the visualization<a class="footnote-ref" href="#fn18" id="fnref18"><sup>18</sup></a>.
+We don’t do this as we don’t want our analysis results to change whenever we tweak the parameters to beautify our visualizations.</span><span class="chinese" lang="zh-Hans">我们通常仅将 <var>t</var>-SNE 或 UMAP 坐标用于可视化。聚类等其他步骤仍用维度较高的表示，也就是主成分，充分利用保留的信息，免于二维嵌入的折中。原则上，也可以直接在 <var>t</var>-SNE 或 UMAP 坐标上聚类，使结果与可视化直接对应<a class="footnote-ref" href="#fn18"><sup>18</sup></a>。不过我们希望美化图形时调动参数不会改变分析结果。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="other-visualization-methods" number="5.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">5.4</span> Other visualization methods<a aria-label="Anchor link to header" class="anchor-section" href="#other-visualization-methods"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">5.4</span> 其他可视化方法</span></h2>
+<p class="parallel"><span class="english" lang="en">Here’s a non-exhaustive list of other visualization methods in R/Bioconductor packages:</span><span class="chinese" lang="zh-Hans">R/Bioconductor 软件包中还有其他可视化方法，下面列举几种。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Interpolation-based <var>t</var>-SNE <span class="citation">(<a href="#ref-linderman2019fitsne">Linderman et al. 2019</a>)</span> from the <em><a href="https://bioconductor.org/packages/3.24/snifter">snifter</a></em> package.</span><span class="chinese" lang="zh-Hans"><em><a href="https://bioconductor.org/packages/3.24/snifter">snifter</a></em> 包提供基于插值的 <var>t</var>-SNE<span class="citation">（<a href="#ref-linderman2019fitsne">Linderman et al. 2019</a>）</span>。</span></li>
+<li class="parallel"><span class="english" lang="en">Density-preserving <var>t</var>-SNE and UMAP <span class="citation">(<a href="#ref-narayan2021densvis">Narayan, Berger, and Cho 2021</a>)</span> from the <em><a href="https://bioconductor.org/packages/3.24/densvis">densvis</a></em> package.</span><span class="chinese" lang="zh-Hans"><em><a href="https://bioconductor.org/packages/3.24/densvis">densvis</a></em> 包提供保留密度的 <var>t</var>-SNE 和 UMAP<span class="citation">（<a href="#ref-narayan2021densvis">Narayan、Berger 和 Cho 2021</a>）</span>。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">All of these packages will happily accept a matrix of PC scores and are plug-and-play replacements for <code>runTsne.se()</code> and <code>runUmap.se()</code>.</span><span class="chinese" lang="zh-Hans">这些包都能接受主成分得分矩阵，可直接替换 <code>runTsne.se()</code> 和 <code>runUmap.se()</code>。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-4">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-4"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] scater_1.42.0               ggplot2_4.0.4              
+##  [3] scuttle_1.24.0              scrapper_1.8.0             
+##  [5] scRNAseq_2.27.0             SingleCellExperiment_1.36.0
+##  [7] SummarizedExperiment_1.44.0 Biobase_2.74.0             
+##  [9] GenomicRanges_1.66.0        Seqinfo_1.4.0              
+## [11] IRanges_2.48.0              S4Vectors_0.52.0           
+## [13] BiocGenerics_0.60.0         generics_0.1.4             
+## [15] MatrixGenerics_1.26.0       matrixStats_1.5.0          
+## [17] BiocStyle_2.42.0           
+## 
+## loaded via a namespace (and not attached):
+##   [1] RColorBrewer_1.1-3       jsonlite_2.0.0           magrittr_2.0.5          
+##   [4] ggbeeswarm_0.7.3         GenomicFeatures_1.66.0   gypsum_1.10.0           
+##   [7] farver_2.1.2             rmarkdown_2.32           BiocIO_1.24.0           
+##  [10] vctrs_0.7.3              memoise_2.0.1            Rsamtools_2.30.0        
+##  [13] RCurl_1.98-1.20          htmltools_0.5.9          S4Arrays_1.14.0         
+##  [16] BiocBaseUtils_1.16.0     AnnotationHub_4.4.0      curl_8.2.0              
+##  [19] BiocNeighbors_2.8.0      Rhdf5lib_2.2.0           SparseArray_1.14.0      
+##  [22] rhdf5_2.58.0             sass_0.5.0               alabaster.base_1.14.0   
+##  [25] bslib_0.12.0             alabaster.sce_1.14.0     httr2_1.3.0             
+##  [28] cachem_1.1.0             GenomicAlignments_1.50.0 lifecycle_1.0.5         
+##  [31] pkgconfig_2.0.3          rsvd_2.0.0               Matrix_1.7-6            
+##  [34] R6_2.6.1                 fastmap_1.2.0            digest_0.6.39           
+##  [37] AnnotationDbi_1.76.0     irlba_2.4.1              ExperimentHub_3.4.0     
+##  [40] RSQLite_3.53.3           beachmat_2.30.0          labeling_0.4.3          
+##  [43] filelock_1.0.3           httr_1.4.9               abind_1.4-8             
+##  [46] compiler_4.6.1           bit64_4.8.6              withr_3.0.3             
+##  [49] S7_1.0.0                 BiocParallel_1.48.0      viridis_0.6.5           
+##  [52] DBI_1.3.0                HDF5Array_1.42.1         alabaster.ranges_1.14.0 
+##  [55] alabaster.schemas_1.14.0 rappdirs_0.3.4           DelayedArray_0.40.0     
+##  [58] rjson_0.2.23             tools_4.6.1              vipor_0.4.7             
+##  [61] otel_0.3.0               beeswarm_0.4.0           glue_1.8.1              
+##  [64] h5mread_1.6.0            restfulr_0.0.17          rhdf5filters_1.26.0     
+##  [67] grid_4.6.1               gtable_0.3.6             ensembldb_2.38.0        
+##  [70] BiocSingular_1.30.0      ScaledMatrix_1.22.0      XVector_0.54.0          
+##  [73] ggrepel_0.9.8            BiocVersion_3.24.0       pillar_1.11.1           
+##  [76] dplyr_1.2.1              BiocFileCache_3.4.0      lattice_0.23-1          
+##  [79] rtracklayer_1.74.0       bit_4.6.0                tidyselect_1.2.1        
+##  [82] Biostrings_2.82.0        knitr_1.52               gridExtra_2.3.1         
+##  [85] bookdown_0.48            ProtGenerics_1.46.0      xfun_0.62               
+##  [88] UCSC.utils_1.10.0        lazyeval_0.2.3           yaml_2.3.12             
+##  [91] evaluate_1.0.5           codetools_0.2-20         cigarillo_1.4.0         
+##  [94] tibble_3.3.1             alabaster.matrix_1.14.0  BiocManager_1.30.27     
+##  [97] cli_3.6.6                jquerylib_0.1.4          dichromat_2.0-1         
+## [100] Rcpp_1.1.2               GenomeInfoDb_1.50.0      dbplyr_2.6.0            
+## [103] png_0.1-9                XML_3.99-0.25            parallel_4.6.1          
+## [106] blob_1.3.0               AnnotationFilter_1.38.0  bitops_1.1-0            
+## [109] viridisLite_0.4.3        alabaster.se_1.14.0      scales_1.4.0            
+## [112] crayon_1.5.3             rlang_1.3.0              cowplot_1.2.0           
+## [115] KEGGREST_1.54.0</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-kobak2021initialization">
+Kobak, D., and G. C. Linderman. 2021. <span>“<span>I</span>nitialization Is Critical for Preserving Global Data Structure in Both <var>t</var>-<span>S</span><span>N</span><span>E</span> and <span>U</span><span>M</span><span>A</span><span>P</span>.”</span> <em>Nat. Biotechnol.</em> 39 (2): 156–57.
+</div>
+<div class="csl-entry" id="ref-linderman2019fitsne">
+Linderman, G. C., M. Rachh, J. G. Hoskins, S. Steinerberger, and Y. Kluger. 2019. <span>“<span class="nocase"><span>F</span>ast interpolation-based t-<span>S</span><span>N</span><span>E</span> for improved visualization of single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Nat. Methods</em> 16 (3): 243–45.
+</div>
+<div class="csl-entry" id="ref-mcInnes2018umap">
+McInnes, L., and J. Healy. 2018. <span>“<span class="nocase"><span>U</span><span>M</span><span>A</span><span>P</span>: <span>U</span>niform <span>M</span>anifold <span>A</span>pproximation and <span>P</span>rojection for dimension reduction</span>.”</span> <em>arXiv</em>, February, 1802.03426.
+</div>
+<div class="csl-entry" id="ref-narayan2021densvis">
+Narayan, A., B. Berger, and H. Cho. 2021. <span>“<span class="nocase"><span>A</span>ssessing single-cell transcriptomic variability through density-preserving data visualization</span>.”</span> <em>Nat. Biotechnol.</em>, 19.
+</div>
+<div class="csl-entry" id="ref-van2008visualizing">
+Van der Maaten, L., and G. Hinton. 2008. <span>“<span class="nocase">Visualizing data using t-<span>S</span><span>N</span><span>E</span></span>.”</span> <em>J. Mach. Learn. Res.</em> 9: 2579–2605.
+</div>
+<div class="csl-entry" id="ref-zeisel2015brain">
+Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. <span>“<span class="nocase"><span>B</span>rain structure. <span>C</span>ell types in the mouse cortex and hippocampus revealed by single-cell <span>R</span><span>N</span><span>A</span>-seq</span>.”</span> <em>Science</em> 347 (6226): 1138–42.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="12">
+<li id="fn12"><p class="parallel"><span class="english" lang="en">
+A cynical person might say that this is the only aim of single-cell technologies, judging by a brief perusal of some recent manuscripts.<a class="footnote-back" href="#fnref12">↩︎</a></span><span class="chinese" lang="zh-Hans">随手翻几篇近期论文，刻薄的人可能会说，这就是单细胞技术唯一的目标。<a class="footnote-back" href="#fnref12">↩︎</a></span></p></li>
+<li id="fn13"><p class="parallel"><span class="english" lang="en">
+For the purposes of this chapter, the PC space is still “high-dimensional”.
+We started with extremely high-dimensional data in our expression matrix (tens of thousands of genes),
+got down to more regular high-dimensional data after PCA (tens of PCs),
+and are now trying to get to a low-dimensional embedding (2, or maybe even 3 dimensions)
+that our feeble human minds can comprehend.<a class="footnote-back" href="#fnref13">↩︎</a></span><span class="chinese" lang="zh-Hans">在本章的语境里，主成分空间仍算「高维」。起点是极高维的表达矩阵，也就是数万个基因。PCA 后降到普通的高维，也就是几十个主成分。现在，我们试着再降到人脑能理解的低维嵌入，也就是两维，至多三维。<a class="footnote-back" href="#fnref13">↩︎</a></span></p></li>
+<li id="fn14"><p class="parallel"><span class="english" lang="en">
+Personally, we like <var>t</var>-SNE plots because they look a bit like histology slides, which can trick those who don’t know us into thinking that we’re a real biologist.
+This, in turn, helps us sneak into conferences where we can disseminate our <em>MALAT1</em> propaganda on an unsuspecting audience.<a class="footnote-back" href="#fnref14">↩︎</a></span><span class="chinese" lang="zh-Hans">我们喜欢 <var>t</var>-SNE 图，因为看起来有点像组织切片，能让不认识我们的人以为我们是真正的生物学家。这样就能混进学术会议，向毫无防备的听众大力宣传 <em>MALAT1</em>。<a class="footnote-back" href="#fnref14">↩︎</a></span></p></li>
+<li id="fn15"><p class="parallel"><span class="english" lang="en">¿Por qué no los dos?<a class="footnote-back" href="#fnref15">↩︎</a></span><span class="chinese" lang="zh-Hans">为什么不两个都用呢？<a class="footnote-back" href="#fnref15">↩︎</a></span></p></li>
+<li id="fn16"><p class="parallel"><span class="english" lang="en">
+We’ve seen people do this with a ruler, to “prove” that one cell type is more closely related to another.<a class="footnote-back" href="#fnref16">↩︎</a></span><span class="chinese" lang="zh-Hans">我们见过有人用尺子量图，来「证明」某两种细胞类型的关系更近。<a class="footnote-back" href="#fnref16">↩︎</a></span></p></li>
+<li id="fn17"><p class="parallel"><span class="english" lang="en">
+A triangular pyramid where all edges are the same length.<a class="footnote-back" href="#fnref17">↩︎</a></span><span class="chinese" lang="zh-Hans">一个每条边都等长的三棱锥。<a class="footnote-back" href="#fnref17">↩︎</a></span></p></li>
+<li id="fn18"><p class="parallel"><span class="english" lang="en">
+Clustering is rather arbitrary anyway, so there is nothing inherently wrong with this strategy.
+In fact, it can be treated as a rather circuitous implementation of graph-based clustering (Section <a href="scrapbook-clustering.html#clustering-graph">6.2</a>).<a class="footnote-back" href="#fnref18">↩︎</a></span><span class="chinese" lang="zh-Hans">聚类本来就有一定任意性，所以这样做并无原则性问题。实际上，这可以看成是基于图的聚类的一种较迂回的做法（第 <a href="scrapbook-clustering.html#clustering-graph">6.2</a> 节）。<a class="footnote-back" href="#fnref18">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-principal-components-analysis.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-clustering.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/visualization.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/visualization.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/visualization.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

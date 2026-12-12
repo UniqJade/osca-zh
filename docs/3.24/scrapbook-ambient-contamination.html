@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>环境 RNA 污染 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="环境 RNA 污染 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="环境 RNA 污染 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-multi-condition-analysis.html" rel="prev"/>
+<link href="scrapbook-protein-multiomics.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/ambient-contamination.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="ambient-contamination" number="10">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 10</span> Ambient contamination<a aria-label="Anchor link to header" class="anchor-section" href="#ambient-contamination"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 10 章</span> 环境 RNA 污染</span></h1>
+<div class="section level2 hasAnchor" id="motivation-8" number="10.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-8"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.1</span> 为什么要关注环境 RNA 污染</span></h2>
+<p class="parallel"><span class="english" lang="en">Ambient contamination is often present in scRNA-seq datasets generated by high-throughput protocols.
+During dissociation, cell lysis releases RNA molecules into the ambient solution.
+These molecules are captured and sequenced in each cell’s reaction chamber, contributing counts to genes that are not actually expressed in that cell.
+This is most pronounced when the ambient solution contains very high-abundance transcipts, e.g., hemoglobin from lysed erythrocytes.</span><span class="chinese" lang="zh-Hans">用高通量流程生成的 scRNA-seq 数据常有环境 RNA 污染。解离过程中，细胞裂解把 RNA 分子释放到周围溶液中。这些分子在各细胞的反应空间被捕获和测序，为细胞本身不表达的基因贡献计数。环境溶液中含有极高丰度的转录本时，影响最明显，例如来自破裂红细胞的血红蛋白转录本。</span></p>
+<p class="parallel"><span class="english" lang="en">In most situations, ambient contamination is just a mild nuisance that can be ignored.
+Most of our single-cell analysis focuses on the differences between cell types/states,
+so the addition of the same contaminating expression profile to each cell mostly cancels out in these comparisons.
+There is some potential for artificial differences when the same volume of contaminating solution is added to cells with different total RNA content,
+but these should be relatively minor compared to the log-fold changes from marker genes between cell types.</span><span class="chinese" lang="zh-Hans">多数情况下，环境 RNA 污染的影响比较小，可以忽略。单细胞分析主要关注细胞类型或状态之间的差异，加入同样的污染表达谱，在比较时影响大致相互抵消。当同等体积的污染溶液进入总 RNA 含量不同的细胞反应体系时，可能造成一些人为差异。不过，与细胞类型间标记基因的对数倍数变化相比，这些差异通常很小。</span></p>
+<p class="parallel"><span class="english" lang="en">For DE analyses of multi-condition datasets (Section <a href="scrapbook-multi-condition-analysis.html#differential-expression">9.2</a>), ambient contamination becomes more problematic if the ambient expression profile differs across conditions.
+Such differences in the ambient profile are not uncommon in studies involving a strong experimental perturbation.
+If a gene is upregulated in one subpopulation in one condition, lysis of that subpopulation’s cells will increase the abundance of those transcripts in the ambient solution.
+Similarly, changes in the abundance of a subpopulation may introduce differences in the ambient expression of its marker genes.
+As a result, we might detect spurious DE genes that are driven by differences in the ambient profiles rather than any intrinsic change in gene regulation.
+This is obviously undesirable.</span><span class="chinese" lang="zh-Hans">在多条件数据集的差异表达分析中（第 <a href="scrapbook-multi-condition-analysis.html#differential-expression">9.2</a> 节），如果环境 RNA 表达谱随条件改变，污染就更成问题。这在包含强实验扰动的研究中很常见。如果某个条件下某一亚群的基因上调，该亚群的细胞裂解后会提高环境溶液中对应转录本的丰度。同样，亚群丰度的变化也可能使其标记基因在环境溶液中的丰度发生变化。这样一来，环境 RNA 表达谱的差别可能造成虚假的差异表达信号，与基因本身的调控变化无关。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="spurious-de-from-contamination" number="10.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.2</span> Spurious DE from contamination<a aria-label="Anchor link to header" class="anchor-section" href="#spurious-de-from-contamination"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.2</span> 污染造成的虚假差异表达</span></h2>
+<p class="parallel"><span class="english" lang="en">To illustrate, let’s consider the <em>Tal1</em>-knockout (KO) mouse gastrulation data from <span class="citation">Pijuan-Sala et al. (<a href="#ref-pijuansala2019single">2019</a>)</span>.
+<em>Tal1</em> is a transcription factor that has known roles in erythroid differentiation.
+This study knocked out <em>Tal1</em> in the early mouse embryo to determine whether blocking the erythroid lineage diverts cells to other developmental fates.</span><span class="chinese" lang="zh-Hans">以 <span class="citation">Pijuan-Sala et al.（<a href="#ref-pijuansala2019single">2019</a>）</span> 的 <em>Tal1</em> 敲除（KO）小鼠原肠胚发育数据为例。<em>Tal1</em> 是已知参与红系分化的转录因子。该研究在小鼠早期胚胎中敲除 <em>Tal1</em>，以确定阻断红系分化是否会让细胞转向其他发育命运。</span></p>
+<div class="sourceCode" id="cb292"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb292-1"><a href="#cb292-1" tabindex="-1"></a><span class="fu">library</span>(MouseGastrulationData)</span>
+<span id="cb292-2"><a href="#cb292-2" tabindex="-1"></a>sce.tal1 <span class="ot">&lt;-</span> <span class="fu">Tal1ChimeraData</span>()</span>
+<span id="cb292-3"><a href="#cb292-3" tabindex="-1"></a>sce.tal1</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 29453 56122 
+## metadata(0):
+## assays(1): counts
+## rownames(29453): ENSMUSG00000051951 ENSMUSG00000089699 ...
+##   ENSMUSG00000095742 tomato-td
+## rowData names(2): ENSEMBL SYMBOL
+## colnames(56122): cell_1 cell_2 ... cell_56121 cell_56122
+## colData names(9): cell barcode ... pool sizeFactor
+## reducedDimNames(1): pca.corrected
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<p class="parallel"><span class="english" lang="en">We compute pseudo-bulk profiles using the author-provided cell type labels and the sample identities.
+This experiment contains two technical replicates for each of its two conditions, i.e., wild-type (WT) and KO embryos.
+We’ll pretend that our replicates are biological so that we can proceed to the DE analysis,
+though readers should keep in mind that many of the <var>p</var>-values will be greatly understated in this section.</span><span class="chinese" lang="zh-Hans">根据原作者提供的细胞类型标签和样本身份，计算伪汇总表达谱。实验有两个条件，即野生型（WT）和敲除型胚胎，每个条件各有两个技术重复。为了演示差异表达分析，这里暂把它们当作生物学重复。这会使本节中许多 <var>p</var> 值远低于合理水平。</span></p>
+<div class="sourceCode" id="cb294"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb294-1"><a href="#cb294-1" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb294-2"><a href="#cb294-2" tabindex="-1"></a>pseudo.tal1 <span class="ot">&lt;-</span> <span class="fu">aggregateAcrossCells.se</span>(</span>
+<span id="cb294-3"><a href="#cb294-3" tabindex="-1"></a>    sce.tal1, </span>
+<span id="cb294-4"><a href="#cb294-4" tabindex="-1"></a>    <span class="at">factor=</span><span class="fu">colData</span>(sce.tal1)[,<span class="fu">c</span>(<span class="st">"sample"</span>, <span class="st">"celltype.mapped"</span>)]</span>
+<span id="cb294-5"><a href="#cb294-5" tabindex="-1"></a>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We perform a <code>voom</code>-based DE analysis between the WT and KO pseudo-bulk samples for “spinal cord” cells.
+We focus on the spinal cord as this should be mostly unrelated to the erythroid lineage.
+Thus, we would not expect to see a strong change in expression upon loss of <em>Tal1</em>.</span><span class="chinese" lang="zh-Hans">用基于 <code>voom</code> 的方法，对「脊髓」细胞的野生型和敲除型伪汇总样本做差异表达分析。我们选脊髓细胞，是因为它们应该基本与红系无关，预期丧失 <em>Tal1</em> 不会引起强烈的表达变化。</span></p>
+<div class="sourceCode" id="cb295"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb295-1"><a href="#cb295-1" tabindex="-1"></a><span class="fu">library</span>(edgeR)</span>
+<span id="cb295-2"><a href="#cb295-2" tabindex="-1"></a>pseudo.spinal <span class="ot">&lt;-</span> pseudo.tal1[,pseudo.tal1<span class="sc">$</span>celltype.mapped <span class="sc">==</span> <span class="st">"Spinal cord"</span>]</span>
+<span id="cb295-3"><a href="#cb295-3" tabindex="-1"></a>y.spinal <span class="ot">&lt;-</span> <span class="fu">DGEList</span>(</span>
+<span id="cb295-4"><a href="#cb295-4" tabindex="-1"></a>    <span class="fu">assay</span>(pseudo.spinal, <span class="st">"sums"</span>),</span>
+<span id="cb295-5"><a href="#cb295-5" tabindex="-1"></a>    <span class="at">samples=</span><span class="fu">as.data.frame</span>(<span class="fu">colData</span>(pseudo.spinal)),</span>
+<span id="cb295-6"><a href="#cb295-6" tabindex="-1"></a>    <span class="at">genes=</span><span class="fu">as.data.frame</span>(<span class="fu">rowData</span>(pseudo.spinal))</span>
+<span id="cb295-7"><a href="#cb295-7" tabindex="-1"></a>)</span>
+<span id="cb295-8"><a href="#cb295-8" tabindex="-1"></a></span>
+<span id="cb295-9"><a href="#cb295-9" tabindex="-1"></a><span class="co"># KO samples are those labelled with tdTomato.</span></span>
+<span id="cb295-10"><a href="#cb295-10" tabindex="-1"></a>keep.spinal <span class="ot">&lt;-</span> <span class="fu">filterByExpr</span>(y.spinal, <span class="at">group=</span>y.spinal<span class="sc">$</span>samples<span class="sc">$</span>tomato)</span>
+<span id="cb295-11"><a href="#cb295-11" tabindex="-1"></a>y.spinal <span class="ot">&lt;-</span> y.spinal[keep.spinal,]</span>
+<span id="cb295-12"><a href="#cb295-12" tabindex="-1"></a>y.spinal <span class="ot">&lt;-</span> <span class="fu">normLibSizes</span>(y.spinal)</span>
+<span id="cb295-13"><a href="#cb295-13" tabindex="-1"></a></span>
+<span id="cb295-14"><a href="#cb295-14" tabindex="-1"></a><span class="co"># Using a log-fold change threshold of 0.5 here, to avoid prioritizing genes</span></span>
+<span id="cb295-15"><a href="#cb295-15" tabindex="-1"></a><span class="co"># with very small log-fold changes when the variance is also very low.</span></span>
+<span id="cb295-16"><a href="#cb295-16" tabindex="-1"></a><span class="fu">library</span>(limma)</span>
+<span id="cb295-17"><a href="#cb295-17" tabindex="-1"></a>design.spinal <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span>tomato, y.spinal<span class="sc">$</span>samples)</span>
+<span id="cb295-18"><a href="#cb295-18" tabindex="-1"></a>v.spinal <span class="ot">&lt;-</span> <span class="fu">voomLmFit</span>(y.spinal, design.spinal, <span class="at">sample.weights=</span><span class="cn">TRUE</span>)</span>
+<span id="cb295-19"><a href="#cb295-19" tabindex="-1"></a>fit.spinal <span class="ot">&lt;-</span> <span class="fu">treat</span>(v.spinal, <span class="at">robust=</span><span class="cn">TRUE</span>, <span class="at">lfc=</span><span class="fl">0.5</span>)</span>
+<span id="cb295-20"><a href="#cb295-20" tabindex="-1"></a></span>
+<span id="cb295-21"><a href="#cb295-21" tabindex="-1"></a>res.spinal <span class="ot">&lt;-</span> <span class="fu">topTreat</span>(fit.spinal, <span class="at">sort.by=</span><span class="st">"none"</span>, <span class="at">n=</span><span class="cn">Inf</span>, <span class="at">coef=</span><span class="st">"tomatoTRUE"</span>)</span>
+<span id="cb295-22"><a href="#cb295-22" tabindex="-1"></a><span class="fu">head</span>(res.spinal[<span class="fu">order</span>(res.spinal<span class="sc">$</span>P.Value),])</span></code></pre></div>
+<pre><code>##                               ENSEMBL    SYMBOL     logFC   AveExpr         t
+## ENSMUSG00000086503 ENSMUSG00000086503      Xist -6.688946 5.8780449 -34.06156
+## ENSMUSG00000052217 ENSMUSG00000052217   Hbb-bh1 -8.128804 5.9893873 -31.26849
+## ENSMUSG00000055609 ENSMUSG00000055609     Hba-x -7.448039 5.6788928 -30.64385
+## ENSMUSG00000052187 ENSMUSG00000052187     Hbb-y -9.115354 4.6302664 -19.51437
+## ENSMUSG00000069919 ENSMUSG00000069919    Hba-a1 -8.255853 3.3076057 -17.47957
+## tomato-td                   tomato-td tomato-td  7.263182 0.0972628  15.84265
+##                         P.Value    adj.P.Val
+## ENSMUSG00000086503 1.651289e-28 1.736990e-24
+## ENSMUSG00000052217 2.942424e-27 1.547568e-23
+## ENSMUSG00000055609 5.749406e-27 2.015933e-23
+## ENSMUSG00000052187 1.513873e-20 3.981107e-17
+## ENSMUSG00000069919 4.826428e-19 1.015384e-15
+## tomato-td          1.881580e-17 3.298723e-14</code></pre>
+<p class="parallel"><span class="english" lang="en">Most of the top DE genes are the hemoglobins, which are downregulated in the KO cells.
+This is rather surprising as the spinal cord cells do not belong to the erythroid lineage and should not express hemoglobins at all.
+The most sober explanation is that the WT samples contain hemoglobin transcripts in the ambient solution due to leakage from erythrocytes or their precursors.
+In contrast, the erythroid lineage is blocked in the KO samples so no hemoglobin transcripts are present.</span><span class="chinese" lang="zh-Hans">排名靠前的差异表达基因大多是血红蛋白基因，在敲除型细胞中下调。这相当意外，因为脊髓细胞不属于红系，原本应当完全没有血红蛋白表达。最合理的解释是，野生型样本中有红细胞或其前体泄漏出的血红蛋白转录本，混入了环境溶液。敲除型样本的红系发育被阻断，因此没有这些血红蛋白转录本。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="estimating-the-ambient-profile" number="10.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.3</span> Estimating the ambient profile<a aria-label="Anchor link to header" class="anchor-section" href="#estimating-the-ambient-profile"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.3</span> 估计环境 RNA 表达谱</span></h2>
+<p class="parallel"><span class="english" lang="en">To quantify the impact of ambient contamination on the interpretation of our DE results,
+we obtain an estimate of the ambient expression profile from the unfiltered count matrix for each sample.
+We consider all barcodes with total counts at or below 100 to represent empty droplets <span class="citation">(<a href="#ref-lun2018distinguishing">A. Lun et al. 2019</a>)</span>,
+and we sum the counts for each gene across these barcodes to obtain an expression vector representing the ambient profile for each sample.</span><span class="chinese" lang="zh-Hans">为了量化环境 RNA 污染对差异表达结果解读的影响，从每个样本未过滤的计数矩阵估计环境 RNA 表达谱。把总计数不超过 100 的条形码视为空液滴<span class="citation">（<a href="#ref-lun2018distinguishing">A. Lun et al. 2019</a>）</span>，再对这些条形码逐基因汇总计数，得到该样本的环境 RNA 表达向量。</span></p>
+<div class="sourceCode" id="cb297"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb297-1"><a href="#cb297-1" tabindex="-1"></a><span class="co"># Extracting an ambient profile from the unfiltered count matrix,</span></span>
+<span id="cb297-2"><a href="#cb297-2" tabindex="-1"></a><span class="co"># i.e., prior to any cell calling from Cellranger or emptyDrops.</span></span>
+<span id="cb297-3"><a href="#cb297-3" tabindex="-1"></a>ambient.tal1 <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb297-4"><a href="#cb297-4" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> pseudo.spinal<span class="sc">$</span>sample) {</span>
+<span id="cb297-5"><a href="#cb297-5" tabindex="-1"></a>    raw.tal1 <span class="ot">&lt;-</span> <span class="fu">Tal1ChimeraData</span>(<span class="at">type=</span><span class="st">"raw"</span>, <span class="at">samples=</span>s)[[<span class="dv">1</span>]]</span>
+<span id="cb297-6"><a href="#cb297-6" tabindex="-1"></a>    mat <span class="ot">&lt;-</span> <span class="fu">counts</span>(raw.tal1)</span>
+<span id="cb297-7"><a href="#cb297-7" tabindex="-1"></a>    ambient.tal1[[s]] <span class="ot">&lt;-</span> <span class="fu">SummarizedExperiment</span>(</span>
+<span id="cb297-8"><a href="#cb297-8" tabindex="-1"></a>        <span class="fu">list</span>(<span class="at">sums=</span><span class="fu">cbind</span>(<span class="fu">rowSums</span>(mat[,<span class="fu">colSums</span>(mat) <span class="sc">&lt;</span> <span class="dv">100</span>]))),</span>
+<span id="cb297-9"><a href="#cb297-9" tabindex="-1"></a>        <span class="at">rowData=</span><span class="fu">rowData</span>(raw.tal1)</span>
+<span id="cb297-10"><a href="#cb297-10" tabindex="-1"></a>    ) </span>
+<span id="cb297-11"><a href="#cb297-11" tabindex="-1"></a>}</span>
+<span id="cb297-12"><a href="#cb297-12" tabindex="-1"></a>ambient.tal1 <span class="ot">&lt;-</span> <span class="fu">do.call</span>(cbind, ambient.tal1)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We repeat our DE analysis on the ambient count matrix, which yields a similar set of DE genes as in <code>res.spinal</code>.
+This supports our hypothesis that ambient contamination drives the apparent expression of hemoglobins in the WT cells and their downregulation in KO cells.</span><span class="chinese" lang="zh-Hans">在环境 RNA 计数矩阵上重复差异表达分析，得到了一组与 <code>res.spinal</code> 相似的差异表达基因。这支持我们的假设，即环境 RNA 污染导致野生型细胞中出现表观的血红蛋白表达，并使敲除型细胞显得下调。</span></p>
+<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="#cb298-1" tabindex="-1"></a>y.ambient <span class="ot">&lt;-</span> <span class="fu">DGEList</span>(</span>
+<span id="cb298-2"><a href="#cb298-2" tabindex="-1"></a>    <span class="fu">assay</span>(ambient.tal1),</span>
+<span id="cb298-3"><a href="#cb298-3" tabindex="-1"></a>    <span class="at">genes=</span><span class="fu">rowData</span>(ambient.tal1),</span>
+<span id="cb298-4"><a href="#cb298-4" tabindex="-1"></a>    <span class="at">samples=</span><span class="fu">colData</span>(pseudo.spinal) <span class="co"># re-using the colData, as it's the same samples.</span></span>
+<span id="cb298-5"><a href="#cb298-5" tabindex="-1"></a>)</span>
+<span id="cb298-6"><a href="#cb298-6" tabindex="-1"></a></span>
+<span id="cb298-7"><a href="#cb298-7" tabindex="-1"></a>keep.ambient <span class="ot">&lt;-</span> <span class="fu">filterByExpr</span>(y.ambient, <span class="at">group=</span>y.ambient<span class="sc">$</span>samples<span class="sc">$</span>tomato)</span>
+<span id="cb298-8"><a href="#cb298-8" tabindex="-1"></a>y.ambient <span class="ot">&lt;-</span> y.ambient[keep.ambient,]</span>
+<span id="cb298-9"><a href="#cb298-9" tabindex="-1"></a>y.ambient <span class="ot">&lt;-</span> <span class="fu">normLibSizes</span>(y.ambient)</span>
+<span id="cb298-10"><a href="#cb298-10" tabindex="-1"></a></span>
+<span id="cb298-11"><a href="#cb298-11" tabindex="-1"></a>design.ambient <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span>tomato, y.ambient<span class="sc">$</span>samples)</span>
+<span id="cb298-12"><a href="#cb298-12" tabindex="-1"></a>v.ambient <span class="ot">&lt;-</span> <span class="fu">voomLmFit</span>(y.ambient, design.ambient)</span>
+<span id="cb298-13"><a href="#cb298-13" tabindex="-1"></a>fit.ambient <span class="ot">&lt;-</span> <span class="fu">treat</span>(v.ambient, <span class="at">robust=</span><span class="cn">TRUE</span>, <span class="at">lfc=</span><span class="fl">0.5</span>)</span>
+<span id="cb298-14"><a href="#cb298-14" tabindex="-1"></a></span>
+<span id="cb298-15"><a href="#cb298-15" tabindex="-1"></a>res.ambient <span class="ot">&lt;-</span> <span class="fu">topTreat</span>(fit.ambient, <span class="at">sort.by=</span><span class="st">"none"</span>, <span class="at">n=</span><span class="cn">Inf</span>, <span class="at">coef=</span><span class="st">"tomatoTRUE"</span>)</span>
+<span id="cb298-16"><a href="#cb298-16" tabindex="-1"></a><span class="fu">head</span>(res.ambient[<span class="fu">order</span>(res.ambient<span class="sc">$</span>P.Value),])</span></code></pre></div>
+<pre><code>##                               ENSEMBL SYMBOL     logFC   AveExpr          t
+## ENSMUSG00000052187 ENSMUSG00000052187  Hbb-y -5.245640 11.142235 -142.20912
+## ENSMUSG00000055609 ENSMUSG00000055609  Hba-x -4.805669 11.667507 -134.13325
+## ENSMUSG00000069919 ENSMUSG00000069919 Hba-a1 -4.640627  9.369705 -100.34617
+## ENSMUSG00000069917 ENSMUSG00000069917 Hba-a2 -4.498210  8.198450  -72.51491
+## ENSMUSG00000027562 ENSMUSG00000027562   Car2 -3.495525  7.710538  -45.12594
+## ENSMUSG00000086503 ENSMUSG00000086503   Xist -4.359582  6.320087  -40.10206
+##                         P.Value    adj.P.Val
+## ENSMUSG00000052187 4.487863e-42 5.034933e-38
+## ENSMUSG00000055609 2.318553e-41 1.300592e-37
+## ENSMUSG00000069919 8.067189e-38 3.016860e-34
+## ENSMUSG00000069917 7.310262e-34 2.050346e-30
+## ENSMUSG00000027562 4.114727e-28 9.232625e-25
+## ENSMUSG00000086503 1.088653e-26 2.035600e-23</code></pre>
+<p class="parallel"><span class="english" lang="en">Alternatively, we could use other definitions for empty droplets to obtain slightly different estimates of the ambient profile.
+For example, more recent versions of <code>CellRanger</code> use barcodes with the 45,000-th to 90,000-th largest total counts to construct their ambient profiles.
+If an ambient profile is not available, we can also approximate it with the sum of counts across all cells in each sample.
+This assumes that all subpopulations contribute equally to the ambient solution, e.g., all cell types have the same propensity for damage/lysis.</span><span class="chinese" lang="zh-Hans">也可以采用其他空液滴定义，从而得到略有不同的环境 RNA 表达谱估计。例如，较新版本的 <code>CellRanger</code> 会按总计数从高到低排序，用第 45,000 到第 90,000 位的条形码构建环境 RNA 表达谱。没有可用的环境 RNA 表达谱时，也可用各样本中所有细胞的计数之和近似估计。这假定各亚群以相同程度向环境溶液释放 RNA，例如各细胞类型受损或裂解的倾向相同。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="dealing-with-ambient-de" number="10.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.4</span> Dealing with ambient DE<a aria-label="Anchor link to header" class="anchor-section" href="#dealing-with-ambient-de"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.4</span> 处理环境 RNA 的差异表达</span></h2>
+<div class="section level3 hasAnchor" id="removing-ambient-de-genes" number="10.4.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.4.1</span> Removing ambient DE genes<a aria-label="Anchor link to header" class="anchor-section" href="#removing-ambient-de-genes"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.4.1</span> 剔除环境 RNA 中差异表达的基因</span></h3>
+<p class="parallel"><span class="english" lang="en">A simple fix is to just remove the ambient DE genes from the spinal cord results.
+Any ambient DE is considered to compromise the interpretation of the affected gene’s results, so we just filter it out to be on the safe side.
+One might think to filter out genes in <code>res.spinal</code> that are significant in <code>res.ambient</code>,
+but a better approach is to combine the ambient and spinal cord counts into a single object and repeat the relevant comparisons.
+This avoids differences in detection power between comparisons due to fluctuations in the variance estimates and/or differences in abundance-based filtering.
+Otherwise, a gene could have the same log-fold change in both comparisons but only be detected as significant in one of the comparisons.</span><span class="chinese" lang="zh-Hans">一种简单的做法是把环境 RNA 中差异表达的基因从脊髓细胞分析结果中剔除。只要基因在环境 RNA 中差异表达，就可能影响结果解读，因此稳妥起见，将它滤掉。可以考虑从 <code>res.spinal</code> 中滤去在 <code>res.ambient</code> 中显著的基因，不过更好的做法是先把环境和脊髓的计数放入同一个对象，再重复相应的比较。这样可避免方差估计波动或基于丰度的过滤标准不同，使两项比较的检出能力不同。否则，即使某基因在两项比较中的对数倍数变化相同，也可能只在一项比较中达到显著水平。</span></p>
+<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="#cb300-1" tabindex="-1"></a>y.combined <span class="ot">&lt;-</span> <span class="fu">DGEList</span>(</span>
+<span id="cb300-2"><a href="#cb300-2" tabindex="-1"></a>    <span class="at">counts =</span> <span class="fu">cbind</span>(<span class="fu">assay</span>(pseudo.spinal, <span class="st">"sums"</span>), <span class="fu">assay</span>(ambient.tal1, <span class="st">"sums"</span>)),</span>
+<span id="cb300-3"><a href="#cb300-3" tabindex="-1"></a>    <span class="at">genes =</span> <span class="fu">as.data.frame</span>(<span class="fu">rowData</span>(pseudo.spinal))</span>
+<span id="cb300-4"><a href="#cb300-4" tabindex="-1"></a>)</span>
+<span id="cb300-5"><a href="#cb300-5" tabindex="-1"></a>y.combined<span class="sc">$</span>samples<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(</span>
+<span id="cb300-6"><a href="#cb300-6" tabindex="-1"></a>    <span class="st">"%s.%s"</span>,</span>
+<span id="cb300-7"><a href="#cb300-7" tabindex="-1"></a>    <span class="fu">ifelse</span>(<span class="fu">rep</span>(pseudo.spinal<span class="sc">$</span>tomato, <span class="dv">2</span>), <span class="st">"KO"</span>, <span class="st">"WT"</span>),</span>
+<span id="cb300-8"><a href="#cb300-8" tabindex="-1"></a>    <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"spinal"</span>, <span class="st">"ambient"</span>), <span class="at">each=</span><span class="fu">ncol</span>(pseudo.spinal))</span>
+<span id="cb300-9"><a href="#cb300-9" tabindex="-1"></a>)</span>
+<span id="cb300-10"><a href="#cb300-10" tabindex="-1"></a></span>
+<span id="cb300-11"><a href="#cb300-11" tabindex="-1"></a>keep.combined <span class="ot">&lt;-</span> <span class="fu">filterByExpr</span>(y.combined, <span class="at">group=</span>y.combined<span class="sc">$</span>samples<span class="sc">$</span>mode)</span>
+<span id="cb300-12"><a href="#cb300-12" tabindex="-1"></a>y.combined <span class="ot">&lt;-</span> y.combined[keep.combined,]</span>
+<span id="cb300-13"><a href="#cb300-13" tabindex="-1"></a>y.combined <span class="ot">&lt;-</span> <span class="fu">normLibSizes</span>(y.combined)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">As we’ve combined all of the counts into a single analysis, the design matrix is slightly more complicated.
+We also need to set <code>contrasts=</code> in each call to <code>voomLmFit()</code> to specify which comparison we want to perform.</span><span class="chinese" lang="zh-Hans">把所有计数合到同一项分析后，设计矩阵稍复杂了一些。每次调用 <code>voomLmFit()</code> 时，还要设置 <code>contrasts=</code> 来指定所要做的比较。</span></p>
+<div class="sourceCode" id="cb301"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb301-1"><a href="#cb301-1" tabindex="-1"></a>design.combined <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span><span class="dv">0</span> <span class="sc">+</span> group, y.combined<span class="sc">$</span>samples)</span>
+<span id="cb301-2"><a href="#cb301-2" tabindex="-1"></a></span>
+<span id="cb301-3"><a href="#cb301-3" tabindex="-1"></a>con.combined.spinal <span class="ot">&lt;-</span> <span class="fu">makeContrasts</span>(groupKO.spinal <span class="sc">-</span> groupWT.spinal, <span class="at">levels=</span>design.combined)</span>
+<span id="cb301-4"><a href="#cb301-4" tabindex="-1"></a>v.combined.spinal <span class="ot">&lt;-</span> <span class="fu">voomLmFit</span>(y.combined, design.combined, <span class="at">sample.weights=</span><span class="cn">TRUE</span>, <span class="at">contrasts=</span>con.combined.spinal)</span>
+<span id="cb301-5"><a href="#cb301-5" tabindex="-1"></a>fit.combined.spinal <span class="ot">&lt;-</span> <span class="fu">treat</span>(v.combined.spinal, <span class="at">robust=</span><span class="cn">TRUE</span>, <span class="at">lfc=</span><span class="fl">0.5</span>)</span>
+<span id="cb301-6"><a href="#cb301-6" tabindex="-1"></a>res.combined.spinal <span class="ot">&lt;-</span> <span class="fu">topTreat</span>(fit.combined.spinal, <span class="at">sort.by=</span><span class="st">"none"</span>, <span class="at">n=</span><span class="cn">Inf</span>)</span>
+<span id="cb301-7"><a href="#cb301-7" tabindex="-1"></a></span>
+<span id="cb301-8"><a href="#cb301-8" tabindex="-1"></a>con.combined.ambient <span class="ot">&lt;-</span> <span class="fu">makeContrasts</span>(groupKO.ambient <span class="sc">-</span> groupWT.ambient, <span class="at">levels=</span>design.combined)</span>
+<span id="cb301-9"><a href="#cb301-9" tabindex="-1"></a>v.combined.ambient <span class="ot">&lt;-</span> <span class="fu">voomLmFit</span>(y.combined, design.combined, <span class="at">sample.weights=</span><span class="cn">TRUE</span>, <span class="at">contrasts=</span>con.combined.ambient)</span>
+<span id="cb301-10"><a href="#cb301-10" tabindex="-1"></a>fit.combined.ambient <span class="ot">&lt;-</span> <span class="fu">treat</span>(v.combined.ambient, <span class="at">robust=</span><span class="cn">TRUE</span>, <span class="at">lfc=</span><span class="fl">0.5</span>)</span>
+<span id="cb301-11"><a href="#cb301-11" tabindex="-1"></a>res.combined.ambient <span class="ot">&lt;-</span> <span class="fu">topTreat</span>(fit.combined.ambient, <span class="at">sort.by=</span><span class="st">"none"</span>, <span class="at">n=</span><span class="cn">Inf</span>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We filter out genes with any suggestion of DE in the ambient comparison using a <var>p</var>-value threshold of 0.05,
+i.e., the false negative rate of incorrectly removing non-DE genes is 5%.
+The exception is that of genes where the signs of the log-fold changes are not the same between comparisons,
+as a change in the spinal cord expression could not be caused by an ambient difference in the other direction.</span><span class="chinese" lang="zh-Hans">用 <var>p</var> 值阈值 0.05 识别并滤去环境 RNA 比较中出现差异表达迹象的基因。在环境中无差异的零假设下，0.05 是该显著性筛选步骤的名义假阳性率。若两项比较的对数倍数变化方向相反，则保留该基因，因为环境中方向相反的变化无法解释脊髓中的表达变化。</span></p><p class="translator-note"><strong>译注</strong>　英文把错删无环境差异基因的概率称为 <em>false negative rate</em>。就环境 RNA 的检验而言，这是将满足零假设的基因判为差异表达的第一类错误。代码还要求环境与脊髓的变化方向一致才剔除。</p>
+<div class="sourceCode" id="cb302"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb302-1"><a href="#cb302-1" tabindex="-1"></a><span class="co"># Putting relevant statistics in the same table for easier inspection.</span></span>
+<span id="cb302-2"><a href="#cb302-2" tabindex="-1"></a>res.combined <span class="ot">&lt;-</span> res.combined.spinal</span>
+<span id="cb302-3"><a href="#cb302-3" tabindex="-1"></a>res.combined<span class="sc">$</span>ambient.P.Value <span class="ot">&lt;-</span> res.combined.ambient<span class="sc">$</span>P.Value</span>
+<span id="cb302-4"><a href="#cb302-4" tabindex="-1"></a>res.combined<span class="sc">$</span>ambient.logFC <span class="ot">&lt;-</span> res.combined.ambient<span class="sc">$</span>logFC</span>
+<span id="cb302-5"><a href="#cb302-5" tabindex="-1"></a></span>
+<span id="cb302-6"><a href="#cb302-6" tabindex="-1"></a>keep.combined <span class="ot">&lt;-</span> res.combined<span class="sc">$</span>ambient.P.Value <span class="sc">&gt;</span> <span class="fl">0.05</span> <span class="sc">|</span></span>
+<span id="cb302-7"><a href="#cb302-7" tabindex="-1"></a>    <span class="fu">sign</span>(res.combined<span class="sc">$</span>ambient.logFC) <span class="sc">!=</span> <span class="fu">sign</span>(res.combined<span class="sc">$</span>logFC)</span>
+<span id="cb302-8"><a href="#cb302-8" tabindex="-1"></a><span class="fu">summary</span>(keep.combined)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     586   11049</code></pre>
+<div class="sourceCode" id="cb304"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb304-1"><a href="#cb304-1" tabindex="-1"></a>res.combined <span class="ot">&lt;-</span> res.combined[keep.combined,]</span>
+<span id="cb304-2"><a href="#cb304-2" tabindex="-1"></a>res.combined<span class="sc">$</span>adj.P.Val <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(res.combined<span class="sc">$</span>P.Value, <span class="at">method=</span><span class="st">"BH"</span>)</span>
+<span id="cb304-3"><a href="#cb304-3" tabindex="-1"></a><span class="fu">head</span>(res.combined[<span class="fu">order</span>(res.combined<span class="sc">$</span>P.Value),])</span></code></pre></div>
+<pre><code>##                               ENSEMBL        SYMBOL      logFC   AveExpr
+## ENSMUSG00000042814 ENSMUSG00000042814         Mcts2  1.0901073  6.255298
+## ENSMUSG00000039936 ENSMUSG00000039936        Pik3cd -4.0077289 -0.411373
+## ENSMUSG00000086429 ENSMUSG00000086429 Gt(ROSA)26Sor  0.8738376  5.859638
+## ENSMUSG00000027406 ENSMUSG00000027406         Idh3b  0.7278997  6.859530
+## ENSMUSG00000048327 ENSMUSG00000048327        Ckap2l  0.8750045  5.056830
+## ENSMUSG00000029499 ENSMUSG00000029499         Pxmp2 -1.0996698  3.358019
+##                            t      P.Value    adj.P.Val ambient.P.Value
+## ENSMUSG00000042814  7.864491 3.697419e-10 4.085278e-06       0.3458162
+## ENSMUSG00000039936 -4.332072 4.584555e-05 2.532738e-01       0.4353765
+## ENSMUSG00000086429  4.118059 8.511292e-05 3.134709e-01       0.9995373
+## ENSMUSG00000027406  3.877086 1.784586e-04 4.929472e-01       0.7599793
+## ENSMUSG00000048327  3.755445 2.576580e-04 5.693727e-01       0.1722221
+## ENSMUSG00000029499 -3.257494 1.099132e-03 1.000000e+00       0.9386596
+##                    ambient.logFC
+## ENSMUSG00000042814     0.5292301
+## ENSMUSG00000039936    -0.5929610
+## ENSMUSG00000086429     0.2312355
+## ENSMUSG00000027406     0.4580299
+## ENSMUSG00000048327     0.6036546
+## ENSMUSG00000029499    -0.1981913</code></pre>
+<p class="parallel"><span class="english" lang="en">Now, the hemoglobins and its friends are absent from the set of top DE genes.
+This removal approach is robust as it does not make quantitative assumptions about the contributions of ambient contamination to the spinal cord DE.
+However, it is also conservative and may remove genes that are clearly driven by genuine changes in expression within the cell population.
+For example, consider a DE gene that was detected in both the ambient and spinal cord comparisons but has a much larger log-fold change in the latter.
+Our approach would remove this gene despite the fact that the spinal cord DE would not be explained by the ambient DE.</span><span class="chinese" lang="zh-Hans">现在，血红蛋白基因及相关基因都不在排名靠前的差异表达基因中了。这种剔除方法相当稳健，因为无需对环境污染在脊髓差异表达中贡献了多少作定量假设。不过，它也比较保守，可能滤掉由群体内真实表达变化驱动的基因。例如，有个基因在环境 RNA 和脊髓的比较中均被判为差异表达，但后者的对数倍数变化大得多。即使环境 RNA 的差异表达无法解释脊髓中的变化，这个方法仍会滤去该基因。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="more-extreme-log-fold-changes" number="10.4.2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.4.2</span> More extreme log-fold changes<a aria-label="Anchor link to header" class="anchor-section" href="#more-extreme-log-fold-changes"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.4.2</span> 检验更极端的对数倍数变化</span></h3>
+<p class="parallel"><span class="english" lang="en">For the sake of completeness, we’ll also demonstrate a more sophisticated approach based on an interaction model.
+Consider a gene that is upregulated upon KO within the spinal cord subpopulation.
+We expect that the log-fold change for this gene in the spinal cord comparison should be more extreme than that in the ambient comparison.
+This is because any DE that leaks into the ambient solution from this subpopulation is effectively “diluted” by the non-DE contributions from all of the other subpopulations.
+Conversely, we ignore any DE gene where the spinal cord log-fold change is equal to or weaker than the ambient log-fold change as this could be driven by ambient contamination.</span><span class="chinese" lang="zh-Hans">这里再演示一种更复杂的交互作用模型。设某基因在脊髓亚群中因敲除而上调，我们预期该基因在脊髓比较中的对数倍数变化比环境 RNA 比较中更极端。因为若该亚群的差异表达信号泄漏到环境溶液，其余亚群中无差异的 RNA 会将它「稀释」。反过来，如果脊髓中的对数倍数变化和环境中的一样或更弱，我们就不考虑该差异表达基因，因为这可能由环境污染引起。</span></p>
+<p class="parallel"><span class="english" lang="en">The interaction approach is more powerful than our previous removal approach as the former takes advantage of the magnitudes of the differences in each comparison.
+By comparing the log-fold changes, we can recover DE genes in the spinal cord comparison even if they are also significant in the ambient comparison.
+This “difference of differences” is also known as an interaction term, which we can formulate into a contrast with our combined count matrix.</span><span class="chinese" lang="zh-Hans">交互作用法比前面的剔除法有更高的检出能力，因为它考虑了每项比较中差异的幅度。比较对数倍数变化，就能找出脊髓中真正有差异的基因，即使它们在环境 RNA 中也显著。这种「差异之差」也叫交互项，可以在合并的计数矩阵上用模型对比来表示。</span></p>
+<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="#cb306-1" tabindex="-1"></a>con.combined.diff <span class="ot">&lt;-</span> <span class="fu">makeContrasts</span>(</span>
+<span id="cb306-2"><a href="#cb306-2" tabindex="-1"></a>    (groupKO.spinal <span class="sc">-</span> groupWT.spinal) <span class="sc">-</span> (groupKO.ambient <span class="sc">-</span> groupWT.ambient),</span>
+<span id="cb306-3"><a href="#cb306-3" tabindex="-1"></a>    <span class="at">levels=</span>design.combined</span>
+<span id="cb306-4"><a href="#cb306-4" tabindex="-1"></a>)</span>
+<span id="cb306-5"><a href="#cb306-5" tabindex="-1"></a>v.combined.diff <span class="ot">&lt;-</span> <span class="fu">voomLmFit</span>(y.combined, design.combined, <span class="at">sample.weights=</span><span class="cn">TRUE</span>, <span class="at">contrasts=</span>con.combined.diff)</span>
+<span id="cb306-6"><a href="#cb306-6" tabindex="-1"></a>fit.combined.diff <span class="ot">&lt;-</span> <span class="fu">treat</span>(v.combined.diff, <span class="at">robust=</span><span class="cn">TRUE</span>, <span class="at">lfc=</span><span class="fl">0.5</span>)</span>
+<span id="cb306-7"><a href="#cb306-7" tabindex="-1"></a>res.combined.diff <span class="ot">&lt;-</span> <span class="fu">topTreat</span>(fit.combined.diff, <span class="at">sort.by=</span><span class="st">"none"</span>, <span class="at">n=</span><span class="cn">Inf</span>)</span>
+<span id="cb306-8"><a href="#cb306-8" tabindex="-1"></a><span class="fu">head</span>(res.combined.diff)</span></code></pre></div>
+<pre><code>##                               ENSEMBL  SYMBOL       logFC   AveExpr         t
+## ENSMUSG00000025902 ENSMUSG00000025902   Sox17  1.07509732 0.9683625 0.6326995
+## ENSMUSG00000033845 ENSMUSG00000033845  Mrpl15  0.16394271 7.8057481 0.0000000
+## ENSMUSG00000025903 ENSMUSG00000025903  Lypla1 -0.17385802 5.7232183 0.0000000
+## ENSMUSG00000033813 ENSMUSG00000033813   Tcea1 -0.04511493 6.2962425 0.0000000
+## ENSMUSG00000033793 ENSMUSG00000033793 Atp6v1h -0.15443631 4.9033011 0.0000000
+## ENSMUSG00000025907 ENSMUSG00000025907  Rb1cc1 -0.29690973 3.4989041 0.0000000
+##                      P.Value adj.P.Val
+## ENSMUSG00000025902 0.3102854         1
+## ENSMUSG00000033845 0.9999983         1
+## ENSMUSG00000025903 0.9954541         1
+## ENSMUSG00000033813 0.9999886         1
+## ENSMUSG00000033793 0.9851374         1
+## ENSMUSG00000025907 0.7822975         1</code></pre>
+<p class="parallel"><span class="english" lang="en">A significant interaction means that the the spinal cord and ambient log-fold changes are significantly different.
+However, we want genes where the spinal log-fold change is more extreme than the ambient log-fold change.
+The interaction term itself represents the difference in the spinal cord and ambient log-fold changes,
+so we prioritize genes where the sign of the interaction is the same as the spinal cord log-fold change.
+(This also retains genes where the spinal cord and ambient log-fold changes are of different sign, which is fine.)
+We also refine the <var>p</var>-value to ensure that the gene is significant in the standalone spinal cord comparison,
+to avoid detecting irrelevant genes where there is a non-significant change in the spinal cord but a significant change in the opposite direction in the ambient solution.</span><span class="chinese" lang="zh-Hans">交互作用显著意味着脊髓和环境 RNA 的对数倍数变化存在显著差异。我们要找的是脊髓中变化更为极端的基因。交互项本身是脊髓与环境对数倍数变化之差，所以优先关注交互项和脊髓对数倍数变化符号一致的基因。脊髓与环境中变化方向相反的基因也会保留下来，这是合理的。同时，还需调整用于筛选的 <var>p</var> 值，确保基因在单独比较脊髓时也显著，避免选出脊髓中变化不显著、环境中反方向变化却显著的基因。</span></p>
+<div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="#cb308-1" tabindex="-1"></a><span class="co"># Putting relevant statistics in the same table for easier inspection.</span></span>
+<span id="cb308-2"><a href="#cb308-2" tabindex="-1"></a>res.combined2 <span class="ot">&lt;-</span> res.combined.diff</span>
+<span id="cb308-3"><a href="#cb308-3" tabindex="-1"></a>res.combined2<span class="sc">$</span>spinal.logFC <span class="ot">&lt;-</span> res.combined.spinal<span class="sc">$</span>logFC</span>
+<span id="cb308-4"><a href="#cb308-4" tabindex="-1"></a>res.combined2<span class="sc">$</span>spinal.P.Value <span class="ot">&lt;-</span> res.combined.spinal<span class="sc">$</span>P.Value</span>
+<span id="cb308-5"><a href="#cb308-5" tabindex="-1"></a>res.combined2<span class="sc">$</span>ambient.logFC <span class="ot">&lt;-</span> res.combined.ambient<span class="sc">$</span>logFC</span>
+<span id="cb308-6"><a href="#cb308-6" tabindex="-1"></a>res.combined2<span class="sc">$</span>ambient.P.Value <span class="ot">&lt;-</span> res.combined.ambient<span class="sc">$</span>P.Value</span>
+<span id="cb308-7"><a href="#cb308-7" tabindex="-1"></a></span>
+<span id="cb308-8"><a href="#cb308-8" tabindex="-1"></a><span class="co"># Recall that 'res.combined.diff$logFC' is the value of the interaction term.</span></span>
+<span id="cb308-9"><a href="#cb308-9" tabindex="-1"></a><span class="co"># Setting uncooperative genes to have a p-value of 1 forces them to the bottom of the ranking.</span></span>
+<span id="cb308-10"><a href="#cb308-10" tabindex="-1"></a>res.combined2<span class="sc">$</span>P.Value[<span class="fu">sign</span>(res.combined2<span class="sc">$</span>logFC) <span class="sc">!=</span> <span class="fu">sign</span>(res.combined2<span class="sc">$</span>spinal.logFC)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb308-11"><a href="#cb308-11" tabindex="-1"></a></span>
+<span id="cb308-12"><a href="#cb308-12" tabindex="-1"></a><span class="co"># A gene must be significant in both the difference-of-differences contrast and</span></span>
+<span id="cb308-13"><a href="#cb308-13" tabindex="-1"></a><span class="co"># in the standalone spinal cord comparison to achieve a low p-value here.</span></span>
+<span id="cb308-14"><a href="#cb308-14" tabindex="-1"></a>res.combined2<span class="sc">$</span>P.Value <span class="ot">&lt;-</span> <span class="fu">pmax</span>(res.combined2<span class="sc">$</span>P.Value, res.combined2<span class="sc">$</span>spinal.P.Value)</span>
+<span id="cb308-15"><a href="#cb308-15" tabindex="-1"></a></span>
+<span id="cb308-16"><a href="#cb308-16" tabindex="-1"></a>res.combined2<span class="sc">$</span>adj.P.Val <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(res.combined2<span class="sc">$</span>P.Value, <span class="at">method=</span><span class="st">"BH"</span>)</span>
+<span id="cb308-17"><a href="#cb308-17" tabindex="-1"></a><span class="fu">head</span>(res.combined2[<span class="fu">order</span>(res.combined2<span class="sc">$</span>P.Value),])</span></code></pre></div>
+<pre><code>##                               ENSEMBL SYMBOL     logFC  AveExpr         t
+## ENSMUSG00000086503 ENSMUSG00000086503   Xist -2.359372 6.099066 -9.118323
+## ENSMUSG00000052187 ENSMUSG00000052187  Hbb-y -3.899549 7.886251 -6.272608
+## ENSMUSG00000069919 ENSMUSG00000069919 Hba-a1 -3.645244 6.338655 -5.504155
+## ENSMUSG00000055609 ENSMUSG00000055609  Hba-x -2.672150 8.673200 -6.428622
+## ENSMUSG00000069917 ENSMUSG00000069917 Hba-a2 -3.316159 5.417905 -4.125483
+## ENSMUSG00000037664 ENSMUSG00000037664 Cdkn1c -1.875127 4.483854 -3.313040
+##                         P.Value    adj.P.Val spinal.logFC spinal.P.Value
+## ENSMUSG00000086503 6.596811e-12 7.675389e-08    -6.688018   2.401462e-33
+## ENSMUSG00000052187 2.273993e-07 1.322895e-03    -9.114164   3.039058e-17
+## ENSMUSG00000069919 9.608587e-07 3.726530e-03    -8.254954   1.794992e-17
+## ENSMUSG00000055609 2.803563e-06 8.154865e-03    -7.446747   5.924820e-14
+## ENSMUSG00000069917 8.389170e-05 1.952160e-01    -7.783435   5.309619e-14
+## ENSMUSG00000037664 9.397119e-04 1.000000e+00    -5.506987   4.095503e-16
+##                    ambient.logFC ambient.P.Value
+## ENSMUSG00000086503     -4.328646    1.916941e-35
+## ENSMUSG00000052187     -5.214615    6.588314e-47
+## ENSMUSG00000069919     -4.609710    1.420022e-53
+## ENSMUSG00000055609     -4.774597    9.754411e-27
+## ENSMUSG00000069917     -4.467276    3.602415e-46
+## ENSMUSG00000037664     -3.631860    9.075532e-32</code></pre>
+<p class="parallel"><span class="english" lang="en">And after all that… we end up with our hemoglobins dominating the list again<a class="footnote-ref" href="#fn39" id="fnref39"><sup>39</sup></a>, albeit with much weaker <var>p</var>-values.
+This highlights the main weakness of the interaction model - namely, its stronger assumptions regarding the behavior of the ambient contamination.
+Indeed, the spinal cord log-fold changes for the hemoglobins are more extreme than their ambient values, which violates our expectations for spurious ambient-derived DE.
+Our guess is that the actual contamination in each droplet is not accurately quantified by our ambient counts, e.g., due to enrichment of schizocytes in low-count barcodes.
+The interaction approach is much more sensitive to such inaccuracies than the removal approach, which is why we prefer the latter.</span><span class="chinese" lang="zh-Hans">做了这么多，血红蛋白基因又占据了列表前列<a class="footnote-ref" href="#fn39"><sup>39</sup></a>，只是 <var>p</var> 值大了许多。这暴露出交互作用模型的主要弱点，即它对环境污染的行为有更强的假设。血红蛋白基因在脊髓中的对数倍数变化确实比环境中的更极端，和我们对环境 RNA 导致的虚假差异表达的预期不符。我们猜测，环境 RNA 计数未能准确量化每个液滴实际受到的污染。例如，低计数条形码所对应的液滴可能富含红细胞碎片。交互作用法对此比剔除法敏感得多，因此我们更倾向于用剔除法。</span></p>
+<p class="parallel"><span class="english" lang="en">Even if the ambient profiles were estimated accurately, we would still recommend inspecting DE genes from both approaches.
+This is due to a particular quirk of using interaction models on count data whereby significant interactions will not be detected for genes with low expression in any comparison.
+For example, consider a gene with strong DE in the spinal cord comparison but no expression in either of the WT or KO ambient profiles.
+This gene should be prioritized but it will not have a significant interaction term as an ambient log-fold change cannot be reliably estimated.
+In contrast, the removal approach has no such problems detecting this gene due to the lack of ambient DE.
+By using both methods, we can use each method’s strengths to cover the other’s false negatives.</span><span class="chinese" lang="zh-Hans">即使环境 RNA 表达谱估计准确，也建议查看两种方法各自检出的差异表达基因。原因是计数数据使用交互模型时，只要基因在任一比较中表达较低，就可能检不出显著交互作用。例如，一个基因在脊髓比较中强烈差异表达，在两个条件的环境 RNA 中却都未检出。这个基因本应受到关注，但环境中的对数倍数变化无法可靠估计，交互项便难以显著。剔除法能保留这个基因，因为没有在环境中检出差异表达。两种方法结合使用，可以用各自的长处弥补对方的漏检。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="further-comments" number="10.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">10.5</span> Further comments<a aria-label="Anchor link to header" class="anchor-section" href="#further-comments"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">10.5</span> 补充说明</span></h2>
+<p class="parallel"><span class="english" lang="en">Neither of the two approaches described above will detect a gene that is consistently DE in all subpopulations.
+In this case, the DE within each subpopulation is indistinguishable from the effect of ambient contamination.</span><span class="chinese" lang="zh-Hans">如果某个基因在所有亚群中一致差异表达，上述两种方法都无法将它检出。在这种情况下，各亚群内的差异表达与环境 RNA 污染的影响无法区分。</span></p>
+<p class="parallel"><span class="english" lang="en">Alternatively, we could attempt to subtract the ambient contamination from the count matrix itself, e.g., using tools like <code>cellbender</code> or <em><a href="https://CRAN.R-project.org/package=SoupX">SoupX</a></em>.
+I don’t have much to say on this topic other than to point out that
+(i) estimating the contaminating proportion in each cell/pseudo-bulk sample is hard, and
+(ii) subtracting the contamination without interfering with downstream statistical analyses (i.e., preserving the mean-variance relationship, null distribution of <var>p</var>-values) is hard<a class="footnote-ref" href="#fn40" id="fnref40"><sup>40</sup></a>.
+So, your mileage may vary.</span><span class="chinese" lang="zh-Hans">也可以尝试用 <code>cellbender</code> 或 <em><a href="https://CRAN.R-project.org/package=SoupX">SoupX</a></em> 等工具，直接从计数矩阵中去除环境污染。这里有两个难点。第一，很难估计每个细胞或伪汇总样本的污染比例。第二，扣除污染后很难保持下游统计分析所依赖的性质，例如均值与方差的关系，以及零假设下 <var>p</var> 值的分布<a class="footnote-ref" href="#fn40"><sup>40</sup></a>。实际效果会随数据而异。</span></p>
+<p class="parallel"><span class="english" lang="en">In our opinion, the best solution to ambient contamination lies in careful experimental design.
+Specifically, multiple samples from different conditions should be multiplexed together in each run of a high-throughput scRNA-seq protocol.
+This ensures that samples from all conditions are subjected to the same ambient contamination, which should cancel out in the subsequent DE analysis.</span><span class="chinese" lang="zh-Hans">在我们看来，应对环境 RNA 污染最好的办法是仔细设计实验。具体来说，在每次高通量 scRNA-seq 运行中，将多个来自不同条件的样本混合测定。这样，各条件的样本都会受到相同的环境 RNA 污染，其影响应在后续差异表达比较中抵消。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-9">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-9"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb310"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb310-1"><a href="#cb310-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] edgeR_5.0.0                  limma_4.0.0                 
+##  [3] scrapper_1.8.0               MouseGastrulationData_1.27.0
+##  [5] SpatialExperiment_1.24.0     SingleCellExperiment_1.36.0 
+##  [7] SummarizedExperiment_1.44.0  Biobase_2.74.0              
+##  [9] GenomicRanges_1.66.0         Seqinfo_1.4.0               
+## [11] IRanges_2.48.0               S4Vectors_0.52.0            
+## [13] BiocGenerics_0.60.0          generics_0.1.4              
+## [15] MatrixGenerics_1.26.0        matrixStats_1.5.0           
+## [17] BiocStyle_2.42.0            
+## 
+## loaded via a namespace (and not attached):
+##  [1] tidyselect_1.2.1     dplyr_1.2.1          blob_1.3.0          
+##  [4] filelock_1.0.3       Biostrings_2.82.0    fastmap_1.2.0       
+##  [7] BumpyMatrix_1.22.0   BiocFileCache_3.4.0  digest_0.6.39       
+## [10] lifecycle_1.0.5      statmod_1.5.2        KEGGREST_1.54.0     
+## [13] RSQLite_3.53.3       magrittr_2.0.5       compiler_4.6.1      
+## [16] rlang_1.3.0          sass_0.5.0           tools_4.6.1         
+## [19] yaml_2.3.12          knitr_1.52           S4Arrays_1.14.0     
+## [22] bit_4.6.0            curl_8.2.0           DelayedArray_0.40.0 
+## [25] abind_1.4-8          withr_3.0.3          purrr_1.2.2         
+## [28] grid_4.6.1           ExperimentHub_3.4.0  beachmat_2.30.0     
+## [31] cli_3.6.6            rmarkdown_2.32       crayon_1.5.3        
+## [34] otel_0.3.0           httr_1.4.9           rjson_0.2.23        
+## [37] BiocBaseUtils_1.16.0 DBI_1.3.0            cachem_1.1.0        
+## [40] parallel_4.6.1       AnnotationDbi_1.76.0 BiocManager_1.30.27 
+## [43] XVector_0.54.0       vctrs_0.7.3          Matrix_1.7-6        
+## [46] jsonlite_2.0.0       bookdown_0.48        BiocNeighbors_2.8.0 
+## [49] bit64_4.8.6          magick_2.9.1         jquerylib_0.1.4     
+## [52] glue_1.8.1           BiocVersion_3.24.0   tibble_3.3.1        
+## [55] pillar_1.11.1        rappdirs_0.3.4       htmltools_0.5.9     
+## [58] R6_2.6.1             dbplyr_2.6.0         httr2_1.3.0         
+## [61] evaluate_1.0.5       lattice_0.23-1       AnnotationHub_4.4.0 
+## [64] png_0.1-9            memoise_2.0.1        bslib_0.12.0        
+## [67] Rcpp_1.1.2           SparseArray_1.14.0   xfun_0.62           
+## [70] pkgconfig_2.0.3</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-lun2018distinguishing">
+Lun, A., S. Riesenfeld, T. Andrews, T. P. Dao, T. Gomes, participants in the 1st Human Cell Atlas Jamboree, and J. Marioni. 2019. <span>“<span class="nocase"><span>E</span>mpty<span>D</span>rops: distinguishing cells from empty droplets in droplet-based single-cell <span>R</span><span>N</span><span>A</span> sequencing data</span>.”</span> <em>Genome Biol.</em> 20 (1): 63.
+</div>
+<div class="csl-entry" id="ref-pijuansala2019single">
+Pijuan-Sala, B., J. A. Griffiths, C. Guibentif, T. W. Hiscock, W. Jawaid, F. J. Calero-Nieto, C. Mulas, et al. 2019. <span>“A Single-Cell Molecular Map of Mouse Gastrulation and Early Organogenesis.”</span> <em>Nature</em> 566 (7745): 490–95.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="39">
+<li id="fn39"><p class="parallel"><span class="english" lang="en">Sigh.<a class="footnote-back" href="#fnref39">↩︎</a></span><span class="chinese" lang="zh-Hans">唉。<a class="footnote-back" href="#fnref39">↩︎</a></span></p></li>
+<li id="fn40"><p class="parallel"><span class="english" lang="en">
+This reminds me of the old problem of input subtraction in ChIP-seq data, which I tried to solve during my PhD.
+In the end, we just decided to filter out regions with high input coverage rather than attempting subtraction.
+It was a lose-lose situation; either the input counts were small and subtraction had no meaningful effect,
+or the input counts were large and subtraction broke the expected mean-variance relationship in our count data.<a class="footnote-back" href="#fnref40">↩︎</a></span><span class="chinese" lang="zh-Hans">这让我想起读博时试图解决的老问题，也就是 ChIP-seq 中扣除 input 对照信号。最后我们干脆过滤了 input 覆盖度高的区域。直接扣除两头都吃亏。对照计数小时，扣不扣都没什么影响。对照计数大时，扣除会破坏计数数据预期的均值与方差关系。<a class="footnote-back" href="#fnref40">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-multi-condition-analysis.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-protein-multiomics.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/ambient-contamination.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/ambient-contamination.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/ambient-contamination.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

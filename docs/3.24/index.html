@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>OSCA 简体中文社区译本 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="OSCA 简体中文社区译本 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://raw.githubusercontent.com/Bioconductor/BiocStickers/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="OSCA-source/OSCA" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="OSCA 简体中文社区译本 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://raw.githubusercontent.com/Bioconductor/BiocStickers/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="book-contents.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="index.html">Orchestrating Single-Cell Analysis</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>欢迎阅读</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-you-will-learn"><i class="fa fa-check"></i>你将学到什么</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-you-wont-learn"><i class="fa fa-check"></i>本书的范围</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#who-we-wrote-this-for"><i class="fa fa-check"></i>本书适合哪些读者</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#why-we-wrote-this"><i class="fa fa-check"></i>为什么写这本书</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html"><i class="fa fa-check"></i>全书目录</a>
+<ul>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#introduction"><i class="fa fa-check"></i>入门</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#basics"><i class="fa fa-check"></i>基础分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#advanced"><i class="fa fa-check"></i>进阶分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#multi-sample"><i class="fa fa-check"></i>多样本分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#workflows"><i class="fa fa-check"></i>工作流程</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html"><i class="fa fa-check"></i>贡献者</a>
+<ul>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#aaron-lun-phd"><i class="fa fa-check"></i>Aaron Lun 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#robert-amezquita-phd"><i class="fa fa-check"></i>Robert Amezquita 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#stephanie-hicks-phd"><i class="fa fa-check"></i>Stephanie Hicks 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#raphael-gottardo-phd"><i class="fa fa-check"></i>Raphael Gottardo 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#acknowledgements"><i class="fa fa-check"></i>致谢</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li class="chapter" data-path="glossary.html"><a href="glossary.html">术语表</a></li><li class="chapter"><a href="scrapbook.html">导言</a></li><li><a href="https://bioconductor.org/books/3.24/OSCA/index.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="index.html">Orchestrating Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div id="header">
+<h1 class="title parallel"><span class="english" lang="en">Orchestrating Single-Cell Analysis with Bioconductor</span><span class="chinese" lang="zh-Hans">用 Bioconductor 做单细胞分析</span></h1>
+<p class="date"><em><strong>Authors:</strong> Robert Amezquita [aut], Aaron Lun [aut], Stephanie Hicks [aut], Raphael Gottardo [aut], Alan O’Callaghan [cre]<br/> <strong>Version:</strong> 1.24.0<br/> <strong>Modified:</strong> 2022-09-05<br/> <strong>Compiled:</strong> 2026-11-25<br/> <strong>Environment:</strong> R version 4.6.1 (2026-06-24), Bioconductor 3.24<br/> <strong>License:</strong> CC BY 4.0<br/> <strong>Copyright:</strong> Bioconductor, 2020<br/> <strong>Source:</strong> <a class="uri" href="https://github.com/OSCA-source/OSCA">https://github.com/OSCA-source/OSCA</a></em></p>
+</div>
+<div class="section level1 unnumbered hasAnchor" id="welcome">
+<h1 class="parallel"><span class="english" lang="en">Welcome<a aria-label="Anchor link to header" class="anchor-section" href="#welcome"></a></span><span class="chinese" lang="zh-Hans">欢迎阅读</span></h1>
+<p><a href="https://bioconductor.org"><img align="right" alt="Bioconductor Sticker" src="assets/web/Bioconductor-serial.gif" style="margin: 0 1em 0 1em" width="200"/></a></p>
+<p class="parallel"><span class="english" lang="en">This is the landing page for the <strong>“Orchestrating Single-Cell Analysis with Bioconductor”</strong> book,
+which teaches users some common workflows for the analysis of single-cell RNA-seq data (scRNA-seq).
+This book will show you how to make use of cutting-edge Bioconductor tools to process, analyze, visualize, and explore scRNA-seq data.
+Additionally, it serves as an online companion for the <a href="https://dx.doi.org/10.1038/s41592-019-0654-x">paper of the same name</a>.</span><span class="chinese" lang="zh-Hans">这里是<strong>《用 Bioconductor 做单细胞分析》</strong>的总入口。本书介绍单细胞 RNA 测序（scRNA-seq）数据的常见分析流程，带你用 Bioconductor 的工具处理、分析、可视化和探索这类数据。本书也是<a href="https://dx.doi.org/10.1038/s41592-019-0654-x">同名论文</a>的在线配套读物。</span></p>
+<ul>
+<li><a href="migration-guide.html">3.24 分册迁移导读</a></li><li><a href="book-contents.html">全书目录（Bioconductor 3.24）</a></li>
+<li><a href="analysis-overview.html#quick-start-simple">Introduction · 快速上手</a></li>
+<li><a href="book-contents.html#multi-sample">Multi-sample · 多样本分析</a></li>
+<li><a href="glossary.html">术语表</a></li>
+<li><a href="about.html">关于本非官方简体中文社区译本</a></li>
+<li><a href="https://uniqjade.github.io/single-cell-best-practices-zh/">《单细胞最佳实践》中文版</a></li>
+<li><a href="scrapbook.html">scrapbook 中文译本</a></li><li><a href="https://github.com/UniqJade/osca-zh/issues">阅读反馈</a></li></ul><div class="section level2 unnumbered hasAnchor" id="what-you-will-learn">
+<h2 class="parallel"><span class="english" lang="en">What you will learn<a aria-label="Anchor link to header" class="anchor-section" href="#what-you-will-learn"></a></span><span class="chinese" lang="zh-Hans">你将学到什么</span></h2>
+<p class="parallel"><span class="english" lang="en">The goal of this book is to provide a solid foundation in the usage of Bioconductor tools for single-cell RNA-seq analysis by walking through various steps of typical workflows using example datasets.
+We strive to tackle key concepts covered in the manuscript, <strong>“Orchestrating Single-Cell Analysis with Bioconductor”</strong>, with each workflow covering these in varying detail, as well as essential preliminaries that are important for following along with the workflows on your own.</span><span class="chinese" lang="zh-Hans">本书借助示例数据逐步演示典型流程，帮助读者打好用 Bioconductor 分析单细胞 RNA-seq 数据的基础。各个流程会以不同的深度讲解论文<strong>《用 Bioconductor 做单细胞分析》</strong>中的核心概念，并介绍独立完成这些流程所需的准备知识。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="what-you-wont-learn">
+<h2 class="parallel"><span class="english" lang="en">What you won’t learn<a aria-label="Anchor link to header" class="anchor-section" href="#what-you-wont-learn"></a></span><span class="chinese" lang="zh-Hans">本书的范围</span></h2>
+<p class="parallel"><span class="english" lang="en">The field of bioinformatic analysis is large and filled with many potential trajectories depending on the biological system being studied and technology being deployed. Here, we only briefly survey some of the many tools available for the analysis of scRNA-seq, focusing on Bioconductor packages. It is impossible to thoroughly review the plethora of tools available through R and Bioconductor for biological analysis in one book, but we hope to provide the means for further exploration on your own.</span><span class="chinese" lang="zh-Hans">生物信息学领域很广，研究对象和使用技术不同，分析路线也各不相同。本书以 Bioconductor 软件包为主，选取部分单细胞 RNA-seq 分析工具加以介绍。R 和 Bioconductor 还有许多可用于生物学分析的工具，本书为你继续探索这些资源提供起点。</span></p>
+<p class="parallel"><span class="english" lang="en">Thus, it goes without saying that you may not learn the optimal workflow for your own data from our examples - while we strive to provide high quality templates, they should be treated as just that - a template from which to extend upon for your own analyses.</span><span class="chinese" lang="zh-Hans">适合你自己数据的分析流程，取决于数据和研究问题。本书提供的示例可用作模板，供你结合自己的分析加以调整。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="who-we-wrote-this-for">
+<h2 class="parallel"><span class="english" lang="en">Who we wrote this for<a aria-label="Anchor link to header" class="anchor-section" href="#who-we-wrote-this-for"></a></span><span class="chinese" lang="zh-Hans">本书适合哪些读者</span></h2>
+<p class="parallel"><span class="english" lang="en">We’ve written this book with the interested experimental biologist in mind, and do our best to make few assumptions on previous programming or statistical experience. Likewise, we also welcome more seasoned bioinformaticians who are looking for a starting point from which to dive into single-cell RNA-seq analysis. As such, we welcome any and all feedback for improving this book to help increase accessibility and refine technical details.</span><span class="chinese" lang="zh-Hans">本书面向对这一主题感兴趣的实验生物学研究者，尽量少要求编程和统计学基础。有经验的生物信息学研究者也可以从本书开始学习单细胞 RNA-seq 分析。欢迎读者对内容的易读性和技术细节提出反馈。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="why-we-wrote-this">
+<h2 class="parallel"><span class="english" lang="en">Why we wrote this<a aria-label="Anchor link to header" class="anchor-section" href="#why-we-wrote-this"></a></span><span class="chinese" lang="zh-Hans">为什么写这本书</span></h2>
+<p class="parallel"><span class="english" lang="en">This book was conceived in the fall of 2018, as single-cell RNA-seq analysis continued its rise in prominence in the field of biology. With its rapid growth, and the ongoing developments within Bioconductor tailored specifically for scRNA-seq, it became apparent that an update to the <a href="https://www.nature.com/articles/nmeth.3252">Orchestrating high-throughput genomic analysis with Bioconductor</a> paper was necessary for the age of single-cell studies.</span><span class="chinese" lang="zh-Hans">这个项目始于 2018 年秋。当时单细胞 RNA-seq 分析在生物学研究中日渐普及。随着该领域迅速发展，Bioconductor 也陆续推出专门用于单细胞分析的新工具，因此有必要在<a href="https://www.nature.com/articles/nmeth.3252">《用 Bioconductor 做高通量基因组分析》</a>的基础上，写一篇面向单细胞研究的更新。</span></p>
+<p class="parallel"><span class="english" lang="en">We strive to highlight the fantastic software by people who call Bioconductor home for their tools, and in the process hope to showcase the Bioconductor community at large in continually pushing forward the field of biological analysis.</span><span class="chinese" lang="zh-Hans">我们希望介绍 Bioconductor 社区成员开发的优秀软件，展现这个社区如何推动单细胞生物学不断发展。</span></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Next page" class="navigation navigation-next navigation-unique" href="book-contents.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA/edit/master/inst/book/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA/commits/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA/blob/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

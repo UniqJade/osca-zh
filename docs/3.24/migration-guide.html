@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>3.24 分册迁移导读 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="3.24 分册迁移导读 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://raw.githubusercontent.com/Bioconductor/BiocStickers/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="OSCA-source/OSCA" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="3.24 分册迁移导读 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://raw.githubusercontent.com/Bioconductor/BiocStickers/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="index.html">Orchestrating Single-Cell Analysis</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>欢迎阅读</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-you-will-learn"><i class="fa fa-check"></i>你将学到什么</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-you-wont-learn"><i class="fa fa-check"></i>本书的范围</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#who-we-wrote-this-for"><i class="fa fa-check"></i>本书适合哪些读者</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#why-we-wrote-this"><i class="fa fa-check"></i>为什么写这本书</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html"><i class="fa fa-check"></i>全书目录</a>
+<ul>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#introduction"><i class="fa fa-check"></i>入门</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#basics"><i class="fa fa-check"></i>基础分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#advanced"><i class="fa fa-check"></i>进阶分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#multi-sample"><i class="fa fa-check"></i>多样本分析</a></li>
+<li class="chapter" data-level="" data-path="book-contents.html"><a href="book-contents.html#workflows"><i class="fa fa-check"></i>工作流程</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html"><i class="fa fa-check"></i>贡献者</a>
+<ul>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#aaron-lun-phd"><i class="fa fa-check"></i>Aaron Lun 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#robert-amezquita-phd"><i class="fa fa-check"></i>Robert Amezquita 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#stephanie-hicks-phd"><i class="fa fa-check"></i>Stephanie Hicks 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#raphael-gottardo-phd"><i class="fa fa-check"></i>Raphael Gottardo 博士</a></li>
+<li class="chapter" data-level="" data-path="contributors.html"><a href="contributors.html#acknowledgements"><i class="fa fa-check"></i>致谢</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li class="chapter"><a href="scrapbook.html">导言</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="index.html">Orchestrating Single-Cell Analysis with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1" id="migration-guide">
+<h1>OSCA 3.24 分册迁移导读</h1>
+<p>Bioconductor 3.24 保留了 OSCA 的总入口、入门和分析流程。基础、进阶和多样本分册的主要内容已迁入 <a href="scrapbook.html">scrapbook《用 scrapper 分析单细胞 RNA-seq 数据》</a>，全书可逐段对照阅读。部分专题转到了软件包的英文文档，下面列出对应入口。</p>
+<p>如需按原来的五个分册学习，可继续读 <a href="https://uniqjade.github.io/osca-zh/book-contents.html">3.23 完整中英对照译本</a>。<a href="https://github.com/UniqJade/osca-zh/tree/a5c7e211559d31dacc959a6d3e7301d40f601cd0/docs">查看固定存档</a>。</p>
+<div class="section level2" id="where-to-read">
+<h2>按原分册查找</h2>
+<table>
+<thead><tr><th scope="col">分册</th><th scope="col">3.23 中文译本</th><th scope="col">3.24 阅读入口</th></tr></thead>
+<tbody>
+<tr><th scope="row">入门</th><td><a href="https://uniqjade.github.io/osca-zh/introduction.html">入门</a></td><td>按<a href="introduction.html">入门</a>配置 R 和 Bioconductor，再跟做<a href="analysis-overview.html#quick-start-simple">快速上手</a>。</td></tr>
+<tr><th scope="row">基础分析</th><td><a href="https://uniqjade.github.io/osca-zh/basics.html">基础分析</a></td><td>从 scrapbook 的<a href="scrapbook-quality-control.html">质量控制</a>或<a href="scrapbook-normalization.html">归一化</a>开始。细胞类型注释见 <a href="https://bioconductor.org/books/3.24/SingleRBook/">SingleR 英文指南</a>。</td></tr>
+<tr><th scope="row">进阶分析</th><td><a href="https://uniqjade.github.io/osca-zh/advanced.html">进阶分析</a></td><td>可读 scrapbook 的<a href="scrapbook-nuclei-only-analysis.html">单核 RNA-seq 分析</a>与<a href="scrapbook-protein-multiomics.html">蛋白质多组学</a>。双细胞检测见 <a href="https://bioconductor.org/packages/3.24/bioc/vignettes/scDblFinder/inst/doc/introduction.html">scDblFinder 英文指南</a>。</td></tr>
+<tr><th scope="row">多样本分析</th><td><a href="https://uniqjade.github.io/osca-zh/multi-sample.html">多样本分析</a></td><td>整合多个数据集和评估校正效果看<a href="scrapbook-batch-correction.html">批次校正</a>。比较条件之间的基因表达和细胞亚群丰度看<a href="scrapbook-multi-condition-analysis.html">多条件分析</a>。</td></tr>
+<tr><th scope="row">分析流程</th><td><a href="https://uniqjade.github.io/osca-zh/workflows.html">分析流程</a></td><td>在 3.24 的<a href="workflows.html">分析流程</a>中按数据集查找案例。</td></tr>
+</tbody>
+</table>
+<details>
+<summary>查看迁入软件包文档的专题</summary>
+<ul>
+<li><a href="https://bioconductor.org/packages/3.24/bioc/vignettes/bluster/inst/doc/diagnostics.html">聚类诊断（bluster）</a></li>
+<li><a href="https://bioconductor.org/packages/3.24/bioc/vignettes/DropletUtils/inst/doc/DropletUtils.html">液滴处理（DropletUtils）</a></li>
+<li><a href="https://bioconductor.org/packages/3.24/bioc/vignettes/tradeSeq/inst/doc/tradeSeq.html">沿轨迹的表达变化（tradeSeq）</a></li>
+<li><a href="https://bioconductor.org/packages/3.24/bioc/vignettes/iSEE/inst/doc/basic.html">交互可视化（iSEE）</a></li>
+<li><a href="https://bioconductor.org/packages/3.24/bioc/vignettes/DelayedArray/inst/doc/A-Working_with_large_arrays.pdf">大型数组（DelayedArray）</a></li>
+</ul>
+<p>细胞周期判定的完整步骤见 <a href="https://uniqjade.github.io/osca-zh/cell-cycle-assignment.html">OSCA 3.23 进阶分册第 9 章</a>。</p>
+</details>
+</div>
+<div class="section level2" id="scrapbook-contents">
+<h2>scrapbook 全书目录</h2>
+<p><a href="scrapbook.html">导言和完整工作流示例</a></p>
+<ol>
+<li><a href="scrapbook-quality-control.html">质量控制</a></li>
+<li><a href="scrapbook-normalization.html">归一化</a></li>
+<li><a href="scrapbook-feature-selection.html">特征选择</a></li>
+<li><a href="scrapbook-principal-components-analysis.html">主成分分析</a></li>
+<li><a href="scrapbook-visualization.html">可视化</a></li>
+<li><a href="scrapbook-clustering.html">聚类</a></li>
+<li><a href="scrapbook-marker-detection.html">标记基因检测</a></li>
+<li><a href="scrapbook-batch-correction.html">批次校正</a></li>
+<li><a href="scrapbook-multi-condition-analysis.html">多条件分析</a></li>
+<li><a href="scrapbook-ambient-contamination.html">环境 RNA 污染</a></li>
+<li><a href="scrapbook-protein-multiomics.html">蛋白质多组学</a></li>
+<li><a href="scrapbook-nuclei-only-analysis.html">单核 RNA-seq 分析</a></li>
+</ol>
+<p><a href="scrapbook-closing-remarks.html">结语</a> · <a href="scrapbook-references.html">参考文献</a></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA/edit/master/inst/book/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA/commits/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA/blob/master/inst/book/index.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

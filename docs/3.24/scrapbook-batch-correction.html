@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>批次校正 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="批次校正 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="批次校正 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-marker-detection.html" rel="prev"/>
+<link href="scrapbook-multi-condition-analysis.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/batch-correction.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="batch-correction" number="8">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 8</span> Batch correction<a aria-label="Anchor link to header" class="anchor-section" href="#batch-correction"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 8 章</span> 批次校正</span></h1>
+<div class="section level2 hasAnchor" id="motivation-6" number="8.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-6"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.1</span> 为什么要做批次校正</span></h2>
+<p class="parallel"><span class="english" lang="en">In large scRNA-seq projects, data generation may be split across multiple batches due to logistical constraints.
+However, the processing of different batches is often subject to uncontrollable differences,
+e.g., small changes in incubation times, differences in reagent concentration/quality.
+This may introduce systematic differences in the observed expression in cells from different batches, a.k.a., “batch effects”.
+Large batch effects are problematic as they mask biological variation and complicate interpretation of the results.
+For example, is the separation between clusters driven by interesting biology or batch effects?</span><span class="chinese" lang="zh-Hans">大型 scRNA-seq 项目常因实际条件限制，分多个批次生成数据。各批次的处理过程往往会有难以控制的差别，例如孵育时间略有变化，或者试剂的浓度或质量不同。这可能造成不同批次细胞的观测表达出现系统性差异，也就是「批次效应」。较大的批次效应会掩盖生物学变异，使结果更难解读。例如，簇间分离究竟源于值得关注的生物学差异，还是批次效应？</span></p>
+<p class="parallel"><span class="english" lang="en">Batch correction aims to remove batch effects from scRNA-seq data prior to downstream steps like clustering.
+Specifically, we want to merge cells from different batches that represent the same biological subpopulation.
+This simplifies interpretation as cells from the same subpopulation will be assigned to the same cluster, placed together in <span class="math inline">\(t\)</span>-SNE plots, etc.
+Otherwise, if the batch effects are strong, cells would just separate by their batch of origin, which would distract from the actual biology of interest.
+Note that this step is quite different from the blocking discussed in most of the previous chapters,
+where setting <code>block=</code> just instructs those functions to ignore the batch effect instead of actively removing it.</span><span class="chinese" lang="zh-Hans">批次校正旨在聚类等下游步骤之前去除 scRNA-seq 数据中的批次效应。具体而言，我们希望把不同批次中代表同一生物学亚群的细胞合起来，使它们分到同一个簇、出现在 <span class="math inline">\(t\)</span>-SNE 图的同一区域，从而便于解读。若批次效应很强，细胞可能直接按来源批次分开，掩盖真正关心的生物学现象。前面各章讨论的分组计算使用 <code>block=</code>，使相应函数忽略批次差异。这里的校正会主动调整数据以去除批次效应。</span></p>
+<p class="parallel"><span class="english" lang="en">Historically, we used linear regression for batch correction of RNA-seq data <span class="citation">(<a href="#ref-ritchie2015limma">Ritchie et al. 2015</a>; <a href="#ref-leek2012sva">Leek et al. 2012</a>)</span>.
+(We can achieve the same effect with our PCA if we center the scores by block, see Section <a href="scrapbook-principal-components-analysis.html#pca-block">4.4</a>.)
+However, this assumes that the composition of cell subpopulations is either known, and can be used as a covariate in the model;
+or the composition is the same across batches, with a consistent batch effect in each subpopulation.
+Such assumptions are usually inappropriate for single-cell studies.
+Instead, we use bespoke methods for single-cell data <span class="citation">(<a href="#ref-haghverdi2018batch">Haghverdi et al. 2018</a>; <a href="#ref-butler2018integrating">Butler et al. 2018</a>; <a href="#ref-lin2019scmerge">Lin et al. 2019</a>)</span> that do not require these strong assumptions<a class="footnote-ref" href="#fn28" id="fnref28"><sup>28</sup></a>.</span><span class="chinese" lang="zh-Hans">早期的 RNA-seq 分析常以线性回归做批次校正<span class="citation">（<a href="#ref-ritchie2015limma">Ritchie et al. 2015</a>；<a href="#ref-leek2012sva">Leek et al. 2012</a>）</span>。若按组中心化主成分得分，也可以达到同样的效果，见第 <a href="scrapbook-principal-components-analysis.html#pca-block">4.4</a> 节。但这要求已知细胞亚群组成，并可将它用作模型协变量，或者要求各批次组成相同，且批次效应在各亚群中一致。单细胞研究通常很难满足这些条件，因此这里使用为单细胞数据设计的方法<span class="citation">（<a href="#ref-haghverdi2018batch">Haghverdi et al. 2018</a>；<a href="#ref-butler2018integrating">Butler et al. 2018</a>；<a href="#ref-lin2019scmerge">Lin et al. 2019</a>）</span>，以放宽这些假设<a class="footnote-ref" href="#fn28"><sup>28</sup></a>。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="correction-with-mutual-nearest-neighbors" number="8.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.2</span> Correction with mutual nearest neighbors<a aria-label="Anchor link to header" class="anchor-section" href="#correction-with-mutual-nearest-neighbors"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.2</span> 基于互为最近邻的校正</span></h2>
+<p class="parallel"><span class="english" lang="en">Mutual nearest neighbors (MNN) correction was one of the first batch correction methods developed for single-cell data <span class="citation">(<a href="#ref-haghverdi2018batch">Haghverdi et al. 2018</a>)</span>.
+For each cell in batch <span class="math inline">\(B_1\)</span>, we search for the <span class="math inline">\(k\)</span> nearest neighbors in batch <span class="math inline">\(B_2\)</span> (for some small <span class="math inline">\(k\)</span>, e.g., 10 - 20).
+Similarly, for each cell in batch <span class="math inline">\(B_2\)</span>, we search for the <span class="math inline">\(k\)</span> nearest neighbors in batch <span class="math inline">\(B_1\)</span>.
+We form an MNN pair between cells <span class="math inline">\(x_1\)</span> in batch <span class="math inline">\(B_1\)</span> and <span class="math inline">\(x_2\)</span> in batch <span class="math inline">\(B_2\)</span> if <span class="math inline">\(x_1\)</span> is <span class="math inline">\(x_2\)</span>’s nearest neighbor and vice versa.
+The assumption is that MNN pairs will (mostly) only form between <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> from the same biological subpopulation.
+A subpopulation unique to batch <span class="math inline">\(B_2\)</span> will (hopefully) not be able to form MNN pairs to <span class="math inline">\(B_1\)</span>,
+as each cell in <span class="math inline">\(B_1\)</span> will be preoccupied with forming MNN pairs with cells from its matching subpopulation in <span class="math inline">\(B_2\)</span>.
+The difference between the cells in each MNN pair defines the direction and magnitude of the batch effect for its surrounding neighborhood,
+allowing us to correct, e.g., <span class="math inline">\(B_2\)</span> to <span class="math inline">\(B_1\)</span> by subtracting that difference from each cell in <span class="math inline">\(B_2\)</span>.
+To demonstrate, let’s use several PBMC datasets from 10X Genomics <span class="citation">(<a href="#ref-zheng2017massively">Zheng et al. 2017</a>)</span>:</span><span class="chinese" lang="zh-Hans">互为最近邻（MNN）校正是最早为单细胞数据开发的批次校正方法之一<span class="citation">（<a href="#ref-haghverdi2018batch">Haghverdi et al. 2018</a>）</span>。对批次 <span class="math inline">\(B_1\)</span> 的每个细胞，在批次 <span class="math inline">\(B_2\)</span> 中找它的 <span class="math inline">\(k\)</span> 个最近邻，<span class="math inline">\(k\)</span> 通常较小，例如 10 到 20。同样，对批次 <span class="math inline">\(B_2\)</span> 的每个细胞，在批次 <span class="math inline">\(B_1\)</span> 中找它的 <span class="math inline">\(k\)</span> 个最近邻。若 <span class="math inline">\(B_1\)</span> 中的细胞 <span class="math inline">\(x_1\)</span> 与 <span class="math inline">\(B_2\)</span> 中的细胞 <span class="math inline">\(x_2\)</span> 各自出现在对方的最近邻集合中，即 <span class="math inline">\(x_1\)</span> 是 <span class="math inline">\(x_2\)</span> 的最近邻之一，反向也成立，就把两者配成 MNN 对。这里假定，大多数 MNN 对中的 <span class="math inline">\(x_1\)</span> 与 <span class="math inline">\(x_2\)</span> 都来自同一个生物学亚群。<span class="math inline">\(B_2\)</span> 独有的亚群通常难以与 <span class="math inline">\(B_1\)</span> 形成 MNN 对，因为 <span class="math inline">\(B_1\)</span> 中各细胞会优先与 <span class="math inline">\(B_2\)</span> 中对应亚群的细胞配对。每对 MNN 细胞之间的差值，决定了邻域内批次效应的方向和大小。例如，可以从 <span class="math inline">\(B_2\)</span> 中各细胞减去其邻域的估计差值，使 <span class="math inline">\(B_2\)</span> 向 <span class="math inline">\(B_1\)</span> 校正。下面用 10X Genomics 的几个 PBMC 数据集演示<span class="citation">（<a href="#ref-zheng2017massively">Zheng et al. 2017</a>）</span>。</span></p>
+<div class="sourceCode" id="cb254"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb254-1"><a href="#cb254-1" tabindex="-1"></a><span class="fu">library</span>(TENxPBMCData)</span>
+<span id="cb254-2"><a href="#cb254-2" tabindex="-1"></a>sce.pbmc3k <span class="ot">&lt;-</span> <span class="fu">TENxPBMCData</span>(<span class="st">'pbmc3k'</span>)</span>
+<span id="cb254-3"><a href="#cb254-3" tabindex="-1"></a>sce.pbmc4k <span class="ot">&lt;-</span> <span class="fu">TENxPBMCData</span>(<span class="st">'pbmc4k'</span>)</span>
+<span id="cb254-4"><a href="#cb254-4" tabindex="-1"></a>sce.pbmc8k <span class="ot">&lt;-</span> <span class="fu">TENxPBMCData</span>(<span class="st">'pbmc8k'</span>)</span>
+<span id="cb254-5"><a href="#cb254-5" tabindex="-1"></a></span>
+<span id="cb254-6"><a href="#cb254-6" tabindex="-1"></a><span class="co"># Finding a common set of genes across all batches to allow us to combine</span></span>
+<span id="cb254-7"><a href="#cb254-7" tabindex="-1"></a><span class="co"># everything into a single object. This is only necessary if the different</span></span>
+<span id="cb254-8"><a href="#cb254-8" tabindex="-1"></a><span class="co"># batches were processed with different genome annotations.</span></span>
+<span id="cb254-9"><a href="#cb254-9" tabindex="-1"></a>inter.pbmc <span class="ot">&lt;-</span> <span class="fu">Reduce</span>(</span>
+<span id="cb254-10"><a href="#cb254-10" tabindex="-1"></a>    intersect,</span>
+<span id="cb254-11"><a href="#cb254-11" tabindex="-1"></a>    <span class="fu">list</span>(</span>
+<span id="cb254-12"><a href="#cb254-12" tabindex="-1"></a>        <span class="fu">rownames</span>(sce.pbmc3k),</span>
+<span id="cb254-13"><a href="#cb254-13" tabindex="-1"></a>        <span class="fu">rownames</span>(sce.pbmc4k),</span>
+<span id="cb254-14"><a href="#cb254-14" tabindex="-1"></a>        <span class="fu">rownames</span>(sce.pbmc8k)</span>
+<span id="cb254-15"><a href="#cb254-15" tabindex="-1"></a>    )</span>
+<span id="cb254-16"><a href="#cb254-16" tabindex="-1"></a>)</span>
+<span id="cb254-17"><a href="#cb254-17" tabindex="-1"></a>sce.pbmc <span class="ot">&lt;-</span> <span class="fu">combineCols</span>(</span>
+<span id="cb254-18"><a href="#cb254-18" tabindex="-1"></a>    sce.pbmc3k[inter.pbmc,],</span>
+<span id="cb254-19"><a href="#cb254-19" tabindex="-1"></a>    sce.pbmc4k[inter.pbmc,],</span>
+<span id="cb254-20"><a href="#cb254-20" tabindex="-1"></a>    sce.pbmc8k[inter.pbmc,]</span>
+<span id="cb254-21"><a href="#cb254-21" tabindex="-1"></a>)</span>
+<span id="cb254-22"><a href="#cb254-22" tabindex="-1"></a>sce.pbmc<span class="sc">$</span>batch <span class="ot">&lt;-</span> <span class="fu">rep</span>(</span>
+<span id="cb254-23"><a href="#cb254-23" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">"3k"</span>, <span class="st">"4k"</span>, <span class="st">"8k"</span>),</span>
+<span id="cb254-24"><a href="#cb254-24" tabindex="-1"></a>    <span class="fu">c</span>(<span class="fu">ncol</span>(sce.pbmc3k), <span class="fu">ncol</span>(sce.pbmc4k), <span class="fu">ncol</span>(sce.pbmc8k))</span>
+<span id="cb254-25"><a href="#cb254-25" tabindex="-1"></a>)</span>
+<span id="cb254-26"><a href="#cb254-26" tabindex="-1"></a></span>
+<span id="cb254-27"><a href="#cb254-27" tabindex="-1"></a><span class="co"># For each dataset, TENxPBMCData loads the count data into the R session as a</span></span>
+<span id="cb254-28"><a href="#cb254-28" tabindex="-1"></a><span class="co"># file-backed matrix, i.e., the "matrix" object is just a pointer to file</span></span>
+<span id="cb254-29"><a href="#cb254-29" tabindex="-1"></a><span class="co"># containing the actual counts. For greater efficiency, we load the data into</span></span>
+<span id="cb254-30"><a href="#cb254-30" tabindex="-1"></a><span class="co"># memory as a sparse matrix so that we don't have to repeatedly read from disk.</span></span>
+<span id="cb254-31"><a href="#cb254-31" tabindex="-1"></a><span class="fu">counts</span>(sce.pbmc) <span class="ot">&lt;-</span> <span class="fu">as</span>(<span class="fu">counts</span>(sce.pbmc), <span class="st">"dgCMatrix"</span>)</span>
+<span id="cb254-32"><a href="#cb254-32" tabindex="-1"></a></span>
+<span id="cb254-33"><a href="#cb254-33" tabindex="-1"></a><span class="co"># Quality control, blocking on the batch of origin for each cell.</span></span>
+<span id="cb254-34"><a href="#cb254-34" tabindex="-1"></a>is.mito.pbmc <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"MT"</span>, <span class="fu">rowData</span>(sce.pbmc)<span class="sc">$</span>Symbol)</span>
+<span id="cb254-35"><a href="#cb254-35" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb254-36"><a href="#cb254-36" tabindex="-1"></a>sce.qc.pbmc <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb254-37"><a href="#cb254-37" tabindex="-1"></a>    sce.pbmc,</span>
+<span id="cb254-38"><a href="#cb254-38" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.pbmc),</span>
+<span id="cb254-39"><a href="#cb254-39" tabindex="-1"></a>    <span class="at">block=</span>sce.pbmc<span class="sc">$</span>batch</span>
+<span id="cb254-40"><a href="#cb254-40" tabindex="-1"></a>)</span>
+<span id="cb254-41"><a href="#cb254-41" tabindex="-1"></a>sce.qc.pbmc <span class="ot">&lt;-</span> sce.pbmc[,sce.qc.pbmc<span class="sc">$</span>keep]</span>
+<span id="cb254-42"><a href="#cb254-42" tabindex="-1"></a></span>
+<span id="cb254-43"><a href="#cb254-43" tabindex="-1"></a><span class="co"># Normalization, blocking on the batch of origin for each cell.</span></span>
+<span id="cb254-44"><a href="#cb254-44" tabindex="-1"></a>sce.norm.pbmc <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(</span>
+<span id="cb254-45"><a href="#cb254-45" tabindex="-1"></a>    sce.qc.pbmc,</span>
+<span id="cb254-46"><a href="#cb254-46" tabindex="-1"></a>    <span class="at">size.factors=</span>sce.qc.pbmc<span class="sc">$</span>sum,</span>
+<span id="cb254-47"><a href="#cb254-47" tabindex="-1"></a>    <span class="at">block=</span>sce.qc.pbmc<span class="sc">$</span>batch</span>
+<span id="cb254-48"><a href="#cb254-48" tabindex="-1"></a>)</span>
+<span id="cb254-49"><a href="#cb254-49" tabindex="-1"></a></span>
+<span id="cb254-50"><a href="#cb254-50" tabindex="-1"></a><span class="co"># We now choose the top HVGs, with blocking.</span></span>
+<span id="cb254-51"><a href="#cb254-51" tabindex="-1"></a>sce.var.pbmc <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(</span>
+<span id="cb254-52"><a href="#cb254-52" tabindex="-1"></a>    sce.norm.pbmc, </span>
+<span id="cb254-53"><a href="#cb254-53" tabindex="-1"></a>    <span class="at">block=</span>sce.norm.pbmc<span class="sc">$</span>batch</span>
+<span id="cb254-54"><a href="#cb254-54" tabindex="-1"></a>)</span>
+<span id="cb254-55"><a href="#cb254-55" tabindex="-1"></a></span>
+<span id="cb254-56"><a href="#cb254-56" tabindex="-1"></a><span class="co"># Running the PCA on the HVG submatrix, with blocking.</span></span>
+<span id="cb254-57"><a href="#cb254-57" tabindex="-1"></a>sce.pca.pbmc <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(</span>
+<span id="cb254-58"><a href="#cb254-58" tabindex="-1"></a>    sce.var.pbmc,</span>
+<span id="cb254-59"><a href="#cb254-59" tabindex="-1"></a>    <span class="at">features=</span><span class="fu">rowData</span>(sce.var.pbmc)<span class="sc">$</span>hvg,</span>
+<span id="cb254-60"><a href="#cb254-60" tabindex="-1"></a>    <span class="at">number=</span><span class="dv">25</span>,</span>
+<span id="cb254-61"><a href="#cb254-61" tabindex="-1"></a>    <span class="at">block=</span>sce.var.pbmc<span class="sc">$</span>batch</span>
+<span id="cb254-62"><a href="#cb254-62" tabindex="-1"></a>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">If we examine the distribution of cells without any batch correction, we observe some batch-specific substructure (Figure <a href="#fig:batch-pbmc-uncorrected">8.1</a>).
+Such batch effects could have any number of causes -
+biological differences in the underlying cell population between donors,
+differences in the technology used for cell capture and/or sequencing,
+or changes in the computational piplines for alignment and quantification.
+Regardless of their origins, we consider these differences to be uninteresting as all batches are assaying the same PBMC population and should be replicates of each other.</span><span class="chinese" lang="zh-Hans">观察完全不做批次校正的细胞分布，可以看到一些批次特异的亚结构（图 <a href="#fig:batch-pbmc-uncorrected">8.1</a>）。原因可能有很多，包括供体间细胞群体的生物学差异、细胞捕获或测序技术不同，或比对和定量计算流程不同。因为各批次都在测量同类 PBMC 群体，应可视为彼此的重复，所以无论差异来自何处，都是本例的非目标变异。</span></p>
+<div class="sourceCode" id="cb255"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb255-1"><a href="#cb255-1" tabindex="-1"></a>sce.unc.tsne.pbmc <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.pca.pbmc)</span>
+<span id="cb255-2"><a href="#cb255-2" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb255-3"><a href="#cb255-3" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.unc.tsne.pbmc, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"batch"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"uncorrected"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:batch-pbmc-uncorrected" style="display:block;"></span>
+<img alt="$t$-SNE plot of the cells from the PBMC dataset, without any batch correction. Each cell is colored according to its batch of origin." src="assets/scrapbook/batch-correction_files/figure-html/batch-pbmc-uncorrected-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.1: <span class="math inline">\(t\)</span>-SNE plot of the cells from the PBMC dataset, without any batch correction. Each cell is colored according to its batch of origin.
+</span><span class="chinese" lang="zh-Hans">图 8.1。未做批次校正的 PBMC 数据集细胞 <span class="math inline">\(t\)</span>-SNE 图。每个细胞按来源批次着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">To remove the batch effects, we use <code>correctMnn.se()</code> to apply MNN correction to the PC scores for all cells.
+(As mentioned in the other chapters, we take advantage of the compaction and denoising effects of the PCA on the HVGs.)
+This yields a set of corrected scores that can be used in place of the original PCs in downstream analyses.
+We observe greater intermingling between batches in Figure <a href="#fig:batch-pbmc-corrected">8.2</a>, indicating that we have successfully mitigated the batch effect.</span><span class="chinese" lang="zh-Hans">用 <code>correctMnn.se()</code> 对所有细胞的主成分得分进行 MNN 校正。和其他章节一样，这利用了对高变基因做 PCA 后的压缩和降噪效果。得到的校正后得分可以代替原始主成分用于下游分析。图 <a href="#fig:batch-pbmc-corrected">8.2</a> 中不同批次的细胞混合得更充分，说明批次效应有所减弱。</span></p>
+<div class="sourceCode" id="cb256"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb256-1"><a href="#cb256-1" tabindex="-1"></a>sce.mnn.pbmc <span class="ot">&lt;-</span> <span class="fu">correctMnn.se</span>(sce.pca.pbmc, sce.pca.pbmc<span class="sc">$</span>batch)</span>
+<span id="cb256-2"><a href="#cb256-2" tabindex="-1"></a>sce.mnn.tsne.pbmc <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.mnn.pbmc, <span class="at">reddim.type=</span><span class="st">"MNN"</span>)</span>
+<span id="cb256-3"><a href="#cb256-3" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.mnn.tsne.pbmc, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"batch"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"After correction"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:batch-pbmc-corrected" style="display:block;"></span>
+<img alt="$t$-SNE plot of the cells from the PBMC dataset after MNN correction. Each cell is colored according to its batch of origin." src="assets/scrapbook/batch-correction_files/figure-html/batch-pbmc-corrected-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.2: <span class="math inline">\(t\)</span>-SNE plot of the cells from the PBMC dataset after MNN correction. Each cell is colored according to its batch of origin.
+</span><span class="chinese" lang="zh-Hans">图 8.2。MNN 校正后的 PBMC 数据集细胞 <span class="math inline">\(t\)</span>-SNE 图。每个细胞按来源批次着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We quantify the impact of MNN correction by clustering on the corrected PCs and examining the distribution of cells across batches within each cluster.
+If a cluster has contributions from multiple batches, it probably represents a cell type/state that is shared across those batches.
+We expect our PBMC clusters to be more-or-less evenly distributed across batches as each batch is a replicate of the others.</span><span class="chinese" lang="zh-Hans">为了量化 MNN 校正的影响，用校正后的主成分聚类，检查每个簇中各批次的细胞分布。如果一个簇包含来自多个批次的细胞，它很可能代表这些批次共有的细胞类型或状态。本例各批次可视为彼此的重复，因此预期 PBMC 的各簇在批次之间分布大致均匀。</span></p>
+<div class="sourceCode" id="cb257"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb257-1"><a href="#cb257-1" tabindex="-1"></a>sce.mnn.graph.pbmc <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.mnn.pbmc, <span class="at">reddim.type=</span><span class="st">"MNN"</span>)</span>
+<span id="cb257-2"><a href="#cb257-2" tabindex="-1"></a></span>
+<span id="cb257-3"><a href="#cb257-3" tabindex="-1"></a><span class="co"># This is a normalized matrix of cell counts for each group (row) and block</span></span>
+<span id="cb257-4"><a href="#cb257-4" tabindex="-1"></a><span class="co"># (column). We divide each column by the number of cells in each batch to</span></span>
+<span id="cb257-5"><a href="#cb257-5" tabindex="-1"></a><span class="co"># account for differences between batches. Then we divide by the row sums to</span></span>
+<span id="cb257-6"><a href="#cb257-6" tabindex="-1"></a><span class="co"># get the distribution of cells across batches in each cluster.</span></span>
+<span id="cb257-7"><a href="#cb257-7" tabindex="-1"></a>cluster.batch.mnn.pbmc <span class="ot">&lt;-</span> <span class="fu">countGroupsByBlock</span>(</span>
+<span id="cb257-8"><a href="#cb257-8" tabindex="-1"></a>    sce.mnn.graph.pbmc<span class="sc">$</span>clusters,</span>
+<span id="cb257-9"><a href="#cb257-9" tabindex="-1"></a>    sce.mnn.graph.pbmc<span class="sc">$</span>batch,</span>
+<span id="cb257-10"><a href="#cb257-10" tabindex="-1"></a>    <span class="at">normalize.groups=</span><span class="cn">TRUE</span>,</span>
+<span id="cb257-11"><a href="#cb257-11" tabindex="-1"></a>    <span class="at">normalize.block=</span><span class="cn">TRUE</span></span>
+<span id="cb257-12"><a href="#cb257-12" tabindex="-1"></a>)</span>
+<span id="cb257-13"><a href="#cb257-13" tabindex="-1"></a><span class="fu">print</span>(cluster.batch.mnn.pbmc, <span class="at">digits=</span><span class="dv">2</span>, <span class="at">zero.print=</span><span class="st">"."</span>)</span></code></pre></div>
+<pre><code>##       block
+## groups   3k   4k   8k
+##     1  0.31 0.35 0.34
+##     2  0.30 0.37 0.33
+##     3  0.53 0.22 0.25
+##     4  0.35 0.32 0.32
+##     5  0.43 0.31 0.26
+##     6  0.29 0.37 0.34
+##     7  0.33 0.34 0.33
+##     8  0.57 0.23 0.20
+##     9  0.17 0.34 0.49
+##     10 0.18 0.23 0.59
+##     11 0.31 0.34 0.35
+##     12 0.19 0.41 0.40
+##     13 0.20 0.38 0.42
+##     14 0.24 0.40 0.35
+##     15 0.20 0.42 0.38
+##     16 0.40 0.32 0.29</code></pre>
+<p class="parallel"><span class="english" lang="en">If a cluster has no contribution from a batch, this either represents a unique subpopulation or it indicates that batch correction was not completely successful.
+Indeed, clustering on the uncorrected PCs yields some batch-specific clusters in the PBMC data.
+These are unlikely to represent unique types/states given that the batches should be replicates.</span><span class="chinese" lang="zh-Hans">如果一个簇完全没有某个批次的细胞，它可能代表特有的亚群，也可能表明批次校正未能充分奏效。确实，在未校正的主成分上聚类时，PBMC 数据中出现了若干批次特异的簇。考虑到各批次应当是重复，这些簇不大可能是独有的细胞类型或状态。</span></p>
+<div class="sourceCode" id="cb259"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb259-1"><a href="#cb259-1" tabindex="-1"></a>sce.unc.graph.pbmc <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.pca.pbmc)</span>
+<span id="cb259-2"><a href="#cb259-2" tabindex="-1"></a>cluster.batch.unc.pbmc <span class="ot">&lt;-</span> <span class="fu">countGroupsByBlock</span>(</span>
+<span id="cb259-3"><a href="#cb259-3" tabindex="-1"></a>    sce.unc.graph.pbmc<span class="sc">$</span>clusters,</span>
+<span id="cb259-4"><a href="#cb259-4" tabindex="-1"></a>    sce.unc.graph.pbmc<span class="sc">$</span>batch,</span>
+<span id="cb259-5"><a href="#cb259-5" tabindex="-1"></a>    <span class="at">normalize.groups=</span><span class="cn">TRUE</span>,</span>
+<span id="cb259-6"><a href="#cb259-6" tabindex="-1"></a>    <span class="at">normalize.block=</span><span class="cn">TRUE</span></span>
+<span id="cb259-7"><a href="#cb259-7" tabindex="-1"></a>)</span>
+<span id="cb259-8"><a href="#cb259-8" tabindex="-1"></a><span class="fu">print</span>(cluster.batch.unc.pbmc, <span class="at">digits=</span><span class="dv">2</span>, <span class="at">zero.print=</span><span class="st">"."</span>)</span></code></pre></div>
+<pre><code>##       block
+## groups     3k     4k     8k
+##     1  0.3861 0.2925 0.3214
+##     2  0.3078 0.3475 0.3446
+##     3  1.0000      .      .
+##     4  0.4319 0.3114 0.2567
+##     5  0.2169 0.4198 0.3633
+##     6  0.3140 0.3462 0.3398
+##     7  0.9988 0.0012      .
+##     8  0.1629 0.2419 0.5953
+##     9  0.1144 0.4045 0.4811
+##     10 0.1928 0.4142 0.3930
+##     11 0.1714 0.4345 0.3940
+##     12 0.1764 0.4287 0.3949
+##     13 0.0340 0.5094 0.4566
+##     14 0.0113 0.4034 0.5853
+##     15      . 0.5026 0.4974</code></pre>
+<p class="parallel"><span class="english" lang="en">To be more explicit, the corrected PCs are useful as they put cells from all batches onto a common coordinate system.
+This greatly simplifies downstream steps like clustering and <span class="math inline">\(t\)</span>-SNE, which can compute distances between cells as if no batch effect was present.
+We do not have to worry about, e.g., the formation of multiple clusters that represent the same cell type/state but are only separated due to batch effects.
+Such redundant clusters are annoying to interpret as we have to (i) inspect more clusters to discover the same biology and
+(ii) match them up to each other for further analyses like those in Chapter <a href="scrapbook-multi-condition-analysis.html#multi-condition-analysis">9</a>).
+In addition, by merging batches together, we increase the number of cells by pooling together shared subpopulations across batches.
+This increases the number of cells available provides some opportunities for improved resolution of rare subpopulations<a class="footnote-ref" href="#fn29" id="fnref29"><sup>29</sup></a>.</span><span class="chinese" lang="zh-Hans">具体来说，校正后的主成分把所有批次的细胞放到共同的坐标系中。这大大简化聚类和 <span class="math inline">\(t\)</span>-SNE 等步骤，因为可以在这个坐标系中计算细胞间距离，减轻批次差异的干扰。也就较少出现同一类型或状态的细胞仅因批次效应而分成多个簇的情况。这样的冗余簇难以解读，既要查看更多簇来了解相同的生物学现象，又要把这些簇配对，才能做第 <a href="scrapbook-multi-condition-analysis.html#multi-condition-analysis">9</a> 章等后续分析。此外，合并批次后，共有亚群可以汇集各批次的细胞，更多的细胞有时能帮助分辨稀有亚群<a class="footnote-ref" href="#fn29"><sup>29</sup></a>。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="assumptions-of-mnn-correction" number="8.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.3</span> Assumptions of MNN correction<a aria-label="Anchor link to header" class="anchor-section" href="#assumptions-of-mnn-correction"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.3</span> MNN 校正的假设</span></h2>
+<p class="parallel"><span class="english" lang="en">Compared to linear regression, MNN correction does not assume that the population composition is the same or known beforehand.
+It effectively learns the shared population structure via identification of MNN pairs and uses this information to estimate a local batch effect for subpopulation-specific correction.
+However, MNN correction is not without its own assumptions:</span><span class="chinese" lang="zh-Hans">线性回归需要预先知道群体组成或假定各批次组成相同。MNN 校正通过识别 MNN 对，从数据学习共有群体结构，再根据这些信息估计局部批次效应，以对不同亚群分别校正。它也有自己的假设。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">It requires some shared subpopulations between batches to encourage formation of the correct MNN pairs.
+For example, if one batch contains B cells only and another batch contains T cells only, MNN pairs would form between the two cell types and the correction would merge them together.
+More generally, MNN correction becomes more robust with more shared subpopulations between batches.
+This implicitly reduces the risk of forming incorrect MNN pairs between unique subpopulations in each batch.
+If our first batch also contained T cells, they would match across batches and the B cells would (correctly) not participate in any MNN pairs.</span><span class="chinese" lang="zh-Hans">各批次之间需要有一些共有亚群，以便配出正确的 MNN 对。例如，如果一个批次只有 B 细胞，另一个只有 T 细胞，配对就会发生在这两类细胞之间，校正会把两者合并。总体而言，各批次的共有亚群越多，MNN 校正越稳健，各批次特有亚群之间误配的风险也越小。如果第一个批次也含 T 细胞，两个批次的 T 细胞就能互相匹配，B 细胞也就不会错误参与配对。</span></li>
+<li class="parallel"><span class="english" lang="en">Any shared subpopulations should have more than <span class="math inline">\(k\)</span> cells in each batch to ensure that MNN pairs do not incorrectly form across different subpopulations.
+For example, let’s say our first batch that contains only B cells and our second batch contains T cells and fewer than 10 B cells.
+If we used <span class="math inline">\(k = 10\)</span>, some MNN pairs would form between the B cells in the first batch and T cells in the second batch, which would be wrong.
+(That said, failure is not guaranteed for small populations - the example above would have worked out fine if T cells also existed in the first batch.
+It’s just that the risk of incorrect MNN pairs is much higher when the subpopulation size drops below <span class="math inline">\(k\)</span>.)</span><span class="chinese" lang="zh-Hans">共有亚群在每个批次内应有多于 <span class="math inline">\(k\)</span> 个细胞，以免 MNN 对错误地跨亚群形成。例如，第一个批次只有 B 细胞，第二个批次含有 T 细胞和少于 10 个 B 细胞。如果设 <span class="math inline">\(k = 10\)</span>，第一个批次的部分 B 细胞就会与第二个批次的 T 细胞错误配对。小亚群也有可能匹配成功，比如第一个批次也有 T 细胞时，上面的例子仍可能得到正确结果。只是亚群大小低于 <span class="math inline">\(k\)</span> 时，误配的风险会明显增加。</span></li>
+<li class="parallel"><span class="english" lang="en">For more subtle population structure, MNN correction assumes that the batch effect is orthogonal to the axes of biological variation.
+Say we’re studying some kind of continuous biological variation like differentiation, and we have two batches that are replicates of each other.
+We then accidentally introduced a batch effect that is not orthogonal to the biological variation,
+e.g., we incubated the second batch for a bit too long and now it has higher baseline expression of the differentiation marker.
+Here, MNN correction would be slightly incorrect as it preserves the non-orthogonal component of the batch effect (Figure <a href="#fig:batch-activity-example">8.3</a>).</span><span class="chinese" lang="zh-Hans">对于更细微的群体结构，MNN 校正假设批次效应与生物学变异的方向正交。假设正研究分化等连续的生物学变异，并有两个互为重复的批次。如果意外引入与生物学变异不正交的批次效应，例如第二批孵育时间稍长，使分化标记的基线表达升高，则 MNN 校正会有偏差，因为与生物学变异不正交的批次效应成分会被保留（图 <a href="#fig:batch-activity-example">8.3</a>）。</span></li>
+</ul>
+<div class="figure"><span id="fig:batch-activity-example" style="display:block;"></span>
+<img alt="Diagram of MNN correction when the batch effect is confounded with biological variation." src="assets/scrapbook/batch-correction_files/figure-html/batch-activity-example-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.3: Diagram of MNN correction when the batch effect is confounded with biological variation.
+</span><span class="chinese" lang="zh-Hans">图 8.3。批次效应与生物学变异混杂时的 MNN 校正示意图。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Violations of some of these assumptions might be tolerable, sometimes.
+For example, we wouldn’t lose too much sleep if monocytes and macrophages were merged together across batches…
+but then again, maybe we would, if we were really interested in studying differentiation in that particular lineage.
+In any case, it is best to treat batch-corrected data - and conclusions derived from it - with a grain of salt.
+The various merging decisions made by the algorithm may or may not be sensible depending on our scientific question.
+We recommend verifying any important conclusions<a class="footnote-ref" href="#fn30" id="fnref30"><sup>30</sup></a> by repeating the analysis without correction,
+e.g., by analyzing individual batches separately to check that a putative cell type is not an artifact.</span><span class="chinese" lang="zh-Hans">有时，部分假设不成立也可以接受。例如，跨批次把单核细胞和巨噬细胞合到一起，我们可能并不太在意。但如果研究重点就是这一谱系的分化，这种合并就很重要。应谨慎解读校正后的数据和由此得到的结论。算法的合并结果是否合理，取决于研究问题。建议在不做校正的情况下重做分析，核实重要结论<a class="footnote-ref" href="#fn30"><sup>30</sup></a>。例如，可以分别分析各批次，检查推测出的细胞类型是否由校正产生。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="what-is-a-batch-effect-anyway" number="8.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.4</span> What is a batch effect, anyway?<a aria-label="Anchor link to header" class="anchor-section" href="#what-is-a-batch-effect-anyway"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.4</span> 什么算是批次效应？</span></h2>
+<p class="parallel"><span class="english" lang="en">In this chapter’s introduction, we defined batch effects in terms of technical differences that are obviously uninteresting.
+However, certain biological differences are also uninteresting and can be treated as batch effects.
+One example is the biological variability between replicate samples (e.g., donors, animals, cultures) from which the cells are extracted.
+We are generally uninterested in systematic differences between samples, which might cause cells of the same type to form separate clusters based on their sample of origin.
+In these replicated experiments, we might consider removing this sample-to-sample variability by treating each sample as a batch in <code>correctMnn.se()</code>.
+Similarly, we could apply batch correction to any uninteresting categorical factor in our dataset, e.g., sex, genotype, cell cycle phase.
+Admittedly, at this point, we’re misusing the word “batch”<a class="footnote-ref" href="#fn31" id="fnref31"><sup>31</sup></a>,
+but we’re already halfway into this chapter so let’s just bear with it until the end.</span><span class="chinese" lang="zh-Hans">本章开头将批次效应定义为显然与研究无关的技术差异。某些非目标生物学差异也可以当作批次效应。例如，获取细胞所用的重复样本（如不同供体、动物或培养物）之间存在生物学变异。我们通常不关心这些样本间的系统性差异，但它们可能使同类型细胞按来源样本分成不同的簇。在这类有重复的实验中，可以在 <code>correctMnn.se()</code> 中把每个样本当作一个批次，以去除样本间变异。同理，也可对数据内与研究无关的类别因素做批次校正，例如性别、基因型或细胞周期阶段。到了这里，「批次」一词已经用得比较宽泛<a class="footnote-ref" href="#fn31"><sup>31</sup></a>。既然本章已经过半，下面继续沿用这个叫法。</span></p>
+<p class="parallel"><span class="english" lang="en">Now, what happens if different samples contain cells from different experimental conditions?
+Consider an experiment with two samples where one contains control cells and the other contains drug-treated cells.
+If we applied MNN correction to the samples, any treatment-induced differential expression would be treated as a batch effect and removed.
+Don’t freak out - this behavior is both expected and desirable.
+By merging cells from both conditions, we only need to characterize population heterogeneity once for the entire dataset.
+For example, we can use the corrected coordinates to define a common set of clusters across both treated and control samples,
+and then interpret those clusters to identify their corresponding cell types or states.
+This, in turn, allows us test for differences in expression or abundance of the same cell type/state between conditions (Chapter <a href="scrapbook-multi-condition-analysis.html#multi-condition-analysis">9</a>).</span><span class="chinese" lang="zh-Hans">如果不同样本含有不同实验条件下的细胞，又会怎样？例如，一个样本含对照细胞，另一个样本含药物处理后的细胞。把 MNN 校正用于这些样本时，处理引起的差异表达会在校正过程中视为批次效应去除。这是预期的结果，也有其用处。把两种条件的细胞合起来，只需为整个数据集刻画一次群体异质性。例如，可以根据校正后的坐标划分处理组与对照组共用的簇，再解读各簇对应的细胞类型或状态。这样便能对同一细胞类型或状态检验条件间的表达或丰度差异（第 <a href="scrapbook-multi-condition-analysis.html#multi-condition-analysis">9</a> 章）。</span></p>
+<p class="parallel"><span class="english" lang="en">Some users get very upset that a (very interesting!) biological difference between conditions is deliberately removed by batch correction.
+However, this concern is largely misplaced as the corrected values are only ever used for defining common clusters and annotations.
+Any differences between conditions will still be preserved in the results of Chapter <a href="scrapbook-multi-condition-analysis.html#multi-condition-analysis">9</a>.
+The alternative strategy would be to cluster each condition separately and to attempt to identify matching clusters across conditions,
+which is much less convenient - though not an inherently bad idea, see Section <a href="scrapbook-multi-condition-analysis.html#regrets">9.4</a>.</span><span class="chinese" lang="zh-Hans">有些用户会担心，批次校正有意去掉了条件间很有意义的生物学差异。这里的校正值只用于定义共同的细胞簇和注释。第 <a href="scrapbook-multi-condition-analysis.html#multi-condition-analysis">9</a> 章会用原始计数做条件间检验，因此能保留这些差异。也可以分别给各条件聚类，再尝试跨条件匹配细胞簇。这会麻烦得多，但在某些情形下也值得考虑，见第 <a href="scrapbook-multi-condition-analysis.html#regrets">9.4</a> 节。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="obtaining-corrected-gene-expression-values" number="8.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">8.5</span> Obtaining corrected gene expression values<a aria-label="Anchor link to header" class="anchor-section" href="#obtaining-corrected-gene-expression-values"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">8.5</span> 获取校正后的基因表达值</span></h2>
+<p class="parallel"><span class="english" lang="en">It is possible to obtain MNN-corrected gene expression values but these are much more difficult to interpret.
+The correction is not obliged to preserve relative differences in per-gene expression when aligning multiple batches.
+In fact, the opposite is true - the correction must distort the expression profiles to merge batches together,
+as any differences in expression between batches for the same subpopulation would be a batch effect.
+Let’s demonstrate on two pancreas datasets <span class="citation">(<a href="#ref-grun2016denovo">Grun et al. 2016</a>; <a href="#ref-muraro2016singlecell">Muraro et al. 2016</a>)</span> that we’ll treat as separate batches.
+Without any batch correction, we observe strong separation between these two datasets in Figure <a href="#fig:batch-pancreas-uncorrected">8.4</a>.</span><span class="chinese" lang="zh-Hans">也可以得到 MNN 校正后的基因表达值，但它们更难解读。对齐多个批次时，算法可以改变单个基因表达量的相对差异。实际上，为了合并批次，它必须改变表达谱，因为同一亚群的批次间表达差异会被视作批次效应。下面将两个胰腺数据集视为不同批次来演示<span class="citation">（<a href="#ref-grun2016denovo">Grun et al. 2016</a>；<a href="#ref-muraro2016singlecell">Muraro et al. 2016</a>）</span>。不做校正时，图 <a href="#fig:batch-pancreas-uncorrected">8.4</a> 中两个数据集分得很开。</span></p>
+<div class="sourceCode" id="cb261"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb261-1"><a href="#cb261-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb261-2"><a href="#cb261-2" tabindex="-1"></a>sce.grun <span class="ot">&lt;-</span> <span class="fu">GrunPancreasData</span>()</span>
+<span id="cb261-3"><a href="#cb261-3" tabindex="-1"></a>sce.muraro <span class="ot">&lt;-</span> <span class="fu">MuraroPancreasData</span>()</span>
+<span id="cb261-4"><a href="#cb261-4" tabindex="-1"></a></span>
+<span id="cb261-5"><a href="#cb261-5" tabindex="-1"></a><span class="co"># Taking the intersection of features for both endogenous genes...</span></span>
+<span id="cb261-6"><a href="#cb261-6" tabindex="-1"></a>inter.pancreas <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">rownames</span>(sce.grun), <span class="fu">rownames</span>(sce.muraro))</span>
+<span id="cb261-7"><a href="#cb261-7" tabindex="-1"></a>sce.grun <span class="ot">&lt;-</span> sce.grun[inter.pancreas,]</span>
+<span id="cb261-8"><a href="#cb261-8" tabindex="-1"></a>sce.muraro <span class="ot">&lt;-</span> sce.muraro[inter.pancreas,]</span>
+<span id="cb261-9"><a href="#cb261-9" tabindex="-1"></a></span>
+<span id="cb261-10"><a href="#cb261-10" tabindex="-1"></a><span class="co"># And spike-ins, for completeness...</span></span>
+<span id="cb261-11"><a href="#cb261-11" tabindex="-1"></a>inter.ercc.pancreas <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">rownames</span>(<span class="fu">altExp</span>(sce.grun, <span class="st">"ERCC"</span>)), <span class="fu">rownames</span>(<span class="fu">altExp</span>(sce.muraro, <span class="st">"ERCC"</span>)))</span>
+<span id="cb261-12"><a href="#cb261-12" tabindex="-1"></a><span class="fu">altExp</span>(sce.grun, <span class="st">"ERCC"</span>) <span class="ot">&lt;-</span> <span class="fu">altExp</span>(sce.grun, <span class="st">"ERCC"</span>)[inter.ercc.pancreas,]</span>
+<span id="cb261-13"><a href="#cb261-13" tabindex="-1"></a><span class="fu">altExp</span>(sce.muraro, <span class="st">"ERCC"</span>) <span class="ot">&lt;-</span> <span class="fu">altExp</span>(sce.muraro, <span class="st">"ERCC"</span>)[inter.ercc.pancreas,]</span>
+<span id="cb261-14"><a href="#cb261-14" tabindex="-1"></a></span>
+<span id="cb261-15"><a href="#cb261-15" tabindex="-1"></a><span class="co"># Before combining both datasets into a single SCE object. </span></span>
+<span id="cb261-16"><a href="#cb261-16" tabindex="-1"></a>sce.pancreas <span class="ot">&lt;-</span> <span class="fu">combineCols</span>(sce.grun, sce.muraro)</span>
+<span id="cb261-17"><a href="#cb261-17" tabindex="-1"></a>sce.pancreas<span class="sc">$</span>batch <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"grun"</span>, <span class="st">"muraro"</span>), <span class="fu">c</span>(<span class="fu">ncol</span>(sce.grun), <span class="fu">ncol</span>(sce.muraro)))</span>
+<span id="cb261-18"><a href="#cb261-18" tabindex="-1"></a></span>
+<span id="cb261-19"><a href="#cb261-19" tabindex="-1"></a><span class="co"># Quality control, blocking on the batch of origin for each cell. We don't</span></span>
+<span id="cb261-20"><a href="#cb261-20" tabindex="-1"></a><span class="co"># have mitochondrial genes here so we'll use the spike-ins instead.</span></span>
+<span id="cb261-21"><a href="#cb261-21" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb261-22"><a href="#cb261-22" tabindex="-1"></a>sce.qc.pancreas <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb261-23"><a href="#cb261-23" tabindex="-1"></a>    sce.pancreas,</span>
+<span id="cb261-24"><a href="#cb261-24" tabindex="-1"></a>    <span class="at">subsets=</span><span class="cn">NULL</span>,</span>
+<span id="cb261-25"><a href="#cb261-25" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>,</span>
+<span id="cb261-26"><a href="#cb261-26" tabindex="-1"></a>    <span class="at">block=</span>sce.pancreas<span class="sc">$</span>batch</span>
+<span id="cb261-27"><a href="#cb261-27" tabindex="-1"></a>)</span>
+<span id="cb261-28"><a href="#cb261-28" tabindex="-1"></a>sce.qc.pancreas <span class="ot">&lt;-</span> sce.qc.pancreas[,sce.qc.pancreas<span class="sc">$</span>keep]</span>
+<span id="cb261-29"><a href="#cb261-29" tabindex="-1"></a></span>
+<span id="cb261-30"><a href="#cb261-30" tabindex="-1"></a><span class="co"># Normalization, blocking on the batch of origin for each cell.</span></span>
+<span id="cb261-31"><a href="#cb261-31" tabindex="-1"></a>sce.norm.pancreas <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(</span>
+<span id="cb261-32"><a href="#cb261-32" tabindex="-1"></a>    sce.qc.pancreas,</span>
+<span id="cb261-33"><a href="#cb261-33" tabindex="-1"></a>    <span class="at">size.factors=</span>sce.qc.pancreas<span class="sc">$</span>sum,</span>
+<span id="cb261-34"><a href="#cb261-34" tabindex="-1"></a>    <span class="at">block=</span>sce.qc.pancreas<span class="sc">$</span>batch</span>
+<span id="cb261-35"><a href="#cb261-35" tabindex="-1"></a>)</span>
+<span id="cb261-36"><a href="#cb261-36" tabindex="-1"></a></span>
+<span id="cb261-37"><a href="#cb261-37" tabindex="-1"></a><span class="co"># We now choose the top HVGs, with blocking.</span></span>
+<span id="cb261-38"><a href="#cb261-38" tabindex="-1"></a>sce.var.pancreas <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(sce.norm.pancreas, <span class="at">block=</span>sce.norm.pancreas<span class="sc">$</span>batch)</span>
+<span id="cb261-39"><a href="#cb261-39" tabindex="-1"></a></span>
+<span id="cb261-40"><a href="#cb261-40" tabindex="-1"></a><span class="co"># Running the PCA on the HVG submatrix, with blocking.</span></span>
+<span id="cb261-41"><a href="#cb261-41" tabindex="-1"></a>sce.pca.pancreas <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(</span>
+<span id="cb261-42"><a href="#cb261-42" tabindex="-1"></a>    sce.var.pancreas,</span>
+<span id="cb261-43"><a href="#cb261-43" tabindex="-1"></a>    <span class="at">features=</span><span class="fu">rowData</span>(sce.var.pancreas)<span class="sc">$</span>hvg,</span>
+<span id="cb261-44"><a href="#cb261-44" tabindex="-1"></a>    <span class="at">block=</span>sce.var.pancreas<span class="sc">$</span>batch</span>
+<span id="cb261-45"><a href="#cb261-45" tabindex="-1"></a>)</span>
+<span id="cb261-46"><a href="#cb261-46" tabindex="-1"></a></span>
+<span id="cb261-47"><a href="#cb261-47" tabindex="-1"></a><span class="co"># Visualizing the data prior to MNN correction.</span></span>
+<span id="cb261-48"><a href="#cb261-48" tabindex="-1"></a>sce.unc.pancreas <span class="ot">&lt;-</span> <span class="fu">runAllNeighborSteps.se</span>(sce.pca.pancreas, <span class="at">reddim.type=</span><span class="st">"PCA"</span>)</span>
+<span id="cb261-49"><a href="#cb261-49" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb261-50"><a href="#cb261-50" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.unc.pancreas, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"batch"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:batch-pancreas-uncorrected" style="display:block;"></span>
+<img alt="$t$-SNE plot of the Grun and Muraro pancreas datasets without batch correction. Each point is a cell, colored according to its assigned batch." src="assets/scrapbook/batch-correction_files/figure-html/batch-pancreas-uncorrected-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.4: <span class="math inline">\(t\)</span>-SNE plot of the Grun and Muraro pancreas datasets without batch correction. Each point is a cell, colored according to its assigned batch.
+</span><span class="chinese" lang="zh-Hans">图 8.4。未做批次校正的 Grun 和 Muraro 胰腺数据集 <span class="math inline">\(t\)</span>-SNE 图。每个点代表一个细胞，按所属批次着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We use <code>correctMnn.se()</code> to obtain MNN-corrected PCs for clustering and visualization.
+Both batches contribute to each cluster and are intermingled in Figure <a href="#fig:batch-pancreas-corrected">8.5</a>,
+which is expected given that both datasets are measuring the same pancreatic cell types.</span><span class="chinese" lang="zh-Hans">用 <code>correctMnn.se()</code> 获得用于聚类和可视化的 MNN 校正主成分。图 <a href="#fig:batch-pancreas-corrected">8.5</a> 中，各簇都有两个批次的细胞，两批细胞相互混合。这与两个数据集测量同样的胰腺细胞类型的预期一致。</span></p>
+<div class="sourceCode" id="cb262"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb262-1"><a href="#cb262-1" tabindex="-1"></a>sce.mnn.pancreas <span class="ot">&lt;-</span> <span class="fu">correctMnn.se</span>(sce.pca.pancreas, sce.qc.pancreas<span class="sc">$</span>batch)</span>
+<span id="cb262-2"><a href="#cb262-2" tabindex="-1"></a>sce.nn.mnn.pancreas <span class="ot">&lt;-</span> <span class="fu">runAllNeighborSteps.se</span>(sce.mnn.pancreas, <span class="at">reddim.type=</span><span class="st">"MNN"</span>)</span>
+<span id="cb262-3"><a href="#cb262-3" tabindex="-1"></a></span>
+<span id="cb262-4"><a href="#cb262-4" tabindex="-1"></a>cluster.batch.mnn.pancreas <span class="ot">&lt;-</span> <span class="fu">countGroupsByBlock</span>(</span>
+<span id="cb262-5"><a href="#cb262-5" tabindex="-1"></a>    sce.nn.mnn.pancreas<span class="sc">$</span>clusters,</span>
+<span id="cb262-6"><a href="#cb262-6" tabindex="-1"></a>    sce.nn.mnn.pancreas<span class="sc">$</span>batch,</span>
+<span id="cb262-7"><a href="#cb262-7" tabindex="-1"></a>    <span class="at">normalize.groups=</span><span class="cn">TRUE</span>,</span>
+<span id="cb262-8"><a href="#cb262-8" tabindex="-1"></a>    <span class="at">normalize.block=</span><span class="cn">TRUE</span></span>
+<span id="cb262-9"><a href="#cb262-9" tabindex="-1"></a>)</span>
+<span id="cb262-10"><a href="#cb262-10" tabindex="-1"></a><span class="fu">print</span>(cluster.batch.mnn.pancreas, <span class="at">digits=</span><span class="dv">2</span>, <span class="at">zero.print=</span><span class="st">"."</span>)</span></code></pre></div>
+<pre><code>##       block
+## groups grun muraro
+##     1  0.78   0.22
+##     2  0.63   0.37
+##     3  0.70   0.30
+##     4  0.86   0.14
+##     5  0.33   0.67
+##     6  0.27   0.73
+##     7  0.37   0.63
+##     8  0.65   0.35
+##     9  0.49   0.51
+##     10 0.74   0.26
+##     11 0.26   0.74
+##     12 0.23   0.77
+##     13 0.29   0.71
+##     14 0.38   0.62</code></pre>
+<div class="sourceCode" id="cb264"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb264-1"><a href="#cb264-1" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.nn.mnn.pancreas, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"batch"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:batch-pancreas-corrected" style="display:block;"></span>
+<img alt="$t$-SNE plot of the Grun and Muraro pancreas datasets after MNN correction. Each point is a cell, colored according to its assigned batch." src="assets/scrapbook/batch-correction_files/figure-html/batch-pancreas-corrected-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.5: <span class="math inline">\(t\)</span>-SNE plot of the Grun and Muraro pancreas datasets after MNN correction. Each point is a cell, colored according to its assigned batch.
+</span><span class="chinese" lang="zh-Hans">图 8.5。Grun 和 Muraro 胰腺数据集经 MNN 校正后的 <span class="math inline">\(t\)</span>-SNE 图。每个点代表一个细胞，按所属批次着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We recover “corrected expression values” for any given gene by multiplying the corrected PCs with the corresponding row of the rotation matrix.
+This is effectively a low-rank approximation of our original log-expression matrix, but using the corrected coordinates for each cell.
+Of particular interest is the <em>INS-IGF2</em> gene, where MNN correction forces the expression profiles to be consistent between batches (Figure <a href="#fig:batch-corrected-insigf2">8.6</a>).
+(As of time of writing, this involved eliminating the variability in <em>INS-IGF2</em> across clusters in the Grun dataset to match the lack of expression in the Muraro dataset,
+though the opposite outcome is equally possible, i.e., introducing non-zero expression in the Muraro dataset to match that of the Grun dataset.)
+From the perspective of the correction algorithm, this effect is intended as these differences between batches are part of the batch effect and must be removed.
+However, if we relied on the corrected expression values, we would draw misleading conclusions about the behavior of <em>INS-IGF2</em> across batches.
+For example, if one batch consisted of drug-treated patients and another batch was a control,
+we would not detect any treatment-induced differential expression from the corrected expression values.</span><span class="chinese" lang="zh-Hans">将校正后的主成分与旋转矩阵中对应某个基因的那一行相乘，可重建该基因的「校正表达值」。这相当于对原始对数表达矩阵做低秩近似，但用的是校正后的细胞坐标。<em>INS-IGF2</em> 尤其值得注意，MNN 校正迫使其表达谱在两个批次中趋于一致（图 <a href="#fig:batch-corrected-insigf2">8.6</a>）。写作时，这体现为消除 Grun 数据中 <em>INS-IGF2</em> 的簇间变异，使其匹配 Muraro 数据中未检出表达的情况。反过来也可能在 Muraro 中引入非零表达，使其匹配 Grun。对校正算法而言，这是预期行为，因为这些差异被计入批次效应而加以去除。如果依赖校正表达值，就可能误判 <em>INS-IGF2</em> 跨批次的表现。例如，一个批次是用药患者、另一个批次是对照时，校正表达值会使处理诱导的差异表达难以检出。</span></p>
+<div class="sourceCode" id="cb265"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb265-1"><a href="#cb265-1" tabindex="-1"></a>current.insigf2 <span class="ot">&lt;-</span> <span class="st">"INS-IGF2__chr11"</span></span>
+<span id="cb265-2"><a href="#cb265-2" tabindex="-1"></a>rotation.insigf2 <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.nn.mnn.pancreas)<span class="sc">$</span>PCA<span class="sc">$</span>rotation[current.insigf2,]</span>
+<span id="cb265-3"><a href="#cb265-3" tabindex="-1"></a>lowrank.unc.insigf2 <span class="ot">&lt;-</span> <span class="fu">reducedDim</span>(sce.nn.mnn.pancreas, <span class="st">"PCA"</span>) <span class="sc">%*%</span> rotation.insigf2</span>
+<span id="cb265-4"><a href="#cb265-4" tabindex="-1"></a>lowrank.mnn.insigf2 <span class="ot">&lt;-</span> <span class="fu">reducedDim</span>(sce.nn.mnn.pancreas, <span class="st">"MNN"</span>) <span class="sc">%*%</span> rotation.insigf2</span>
+<span id="cb265-5"><a href="#cb265-5" tabindex="-1"></a></span>
+<span id="cb265-6"><a href="#cb265-6" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb265-7"><a href="#cb265-7" tabindex="-1"></a>    <span class="fu">plotExpression</span>(</span>
+<span id="cb265-8"><a href="#cb265-8" tabindex="-1"></a>        sce.nn.mnn.pancreas,</span>
+<span id="cb265-9"><a href="#cb265-9" tabindex="-1"></a>        <span class="at">x=</span><span class="st">"clusters"</span>,</span>
+<span id="cb265-10"><a href="#cb265-10" tabindex="-1"></a>        <span class="at">features=</span>current.insigf2,</span>
+<span id="cb265-11"><a href="#cb265-11" tabindex="-1"></a>        <span class="at">colour_by=</span><span class="st">"clusters"</span>,</span>
+<span id="cb265-12"><a href="#cb265-12" tabindex="-1"></a>        <span class="at">other_fields=</span><span class="st">"batch"</span></span>
+<span id="cb265-13"><a href="#cb265-13" tabindex="-1"></a>    ) <span class="sc">+</span> </span>
+<span id="cb265-14"><a href="#cb265-14" tabindex="-1"></a>        <span class="fu">facet_grid</span>(<span class="sc">~</span>batch) <span class="sc">+</span></span>
+<span id="cb265-15"><a href="#cb265-15" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"original expression"</span>),</span>
+<span id="cb265-16"><a href="#cb265-16" tabindex="-1"></a>    <span class="fu">plotXY</span>(</span>
+<span id="cb265-17"><a href="#cb265-17" tabindex="-1"></a>        sce.nn.mnn.pancreas<span class="sc">$</span>clusters,</span>
+<span id="cb265-18"><a href="#cb265-18" tabindex="-1"></a>        lowrank.unc.insigf2,</span>
+<span id="cb265-19"><a href="#cb265-19" tabindex="-1"></a>        <span class="at">colour_by=</span>sce.nn.mnn.pancreas<span class="sc">$</span>clusters,</span>
+<span id="cb265-20"><a href="#cb265-20" tabindex="-1"></a>        <span class="at">other_fields=</span><span class="fu">list</span>(<span class="at">batch=</span>sce.nn.mnn.pancreas<span class="sc">$</span>batch)</span>
+<span id="cb265-21"><a href="#cb265-21" tabindex="-1"></a>    ) <span class="sc">+</span> </span>
+<span id="cb265-22"><a href="#cb265-22" tabindex="-1"></a>        <span class="fu">facet_grid</span>(<span class="sc">~</span>batch) <span class="sc">+</span></span>
+<span id="cb265-23"><a href="#cb265-23" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"reconstruction without correction"</span>),</span>
+<span id="cb265-24"><a href="#cb265-24" tabindex="-1"></a>    <span class="fu">plotXY</span>(</span>
+<span id="cb265-25"><a href="#cb265-25" tabindex="-1"></a>        sce.nn.mnn.pancreas<span class="sc">$</span>clusters,</span>
+<span id="cb265-26"><a href="#cb265-26" tabindex="-1"></a>        lowrank.mnn.insigf2,</span>
+<span id="cb265-27"><a href="#cb265-27" tabindex="-1"></a>        <span class="at">colour_by=</span>sce.nn.mnn.pancreas<span class="sc">$</span>clusters,</span>
+<span id="cb265-28"><a href="#cb265-28" tabindex="-1"></a>        <span class="at">other_fields=</span><span class="fu">list</span>(<span class="at">batch=</span>sce.nn.mnn.pancreas<span class="sc">$</span>batch)</span>
+<span id="cb265-29"><a href="#cb265-29" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb265-30"><a href="#cb265-30" tabindex="-1"></a>        <span class="fu">facet_grid</span>(<span class="sc">~</span>batch) <span class="sc">+</span></span>
+<span id="cb265-31"><a href="#cb265-31" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"reconstruction with correction"</span>),</span>
+<span id="cb265-32"><a href="#cb265-32" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">1</span></span>
+<span id="cb265-33"><a href="#cb265-33" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:batch-corrected-insigf2" style="display:block;"></span>
+<img alt="Expression of _INS-IGF2_ across clusters in the combined Grun/Muraro pancreas dataset. Expression is quantified in terms of the log-normalized expression values (top panel), the reconstructed expression values with the uncorrected PCs (middle), and the reconstructed expression values with the MNN-corrected PCs (bottom)." src="assets/scrapbook/batch-correction_files/figure-html/batch-corrected-insigf2-1.png" width="768"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.6: Expression of <em>INS-IGF2</em> across clusters in the combined Grun/Muraro pancreas dataset. Expression is quantified in terms of the log-normalized expression values (top panel), the reconstructed expression values with the uncorrected PCs (middle), and the reconstructed expression values with the MNN-corrected PCs (bottom).
+</span><span class="chinese" lang="zh-Hans">图 8.6。合并的 Grun 和 Muraro 胰腺数据集中，<em>INS-IGF2</em> 在各簇的表达。上图为对数归一化表达值，中图为用未校正主成分重建的表达值，下图为用 MNN 校正后主成分重建的表达值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">For gene-based analyses, we recommend using the original log-expression values as these are easier to interpret.
+Differences between batches should be handled by some other mechanism, e.g., blocking during marker detection (Figure <a href="#fig:batch-markers-pancreas">8.7</a>, Section <a href="scrapbook-marker-detection.html#marker-block">7.5</a>).
+Over the past decade, we have - perhaps once or twice - used the corrected values for visualization,
+just to synchronize expression across all batches to the same color gradient in a <span class="math inline">\(t\)</span>-SNE plot for nicer aesthetics.
+This was probably not worth the hassle of checking that the corrected values gave the same conclusions as the original expression values.</span><span class="chinese" lang="zh-Hans">对于基因层面的分析，建议用原始的对数表达值，因为它们更容易解读。批次差异可用其他方法处理，例如在检测标记基因时按批次分组（图 <a href="#fig:batch-markers-pancreas">8.7</a>，第 <a href="scrapbook-marker-detection.html#marker-block">7.5</a> 节）。过去十年里，我们也许有一两次为了让 <span class="math inline">\(t\)</span>-SNE 图更美观，用校正后的表达值让所有批次共享同一颜色梯度。不过，为了核实两种表达值能否得出相同结论而花的工夫，大概不值得。</span></p>
+<div class="sourceCode" id="cb266"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb266-1"><a href="#cb266-1" tabindex="-1"></a>markers.pancreas <span class="ot">&lt;-</span> <span class="fu">scoreMarkers.se</span>(</span>
+<span id="cb266-2"><a href="#cb266-2" tabindex="-1"></a>    sce.nn.mnn.pancreas,</span>
+<span id="cb266-3"><a href="#cb266-3" tabindex="-1"></a>    sce.nn.mnn.pancreas<span class="sc">$</span>clusters,</span>
+<span id="cb266-4"><a href="#cb266-4" tabindex="-1"></a>    <span class="at">block=</span>sce.nn.mnn.pancreas<span class="sc">$</span>block</span>
+<span id="cb266-5"><a href="#cb266-5" tabindex="-1"></a>)</span>
+<span id="cb266-6"><a href="#cb266-6" tabindex="-1"></a></span>
+<span id="cb266-7"><a href="#cb266-7" tabindex="-1"></a><span class="co"># Looking at the top markers for cluster 1.</span></span>
+<span id="cb266-8"><a href="#cb266-8" tabindex="-1"></a>chosen.markers.pancreas <span class="ot">&lt;-</span> markers.pancreas[[<span class="st">"1"</span>]]</span>
+<span id="cb266-9"><a href="#cb266-9" tabindex="-1"></a><span class="fu">previewMarkers</span>(chosen.markers.pancreas)</span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 3 columns
+##                     mean  detected       lfc
+##                &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## PRSS1__chr7      7.61820  1.000000   6.54557
+## SPINK1__chr5     7.43795  1.000000   5.93621
+## PRSS3P2__chr7    6.57052  1.000000   5.85816
+## PLA2G1B__chr12   5.69794  0.992958   5.10010
+## CTRB1__chr16     6.24111  0.992958   5.59467
+## REG1A__chr2      8.81592  1.000000   6.20073
+## CPA1__chr7       6.10904  1.000000   5.36314
+## CELA3A__chr1     5.90581  1.000000   5.45492
+## CTRB2__chr16     6.74839  0.992958   5.61807
+## CTRC__chr1       4.04000  0.971831   3.72824</code></pre>
+<div class="sourceCode" id="cb268"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb268-1"><a href="#cb268-1" tabindex="-1"></a><span class="fu">plotExpression</span>(</span>
+<span id="cb268-2"><a href="#cb268-2" tabindex="-1"></a>    sce.nn.mnn.pancreas,</span>
+<span id="cb268-3"><a href="#cb268-3" tabindex="-1"></a>    <span class="at">x=</span><span class="st">"clusters"</span>,</span>
+<span id="cb268-4"><a href="#cb268-4" tabindex="-1"></a>    <span class="at">features=</span><span class="fu">rownames</span>(chosen.markers.pancreas)[<span class="dv">1</span>],</span>
+<span id="cb268-5"><a href="#cb268-5" tabindex="-1"></a>    <span class="at">colour_by=</span><span class="st">"clusters"</span>,</span>
+<span id="cb268-6"><a href="#cb268-6" tabindex="-1"></a>    <span class="at">other_fields=</span><span class="st">"batch"</span></span>
+<span id="cb268-7"><a href="#cb268-7" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">facet_grid</span>(<span class="sc">~</span>batch)</span></code></pre></div>
+<div class="figure"><span id="fig:batch-markers-pancreas" style="display:block;"></span>
+<img alt="Distribution of log-expression values across clusters for the top marker in cluster 1 of the merged Grun/Muraro pancreas dataset. Each point is a cell and each facet is a batch." src="assets/scrapbook/batch-correction_files/figure-html/batch-markers-pancreas-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 8.7: Distribution of log-expression values across clusters for the top marker in cluster 1 of the merged Grun/Muraro pancreas dataset. Each point is a cell and each facet is a batch.
+</span><span class="chinese" lang="zh-Hans">图 8.7。合并的 Grun 和 Muraro 胰腺数据集中，簇 1 排名第一的标记基因在各簇的对数表达分布。每个点代表一个细胞，每个分面对应一个批次。</span></p>
+</div>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-7">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-7"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb269"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb269-1"><a href="#cb269-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] scRNAseq_2.27.0             scater_1.42.0              
+##  [3] ggplot2_4.0.4               scuttle_1.24.0             
+##  [5] scrapper_1.8.0              TENxPBMCData_1.31.0        
+##  [7] HDF5Array_1.42.1            h5mread_1.6.0              
+##  [9] rhdf5_2.58.0                DelayedArray_0.40.0        
+## [11] SparseArray_1.14.0          S4Arrays_1.14.0            
+## [13] abind_1.4-8                 Matrix_1.7-6               
+## [15] SingleCellExperiment_1.36.0 SummarizedExperiment_1.44.0
+## [17] Biobase_2.74.0              GenomicRanges_1.66.0       
+## [19] Seqinfo_1.4.0               IRanges_2.48.0             
+## [21] S4Vectors_0.52.0            BiocGenerics_0.60.0        
+## [23] generics_0.1.4              MatrixGenerics_1.26.0      
+## [25] matrixStats_1.5.0           BiocStyle_2.42.0           
+## 
+## loaded via a namespace (and not attached):
+##   [1] RColorBrewer_1.1-3       jsonlite_2.0.0           magrittr_2.0.5          
+##   [4] ggbeeswarm_0.7.3         GenomicFeatures_1.66.0   gypsum_1.10.0           
+##   [7] farver_2.1.2             rmarkdown_2.32           BiocIO_1.24.0           
+##  [10] vctrs_0.7.3              memoise_2.0.1            Rsamtools_2.30.0        
+##  [13] RCurl_1.98-1.20          htmltools_0.5.9          BiocBaseUtils_1.16.0    
+##  [16] AnnotationHub_4.4.0      curl_8.2.0               BiocNeighbors_2.8.0     
+##  [19] Rhdf5lib_2.2.0           sass_0.5.0               alabaster.base_1.14.0   
+##  [22] bslib_0.12.0             alabaster.sce_1.14.0     httr2_1.3.0             
+##  [25] cachem_1.1.0             GenomicAlignments_1.50.0 lifecycle_1.0.5         
+##  [28] pkgconfig_2.0.3          rsvd_2.0.0               R6_2.6.1                
+##  [31] fastmap_1.2.0            digest_0.6.39            AnnotationDbi_1.76.0    
+##  [34] irlba_2.4.1              ExperimentHub_3.4.0      RSQLite_3.53.3          
+##  [37] beachmat_2.30.0          filelock_1.0.3           labeling_0.4.3          
+##  [40] httr_1.4.9               compiler_4.6.1           bit64_4.8.6             
+##  [43] withr_3.0.3              S7_1.0.0                 BiocParallel_1.48.0     
+##  [46] viridis_0.6.5            DBI_1.3.0                alabaster.ranges_1.14.0 
+##  [49] alabaster.schemas_1.14.0 rappdirs_0.3.4           rjson_0.2.23            
+##  [52] tools_4.6.1              vipor_0.4.7              otel_0.3.0              
+##  [55] beeswarm_0.4.0           glue_1.8.1               restfulr_0.0.17         
+##  [58] rhdf5filters_1.26.0      grid_4.6.1               gtable_0.3.6            
+##  [61] ensembldb_2.38.0         BiocSingular_1.30.0      ScaledMatrix_1.22.0     
+##  [64] XVector_0.54.0           ggrepel_0.9.8            BiocVersion_3.24.0      
+##  [67] pillar_1.11.1            dplyr_1.2.1              BiocFileCache_3.4.0     
+##  [70] lattice_0.23-1           rtracklayer_1.74.0       bit_4.6.0               
+##  [73] tidyselect_1.2.1         Biostrings_2.82.0        knitr_1.52              
+##  [76] gridExtra_2.3.1          bookdown_0.48            ProtGenerics_1.46.0     
+##  [79] xfun_0.62                UCSC.utils_1.10.0        lazyeval_0.2.3          
+##  [82] yaml_2.3.12              evaluate_1.0.5           codetools_0.2-20        
+##  [85] cigarillo_1.4.0          tibble_3.3.1             alabaster.matrix_1.14.0 
+##  [88] BiocManager_1.30.27      cli_3.6.6                jquerylib_0.1.4         
+##  [91] dichromat_2.0-1          Rcpp_1.1.2               GenomeInfoDb_1.50.0     
+##  [94] dbplyr_2.6.0             png_0.1-9                XML_3.99-0.25           
+##  [97] parallel_4.6.1           blob_1.3.0               AnnotationFilter_1.38.0 
+## [100] bitops_1.1-0             alabaster.se_1.14.0      viridisLite_0.4.3       
+## [103] scales_1.4.0             purrr_1.2.2              crayon_1.5.3            
+## [106] rlang_1.3.0              cowplot_1.2.0            KEGGREST_1.54.0</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-butler2018integrating">
+Butler, A., P. Hoffman, P. Smibert, E. Papalexi, and R. Satija. 2018. <span>“<span class="nocase"><span>I</span>ntegrating single-cell transcriptomic data across different conditions, technologies, and species</span>.”</span> <em>Nat. Biotechnol.</em> 36 (5): 411–20.
+</div>
+<div class="csl-entry" id="ref-grun2016denovo">
+Grun, D., M. J. Muraro, J. C. Boisset, K. Wiebrands, A. Lyubimova, G. Dharmadhikari, M. van den Born, et al. 2016. <span>“<span class="nocase"><span>D</span>e novo prediction of stem cell identity using single-cell transcriptome data</span>.”</span> <em>Cell Stem Cell</em> 19 (2): 266–77.
+</div>
+<div class="csl-entry" id="ref-haghverdi2018batch">
+Haghverdi, L., A. T. L. Lun, M. D. Morgan, and J. C. Marioni. 2018. <span>“<span class="nocase"><span>B</span>atch effects in single-cell <span>R</span><span>N</span><span>A</span>-sequencing data are corrected by matching mutual nearest neighbors</span>.”</span> <em>Nat. Biotechnol.</em> 36 (5): 421–27.
+</div>
+<div class="csl-entry" id="ref-leek2012sva">
+Leek, J. T., W. E. Johnson, H. S. Parker, A. E. Jaffe, and J. D. Storey. 2012. <span>“<span class="nocase"><span>T</span>he sva package for removing batch effects and other unwanted variation in high-throughput experiments</span>.”</span> <em>Bioinformatics</em> 28 (6): 882–83.
+</div>
+<div class="csl-entry" id="ref-lin2019scmerge">
+Lin, Y., S. Ghazanfar, K. Y. X. Wang, J. A. Gagnon-Bartsch, K. K. Lo, X. Su, Z. G. Han, et al. 2019. <span>“<span class="nocase">sc<span>M</span>erge leverages factor analysis, stable expression, and pseudoreplication to merge multiple single-cell <span>R</span><span>N</span><span>A</span>-seq datasets</span>.”</span> <em>Proc. Natl. Acad. Sci. U.S.A.</em> 116 (20): 9775–84.
+</div>
+<div class="csl-entry" id="ref-muraro2016singlecell">
+Muraro, M. J., G. Dharmadhikari, D. Grun, N. Groen, T. Dielen, E. Jansen, L. van Gurp, et al. 2016. <span>“<span class="nocase"><span>A</span> single-cell transcriptome atlas of the human pancreas</span>.”</span> <em>Cell Syst</em> 3 (4): 385–94.
+</div>
+<div class="csl-entry" id="ref-ritchie2015limma">
+Ritchie, M. E., B. Phipson, D. Wu, Y. Hu, C. W. Law, W. Shi, and G. K. Smyth. 2015. <span>“<span class="nocase">limma powers differential expression analyses for <span>R</span><span>N</span><span>A</span>-sequencing and microarray studies</span>.”</span> <em>Nucleic Acids Res.</em> 43 (7): e47.
+</div>
+<div class="csl-entry" id="ref-zheng2017massively">
+Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. <span>“<span class="nocase"><span>M</span>assively parallel digital transcriptional profiling of single cells</span>.”</span> <em>Nat. Commun.</em> 8 (January): 14049.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="28">
+<li id="fn28"><p class="parallel"><span class="english" lang="en">
+Well, to be more precise, they trade these obviously-wrong assumptions for a different set of less-obviously-wrong assumptions.<a class="footnote-back" href="#fnref28">↩︎</a></span><span class="chinese" lang="zh-Hans">更准确地说，它们用一组看起来没那么明显会错的假设，替换了原来那组显然站不住脚的假设。<a class="footnote-back" href="#fnref28">↩︎</a></span></p></li>
+<li id="fn29"><p class="parallel"><span class="english" lang="en">
+Though this benefit is probably not that meaningful as it assumes that the correction algorithm manages to preserve the rare subpopulations.
+Indeed, MNN correction, graph-based clustering and UMAP are all based on <span class="math inline">\(k\)</span>-nearest neighbors with similar choices for <span class="math inline">\(k\)</span>,
+so if a cell type is too rare to be identified within a single batch, it’s unlikely to form correct MNN pairs either.<a class="footnote-back" href="#fnref29">↩︎</a></span><span class="chinese" lang="zh-Hans">这个好处可能没有那么大，因为它要求校正算法能保留稀有亚群。事实上，MNN 校正、基于图的聚类和 UMAP 都基于 <span class="math inline">\(k\)</span> 个最近邻，而且 <span class="math inline">\(k\)</span> 的取值相近。因此，如果某种细胞类型稀有到在单个批次内都难以检出，它也不太可能形成正确的 MNN 对。<a class="footnote-back" href="#fnref29">↩︎</a></span></p></li>
+<li id="fn30"><p class="parallel"><span class="english" lang="en">
+As opposed to other conclusions that are just there to fill up the manuscript.
+I mean… does the world really need more gene regulatory networks?<a class="footnote-back" href="#fnref30">↩︎</a></span><span class="chinese" lang="zh-Hans">至于只是为了填充论文篇幅的其他结论，就另当别论了。说真的，世界还需要更多基因调控网络吗？<a class="footnote-back" href="#fnref30">↩︎</a></span></p></li>
+<li id="fn31"><p class="parallel"><span class="english" lang="en">
+A better name would be “block”, which is what we use to describe uninteresting factors in the rest of the book.
+But “block correction” sounds weird and bitcoin-related so we just decided to stick with “batch” in the chapter name.<a class="footnote-back" href="#fnref31">↩︎</a></span><span class="chinese" lang="zh-Hans">更恰当的词可能是「分组」，本书其他地方就用这个词描述不关心的因素。但 block correction 听起来有些古怪，还像是和比特币有关，所以章名还是用了「批次」。<a class="footnote-back" href="#fnref31">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-marker-detection.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-multi-condition-analysis.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/batch-correction.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/batch-correction.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/batch-correction.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

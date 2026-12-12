@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>质量控制 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="质量控制 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="质量控制 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook.html" rel="prev"/>
+<link href="scrapbook-normalization.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/quality-control.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="quality-control" number="1">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 1</span> Quality Control<a aria-label="Anchor link to header" class="anchor-section" href="#quality-control"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 1 章</span> 质量控制</span></h1>
+<div class="section level2 hasAnchor" id="qc-motivation" number="1.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#qc-motivation"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.1</span> 为什么要做质量控制</span></h2>
+<p class="parallel"><span class="english" lang="en">In a typical scRNA-seq dataset, some of the cells will be of “low quality” for one reason or another.
+Perhaps the cells were damaged during dissociation, or maybe library preparation was not performed efficiently.
+Such low-quality libraries are problematic as they can contribute to misleading results in downstream analyses:</span><span class="chinese" lang="zh-Hans">典型的 scRNA-seq 数据集中，有些细胞会因各种原因呈现「低质量」。例如，细胞可能在解离过程中受损，或者文库制备效率较低。这类低质量文库可能从以下几个方面误导下游分析。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">They form their own distinct cluster(s), complicating interpretation of the results.
+Low-quality libraries generated from different cell types can cluster together based on similarities in the damage-induced expression profiles,
+creating artificial intermediate states or trajectories between otherwise distinct subpopulations.</span><span class="chinese" lang="zh-Hans">它们会单独形成一个或多个簇，使结果更难解读。来自不同细胞类型的低质量文库，可能因受损后的表达谱相似而聚在一起，在原本相互独立的亚群之间形成虚假的中间状态或轨迹。</span></li>
+<li class="parallel"><span class="english" lang="en">They interfere with quantification of population heterogeneity during variance estimation or principal components analysis.
+The first few principal components will capture differences in quality rather than biology, reducing the effectiveness of dimensionality reduction.
+Similarly, genes with the largest variances will be driven by differences between low- and high-quality cells.</span><span class="chinese" lang="zh-Hans">它们会干扰方差估计或主成分分析对群体异质性的量化。前几个主成分将主要捕捉质量差异，掩盖生物学差异，降低降维效果。同样，方差最大的基因也会受高、低质量细胞间差异的主导。</span></li>
+<li class="parallel"><span class="english" lang="en">Many low-quality libraries have small total counts and are scaled up aggressively during normalization.
+This inflates the apparent expression of genes with non-zero counts in such libraries,
+which further contributes to inflated variances and formation of artificial clusters.</span><span class="chinese" lang="zh-Hans">许多低质量文库的总计数较低，归一化时会被大幅放大。这样一来，这些文库中计数非零的基因会显得表达量偏高，进一步抬高方差，并促成虚假细胞簇的形成。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">To mitigate these problems, we remove the problematic cells before proceeding with the rest of our analysis.
+This step is commonly referred to as quality control (QC) on the cells.
+(We will use “library” and “cell” interchangeably in this chapter;
+the distinction is more important for droplet-based data, where some libraries may not contain cells.)</span><span class="chinese" lang="zh-Hans">为减少这些问题，我们先剔除有问题的细胞，再继续其余分析。这一步通常称为细胞质量控制（QC，简称质控）。在本章中，「文库」和「细胞」会交替使用。对于基于液滴的数据，两者的区分更重要，因为有些文库可能没有捕获到细胞。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="common-choices-of-qc-metrics" number="1.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.2</span> Common choices of QC metrics<a aria-label="Anchor link to header" class="anchor-section" href="#common-choices-of-qc-metrics"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.2</span> 常用质控指标</span></h2>
+<p class="parallel"><span class="english" lang="en">We use several common QC metrics to identify low-quality cells based on their expression profiles.
+These metrics are described below in terms of reads for Smart-seq2 data <span class="citation">(<a href="#ref-picelli2014fulllength">Picelli et al. 2014</a>)</span>,
+but the same definitions apply to UMI data generated by other technologies like MARS-seq and droplet-based protocols
+<span class="citation">(<a href="#ref-islam2014quantitative">Islam et al. 2014</a>; <a href="#ref-jaitin2014massively">Jaitin et al. 2014</a>; <a href="#ref-macosko2015highly">Macosko et al. 2015</a>; <a href="#ref-klein2015droplet">Klein et al. 2015</a>)</span>.</span><span class="chinese" lang="zh-Hans">我们根据细胞表达谱，使用几项常用质控指标来识别低质量细胞。下文以 Smart-seq2 数据的测序读段（read）为例说明各项指标<span class="citation">（<a href="#ref-picelli2014fulllength">Picelli et al. 2014</a>）</span>。同样的定义也适用于 MARS-seq 和液滴法等技术生成的 UMI 数据<span class="citation">（<a href="#ref-islam2014quantitative">Islam et al. 2014</a>；<a href="#ref-jaitin2014massively">Jaitin et al. 2014</a>；<a href="#ref-macosko2015highly">Macosko et al. 2015</a>；<a href="#ref-klein2015droplet">Klein et al. 2015</a>）</span>。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">The library size is defined as the total sum of counts across all relevant features for each cell.
+Typically, the relevant features are the endogenous genes, excluding other feature types (e.g., spike-ins) or modalities (e.g., antibody-derived tags).
+Cells with small library sizes are likely to be of low quality as the RNA has been lost at some point during library preparation,
+either due to cell lysis or inefficient cDNA capture and amplification.</span><span class="chinese" lang="zh-Hans">文库大小定义为每个细胞所有相关特征的计数总和。通常只计入内源基因，排除外源加标等其他特征，以及抗体衍生标签等其他模态。文库较小的细胞很可能质量较差，因为 RNA 可能在文库制备的某个环节丢失，例如发生细胞裂解，或者 cDNA 捕获和扩增效率较低。</span></li>
+<li class="parallel"><span class="english" lang="en">The number of expressed features in each cell is defined as the number of endogenous genes with non-zero counts for that cell.
+Any cell with very few expressed genes is likely to be of poor quality as the diverse transcript population has not been successfully captured.</span><span class="chinese" lang="zh-Hans">每个细胞的检出特征数，定义为该细胞中计数非零的内源基因数。检出的基因很少时，细胞很可能质量较差，因为其中多种转录本未能得到充分捕获。</span></li>
+<li class="parallel"><span class="english" lang="en">The proportion of reads mapped to genes in the mitochondrial genome is defined relative to the library size in each cell <span class="citation">(<a href="#ref-islam2014quantitative">Islam et al. 2014</a>; <a href="#ref-ilicic2016classification">Ilicic et al. 2016</a>)</span>.
+The reasoning is that, in the presence of modest damage, perforations in the cell membrane permit efflux of cytoplasmic transcript molecules but are too small to allow mitochondria to escape.
+This leads to a relative enrichment of mitochondrial transcripts in libraries corresponding to damaged cells.
+(For single-nuclei RNA-seq experiments, high proportions are also useful as they represent cells where the cytoplasm has not been successfully stripped.)</span><span class="chinese" lang="zh-Hans">线粒体读段比例指每个细胞中比对到线粒体基因组上基因的读段数占文库大小的比例<span class="citation">（<a href="#ref-islam2014quantitative">Islam et al. 2014</a>；<a href="#ref-ilicic2016classification">Ilicic et al. 2016</a>）</span>。细胞受到轻度损伤时，细胞膜上的孔隙足以让细胞质中的转录本流出，却小到线粒体仍留在细胞内。这使受损细胞的文库中线粒体转录本相对富集。在单核 RNA-seq 实验中，高比例也有诊断价值，提示细胞质可能没有去除干净。</span></li>
+<li class="parallel"><span class="english" lang="en">If spike-in transcripts were used in the experiment, the proportion of reads mapped to spike-ins is defined relative to the library size plus the total spike-in count in each cell.
+As the same amount of spike-in RNA should have been added to each cell, any enrichment in spike-in counts indicates that endogenous RNA was lost.
+Thus, high spike-in proportions are indicative of poor-quality cells where endogenous RNA has been lost due to, e.g., partial cell lysis or RNA degradation during dissociation.</span><span class="chinese" lang="zh-Hans">如果实验使用了外源加标转录本，则以每个细胞的外源加标读段数除以文库大小与加标总计数之和，得到外源加标读段比例。理论上，每个细胞都加入了同样数量的外源加标 RNA，因此加标成分相对富集提示内源 RNA 发生了丢失。外源加标比例较高通常提示细胞质量较低，内源 RNA 可能因细胞部分裂解或解离期间的 RNA 降解而丢失。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">To demonstrate, we’ll use a small scRNA-seq dataset from <span class="citation">A. T. L. Lun et al. (<a href="#ref-lun2017assessing">2017</a>)</span>, which is provided with no prior QC steps.
+Happily enough, this dataset also contains spike-in transcripts so we can compute the spike-in proportions for each cell.
+These days, spike-ins are rare as they don’t work well in high-throughput scRNA-seq protocols;
+but this 416B dataset was generated from a good old-fashioned plate-based protocol, so if we’ve got spike-in data, we might as well use it.</span><span class="chinese" lang="zh-Hans">这里用 <span class="citation">A. T. L. Lun et al.（<a href="#ref-lun2017assessing">2017</a>）</span> 的一个小型 scRNA-seq 数据集演示。数据此前未经过质控，还包含外源加标转录本，因而可以计算每个细胞的外源加标比例。如今外源加标较少使用，因为它在高通量 scRNA-seq 流程中效果欠佳。不过，这个 416B 数据集使用传统的孔板法生成，既然有加标数据，正好可以用上。</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>sce<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">LunSpikeInData</span>(<span class="st">"416b"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>sce<span class="fl">.416</span>b</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46604 192 
+## metadata(0):
+## assays(1): counts
+## rownames(46604): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000095742 CBFB-MYH11-mcherry
+## rowData names(1): Length
+## colnames(192): SLX-9555.N701_S502.C89V9ANXX.s_1.r_1
+##   SLX-9555.N701_S503.C89V9ANXX.s_1.r_1 ...
+##   SLX-11312.N712_S508.H5H5YBBXX.s_8.r_1
+##   SLX-11312.N712_S517.H5H5YBBXX.s_8.r_1
+## colData names(8): cell line cell type ... spike-in addition block
+## reducedDimNames(0):
+## mainExpName: endogenous
+## altExpNames(2): ERCC SIRV</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Finding all the mitochondrial transcripts first.</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>location<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">rowRanges</span>(sce<span class="fl">.416</span>b)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>is.mito<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">any</span>(<span class="fu">seqnames</span>(location<span class="fl">.416</span>b)<span class="sc">==</span><span class="st">"MT"</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">length</span>(is.mito<span class="fl">.416</span>b)</span></code></pre></div>
+<pre><code>## [1] 37</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># And then computing the QC metrics from our count matrix.</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>sce.qc<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>    sce<span class="fl">.416</span>b, </span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito<span class="fl">.416</span>b),</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span> <span class="co"># omit this if no spike-ins are present.</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="fu">summary</span>(sce.qc<span class="fl">.416</span>b<span class="sc">$</span>sum)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   27084  856350 1111252 1165865 1328301 4398883</code></pre>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc<span class="fl">.416</span>b<span class="sc">$</span>detected)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##    5609    7502    8341    8397    9208   11380</code></pre>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc<span class="fl">.416</span>b<span class="sc">$</span>subset.proportion.MT)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+## 0.04593 0.07294 0.08139 0.08146 0.09035 0.15617</code></pre>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc<span class="fl">.416</span>b<span class="sc">$</span>subset.proportion.ERCC)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+## 0.02263 0.04389 0.06161 0.06622 0.08451 0.20765</code></pre>
+<p class="parallel"><span class="english" lang="en">A key assumption here is that these QC metrics are independent of the biological state of each cell.
+Poor values (e.g., low library sizes, high mitochondrial proportions) are presumed to be driven by technical factors rather than biological processes,
+such that the removal of the corresponding cells will not misrepresent the biology in downstream analyses.
+In heterogeneous datasets, this assumption is unlikely to be true:</span><span class="chinese" lang="zh-Hans">这里有一个关键假设，即这些质控指标与每个细胞的生物学状态相互独立。我们假定文库较小、线粒体比例较高等异常值由技术因素引起，从而在剔除相应细胞后仍能如实反映生物学特征。在异质性较高的数据集中，这个假设很可能不成立，原因包括以下两点。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Some cell types have systematically less RNA content or more mitochondria (see Figure 3A of <span class="citation">Germain, Sonrel, and Robinson (<a href="#ref-germain2020pipecomp">2020</a>)</span>).
+For example, CD8+ T cells increase RNA synthesis upon stimulation while hepatocyptes contain more mitochondria to power their metabolic activities.</span><span class="chinese" lang="zh-Hans">一些细胞类型的 RNA 含量系统性偏低，或含有更多线粒体，见 <span class="citation">Germain、Sonrel 和 Robinson（<a href="#ref-germain2020pipecomp">2020</a>）</span> 的图 3A。例如，CD8+ T 细胞受刺激后会增加 RNA 合成，而肝细胞含有较多线粒体以满足代谢需求。</span></li>
+<li class="parallel"><span class="english" lang="en">Even if all cell types have the same total RNA content and mitochondria counts, certain cell types may be less amenable to the scRNA-seq protocol.
+The obvious example is that of neurons, which are easily damaged during dissociation and often have poorer values for the QC metrics.</span><span class="chinese" lang="zh-Hans">即使各细胞类型的总 RNA 含量和线粒体数量相同，某些类型也可能较不适合所用的 scRNA-seq 实验流程。神经元就是典型例子。它们在解离过程中容易受损，质控指标往往较差。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">Major violations of this assumption could result in the loss of entire cell types prior to downstream analysis.
+We can check for such violations using diagnostic plots described in Section <a href="#qc-plots">1.4</a>,
+but for now, let’s just hope for the best and proceed through this chapter.</span><span class="chinese" lang="zh-Hans">如果这一假设严重不成立，整个细胞类型可能在下游分析前就被滤掉。可以用第 <a href="#qc-plots">1.4</a> 节的诊断图检查这种情况。接下来先假定情况正常，继续本章分析。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="identifying-low-quality-cells" number="1.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.3</span> Identifying low-quality cells<a aria-label="Anchor link to header" class="anchor-section" href="#identifying-low-quality-cells"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.3</span> 识别低质量细胞</span></h2>
+<div class="section level3 hasAnchor" id="qc-outlier" number="1.3.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.3.1</span> With adaptive thresholds<a aria-label="Anchor link to header" class="anchor-section" href="#qc-outlier"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.3.1</span> 使用自适应阈值</span></h3>
+<p class="parallel"><span class="english" lang="en">Once we have some QC metrics, we need to define thresholds with which we can separate low- and high-quality cells.
+With the adaptive threshold strategy, we assume that most of our dataset consists of high-quality cells.
+This is usually reasonable and can be experimentally verified in some situations, e.g., by visually checking that each cell is intact on a microwell plate.
+We then identify cells that are outliers for any of the QC metrics, based on the median absolute deviation (MAD) from the median value of each metric across all cells.
+By default, we consider a value to be an outlier if it is more than 3 MADs from the median in the “problematic” direction.
+This is loosely motivated by the fact that such a filter will retain 99% of non-outlier values that follow a normal distribution.</span><span class="chinese" lang="zh-Hans">计算出质控指标后，需要确定区分高、低质量细胞的阈值。自适应阈值法假设数据集多数细胞质量较高。这通常是合理的，在某些实验中还可验证，例如在微孔板中用显微观察确认细胞是否完整。接着，针对每项指标，根据所有细胞的指标中位数和中位数绝对偏差（MAD）识别离群细胞。默认情况下，一个值沿异常的一侧偏离中位数超过 3 个 MAD，就被判为离群值。这一规则的粗略依据是，遵循正态分布的非离群值约有 99% 会被这种筛选保留。</span></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>qc.thresh<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.qc<span class="fl">.416</span>b)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>qc.thresh<span class="fl">.416</span>b</span></code></pre></div>
+<pre><code>## $sum
+## [1] 434082.9
+## 
+## $detected
+## [1] 5231.468
+## 
+## $subset.proportion
+## $subset.proportion$MT
+## [1] 0.1191734
+## 
+## $subset.proportion$ERCC
+## [1] 0.145446</code></pre>
+<p class="parallel"><span class="english" lang="en">This function computes a MAD-based outlier threshold for each metric.</span><span class="chinese" lang="zh-Hans">这个函数基于 MAD 为每项指标计算离群阈值。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">For the library sizes and number of expressed genes, a lower threshold is defined after log-transforming the metrics.
+This improves the normality of right-skewed distributions to justify the 99% rationale mentioned above.
+It also avoids defining a negative threshold that would be meaningless for a non-negative metric.
+Note that only the MAD calculations are on the log-scale - the thresholds reported in <code>qc.thresh.416b</code> are always on the original scale.</span><span class="chinese" lang="zh-Hans">对文库大小和检出基因数，先对指标取对数，再确定下限阈值。这可使右偏分布更接近正态分布，从而为前面提到的 99% 提供依据，也能避免为非负指标得出无意义的负阈值。MAD 在对数尺度上计算，<code>qc.thresh.416b</code> 中返回的阈值始终采用原始尺度。</span></li>
+<li class="parallel"><span class="english" lang="en">For the mitochondrial/spike-in proportions, an upper threshold is defined without any transformation of the metrics.
+In particular, we do not log-transform as this would inflate the MAD by converting near-zero proportions to large negative log-values.</span><span class="chinese" lang="zh-Hans">对于线粒体或外源加标比例，直接在原始尺度上确定上限阈值。对接近零的比例取对数会得到绝对值很大的负值，从而放大 MAD。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">We apply these thresholds to filter for high-quality cells where the relevant metrics are above/below their respective lower/upper thresholds:</span><span class="chinese" lang="zh-Hans">应用这些阈值筛选高质量细胞，保留相关指标高于各自下限、低于各自上限的细胞。</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co"># The 'keep' column in the colData is added by quickRnaQc.se() and indicates</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="co"># whether a cell should be kept after QC filtering.</span></span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="fu">summary</span>(sce.qc<span class="fl">.416</span>b<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical       6     186</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="co"># Subsetting our SingleCellExperiment to only retain high-quality</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="co"># cells in the downstream analysis steps.</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>sce.filt<span class="fl">.416</span>b <span class="ot">&lt;-</span> sce.qc<span class="fl">.416</span>b[,sce.qc<span class="fl">.416</span>b<span class="sc">$</span>keep]</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="fu">ncol</span>(sce.filt<span class="fl">.416</span>b)</span></code></pre></div>
+<pre><code>## [1] 186</code></pre>
+<p class="parallel"><span class="english" lang="en">These outlier-based thresholds adapt to both the location and spread of the distribution of values for a given metric.
+This enables the QC procedure to adjust to changes in sequencing depth, cDNA capture efficiency, mitochondrial content, etc. without any user intervention or prior experience.
+The use of the MAD also improves robustness to dependencies between the QC metrics and the underlying biology, where some cell types have extreme QC metrics due to their biology.
+A heterogeneous population should have higher variability in the metrics among high-quality cells, increasing the MAD and reducing the risk of inadvertently removing those cell types
+(at the cost of reducing power to remove actual low-quality cells).</span><span class="chinese" lang="zh-Hans">根据离群值确定的阈值会适应指标分布的位置和离散程度。因此，质控流程能自动适应测序深度、cDNA 捕获效率和线粒体含量等变化，无需人为干预或先验经验。如果指标依赖于潜在的生物学状态，某些细胞类型会因自身特性而出现极端质控值，使用 MAD 可减弱这种依赖带来的影响。在异质性较高的群体中，高质量细胞之间的指标差异往往更大，MAD 随之增大，误删这些细胞类型的风险会下降，同时识别真正低质量细胞的能力也会降低。</span></p>
+<p class="parallel"><span class="english" lang="en">Keep in mind that the underlying assumption of a high-quality majority may not always be appropriate.
+If most cells are of (unacceptably) low quality, the adaptive thresholds will fail as - by definition - they cannot remove the majority of cells.
+Of course, what is “acceptable” or not is rather context-dependent,
+e.g., small library sizes for embryonic stem cells might be problematic but the same distribution would be perfectly satisfactory for a dataset of naive T cells.
+In practice, this assumption is convenient as it ensures that we always retain most cells for our downstream analyses.</span><span class="chinese" lang="zh-Hans">「多数细胞质量较高」这一假设有时会失效。如果多数细胞的质量低到无法接受，自适应阈值就会失效，因为该方法按定义无法剔除大多数细胞。「可接受」的标准取决于具体情境。例如，较小的文库可能提示胚胎干细胞有质量问题，而同样的文库大小分布对初始 T 细胞数据集可能完全正常。在实际分析中，这个假设有一个便利之处，即能为下游分析保留大多数细胞。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="qc-fixed" number="1.3.2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.3.2</span> With fixed thresholds<a aria-label="Anchor link to header" class="anchor-section" href="#qc-fixed"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.3.2</span> 使用固定阈值</span></h3>
+<p class="parallel"><span class="english" lang="en">A simpler approach to identify low-quality cells involves applying fixed thresholds to the QC metrics.
+For example, we might consider cells to be low quality if they have library sizes below 100000 reads;
+express fewer than 5000 genes;
+have spike-in proportions above 10%;
+or have mitochondrial proportions above 10%.
+We can supply these numbers directly to <code>quickRnaQc.se()</code> to force the function to use our thresholds:</span><span class="chinese" lang="zh-Hans">识别低质量细胞的一种简单做法，是给质控指标设定固定阈值。例如，若一个细胞的文库大小低于 100,000 条读段、检出基因少于 5,000 个、外源加标比例超过 10%，或线粒体比例超过 10%，就将它判为低质量。可以把这些数值直接传给 <code>quickRnaQc.se()</code>，让函数使用指定的阈值。</span></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="co"># Any of these thresholds can be omitted, in which case</span></span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a><span class="co"># they will be computed via the MAD-based threshold.</span></span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>fixed.thresholds <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>    <span class="at">sum =</span> <span class="fl">1e5</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>    <span class="at">detected =</span> <span class="fl">5e3</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>    <span class="at">subsets =</span> <span class="fu">list</span>(<span class="at">MT =</span> <span class="fl">0.1</span>, <span class="at">ERCC =</span> <span class="fl">0.1</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>)</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>sce.fixed<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a>    sce<span class="fl">.416</span>b,</span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>    <span class="at">subsets =</span> <span class="fu">list</span>(<span class="at">MT =</span> is.mito<span class="fl">.416</span>b),</span>
+<span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a>    <span class="at">altexp.proportions =</span> <span class="st">"ERCC"</span>, </span>
+<span id="cb22-13"><a href="#cb22-13" tabindex="-1"></a>    <span class="at">thresholds =</span> fixed.thresholds</span>
+<span id="cb22-14"><a href="#cb22-14" tabindex="-1"></a>)</span>
+<span id="cb22-15"><a href="#cb22-15" tabindex="-1"></a></span>
+<span id="cb22-16"><a href="#cb22-16" tabindex="-1"></a><span class="fu">summary</span>(sce.fixed<span class="fl">.416</span>b<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical      39     153</code></pre>
+<p class="parallel"><span class="english" lang="en">This strategy is intuitive but requires some experience to determine appropriate thresholds for each experimental protocol and biological system.
+Thresholds for read count-based data are not applicable for UMI-based data, and vice versa.
+Differences in mitochondrial activity or total RNA content require constant adjustment of the mitochondrial and spike-in thresholds, respectively, for different biological systems.
+Even with the same protocol and system, the appropriate threshold can vary between runs due to fluctuations in cDNA capture efficiency and sequencing depth per cell.</span><span class="chinese" lang="zh-Hans">这种做法直观，但要为每种实验流程和生物系统选出合适的阈值，需要有一定经验。基于读段计数的数据和基于 UMI 计数的数据需要各自的阈值。对不同生物系统，线粒体活性和总 RNA 含量的差异分别要求调整线粒体比例阈值和外源加标比例阈值。即使使用相同的流程和生物系统，每个细胞的 cDNA 捕获效率和测序深度也会波动，不同实验批次的适用阈值仍可能不同。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="qc-plots" number="1.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.4</span> Creating diagnostic plots<a aria-label="Anchor link to header" class="anchor-section" href="#qc-plots"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.4</span> 绘制诊断图</span></h2>
+<div class="section level3 hasAnchor" id="examining-qc-metric-distributions" number="1.4.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.4.1</span> Examining QC metric distributions<a aria-label="Anchor link to header" class="anchor-section" href="#examining-qc-metric-distributions"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.4.1</span> 检查质控指标分布</span></h3>
+<p class="parallel"><span class="english" lang="en">It’s prudent to inspect the distributions of QC metrics (Figure <a href="#fig:qc-dist-416b">1.1</a>) to identify possible problems.
+In the most ideal case, we would see normal distributions that would justify the 3 MAD threshold used in outlier detection.
+A large proportion of cells in another mode suggests that the QC metrics might be correlated with some biological state, potentially leading to the loss of distinct cell types during filtering;
+or that there were inconsistencies with library preparation for a subset of cells, which is not uncommon in plate-based protocols.</span><span class="chinese" lang="zh-Hans">建议检查质控指标的分布（图 <a href="#fig:qc-dist-416b">1.1</a>），以发现潜在问题。理想情况下，指标近似正态分布，为以 3 个 MAD 识别离群值提供依据。如果许多细胞聚集在另一个峰，说明指标可能与某种生物学状态相关，过滤可能丢掉特定细胞类型。也可能是部分细胞的文库制备不一致，这在孔板法中并不少见。</span></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"sum"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh<span class="fl">.416</span>b<span class="sc">$</span>sum, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Total count"</span>),</span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"detected"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh<span class="fl">.416</span>b<span class="sc">$</span>detected, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Detected features"</span>),</span>
+<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"subset.proportion.MT"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span> </span>
+<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh<span class="fl">.416</span>b<span class="sc">$</span>subset.proportion<span class="sc">$</span>MT, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Mito prop"</span>),</span>
+<span id="cb24-14"><a href="#cb24-14" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"subset.proportion.ERCC"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span> </span>
+<span id="cb24-15"><a href="#cb24-15" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh<span class="fl">.416</span>b<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb24-16"><a href="#cb24-16" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"ERCC prop"</span>),</span>
+<span id="cb24-17"><a href="#cb24-17" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb24-18"><a href="#cb24-18" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-dist-416b" style="display:block;"></span>
+<img alt="Distribution of QC metrics in the 416B dataset. Each point represents a cell and is colored according to whether it was retained after QC filtering. Dashed lines represent thresholds for each metric." src="assets/scrapbook/quality-control_files/figure-html/qc-dist-416b-1.png" width="768"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.1: Distribution of QC metrics in the 416B dataset. Each point represents a cell and is colored according to whether it was retained after QC filtering. Dashed lines represent thresholds for each metric.
+</span><span class="chinese" lang="zh-Hans">图 1.1。416B 数据集的质控指标分布。每个点代表一个细胞，颜色表示该细胞是否在质控过滤后保留。虚线为各项指标的阈值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">For comparison, let’s look at a different dataset with stronger biological heterogeneity <span class="citation">(<a href="#ref-grun2016denovo">Grun et al. 2016</a>)</span>.
+This dataset contains a mixture of pancreatic cell types from different donors, resulting in a more complex distribution for the metrics in Figure <a href="#fig:qc-dist-grun">1.2</a>.
+We might contemplate whether the clump of discarded cells corresponds to a genuine subpopulation,
+though all things considered, they are probably just damaged cells and removing them is the correct choice.</span><span class="chinese" lang="zh-Hans">为了比较，再看一个生物学异质性更强的数据集<span class="citation">（<a href="#ref-grun2016denovo">Grun et al. 2016</a>）</span>。它混合了来自不同供体的多种胰腺细胞，因此图 <a href="#fig:qc-dist-grun">1.2</a> 中各项指标的分布更加复杂。可以考虑那一团被剔除的细胞是否对应某个真实亚群。综合来看，它们很可能是受损细胞，剔除是合理的。</span></p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>sce.grun <span class="ot">&lt;-</span> <span class="fu">GrunPancreasData</span>()</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a><span class="co"># This dataset doesn't include any of the mitochondrial genes, unfortunately.</span></span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a><span class="co"># But it does contain some nice ERCC spike-ins, so let's compute those proportions.</span></span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a>sce.qc.grun <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.grun, <span class="at">subsets=</span><span class="fu">list</span>(), <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>qc.thresh.grun <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.qc.grun)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a>qc.thresh.grun</span></code></pre></div>
+<pre><code>## $sum
+## [1] 99.01313
+## 
+## $detected
+## [1] 133.9956
+## 
+## $subset.proportion
+## $subset.proportion$ERCC
+## [1] 0.2666693</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc.grun<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     437    1291</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.grun, <span class="at">y=</span><span class="st">"sum"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh.grun<span class="sc">$</span>sum, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Total count"</span>),</span>
+<span id="cb29-7"><a href="#cb29-7" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.grun, <span class="at">y=</span><span class="st">"detected"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb29-8"><a href="#cb29-8" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh.grun<span class="sc">$</span>detected, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb29-9"><a href="#cb29-9" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb29-10"><a href="#cb29-10" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Detected features"</span>),</span>
+<span id="cb29-11"><a href="#cb29-11" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.grun, <span class="at">y=</span><span class="st">"subset.proportion.ERCC"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb29-12"><a href="#cb29-12" tabindex="-1"></a>        <span class="fu">geom_hline</span>(<span class="at">yintercept=</span>qc.thresh.grun<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb29-13"><a href="#cb29-13" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb29-14"><a href="#cb29-14" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"ERCC proportion"</span>),</span>
+<span id="cb29-15"><a href="#cb29-15" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">3</span></span>
+<span id="cb29-16"><a href="#cb29-16" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-dist-grun" style="display:block;"></span>
+<img alt="Distribution of QC metrics in the Grun dataset. Each point represents a cell and is colored according to whether it was retained after QC filtering. Dashed lines represent thresholds for each metric." src="assets/scrapbook/quality-control_files/figure-html/qc-dist-grun-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.2: Distribution of QC metrics in the Grun dataset. Each point represents a cell and is colored according to whether it was retained after QC filtering. Dashed lines represent thresholds for each metric.
+</span><span class="chinese" lang="zh-Hans">图 1.2。Grun 数据集的质控指标分布。每个点代表一个细胞，颜色表示该细胞是否在质控过滤后保留。虚线为各项指标的阈值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Another useful diagnostic involves comparing the proportion of mitochondrial counts against some of the other QC metrics.</span><span class="chinese" lang="zh-Hans">另一种有用的诊断方法，是将线粒体计数比例与其他质控指标进行比较。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Libraries with both large total counts and large mitochondrial counts may represent high-quality cells that happen to be highly metabolically active (e.g., hepatocytes, muscle cells).
+A similar interpretation can be applied to libraries with high mitochondrial percentages and low spike-in percentages, if these are available.</span><span class="chinese" lang="zh-Hans">总计数和线粒体计数都很高的文库，可能来自代谢活动旺盛的高质量细胞，例如肝细胞和肌细胞。如果同时有外源加标数据，那么线粒体比例高、外源加标比例低的文库也可以作类似解读。</span></li>
+<li class="parallel"><span class="english" lang="en">Low-quality cells with small mitochondrial percentages, large spike-in percentages and small library sizes are likely to be stripped nuclei,
+i.e., they have been so extensively damaged that they have lost all cytoplasmic content.
+For single-nuclei studies, the stripped nuclei become the libraries of interest while the undamaged cells are of low quality.</span><span class="chinese" lang="zh-Hans">线粒体比例低、外源加标比例高且文库小的低质量细胞，很可能是去除了细胞质的细胞核。这些细胞受损严重，细胞质成分已全部流失。在单核研究中，恰恰是这类去除细胞质的细胞核提供了目标文库，未受损的完整细胞反倒被视为低质量。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">We demonstrate on data from a larger experiment involving the mouse brain <span class="citation">(<a href="#ref-zeisel2015brain">Zeisel et al. 2015</a>)</span>.
+Figure <a href="#fig:qc-mito-zeisel">1.3</a> shows that the mitochondrial proportion is negatively correlated to the total count and positively correlated with the spike-in proportion.
+This is consistent with a common underlying effect of cell damage and indicates that we are not removing metabolically active, undamaged cells.</span><span class="chinese" lang="zh-Hans">这里用一个规模较大的小鼠脑实验的数据作演示<span class="citation">（<a href="#ref-zeisel2015brain">Zeisel et al. 2015</a>）</span>。图 <a href="#fig:qc-mito-zeisel">1.3</a> 显示，线粒体比例与总计数负相关，与外源加标比例正相关。这符合细胞受损会同时影响这些指标的预期，表明我们的过滤保留了代谢活跃且未受损的细胞。</span></p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>()</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>is.mito.zeisel <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.zeisel)<span class="sc">$</span>featureType<span class="sc">==</span><span class="st">"mito"</span></span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a><span class="fu">summary</span>(is.mito.zeisel)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical   19972      34</code></pre>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a><span class="co"># This dataset also contains spike-ins, so we might as well use them.</span></span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.zeisel, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.zeisel), <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>qc.thresh.zeisel <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.qc.zeisel)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a>qc.thresh.zeisel</span></code></pre></div>
+<pre><code>## $sum
+## [1] 1928.56
+## 
+## $detected
+## [1] 845.7155
+## 
+## $subset.proportion
+## $subset.proportion$MT
+## [1] 0.2022321
+## 
+## $subset.proportion$ERCC
+## [1] 0.7627049</code></pre>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a><span class="fu">summary</span>(sce.qc.zeisel<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     139    2866</code></pre>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.zeisel, <span class="at">x=</span><span class="st">"sum"</span>, <span class="at">y=</span><span class="st">"subset.proportion.MT"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>),</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.qc.zeisel, <span class="at">x=</span><span class="st">"subset.proportion.ERCC"</span>, <span class="at">y=</span><span class="st">"subset.proportion.MT"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>),</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb36-6"><a href="#cb36-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-mito-zeisel" style="display:block;"></span>
+<img alt="Percentage of UMIs assigned to mitochondrial transcripts in the Zeisel brain dataset, plotted against the total number of UMIs (left) or the ERCC proportions (right). Each point represents a cell and is colored according to whether it was considered high-quality." src="assets/scrapbook/quality-control_files/figure-html/qc-mito-zeisel-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.3: Percentage of UMIs assigned to mitochondrial transcripts in the Zeisel brain dataset, plotted against the total number of UMIs (left) or the ERCC proportions (right). Each point represents a cell and is colored according to whether it was considered high-quality.
+</span><span class="chinese" lang="zh-Hans">图 1.3。Zeisel 脑数据集中，分配给线粒体转录本的 UMI 百分比与 UMI 总数（左）或 ERCC 比例（右）的关系。每个点代表一个细胞，颜色表示该细胞是否被判定为高质量。</span></p>
+</div>
+</div>
+<div class="section level3 hasAnchor" id="checking-the-discarded-cells" number="1.4.2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.4.2</span> Checking the discarded cells<a aria-label="Anchor link to header" class="anchor-section" href="#checking-the-discarded-cells"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.4.2</span> 检查被剔除的细胞</span></h3>
+<p class="parallel"><span class="english" lang="en">We can check for inappropriate removal of cell types by comparing the expression profiles of the discarded and retained cells.
+If the discarded pool is enriched for a certain cell type, we should observe increased expression of the corresponding marker genes.
+To illustrate, we’ll use the classic PBMC dataset from 10X Genomics <span class="citation">(<a href="#ref-zheng2017massively">Zheng et al. 2017</a>)</span> where we perform some additional QC after cell calling.
+Examination of the upregulated genes in Figure <a href="#fig:discardplotpbmc">1.4</a> reveals <em>PF4</em>, <em>PPBP</em> and <em>SDPR</em>,
+which (spoiler alert!) indicates that there is a platelet subpopulation that was removed by our QC filter.</span><span class="chinese" lang="zh-Hans">对比被剔除细胞与保留细胞的表达谱，可以检查是否误删了某种细胞类型。如果被剔除的细胞中某种类型富集，相应的标记基因表达应当升高。这里用 10X Genomics 的经典 PBMC 数据集演示<span class="citation">（<a href="#ref-zheng2017massively">Zheng et al. 2017</a>）</span>，在判定含细胞的条形码后再做一轮质控。查看图 <a href="#fig:discardplotpbmc">1.4</a> 中上调的基因，可以看到 <em>PF4</em>、<em>PPBP</em> 和 <em>SDPR</em>，这提示质控过滤剔除了一个血小板亚群。</span></p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="co"># Loading in raw data from the 10X output files.</span></span>
+<span id="cb37-2"><a href="#cb37-2" tabindex="-1"></a><span class="fu">library</span>(DropletTestFiles)</span>
+<span id="cb37-3"><a href="#cb37-3" tabindex="-1"></a>raw.path<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">getTestFile</span>(<span class="st">"tenx-2.1.0-pbmc4k/1.0.0/raw.tar.gz"</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" tabindex="-1"></a>dir.path<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">"pbmc4k"</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" tabindex="-1"></a><span class="fu">untar</span>(raw.path<span class="fl">.10</span>x, <span class="at">exdir=</span>dir.path<span class="fl">.10</span>x)</span>
+<span id="cb37-6"><a href="#cb37-6" tabindex="-1"></a></span>
+<span id="cb37-7"><a href="#cb37-7" tabindex="-1"></a><span class="fu">library</span>(DropletUtils)</span>
+<span id="cb37-8"><a href="#cb37-8" tabindex="-1"></a>fname<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">file.path</span>(dir.path<span class="fl">.10</span>x, <span class="st">"raw_gene_bc_matrices/GRCh38"</span>)</span>
+<span id="cb37-9"><a href="#cb37-9" tabindex="-1"></a>sce<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">read10xCounts</span>(fname<span class="fl">.10</span>x, <span class="at">col.names=</span><span class="cn">TRUE</span>)</span>
+<span id="cb37-10"><a href="#cb37-10" tabindex="-1"></a></span>
+<span id="cb37-11"><a href="#cb37-11" tabindex="-1"></a><span class="co"># Cell calling to distinguish real cells from empty droplets. Normally this</span></span>
+<span id="cb37-12"><a href="#cb37-12" tabindex="-1"></a><span class="co"># would be handled by the CellRanger pipeline, but older versions of CellRanger</span></span>
+<span id="cb37-13"><a href="#cb37-13" tabindex="-1"></a><span class="co"># would already remove interesting cells with low total counts before we could</span></span>
+<span id="cb37-14"><a href="#cb37-14" tabindex="-1"></a><span class="co"># even make any QC decisions. So for the purposes of this example, we'll handle</span></span>
+<span id="cb37-15"><a href="#cb37-15" tabindex="-1"></a><span class="co"># cell calling ourselves using the unfiltered count data. </span></span>
+<span id="cb37-16"><a href="#cb37-16" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb37-17"><a href="#cb37-17" tabindex="-1"></a>ed<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">emptyDrops</span>(<span class="fu">counts</span>(sce<span class="fl">.10</span>x))</span>
+<span id="cb37-18"><a href="#cb37-18" tabindex="-1"></a>sce<span class="fl">.10</span>x <span class="ot">&lt;-</span> sce<span class="fl">.10</span>x[,<span class="fu">which</span>(ed<span class="fl">.10</span>x<span class="sc">$</span>FDR <span class="sc">&lt;=</span> <span class="fl">0.001</span>)]</span>
+<span id="cb37-19"><a href="#cb37-19" tabindex="-1"></a></span>
+<span id="cb37-20"><a href="#cb37-20" tabindex="-1"></a><span class="co"># Applying our default QC with outlier-based thresholds.</span></span>
+<span id="cb37-21"><a href="#cb37-21" tabindex="-1"></a>is.mito<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">"^MT-"</span>, <span class="fu">rowData</span>(sce<span class="fl">.10</span>x)<span class="sc">$</span>Symbol)</span>
+<span id="cb37-22"><a href="#cb37-22" tabindex="-1"></a>sce.qc<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce<span class="fl">.10</span>x, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito<span class="fl">.10</span>x))</span>
+<span id="cb37-23"><a href="#cb37-23" tabindex="-1"></a><span class="fu">summary</span>(sce.qc<span class="fl">.10</span>x<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     465    3937</code></pre>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="co"># Summing counts for the pools of retained or discarded cells.</span></span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a>aggregate<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">aggregateAcrossCells.se</span>(</span>
+<span id="cb39-3"><a href="#cb39-3" tabindex="-1"></a>    sce<span class="fl">.10</span>x,</span>
+<span id="cb39-4"><a href="#cb39-4" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">status=</span><span class="fu">ifelse</span>(sce.qc<span class="fl">.10</span>x<span class="sc">$</span>keep, <span class="st">"retain"</span>, <span class="st">"discard"</span>))</span>
+<span id="cb39-5"><a href="#cb39-5" tabindex="-1"></a>)</span>
+<span id="cb39-6"><a href="#cb39-6" tabindex="-1"></a>sums<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">assay</span>(aggregate<span class="fl">.10</span>x, <span class="st">"sums"</span>)</span>
+<span id="cb39-7"><a href="#cb39-7" tabindex="-1"></a><span class="fu">colnames</span>(sums<span class="fl">.10</span>x) <span class="ot">&lt;-</span> aggregate<span class="fl">.10</span>x<span class="sc">$</span>factor.status</span>
+<span id="cb39-8"><a href="#cb39-8" tabindex="-1"></a><span class="fu">head</span>(sums<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>##                 discard retain
+## ENSG00000243485       0      0
+## ENSG00000237613       0      0
+## ENSG00000186092       0      0
+## ENSG00000238009       0      9
+## ENSG00000239945       0      2
+## ENSG00000239906       0      0</code></pre>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a><span class="co"># Computing log-fold changes between retained and discarded pools.</span></span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a><span class="fu">library</span>(edgeR)</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a>logged<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">cpm</span>(sums<span class="fl">.10</span>x, <span class="at">log=</span><span class="cn">TRUE</span>, <span class="at">prior.count=</span><span class="dv">2</span>)</span>
+<span id="cb41-4"><a href="#cb41-4" tabindex="-1"></a>logFC<span class="fl">.10</span>x <span class="ot">&lt;-</span> logged<span class="fl">.10</span>x[,<span class="st">"discard"</span>] <span class="sc">-</span> logged<span class="fl">.10</span>x[,<span class="st">"retain"</span>]</span>
+<span id="cb41-5"><a href="#cb41-5" tabindex="-1"></a>abundance<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(logged<span class="fl">.10</span>x)</span>
+<span id="cb41-6"><a href="#cb41-6" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" tabindex="-1"></a><span class="fu">plot</span>(abundance<span class="fl">.10</span>x, logFC<span class="fl">.10</span>x, <span class="at">xlab=</span><span class="st">"Average abundance"</span>, <span class="at">ylab=</span><span class="st">"Log-FC (discarded/retained)"</span>, <span class="at">pch=</span><span class="dv">16</span>, <span class="at">cex=</span><span class="fl">0.5</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" tabindex="-1"></a>platelet <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">c</span>(<span class="st">"PF4"</span>, <span class="st">"PPBP"</span>, <span class="st">"SDPR"</span>), <span class="fu">rowData</span>(sce<span class="fl">.10</span>x)<span class="sc">$</span>Symbol)</span>
+<span id="cb41-9"><a href="#cb41-9" tabindex="-1"></a><span class="fu">points</span>(abundance<span class="fl">.10</span>x[platelet], logFC<span class="fl">.10</span>x[platelet], <span class="at">col=</span><span class="st">"red"</span>, <span class="at">pch=</span><span class="dv">16</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:discardplotpbmc" style="display:block;"></span>
+<img alt="Log-fold changes between discarded and retained cells in the PBMC dataset against the average abundance. Each point represents a gene, with platelet-related genes highlighted in red." src="assets/scrapbook/quality-control_files/figure-html/discardplotpbmc-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.4: Log-fold changes between discarded and retained cells in the PBMC dataset against the average abundance. Each point represents a gene, with platelet-related genes highlighted in red.
+</span><span class="chinese" lang="zh-Hans">图 1.4。PBMC 数据集中，被剔除细胞与保留细胞之间的对数倍数变化与平均表达丰度的关系。每个点代表一个基因，血小板相关基因用红色突出显示。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">If we suspect that cell types have been incorrectly discarded by our QC procedure, the most direct solution is to relax the QC filters.
+This is easily achieved for the outlier-based thresholds by increasing <code>num.mads=</code> in the <code>quickRnaQc.se()</code> call.
+Alternatively, we can disable filtering for particular metrics by setting the threshold to <code>Inf</code> or <code>-Inf</code> for upper and lower thresholds, respectively.
+We might even think about skipping the filtering altogether<a class="footnote-ref" href="#fn1" id="fnref1"><sup>1</sup></a>,
+as discussed in Section <a href="#qc-skip">1.6</a>.</span><span class="chinese" lang="zh-Hans">如果怀疑质控误删了某些细胞类型，最直接的办法是放宽过滤条件。对于基于离群值的阈值，在调用 <code>quickRnaQc.se()</code> 时增大 <code>num.mads=</code> 即可。也可以禁用特定指标的过滤，把上限设为 <code>Inf</code>，或把下限设为 <code>-Inf</code>。还可以考虑完全跳过过滤<a class="footnote-ref" href="#fn1"><sup>1</sup></a>，见第 <a href="#qc-skip">1.6</a> 节。</span></p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a><span class="co"># Effectively just filtering on the mitochondrial proportions.</span></span>
+<span id="cb42-2"><a href="#cb42-2" tabindex="-1"></a>relaxed.thresh<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.qc<span class="fl">.10</span>x)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb42-3"><a href="#cb42-3" tabindex="-1"></a>relaxed.thresh<span class="fl">.10</span>x<span class="sc">$</span>sum <span class="ot">&lt;-</span> <span class="sc">-</span><span class="cn">Inf</span></span>
+<span id="cb42-4"><a href="#cb42-4" tabindex="-1"></a>relaxed.thresh<span class="fl">.10</span>x<span class="sc">$</span>detected <span class="ot">&lt;-</span> <span class="sc">-</span><span class="cn">Inf</span></span>
+<span id="cb42-5"><a href="#cb42-5" tabindex="-1"></a>sce.relaxed<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb42-6"><a href="#cb42-6" tabindex="-1"></a>    sce<span class="fl">.10</span>x,</span>
+<span id="cb42-7"><a href="#cb42-7" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito<span class="fl">.10</span>x),</span>
+<span id="cb42-8"><a href="#cb42-8" tabindex="-1"></a>    <span class="at">thresholds=</span>relaxed.thresh<span class="fl">.10</span>x</span>
+<span id="cb42-9"><a href="#cb42-9" tabindex="-1"></a>)</span>
+<span id="cb42-10"><a href="#cb42-10" tabindex="-1"></a><span class="fu">summary</span>(sce.relaxed<span class="fl">.10</span>x<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     322    4080</code></pre>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="qc-block" number="1.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.5</span> Blocking on experimental factors<a aria-label="Anchor link to header" class="anchor-section" href="#qc-block"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.5</span> 按实验因素分组</span></h2>
+<div class="section level3 hasAnchor" id="computing-block-specific-thresholds" number="1.5.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.5.1</span> Computing block-specific thresholds<a aria-label="Anchor link to header" class="anchor-section" href="#computing-block-specific-thresholds"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.5.1</span> 分组计算阈值</span></h3>
+<p class="parallel"><span class="english" lang="en">More complex studies may involve multiple blocks of cells generated with different experimental parameters, e.g., sequencing depth.
+In such cases, it makes little sense to compute medians and MADs from a mixture distribution containing samples from multiple blocks.
+For example, if the sequencing coverage is lower in one block compared to the others, the median will be dragged down and the MAD will be inflated.
+This will reduce the suitability of the adaptive threshold for each block.</span><span class="chinese" lang="zh-Hans">较复杂的研究可能包含多个按不同实验参数（例如测序深度）生成的细胞分组。这时，用混合多个分组的数据计算中位数和 MAD 意义不大。例如，某个分组的测序覆盖度比其他分组低，会拉低中位数并增大 MAD，使自适应阈值较难适用于各个分组。</span></p>
+<p class="parallel"><span class="english" lang="en">A possibly better approach is to compute an adaptive threshold separately for each block, under the assumption that most cells in each block are of high quality.
+We illustrate using our 416B dataset again, which actually contains two experimental factors that we previously ignored:
+the microwell plate in which each cell was processed, and whether the expression of a <em>CBFB-MYH11</em> oncogene was induced by doxycycline treatment.
+For the purposes of QC, we will consider each unique combination of these factors to be an experimental block,
+as both have the potential to alter the QC metrics, e.g., different sequencing coverage in each run or different RNA content after treatment.
+Setting <code>block=</code> in <code>quickRnaQc.se()</code> yields a separate threshold for each block (Figure <a href="#fig:qc-dist-416b-block">1.5</a>),
+which may be more appropriate than a common threshold across all blocks.</span><span class="chinese" lang="zh-Hans">一种可能更合适的做法是为每个分组分别计算自适应阈值，前提是各分组内大部分细胞质量较高。仍用 416B 数据集演示。它包含前面略去的两个实验因素，一个是每个细胞所在的微孔板，另一个是用多西环素处理诱导癌基因 <em>CBFB-MYH11</em> 表达与否。质控时，以这两个因素的每种组合作为一个实验分组，因为两者都可能改变质控指标，例如各次测序覆盖度不同，或处理后 RNA 含量改变。在 <code>quickRnaQc.se()</code> 中设置 <code>block=</code> 后，会为每个分组计算单独的阈值（图 <a href="#fig:qc-dist-416b-block">1.5</a>），这可能比对所有分组使用统一阈值更合适。</span></p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" tabindex="-1"></a><span class="co"># Making a combined factor for easier reading.</span></span>
+<span id="cb44-2"><a href="#cb44-2" tabindex="-1"></a>plate<span class="fl">.416</span>b <span class="ot">&lt;-</span> sce<span class="fl">.416</span>b<span class="sc">$</span>block <span class="co"># i.e., the plate of origin.</span></span>
+<span id="cb44-3"><a href="#cb44-3" tabindex="-1"></a>pheno<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(sce<span class="fl">.416</span>b<span class="sc">$</span>phenotype <span class="sc">==</span> <span class="st">"wild type phenotype"</span>, <span class="st">"WT"</span>, <span class="st">"induced"</span>)</span>
+<span id="cb44-4"><a href="#cb44-4" tabindex="-1"></a>block<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">paste0</span>(pheno<span class="fl">.416</span>b, <span class="st">"-"</span>, plate<span class="fl">.416</span>b)</span>
+<span id="cb44-5"><a href="#cb44-5" tabindex="-1"></a></span>
+<span id="cb44-6"><a href="#cb44-6" tabindex="-1"></a>sce.block<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb44-7"><a href="#cb44-7" tabindex="-1"></a>    sce<span class="fl">.416</span>b,</span>
+<span id="cb44-8"><a href="#cb44-8" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito<span class="fl">.416</span>b),</span>
+<span id="cb44-9"><a href="#cb44-9" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>,</span>
+<span id="cb44-10"><a href="#cb44-10" tabindex="-1"></a>    <span class="at">block=</span>block<span class="fl">.416</span>b</span>
+<span id="cb44-11"><a href="#cb44-11" tabindex="-1"></a>)</span>
+<span id="cb44-12"><a href="#cb44-12" tabindex="-1"></a>qc.thresh.block<span class="fl">.416</span>b <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.block<span class="fl">.416</span>b)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb44-13"><a href="#cb44-13" tabindex="-1"></a>qc.thresh.block<span class="fl">.416</span>b</span></code></pre></div>
+<pre><code>## $sum
+##      WT-20160113      WT-20160325 induced-20160113 induced-20160325 
+##         599794.9         370316.5         461073.1         399133.7 
+## 
+## $detected
+##      WT-20160113      WT-20160325 induced-20160113 induced-20160325 
+##         7215.887         7586.402         5399.240         6519.740 
+## 
+## $subset.proportion
+## $subset.proportion$MT
+##      WT-20160113      WT-20160325 induced-20160113 induced-20160325 
+##        0.1175331        0.1169890        0.1175679        0.1289473 
+## 
+## $subset.proportion$ERCC
+##      WT-20160113      WT-20160325 induced-20160113 induced-20160325 
+##       0.08995810       0.08105749       0.15504768       0.12718583 
+## 
+## 
+## $block.ids
+## [1] "WT-20160113"      "WT-20160325"      "induced-20160113" "induced-20160325"</code></pre>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" tabindex="-1"></a><span class="fu">summary</span>(sce.block<span class="fl">.416</span>b<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical       9     183</code></pre>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb48-2"><a href="#cb48-2" tabindex="-1"></a>sce.block<span class="fl">.416</span>b<span class="sc">$</span>combined.block <span class="ot">&lt;-</span> block<span class="fl">.416</span>b</span>
+<span id="cb48-3"><a href="#cb48-3" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb48-4"><a href="#cb48-4" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.block<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"sum"</span>, <span class="at">x=</span><span class="st">"combined.block"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb48-5"><a href="#cb48-5" tabindex="-1"></a>        <span class="fu">categoricalHlinesNamed</span>(qc.thresh.block<span class="fl">.416</span>b<span class="sc">$</span>sum, <span class="at">levels=</span><span class="cn">NULL</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb48-6"><a href="#cb48-6" tabindex="-1"></a>        <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb48-7"><a href="#cb48-7" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb48-8"><a href="#cb48-8" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Total count"</span>),</span>
+<span id="cb48-9"><a href="#cb48-9" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.block<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"detected"</span>, <span class="at">x=</span><span class="st">"combined.block"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb48-10"><a href="#cb48-10" tabindex="-1"></a>        <span class="fu">categoricalHlinesNamed</span>(qc.thresh.block<span class="fl">.416</span>b<span class="sc">$</span>detected, <span class="at">levels=</span><span class="cn">NULL</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb48-11"><a href="#cb48-11" tabindex="-1"></a>        <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb48-12"><a href="#cb48-12" tabindex="-1"></a>        <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb48-13"><a href="#cb48-13" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Detected features"</span>),</span>
+<span id="cb48-14"><a href="#cb48-14" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.block<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"subset.proportion.MT"</span>, <span class="at">x=</span><span class="st">"combined.block"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span> </span>
+<span id="cb48-15"><a href="#cb48-15" tabindex="-1"></a>        <span class="fu">categoricalHlinesNamed</span>(qc.thresh.block<span class="fl">.416</span>b<span class="sc">$</span>subset.proportion<span class="sc">$</span>MT, <span class="at">levels=</span><span class="cn">NULL</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb48-16"><a href="#cb48-16" tabindex="-1"></a>        <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb48-17"><a href="#cb48-17" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"Mito proportion"</span>),</span>
+<span id="cb48-18"><a href="#cb48-18" tabindex="-1"></a>    <span class="fu">plotColData</span>(sce.block<span class="fl">.416</span>b, <span class="at">y=</span><span class="st">"subset.proportion.ERCC"</span>, <span class="at">x=</span><span class="st">"combined.block"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span> </span>
+<span id="cb48-19"><a href="#cb48-19" tabindex="-1"></a>        <span class="fu">categoricalHlinesNamed</span>(qc.thresh.block<span class="fl">.416</span>b<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC, <span class="at">levels=</span><span class="cn">NULL</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb48-20"><a href="#cb48-20" tabindex="-1"></a>        <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb48-21"><a href="#cb48-21" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"ERCC proportion"</span>),</span>
+<span id="cb48-22"><a href="#cb48-22" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb48-23"><a href="#cb48-23" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-dist-416b-block" style="display:block;"></span>
+<img alt="Distribution of QC metrics in the 416B dataset, separated according to each cell's combination of experimental factors. Each point represents a cell and is colored according to whether it was retained after QC filtering. Dashed lines represent thresholds for each metric in each combination of factors." src="assets/scrapbook/quality-control_files/figure-html/qc-dist-416b-block-1.png" width="768"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.5: Distribution of QC metrics in the 416B dataset, separated according to each cell’s combination of experimental factors. Each point represents a cell and is colored according to whether it was retained after QC filtering. Dashed lines represent thresholds for each metric in each combination of factors.
+</span><span class="chinese" lang="zh-Hans">图 1.5。416B 数据集按细胞所处的实验因素组合分面展示质控指标的分布。每个点代表一个细胞，颜色表示该细胞是否在质控过滤后保留。虚线为各组合中各项指标的阈值。</span></p>
+</div>
+</div>
+<div class="section level3 hasAnchor" id="dealing-with-bad-blocks" number="1.5.2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.5.2</span> Dealing with bad blocks<a aria-label="Anchor link to header" class="anchor-section" href="#dealing-with-bad-blocks"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.5.2</span> 处理质量较差的分组</span></h3>
+<p class="parallel"><span class="english" lang="en">That said, outlier detection will not be effective if a block does not contain a majority of high-quality cells.
+For example, some donors in the <span class="citation">Grun et al. (<a href="#ref-grun2016denovo">2016</a>)</span> human pancreas dataset have higher ERCC proportions (Figure <a href="#fig:qc-plot-pancreas">1.6</a>), probably corresponding to damaged cells.
+This inflates the median and MAD and reduces the effectiveness of the QC filtering in those blocks.</span><span class="chinese" lang="zh-Hans">如果某个分组的高质量细胞不到多数，离群检测就难以奏效。例如，在 <span class="citation">Grun et al.（<a href="#ref-grun2016denovo">2016</a>）</span> 的人胰腺数据集中，部分供体的 ERCC 比例较高（图 <a href="#fig:qc-plot-pancreas">1.6</a>），可能是由受损细胞造成的。这会抬高中位数和 MAD，降低质控过滤在这些分组中的效果。</span></p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a>sce.block.grun <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a>    sce.grun,</span>
+<span id="cb49-3"><a href="#cb49-3" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(),</span>
+<span id="cb49-4"><a href="#cb49-4" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>,</span>
+<span id="cb49-5"><a href="#cb49-5" tabindex="-1"></a>    <span class="at">block=</span>sce.grun<span class="sc">$</span>donor</span>
+<span id="cb49-6"><a href="#cb49-6" tabindex="-1"></a>)</span>
+<span id="cb49-7"><a href="#cb49-7" tabindex="-1"></a>qc.thresh.block.grun <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.block.grun)<span class="sc">$</span>qc<span class="sc">$</span>thresholds</span>
+<span id="cb49-8"><a href="#cb49-8" tabindex="-1"></a>qc.thresh.block.grun</span></code></pre></div>
+<pre><code>## $sum
+##         D10         D17          D2          D3          D7 
+##    1.222967 1002.354420  943.017540    3.977602  883.043512 
+## 
+## $detected
+##        D10        D17         D2         D3         D7 
+##   2.002534 815.811991 866.701785   5.936999 656.102224 
+## 
+## $subset.proportion
+## $subset.proportion$ERCC
+##        D10        D17         D2         D3         D7 
+## 0.73610696 0.07599947 0.06010975 1.13105828 0.15216956 
+## 
+## 
+## $block.ids
+## [1] "D10" "D17" "D2"  "D3"  "D7"</code></pre>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a><span class="fu">summary</span>(sce.block.grun<span class="sc">$</span>keep)</span></code></pre></div>
+<pre><code>##    Mode   FALSE    TRUE 
+## logical     132    1596</code></pre>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" tabindex="-1"></a><span class="fu">plotColData</span>(sce.block.grun, <span class="at">x=</span><span class="st">"donor"</span>, <span class="at">y=</span><span class="st">"subset.proportion.ERCC"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb53-2"><a href="#cb53-2" tabindex="-1"></a>    <span class="fu">categoricalHlinesNamed</span>(qc.thresh.block.grun<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC, <span class="at">levels=</span><span class="cn">NULL</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb53-3"><a href="#cb53-3" tabindex="-1"></a>    <span class="fu">ggtitle</span>(<span class="st">"ERCC prop"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-plot-pancreas" style="display:block;"></span>
+<img alt="Distribution of the proportion of ERCC transcripts in each donor of the Grun pancreas dataset. Each point represents a cell and is coloured according to whether it was considered high-quality across all metrics. Dashed lines represent donor-specific thresholds." src="assets/scrapbook/quality-control_files/figure-html/qc-plot-pancreas-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.6: Distribution of the proportion of ERCC transcripts in each donor of the Grun pancreas dataset. Each point represents a cell and is coloured according to whether it was considered high-quality across all metrics. Dashed lines represent donor-specific thresholds.
+</span><span class="chinese" lang="zh-Hans">图 1.6。Grun 胰腺数据集中各供体的 ERCC 转录本比例分布。每个点代表一个细胞，颜色表示该细胞是否综合所有指标被判为高质量。虚线为各供体的阈值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">For such problematic blocks, some manual intervention may be necessary to set an appropriate threshold.
+A simple solution is to just derive a threshold from the other blocks, e.g., by taking the average (Figure <a href="#fig:qc-plot-pancreas-fixed">1.7</a>).
+This restores some semblance of QC to remove the bulk of damaged cells in the affected donors.
+Hopefully, those cells really are damaged and we aren’t accidentally removing a real subpopulation of small cells that are unique to those donors<a class="footnote-ref" href="#fn2" id="fnref2"><sup>2</sup></a>.</span><span class="chinese" lang="zh-Hans">对于这类有问题的分组，有时需要手动设置合适的阈值。一种简单的办法是从其余分组推导阈值，例如取它们阈值的平均值（图 <a href="#fig:qc-plot-pancreas-fixed">1.7</a>）。这样可在一定程度上恢复质控的作用，从受影响供体中去掉大部分受损细胞。希望被滤掉的确实是受损细胞，因为也有可能误删这些供体特有、真实存在的小细胞亚群<a class="footnote-ref" href="#fn2"><sup>2</sup></a>。</span></p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" tabindex="-1"></a>okay.donors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"D17"</span>, <span class="st">"D2"</span>, <span class="st">"D7"</span>)</span>
+<span id="cb54-2"><a href="#cb54-2" tabindex="-1"></a>bad.donors <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(<span class="fu">unique</span>(sce.grun<span class="sc">$</span>donor), okay.donors)</span>
+<span id="cb54-3"><a href="#cb54-3" tabindex="-1"></a></span>
+<span id="cb54-4"><a href="#cb54-4" tabindex="-1"></a>qc.thresh.fixed.grun <span class="ot">&lt;-</span> qc.thresh.block.grun</span>
+<span id="cb54-5"><a href="#cb54-5" tabindex="-1"></a>qc.thresh.fixed.grun<span class="sc">$</span>sum[bad.donors] <span class="ot">&lt;-</span> <span class="fu">mean</span>(qc.thresh.block.grun<span class="sc">$</span>sum[okay.donors])</span>
+<span id="cb54-6"><a href="#cb54-6" tabindex="-1"></a>qc.thresh.fixed.grun<span class="sc">$</span>detected[bad.donors] <span class="ot">&lt;-</span> <span class="fu">mean</span>(qc.thresh.block.grun<span class="sc">$</span>detected[okay.donors])</span>
+<span id="cb54-7"><a href="#cb54-7" tabindex="-1"></a>qc.thresh.fixed.grun<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC[bad.donors] <span class="ot">&lt;-</span> <span class="fu">mean</span>(qc.thresh.block.grun<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC[okay.donors])</span>
+<span id="cb54-8"><a href="#cb54-8" tabindex="-1"></a></span>
+<span id="cb54-9"><a href="#cb54-9" tabindex="-1"></a>sce.fixed.grun <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb54-10"><a href="#cb54-10" tabindex="-1"></a>    sce.grun,</span>
+<span id="cb54-11"><a href="#cb54-11" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(),</span>
+<span id="cb54-12"><a href="#cb54-12" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span>,</span>
+<span id="cb54-13"><a href="#cb54-13" tabindex="-1"></a>    <span class="at">block=</span>sce.grun<span class="sc">$</span>donor,</span>
+<span id="cb54-14"><a href="#cb54-14" tabindex="-1"></a>    <span class="at">thresholds=</span>qc.thresh.fixed.grun</span>
+<span id="cb54-15"><a href="#cb54-15" tabindex="-1"></a>)</span>
+<span id="cb54-16"><a href="#cb54-16" tabindex="-1"></a></span>
+<span id="cb54-17"><a href="#cb54-17" tabindex="-1"></a><span class="fu">plotColData</span>(sce.fixed.grun, <span class="at">x=</span><span class="st">"donor"</span>, <span class="at">y=</span><span class="st">"subset.proportion.ERCC"</span>, <span class="at">colour_by=</span><span class="st">"keep"</span>) <span class="sc">+</span></span>
+<span id="cb54-18"><a href="#cb54-18" tabindex="-1"></a>    <span class="fu">categoricalHlinesNamed</span>(qc.thresh.fixed.grun<span class="sc">$</span>subset.proportion<span class="sc">$</span>ERCC, <span class="at">levels=</span><span class="cn">NULL</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb54-19"><a href="#cb54-19" tabindex="-1"></a>    <span class="fu">ggtitle</span>(<span class="st">"ERCC prop"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:qc-plot-pancreas-fixed" style="display:block;"></span>
+<img alt="Distribution of the proportion of ERCC transcripts in each donor of the Grun pancreas dataset. Each point represents a cell and is coloured according to whether it was considered high-quality across all metrics. Dashed lines represent donor-specific thresholds, some of which are manually set for donors with a majority of low-quality cells." src="assets/scrapbook/quality-control_files/figure-html/qc-plot-pancreas-fixed-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 1.7: Distribution of the proportion of ERCC transcripts in each donor of the Grun pancreas dataset. Each point represents a cell and is coloured according to whether it was considered high-quality across all metrics. Dashed lines represent donor-specific thresholds, some of which are manually set for donors with a majority of low-quality cells.
+</span><span class="chinese" lang="zh-Hans">图 1.7。Grun 胰腺数据集中各供体的 ERCC 转录本比例分布。每个点代表一个细胞，颜色表示该细胞是否综合所有指标被判为高质量。虚线为各供体的阈值，其中低质量细胞占多数的供体采用手动设定的阈值。</span></p>
+</div>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="qc-skip" number="1.6">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">1.6</span> Skipping quality control<a aria-label="Anchor link to header" class="anchor-section" href="#qc-skip"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">1.6</span> 跳过质量控制过滤</span></h2>
+<p class="parallel"><span class="english" lang="en">If we don’t want to risk discarding real cell types, we could simply mark the low-quality cells as such and retain them in the downstream analysis.
+The aim here is to allow clusters of low-quality cells to form, and then to identify and ignore such clusters during interpretation of the results.
+This approach avoids discarding cell types that have poor values for the QC metrics, deferring the decision on whether a cluster of such cells represents a genuine biological state.
+So, in our 416B example, we would just continue with the unfiltered <code>sce.416b</code> for downstream analysis instead of using <code>sce.qc.416b</code>.</span><span class="chinese" lang="zh-Hans">如果想避免误删真实细胞类型，可以只标记低质量细胞，并在下游分析中保留它们。这样允许低质量细胞形成簇，等到解读结果时再识别并忽略这些簇。质控指标较差的细胞类型得以保留，之后再判断这样的细胞簇是否代表真实的生物学状态。以 416B 为例，下游分析可直接沿用未过滤的 <code>sce.416b</code>，此时无需使用过滤后的 <code>sce.qc.416b</code>。</span></p>
+<p class="parallel"><span class="english" lang="en">The downside is that it shifts the burden of QC to the manual interpretation of the clusters,
+which is already a major bottleneck in scRNA-seq data analysis (Chapters <a href="scrapbook-clustering.html#clustering">6</a> and <a href="scrapbook-marker-detection.html#marker-detection">7</a>).
+If we don’t trust the QC metrics, we would have to distinguish between genuine cell types and low-quality cells based only on the cluster-specific marker genes…
+but if we had good markers for low-quality cells, we would have already used them as QC metrics!
+In practice, this usually becomes a time-consuming process of elimination whereby the clusters of low-quality cells are identified because they don’t fit any other characterization.
+Additionally, retention of low-quality cells may compromise the accuracy of other steps in the analysis, as discussed in Section <a href="#qc-motivation">1.1</a>.</span><span class="chinese" lang="zh-Hans">这种做法把质控的负担转移到人工解读细胞簇的环节，而人工解读本来就是 scRNA-seq 数据分析的一大瓶颈（第 <a href="scrapbook-clustering.html#clustering">6</a> 章和第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章）。如果不信任质控指标，我们就得只凭簇特异的标记基因分辨真实细胞类型和低质量细胞。可是如果已有可靠的低质量细胞标记，早就会把它们纳入质控指标了。实际操作往往只能耗时地逐一排除，经过其他分类都归不上号，才把某个簇认定为低质量细胞簇。保留低质量细胞还可能影响其他步骤的准确性，见第 <a href="#qc-motivation">1.1</a> 节。</span></p>
+<p class="parallel"><span class="english" lang="en">Personally, I’d suggest removing low-quality cells by default to avoid complications.
+This allows most of the population structure to be characterized with fewer concerns about its validity.
+Once the initial analysis is done, and if there are any concerns about discarded cell types, a more thorough re-analysis can be performed where the low-quality cells are only marked.
+This recovers cell types with low RNA content, high mitochondrial proportions, etc. that only need to be interpreted insofar as they “fill the gaps” in the initial analysis.</span><span class="chinese" lang="zh-Hans">我倾向于默认剔除低质量细胞，这样可以避免上述麻烦，也更有把握地刻画大部分群体结构。完成初步分析后，如果还担心误删了某种细胞类型，可以做一次更深入的复分析，这次只标记低质量细胞。这样可以找回 RNA 含量较低、线粒体比例较高等类型，解读时着重看它们如何补足初步分析遗漏的信息即可。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] edgeR_5.0.0                 limma_4.0.0                
+##  [3] DropletUtils_1.34.0         DropletTestFiles_1.23.0    
+##  [5] scater_1.42.0               ggplot2_4.0.4              
+##  [7] scuttle_1.24.0              scrapper_1.8.0             
+##  [9] ensembldb_2.38.0            AnnotationFilter_1.38.0    
+## [11] GenomicFeatures_1.66.0      AnnotationDbi_1.76.0       
+## [13] scRNAseq_2.27.0             SingleCellExperiment_1.36.0
+## [15] SummarizedExperiment_1.44.0 Biobase_2.74.0             
+## [17] GenomicRanges_1.66.0        Seqinfo_1.4.0              
+## [19] IRanges_2.48.0              S4Vectors_0.52.0           
+## [21] BiocGenerics_0.60.0         generics_0.1.4             
+## [23] MatrixGenerics_1.26.0       matrixStats_1.5.0          
+## 
+## loaded via a namespace (and not attached):
+##   [1] RColorBrewer_1.1-3        jsonlite_2.0.0           
+##   [3] magrittr_2.0.5            ggbeeswarm_0.7.3         
+##   [5] gypsum_1.10.0             farver_2.1.2             
+##   [7] rmarkdown_2.32            BiocIO_1.24.0            
+##   [9] vctrs_0.7.3               DelayedMatrixStats_1.36.0
+##  [11] memoise_2.0.1             Rsamtools_2.30.0         
+##  [13] RCurl_1.98-1.20           htmltools_0.5.9          
+##  [15] S4Arrays_1.14.0           BiocBaseUtils_1.16.0     
+##  [17] AnnotationHub_4.4.0       curl_8.2.0               
+##  [19] BiocNeighbors_2.8.0       Rhdf5lib_2.2.0           
+##  [21] SparseArray_1.14.0        rhdf5_2.58.0             
+##  [23] sass_0.5.0                alabaster.base_1.14.0    
+##  [25] bslib_0.12.0              alabaster.sce_1.14.0     
+##  [27] httr2_1.3.0               cachem_1.1.0             
+##  [29] GenomicAlignments_1.50.0  lifecycle_1.0.5          
+##  [31] pkgconfig_2.0.3           rsvd_2.0.0               
+##  [33] Matrix_1.7-6              R6_2.6.1                 
+##  [35] fastmap_1.2.0             digest_0.6.39            
+##  [37] dqrng_0.4.1               irlba_2.4.1              
+##  [39] ExperimentHub_3.4.0       RSQLite_3.53.3           
+##  [41] beachmat_2.30.0           labeling_0.4.3           
+##  [43] filelock_1.0.3            httr_1.4.9               
+##  [45] abind_1.4-8               compiler_4.6.1           
+##  [47] bit64_4.8.6               withr_3.0.3              
+##  [49] S7_1.0.0                  BiocParallel_1.48.0      
+##  [51] viridis_0.6.5             DBI_1.3.0                
+##  [53] R.utils_2.13.0            HDF5Array_1.42.1         
+##  [55] alabaster.ranges_1.14.0   alabaster.schemas_1.14.0 
+##  [57] rappdirs_0.3.4            DelayedArray_0.40.0      
+##  [59] rjson_0.2.23              tools_4.6.1              
+##  [61] vipor_0.4.7               otel_0.3.0               
+##  [63] beeswarm_0.4.0            R.oo_1.27.1              
+##  [65] glue_1.8.1                h5mread_1.6.0            
+##  [67] restfulr_0.0.17           rhdf5filters_1.26.0      
+##  [69] grid_4.6.1                gtable_0.3.6             
+##  [71] R.methodsS3_1.8.2         BiocSingular_1.30.0      
+##  [73] ScaledMatrix_1.22.0       XVector_0.54.0           
+##  [75] ggrepel_0.9.8             BiocVersion_3.24.0       
+##  [77] pillar_1.11.1             dplyr_1.2.1              
+##  [79] BiocFileCache_3.4.0       lattice_0.23-1           
+##  [81] rtracklayer_1.74.0        bit_4.6.0                
+##  [83] tidyselect_1.2.1          Biostrings_2.82.0        
+##  [85] knitr_1.52                gridExtra_2.3.1          
+##  [87] bookdown_0.48             ProtGenerics_1.46.0      
+##  [89] xfun_0.62                 statmod_1.5.2            
+##  [91] UCSC.utils_1.10.0         lazyeval_0.2.3           
+##  [93] yaml_2.3.12               evaluate_1.0.5           
+##  [95] codetools_0.2-20          cigarillo_1.4.0          
+##  [97] tibble_3.3.1              alabaster.matrix_1.14.0  
+##  [99] BiocManager_1.30.27       cli_3.6.6                
+## [101] jquerylib_0.1.4           dichromat_2.0-1          
+## [103] Rcpp_1.1.2                GenomeInfoDb_1.50.0      
+## [105] dbplyr_2.6.0              png_0.1-9                
+## [107] XML_3.99-0.25             parallel_4.6.1           
+## [109] blob_1.3.0                sparseMatrixStats_1.26.0 
+## [111] bitops_1.1-0              viridisLite_0.4.3        
+## [113] alabaster.se_1.14.0       scales_1.4.0             
+## [115] purrr_1.2.2               crayon_1.5.3             
+## [117] rlang_1.3.0               cowplot_1.2.0            
+## [119] KEGGREST_1.54.0</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-germain2020pipecomp">
+Germain, P.-L., A. Sonrel, and M. D. Robinson. 2020. <span>“<span class="nocase">pipe<span>C</span>omp, a general framework for the evaluation of computational pipelines, reveals performant single cell <span>R</span><span>N</span><span>A</span>-seq preprocessing tools</span>.”</span> <em>Genome Biol.</em> 21 (1): 227.
+</div>
+<div class="csl-entry" id="ref-grun2016denovo">
+Grun, D., M. J. Muraro, J. C. Boisset, K. Wiebrands, A. Lyubimova, G. Dharmadhikari, M. van den Born, et al. 2016. <span>“<span class="nocase"><span>D</span>e novo prediction of stem cell identity using single-cell transcriptome data</span>.”</span> <em>Cell Stem Cell</em> 19 (2): 266–77.
+</div>
+<div class="csl-entry" id="ref-ilicic2016classification">
+Ilicic, T., J. K. Kim, A. A. Kołodziejczyk, F. O. Bagger, D. J. McCarthy, J. C. Marioni, and S. A. Teichmann. 2016. <span>“<span class="nocase"><span>C</span>lassification of low quality cells from single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Genome Biol.</em> 17 (1): 29.
+</div>
+<div class="csl-entry" id="ref-islam2014quantitative">
+Islam, S., A. Zeisel, S. Joost, G. La Manno, P. Zajac, M. Kasper, P. Lonnerberg, and S. Linnarsson. 2014. <span>“<span class="nocase"><span>Q</span>uantitative single-cell <span>R</span><span>N</span><span>A</span>-seq with unique molecular identifiers</span>.”</span> <em>Nat. Methods</em> 11 (2): 163–66.
+</div>
+<div class="csl-entry" id="ref-jaitin2014massively">
+Jaitin, D. A., E. Kenigsberg, H. Keren-Shaul, N. Elefant, F. Paul, I. Zaretsky, A. Mildner, et al. 2014. <span>“<span class="nocase"><span>M</span>assively parallel single-cell <span>R</span><span>N</span><span>A</span>-seq for marker-free decomposition of tissues into cell types</span>.”</span> <em>Science</em> 343 (6172): 776–79.
+</div>
+<div class="csl-entry" id="ref-klein2015droplet">
+Klein, A. M., L. Mazutis, I. Akartuna, N. Tallapragada, A. Veres, V. Li, L. Peshkin, D. A. Weitz, and M. W. Kirschner. 2015. <span>“<span class="nocase"><span>D</span>roplet barcoding for single-cell transcriptomics applied to embryonic stem cells</span>.”</span> <em>Cell</em> 161 (5): 1187–1201.
+</div>
+<div class="csl-entry" id="ref-lun2017assessing">
+Lun, A. T. L., F. J. Calero-Nieto, L. Haim-Vilmovsky, B. Gottgens, and J. C. Marioni. 2017. <span>“<span class="nocase"><span>A</span>ssessing the reliability of spike-in normalization for analyses of single-cell <span>R</span><span>N</span><span>A</span> sequencing data</span>.”</span> <em>Genome Res.</em> 27 (11): 1795–1806.
+</div>
+<div class="csl-entry" id="ref-macosko2015highly">
+Macosko, E. Z., A. Basu, R. Satija, J. Nemesh, K. Shekhar, M. Goldman, I. Tirosh, et al. 2015. <span>“<span class="nocase"><span>H</span>ighly parallel genome-wide expression profiling of individual cells using nanoliter droplets</span>.”</span> <em>Cell</em> 161 (5): 1202–14.
+</div>
+<div class="csl-entry" id="ref-picelli2014fulllength">
+Picelli, S., O. R. Faridani, A. K. Bjorklund, G. Winberg, S. Sagasser, and R. Sandberg. 2014. <span>“<span class="nocase"><span>F</span>ull-length <span>R</span><span>N</span><span>A</span>-seq from single cells using <span>S</span>mart-seq2</span>.”</span> <em>Nat. Protoc.</em> 9 (1): 171–81.
+</div>
+<div class="csl-entry" id="ref-zeisel2015brain">
+Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. <span>“<span class="nocase"><span>B</span>rain structure. <span>C</span>ell types in the mouse cortex and hippocampus revealed by single-cell <span>R</span><span>N</span><span>A</span>-seq</span>.”</span> <em>Science</em> 347 (6226): 1138–42.
+</div>
+<div class="csl-entry" id="ref-zheng2017massively">
+Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. <span>“<span class="nocase"><span>M</span>assively parallel digital transcriptional profiling of single cells</span>.”</span> <em>Nat. Commun.</em> 8 (January): 14049.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="1">
+<li id="fn1"><p class="parallel"><span class="english" lang="en">
+At this point, you might get the impression that the QC step involves many arbitrary and <em>ad hoc</em> decisions.
+That impression would mostly be correct.
+Better get used to it, there’s going to be a lot more of that in the rest of this book.<a class="footnote-back" href="#fnref1">↩︎</a></span><span class="chinese" lang="zh-Hans">读到这里，你可能觉得质控包含许多武断和<em>因情况临时决定的</em>步骤。这个印象大体没错，最好先习惯一下，本书后面还有不少这类决定。<a class="footnote-back" href="#fnref1">↩︎</a></span></p></li>
+<li id="fn2"><p class="parallel"><span class="english" lang="en">But who knows?<a class="footnote-back" href="#fnref2">↩︎</a></span><span class="chinese" lang="zh-Hans">不过，谁说得准呢？<a class="footnote-back" href="#fnref2">↩︎</a></span></p></li>
+</ol>
+</div>
+<p><a href="https://uniqjade.github.io/single-cell-best-practices-zh/preprocessing-visualization/quality-control/">《单细胞最佳实践》中文版 · 质量控制</a></p></section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-normalization.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/quality-control.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/quality-control.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/quality-control.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>归一化 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="归一化 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="归一化 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-quality-control.html" rel="prev"/>
+<link href="scrapbook-feature-selection.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/normalization.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="normalization" number="2">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 2</span> Normalization<a aria-label="Anchor link to header" class="anchor-section" href="#normalization"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 2 章</span> 归一化</span></h1>
+<div class="section level2 hasAnchor" id="motivation" number="2.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.1</span> 为什么要归一化</span></h2>
+<p class="parallel"><span class="english" lang="en">Large, systematic differences in sequencing coverage between cells are often present in single-cell RNA sequencing datasets <span class="citation">(<a href="#ref-stegle2015computational">Stegle, Teichmann, and Marioni 2015</a>)</span>.
+These are typically caused by variation in the efficiency of various experimental steps (e.g., cDNA capture, PCR amplification) across libraries.
+Normalization removes these differences such that they do not interfere with comparisons of the expression profiles between cells.
+This ensures that any observed heterogeneity or differential expression within the cell population is driven by biology and not technical biases.</span><span class="chinese" lang="zh-Hans">单细胞 RNA 测序数据集中，细胞间的测序覆盖度常存在较大的系统性差异<span class="citation">（<a href="#ref-stegle2015computational">Stegle、Teichmann 和 Marioni 2015</a>）</span>。这通常源于不同文库在各实验步骤中的效率差异，例如 cDNA 捕获和 PCR 扩增。归一化消除这些差异，使它们不干扰细胞间表达谱的比较，从而能把观测到的群体异质性或差异表达归因于生物学差异。</span></p>
+<p class="parallel"><span class="english" lang="en">Here, we’ll focus on scaling normalization, which is the simplest and most commonly used class of normalization strategies.
+This involves dividing all counts for each cell by a cell-specific scaling factor, often called a “size factor” <span class="citation">(<a href="#ref-anders2010differential">Anders and Huber 2010</a>)</span>.
+Our assumption is that any cell-specific bias affects all genes equally by scaling their expected counts in that cell.
+The size factor for each cell represents the estimate of the relative bias in that cell, so division of its counts by its size factor should remove that bias.
+The resulting “normalized expression values” can then be used for downstream analyses such as clustering and dimensionality reduction.</span><span class="chinese" lang="zh-Hans">这里重点介绍按比例缩放的归一化方法，这是最简单也最常用的一类策略。对每个细胞，将全部计数除以该细胞特有的缩放系数，通常称为「尺寸因子」<span class="citation">（<a href="#ref-anders2010differential">Anders 和 Huber 2010</a>）</span>。我们假定某个细胞的偏差对所有基因一视同仁，按同一比例改变它们在该细胞中的期望计数。每个细胞的尺寸因子估计其相对偏差，所以用它作除数应当能消除偏差。得到的「归一化表达值」可用于聚类和降维等下游分析。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="library-size-factors" number="2.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.2</span> Library size factors<a aria-label="Anchor link to header" class="anchor-section" href="#library-size-factors"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.2</span> 基于文库大小的尺寸因子</span></h2>
+<p class="parallel"><span class="english" lang="en">The simplest definition of a size factor is based on the library size for each cell, i.e., the total sum of counts across all genes.
+Larger library sizes are attributed to technical differences in library preparation or sequencing that should be equalized across cells.
+Alternatively, a cell may have a larger library size because it contains more total RNA;
+this is also treated as an uninteresting biological effect that should be normalized away.
+To demonstrate, let’s fetch our old friend, the <span class="citation">Zeisel et al. (<a href="#ref-zeisel2015brain">2015</a>)</span> dataset of the mouse brain:</span><span class="chinese" lang="zh-Hans">定义尺寸因子最简单的做法是使用各细胞的文库大小，即所有基因的计数之和。较大的文库可以归因于文库制备或测序的技术差异，这些差异应在细胞间予以消除。文库较大也可能是因为细胞包含更多总 RNA，这里同样把它视为需要通过归一化消除的非目标生物学效应。仍用熟悉的 <span class="citation">Zeisel et al.（<a href="#ref-zeisel2015brain">2015</a>）</span> 小鼠脑数据集演示。</span></p>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb57-2"><a href="#cb57-2" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>()</span>
+<span id="cb57-3"><a href="#cb57-3" tabindex="-1"></a>is.mito.zeisel <span class="ot">&lt;-</span> <span class="fu">rowData</span>(sce.zeisel)<span class="sc">$</span>featureType<span class="sc">==</span><span class="st">"mito"</span></span>
+<span id="cb57-4"><a href="#cb57-4" tabindex="-1"></a></span>
+<span id="cb57-5"><a href="#cb57-5" tabindex="-1"></a><span class="co"># Performing some QC to set up the dataset prior to normalization. </span></span>
+<span id="cb57-6"><a href="#cb57-6" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb57-7"><a href="#cb57-7" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(</span>
+<span id="cb57-8"><a href="#cb57-8" tabindex="-1"></a>    sce.zeisel,</span>
+<span id="cb57-9"><a href="#cb57-9" tabindex="-1"></a>    <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito.zeisel),</span>
+<span id="cb57-10"><a href="#cb57-10" tabindex="-1"></a>    <span class="at">altexp.proportions=</span><span class="st">"ERCC"</span></span>
+<span id="cb57-11"><a href="#cb57-11" tabindex="-1"></a>)</span>
+<span id="cb57-12"><a href="#cb57-12" tabindex="-1"></a>sce.qc.zeisel <span class="ot">&lt;-</span> sce.qc.zeisel[,sce.qc.zeisel<span class="sc">$</span>keep]</span>
+<span id="cb57-13"><a href="#cb57-13" tabindex="-1"></a>sce.qc.zeisel</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 20006 2866 
+## metadata(1): qc
+## assays(1): counts
+## rownames(20006): Tspan12 Tshz1 ... mt-Rnr1 mt-Nd4l
+## rowData names(1): featureType
+## colnames(2866): 1772071015_C02 1772071017_G12 ... 1772063068_D01
+##   1772066098_A12
+## colData names(14): tissue group # ... subset.proportion.ERCC keep
+## reducedDimNames(0):
+## mainExpName: gene
+## altExpNames(2): repeat ERCC</code></pre>
+<p class="parallel"><span class="english" lang="en">We use the <code>normalizeRnaCounts.se()</code> function to derive library size factors from the column sums of the count matrix.
+This involves centering the library sizes so that the mean size factor across all cells is equal to 1.
+Centering ensures that the normalized expression values are on the same scale as the original counts, which is useful for interpretation.
+We see that the library size factors differ by up to 10-fold across cells (Figure <a href="#fig:norm-histlib">2.1</a>), which is typical of the variability in coverage in scRNA-seq data.</span><span class="chinese" lang="zh-Hans">用 <code>normalizeRnaCounts.se()</code> 函数从计数矩阵的列和推导基于文库大小的尺寸因子。具体做法是对文库大小进行中心化，使所有细胞的平均尺寸因子等于 1。这样可让归一化表达值与原始计数处在相近的尺度上，方便解读。细胞间的尺寸因子最多相差约 10 倍（图 <a href="#fig:norm-histlib">2.1</a>），这是 scRNA-seq 数据中常见的覆盖度波动。</span></p>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" tabindex="-1"></a><span class="co"># As it happens, we get the library sizes for free from the QC metrics, but if</span></span>
+<span id="cb59-2"><a href="#cb59-2" tabindex="-1"></a><span class="co"># we didn't, we could set size.factors=NULL and the function will compute it for us.</span></span>
+<span id="cb59-3"><a href="#cb59-3" tabindex="-1"></a>sce.norm.zeisel <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc.zeisel, <span class="at">size.factors=</span>sce.qc.zeisel<span class="sc">$</span>sum)</span>
+<span id="cb59-4"><a href="#cb59-4" tabindex="-1"></a><span class="fu">summary</span>(sce.norm.zeisel<span class="sc">$</span>sizeFactor)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  0.1676  0.5584  0.8710  1.0000  1.2819  4.1354</code></pre>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a><span class="fu">hist</span>(<span class="fu">log10</span>(sce.norm.zeisel<span class="sc">$</span>sizeFactor), <span class="at">xlab=</span><span class="st">"Log10[Size factor]"</span>, <span class="at">col=</span><span class="st">'grey80'</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:norm-histlib" style="display:block;"></span>
+<img alt="Distribution of size factors derived from the library size in the Zeisel brain dataset." src="assets/scrapbook/normalization_files/figure-html/norm-histlib-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.1: Distribution of size factors derived from the library size in the Zeisel brain dataset.
+</span><span class="chinese" lang="zh-Hans">图 2.1。Zeisel 脑数据集中，基于文库大小的尺寸因子分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Strictly speaking, library size normalization is not correct due to composition bias in the presence of differential expression (DE).
+Imagine that gene <span class="math inline">\(X\)</span> is strongly upregulated in a particular cell, which increases its total RNA content and thus its library size.
+Upon normalization, the increased library size deflates the apparent expression of all other genes in the same cell.
+This results in spurious DE for those genes when compared to other cells that do not upregulate <span class="math inline">\(X\)</span>.
+In practice, library size factors perform well for exploratory scRNA-seq data analyses despite their theoretical inaccuracy:</span><span class="chinese" lang="zh-Hans">严格来说，出现差异表达（DE）时，组成偏倚会使文库大小归一化产生误差。假设某个细胞中的基因 <span class="math inline">\(X\)</span> 强烈上调，提高了总 RNA 含量，使文库变大。归一化时，较大的文库大小会压低该细胞中所有其他基因的表观表达量。与没有上调 <span class="math inline">\(X\)</span> 的细胞相比，这些基因就会呈现虚假的差异表达。虽然理论上存在这一偏差，基于文库大小的尺寸因子在探索性 scRNA-seq 分析中通常表现良好，原因如下。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Composition biases are not introduced if the DE is “balanced”,
+i.e., any upregulation for a subset of genes is cancelled out by the same magnitude of downregulation in a different subset of genes.
+Anecdotally, many perturbations seem to introduce balanced DE, presumably because there are only so many genes that a cell can express at any given time.</span><span class="chinese" lang="zh-Hans">当差异表达是「平衡的」，即一部分基因的上调恰好被另一部分基因同等幅度的下调抵消时，组成偏倚不会出现。经验上，很多扰动似乎都会引起平衡的差异表达，可能因为细胞在某一时刻能表达的基因数量是有限的。</span></li>
+<li class="parallel"><span class="english" lang="en">Gene expression profiles often contain constitutively-expressed genes with large counts, e.g., histones, ribosomal proteins<a class="footnote-ref" href="#fn3" id="fnref3"><sup>3</sup></a>.
+These stabilize the library sizes in the presence of imbalanced DE.</span><span class="chinese" lang="zh-Hans">基因表达谱通常包含计数很高且组成型表达的基因，例如编码组蛋白和核糖体蛋白的基因<a class="footnote-ref" href="#fn3"><sup>3</sup></a>。即使差异表达不平衡，这些基因也能稳定文库大小。</span></li>
+<li class="parallel"><span class="english" lang="en">Composition biases do not usually affect the partitioning of cells into clusters (Chapter <a href="scrapbook-clustering.html#clustering">6</a>).
+If the DE was strong enough to introduce a significant composition bias, it is also strong enough to separate the cell subpopulations during clustering.</span><span class="chinese" lang="zh-Hans">组成偏倚通常不会影响细胞的聚类划分（第 <a href="scrapbook-clustering.html#clustering">6</a> 章）。如果差异表达强到足以产生明显的组成偏倚，通常也强到能在聚类时分开各个细胞亚群。</span></li>
+<li class="parallel"><span class="english" lang="en">Experience from bulk RNA-seq suggests that composition biases are actually quite small, typically introducing a spurious 10-20% difference in expression.
+This is negligible compared to the order-of-magnitude fold-changes for the marker genes (Chapter <a href="scrapbook-marker-detection.html#marker-detection">7</a>).</span><span class="chinese" lang="zh-Hans">bulk RNA-seq 的经验表明，组成偏倚往往很小，通常造成约 10% 至 20% 的虚假表达差异。与标记基因动辄成数量级的倍数变化相比（第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章），这一幅度很小。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">If we really want to remove composition biases, we’ll need to use more sophisticated methods <span class="citation">(<a href="#ref-robinson2010scaling">Robinson and Oshlack 2010</a>; <a href="#ref-anders2010differential">Anders and Huber 2010</a>; <a href="#ref-lun2016pooling">A. T. Lun, Bach, and Marioni 2016</a>)</span>.
+But it’s probably not worth it<a class="footnote-ref" href="#fn4" id="fnref4"><sup>4</sup></a>.</span><span class="chinese" lang="zh-Hans">如果确实要消除组成偏倚，就需要使用更复杂的方法<span class="citation">（<a href="#ref-robinson2010scaling">Robinson 和 Oshlack 2010</a>；<a href="#ref-anders2010differential">Anders 和 Huber 2010</a>；<a href="#ref-lun2016pooling">A. T. Lun、Bach 和 Marioni 2016</a>）</span>。但实际收益可能有限<a class="footnote-ref" href="#fn4"><sup>4</sup></a>。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="normalized-expression-values" number="2.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.3</span> Normalized expression values<a aria-label="Anchor link to header" class="anchor-section" href="#normalized-expression-values"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.3</span> 归一化表达值</span></h2>
+<div class="section level3 hasAnchor" id="norm-transformation" number="2.3.1">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.3.1</span> Scaling and log-transforming<a aria-label="Anchor link to header" class="anchor-section" href="#norm-transformation"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.3.1</span> 缩放和对数变换</span></h3>
+<p class="parallel"><span class="english" lang="en">The <code>normalizeRnaCounts.se()</code> function uses the size factors to compute normalized expression values from the count matrix.
+This is done by dividing all counts for each cell with its corresponding size factor and then applying a log-transformation.
+These (log-transformed) normalized expression values will be the basis of our downstream analyses in the following chapters.</span><span class="chinese" lang="zh-Hans"><code>normalizeRnaCounts.se()</code> 函数使用尺寸因子，根据计数矩阵计算归一化表达值。先将每个细胞的所有计数除以对应的尺寸因子，再做对数变换。后续章节的下游分析将以这些经过对数变换的归一化表达值为基础。</span></p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" tabindex="-1"></a><span class="fu">logcounts</span>(sce.norm.zeisel)</span></code></pre></div>
+<pre><code>## &lt;20006 x 2866&gt; sparse LogNormalizedMatrix object of type "double":
+##          1772071015_C02 1772071017_G12 ... 1772063068_D01 1772066098_A12
+##  Tspan12      0.0000000      0.0000000   .              0              0
+##    Tshz1      1.6139535      0.7411389   .              0              0
+##   Fnbp1l      1.6139535      0.7411389   .              0              0
+## Adamts15      0.0000000      0.0000000   .              0              0
+##   Cldn12      0.7544300      0.7411389   .              0              0
+##      ...              .              .   .              .              .
+##   mt-Co2       5.512629       6.047342   .       7.930569       7.176952
+##   mt-Co1       5.714860       6.239091   .       8.339569       6.645379
+##  mt-Rnr2       6.775320       7.780752   .       9.215748       7.486956
+##  mt-Rnr1       4.478707       5.909090   .       7.274070       5.917989
+##  mt-Nd4l       3.311873       3.378640   .       5.816615       3.987852</code></pre>
+<p class="parallel"><span class="english" lang="en">The log-transformation is useful as the difference between log-values is an estimate of the log-fold change in normalized expression.
+When comparing expression values, log-fold changes are usually preferable to absolute differences in expression.
+For example, which one is more interesting - a gene that is expressed at an average count of 50 in cell type <span class="math inline">\(A\)</span> and 10 in cell type <span class="math inline">\(B\)</span>,
+or a gene that is expressed at an average count of 1100 in <span class="math inline">\(A\)</span> and 1000 in <span class="math inline">\(B\)</span>?
+Hopefully, we can all agree that the former is more interesting for explaining differences between <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>.
+Our interpretation of the difference in log-values is important in downstream procedures based on distances between cells, which includes many clustering and dimensionality reduction algorithms.
+By operating on log-transformed data, we ensure that the distances reflect log-fold changes in expression,
+e.g., the Euclidean distance between two cells is the root of the sum of squared log-fold changes across all genes.</span><span class="chinese" lang="zh-Hans">对数变换的好处是，对数值之差可以估计归一化表达量的对数倍数变化。比较表达值时，对数倍数变化通常比表达绝对差值更有意义。举个例子，一个基因在细胞类型 <span class="math inline">\(A\)</span> 和 <span class="math inline">\(B\)</span> 中的平均计数分别为 50 和 10，另一个基因在 <span class="math inline">\(A\)</span> 和 <span class="math inline">\(B\)</span> 中的平均计数分别为 1,100 和 1,000。要解释 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(B\)</span> 的差异，通常第一个基因更值得关注。正确理解对数值之差对于基于细胞间距离的下游方法很重要，包括许多聚类和降维算法。在对数变换后的数据上计算，可以让距离反映表达量的对数倍数变化。例如，两个细胞间的欧氏距离等于各基因对数倍数变化的平方和再开平方。</span></p>
+<p class="parallel"><span class="english" lang="en">During the log-transformation, <code>normalizeRnaCounts.se()</code> will add a pseudo-count to avoid undefined values at zero counts.
+This addition has the side effect of shrinking log-fold changes between cells towards zero for low-abundance genes.
+For example, given a pseudo-count of 1, the estimated log-fold change between normalized expression values of 1 and 2 would be <span class="math inline">\(\log_2((2 + 1)/(1 + 1)) \approx 0.58\)</span>,
+while the log-fold change between normalized expression values of 10 and 20 would be <span class="math inline">\(\log_2((20 + 1)/(10 + 1)) \approx 0.93\)</span>.
+Shrinkage is desirable as it reduces the influence of log-differences derived from low counts, which are less reliable due to random sampling noise.
+By comparison, genes with larger counts are less affected by the addition of the pseudo-count and will contribute more to the distances between cells.
+A pseudo-count of 1 is common for the pragmatic reason that it preserves sparsity, i.e., zeroes in the input remain zeroes after transformation.
+However, larger values can also be used for greater shrinkage if low-abundance genes are problematic <span class="citation">(<a href="#ref-lun2018overcoming">A. Lun 2018</a>)</span>.</span><span class="chinese" lang="zh-Hans">取对数时，<code>normalizeRnaCounts.se()</code> 会加一个伪计数，避免计算零的对数。加入伪计数也会把低丰度基因在细胞间的对数倍数变化向零收缩。例如，伪计数为 1 时，归一化表达量 1 和 2 之间估计的对数倍数变化为 <span class="math inline">\(\log_2((2 + 1)/(1 + 1)) \approx 0.58\)</span>，而 10 和 20 之间为 <span class="math inline">\(\log_2((20 + 1)/(10 + 1)) \approx 0.93\)</span>。这种收缩可减弱低计数的影响，其对数差值受随机抽样噪声影响较大，可靠性较低。计数较大的基因较少受伪计数影响，因此对细胞间距离的贡献较大。常用伪计数 1 有一个实际理由，即能保留稀疏性，输入为零的值在变换后仍为零。如果低丰度基因带来的问题较为严重，也可用更大的伪计数来加强收缩<span class="citation">（<a href="#ref-lun2018overcoming">A. Lun 2018</a>）</span>。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="norm-centering" number="2.3.2">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.3.2</span> Why center the size factors?<a aria-label="Anchor link to header" class="anchor-section" href="#norm-centering"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.3.2</span> 为什么要中心化尺寸因子？</span></h3>
+<p class="parallel"><span class="english" lang="en">As previously mentioned, centering ensures that the normalized expression values are on roughly the same scale as the original counts for easier interpretation.
+For example, Figure <a href="#fig:zeisel-demo-snap25">2.2</a> shows that interneurons have a median <em>Snap25</em> log-expression from 5 - 6;
+this roughly translates to an original count of 30 - 60 UMIs in each cell, which gives us some confidence that it is actually expressed.
+This relationship to the original data would be less obvious if the centering were not performed.</span><span class="chinese" lang="zh-Hans">如前所述，中心化使归一化表达值与原始计数大致处在同一尺度，方便解读。例如，图 <a href="#fig:zeisel-demo-snap25">2.2</a> 中，中间神经元的 <em>Snap25</em> 对数表达中位数在 5 到 6 之间，大致对应每个细胞原始计数为 30 到 60 个 UMI。这让我们更有把握认为该基因确实有表达。省去中心化后，就更难看出表达值与原始数据的关系。</span></p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb64-2"><a href="#cb64-2" tabindex="-1"></a><span class="fu">plotExpression</span>(sce.norm.zeisel, <span class="at">x=</span><span class="st">"level1class"</span>, <span class="at">features=</span><span class="st">"Snap25"</span>, <span class="at">colour=</span><span class="st">"level1class"</span>) <span class="sc">+</span></span>
+<span id="cb64-3"><a href="#cb64-3" tabindex="-1"></a>    <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:zeisel-demo-snap25" style="display:block;"></span>
+<img alt="Distribution of log-expression values for _Snap25_ in each cell type of the Zeisel brain dataset." src="assets/scrapbook/normalization_files/figure-html/zeisel-demo-snap25-1.png" width="768"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.2: Distribution of log-expression values for <em>Snap25</em> in each cell type of the Zeisel brain dataset.
+</span><span class="chinese" lang="zh-Hans">图 2.2。Zeisel 脑数据集中，<em>Snap25</em> 在各细胞类型中的对数表达值分布。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Centering also ensures that the effect of the pseudo-count decreases with greater sequencing coverage across the dataset.
+Because we preserve the scale of the input data, the normalized expression values will increase with deeper coverage while the pseudo-count remains the same.
+This reduces the shrinkage effect and improves the accuracy of the log-fold changes between cells.
+Which is important, because otherwise, why would we invest in deeper sequencing if our analysis won’t take advantage of it?</span><span class="chinese" lang="zh-Hans">中心化还可使伪计数的影响随数据集的测序覆盖度提高而减弱。由于保留了输入数据的尺度，提高测序覆盖度会使归一化表达值增大，而伪计数保持固定。这会减弱收缩，提高细胞间对数倍数变化估计的准确性。既然为更深的测序投入了资源，分析也该能利用这些额外信息。</span></p>
+<p class="parallel"><span class="english" lang="en">For comparison, consider the situation where we applied a constant pseudo-count to some counts-per-million (CPM)-like measure.
+The accuracy of the subsequent log-fold changes would never improve regardless of how much additional sequencing was performed;
+scaling to a constant library size of a million means that the pseudo-count will have the same shrinkage effect for all datasets.
+The same criticism applies to popular metrics like the “counts-per-10K” used in, e.g., <em><a href="https://CRAN.R-project.org/package=seurat">seurat</a></em>.
+Personally, we rarely use CPM-like measures in scRNA-seq analyses;
+they are occasionally convenient for rough comparisons between datasets that were processed separately,
+but in such cases, normalization is the least of our problems (Chapter <a href="scrapbook-batch-correction.html#batch-correction">8</a>).</span><span class="chinese" lang="zh-Hans">假如对类似每百万计数（CPM）的指标加一个固定的伪计数，会怎样？测序再深，得到的对数倍数变化也不会因此更准确。把文库大小统一缩放到一百万，意味着伪计数在各数据集中具有相同的收缩效应。这个问题同样适用于 <em><a href="https://CRAN.R-project.org/package=seurat">Seurat</a></em> 等所用的「每万计数」。我们很少在 scRNA-seq 分析中使用类似 CPM 的指标。它偶尔可用于粗略比较分别处理的数据集，但这时归一化往往只是诸多问题中较小的一个（第 <a href="scrapbook-batch-correction.html#batch-correction">8</a> 章）。</span></p>
+</div>
+<div class="section level3 hasAnchor" id="comments-on-other-transformations" number="2.3.3">
+<h3 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.3.3</span> Comments on other transformations<a aria-label="Anchor link to header" class="anchor-section" href="#comments-on-other-transformations"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.3.3</span> 其他变换</span></h3>
+<p class="parallel"><span class="english" lang="en">We might see a variety of other transformations in the wild:</span><span class="chinese" lang="zh-Hans">实际分析中还会遇到以下几种变换。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">The square root, which is the variance stabilizing transformation for Poisson-distributed counts.
+This is motivated by the observation that sequencing noise is typically Poisson-distributed <span class="citation">(<a href="#ref-marioni2008rnaseq">Marioni et al. 2008</a>)</span>.
+In practice, this transformation gives too much weight to small differences at high-abundance genes.</span><span class="chinese" lang="zh-Hans">平方根变换。对服从泊松分布的计数，这是稳定方差的变换。采用它的依据是测序噪声往往服从泊松分布<span class="citation">（<a href="#ref-marioni2008rnaseq">Marioni et al. 2008</a>）</span>。但实际应用中，它会给高丰度基因的微小差异赋予过高的权重。</span></li>
+<li class="parallel"><span class="english" lang="en">The inverse hyperbolic sine (arcsinh), which is very similar to the log-transformation on non-negative values.
+This is commonly used in flow cytometry<a class="footnote-ref" href="#fn5" id="fnref5"><sup>5</sup></a> as it handles negative values after compensation.
+The main practical difference for scRNA-seq is a larger initial jump from zero to non-zero values.</span><span class="chinese" lang="zh-Hans">反双曲正弦变换（arcsinh）。作用于非负值时，它与对数变换很相似。流式细胞术常用这一变换<a class="footnote-ref" href="#fn5"><sup>5</sup></a>，因为它能处理补偿后出现的负值。对 scRNA-seq 而言，实际上的主要区别是从零到非零值的变化更陡。</span></li>
+<li class="parallel"><span class="english" lang="en">Variance-stabilizing transformations such as <code>DESeq2::vst()</code> or <em><a href="https://CRAN.R-project.org/package=sctransform">sctransform</a></em>, which aim to remove the mean-variance dependency in (sc)RNA-seq count data.
+This ensures that genes of varying abundance contribute equally to downstream analyses.
+However, stabilization is challenging in heterogeneous datasets where biological variation interferes with the distributional assumptions of these methods.</span><span class="chinese" lang="zh-Hans">使方差稳定的变换，例如 <code>DESeq2::vst()</code> 或 <em><a href="https://CRAN.R-project.org/package=sctransform">sctransform</a></em>。它们旨在消除（单细胞）RNA-seq 计数中的均值与方差依赖关系，使不同丰度的基因对下游分析贡献相当。但在异质性较高的数据中，生物学变异会干扰这些方法的分布假设，很难使方差稳定。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">In practice, the log-transformation is a good default choice due to its simplicity and interpretability, and is what we will be using for all downstream analyses.</span><span class="chinese" lang="zh-Hans">对数变换简单易懂，适合作为默认方法，后续分析都将使用它。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="blocking-on-experimental-batches" number="2.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.4</span> Blocking on experimental batches<a aria-label="Anchor link to header" class="anchor-section" href="#blocking-on-experimental-batches"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.4</span> 按实验批次分组</span></h2>
+<p class="parallel"><span class="english" lang="en">Sometimes, our dataset consists of multiple batches of cells that were generated at different sequencing depths.
+Library size normalization is still applicable but some care is required if the coverage differs dramatically between batches.
+To illustrate, let’s look at two brain datasets generated with different scRNA-seq technologies <span class="citation">(<a href="#ref-zeisel2015brain">Zeisel et al. 2015</a>; <a href="#ref-tasic2016adult">Tasic et al. 2016</a>)</span>
+where the average library sizes differ by several orders of magnitude (Figure <a href="#fig:norm-batch">2.3</a>).
+If we scaled up the Zeisel counts by ~100-fold, their normalized expression values would become much larger than the usual pseudo-count.
+This would weaken the shrinkage effect (Section <a href="#norm-transformation">2.3.1</a>) and increase the impact of random noise on the various log-value calculations.</span><span class="chinese" lang="zh-Hans">有时数据集包含多个细胞批次，其测序深度不同。此时仍可按文库大小归一化，但各批次覆盖度差别极大时，需要格外留意。以使用不同 scRNA-seq 技术生成的两个脑数据集为例<span class="citation">（<a href="#ref-zeisel2015brain">Zeisel et al. 2015</a>；<a href="#ref-tasic2016adult">Tasic et al. 2016</a>）</span>，两者的平均文库大小相差几个数量级（图 <a href="#fig:norm-batch">2.3</a>）。如果把 Zeisel 的计数放大约 100 倍，归一化表达值就会远大于常用的伪计数。这会减弱收缩效应（第 <a href="#norm-transformation">2.3.1</a> 节），使随机噪声对各种对数值计算的影响增大。</span></p>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb65-2"><a href="#cb65-2" tabindex="-1"></a>sce.tasic <span class="ot">&lt;-</span> <span class="fu">TasicBrainData</span>()</span>
+<span id="cb65-3"><a href="#cb65-3" tabindex="-1"></a>common.brain <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">rownames</span>(sce.zeisel), <span class="fu">rownames</span>(sce.tasic))</span>
+<span id="cb65-4"><a href="#cb65-4" tabindex="-1"></a>sce.brain <span class="ot">&lt;-</span> <span class="fu">combineCols</span>(sce.zeisel[common.brain,], sce.tasic[common.brain,])</span>
+<span id="cb65-5"><a href="#cb65-5" tabindex="-1"></a>sce.brain<span class="sc">$</span>study <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"zeisel"</span>, <span class="st">"tasic"</span>), <span class="fu">c</span>(<span class="fu">ncol</span>(sce.zeisel), <span class="fu">ncol</span>(sce.tasic)))</span>
+<span id="cb65-6"><a href="#cb65-6" tabindex="-1"></a></span>
+<span id="cb65-7"><a href="#cb65-7" tabindex="-1"></a><span class="co"># Batch-specific filters, as discussed in the QC chapter.</span></span>
+<span id="cb65-8"><a href="#cb65-8" tabindex="-1"></a><span class="co"># Tasic doesn't have mitochondrial genes so we'll skip that. </span></span>
+<span id="cb65-9"><a href="#cb65-9" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb65-10"><a href="#cb65-10" tabindex="-1"></a>sce.qc.brain <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce.brain, <span class="at">subsets=</span><span class="fu">list</span>(), <span class="at">block=</span>sce.brain<span class="sc">$</span>study)</span>
+<span id="cb65-11"><a href="#cb65-11" tabindex="-1"></a>sce.qc.brain <span class="ot">&lt;-</span> sce.qc.brain[,sce.qc.brain<span class="sc">$</span>keep]</span>
+<span id="cb65-12"><a href="#cb65-12" tabindex="-1"></a></span>
+<span id="cb65-13"><a href="#cb65-13" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb65-14"><a href="#cb65-14" tabindex="-1"></a><span class="fu">plotColData</span>(sce.qc.brain, <span class="at">x=</span><span class="st">'study'</span>, <span class="at">y=</span><span class="st">'sum'</span>) <span class="sc">+</span> <span class="fu">scale_y_log10</span>()</span></code></pre></div>
+<div class="figure"><span id="fig:norm-batch" style="display:block;"></span>
+<img alt="Distribution of library sizes for the Tasic and Zeisel brain datasets. Each point represents a cell, separated by the study of origin." src="assets/scrapbook/normalization_files/figure-html/norm-batch-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.3: Distribution of library sizes for the Tasic and Zeisel brain datasets. Each point represents a cell, separated by the study of origin.
+</span><span class="chinese" lang="zh-Hans">图 2.3。Tasic 和 Zeisel 脑数据集的文库大小分布。每个点代表一个细胞，按其来源研究分组。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">A more conservative approach is to scale down all batches to match the coverage of the lowest-coverage batch.
+We specify the study of origin for each cell in <code>block=</code>, which adjusts the size factors to scale the Tasic cells down to the average coverage of the Zeisel cells (Figure <a href="#fig:norm-batch-sf">2.4</a>).
+This avoids amplication of sampling noise at the cost of greater shrinkage of the Tasic counts to match that of the Zeisel data.
+In effect, we’re forgoing some of the improved accuracy offered by deeper coverage in the Tasic study to make it more comparable to the low-coverage Zeisel study.
+Hopefully, there should still be plenty of biological signal in higher-abundance genes that are less affected by shrinkage.</span><span class="chinese" lang="zh-Hans">较为稳妥的做法是将所有批次下调到覆盖度最低的批次的水平。用 <code>block=</code> 指定每个细胞的来源研究，函数就会调整尺寸因子，把 Tasic 细胞缩放到 Zeisel 细胞的平均覆盖度（图 <a href="#fig:norm-batch-sf">2.4</a>）。这能避免放大抽样噪声，代价是增强了 Tasic 计数的收缩，使其与 Zeisel 数据的收缩程度相当。实际上，我们牺牲了 Tasic 研究凭借高覆盖度获得的部分估计精度，使两个研究的数据更便于比较。受收缩影响较小的高丰度基因应该仍保有相当多的生物学信号。</span></p>
+<!---
+Technically, scaling down would deflate the Poisson noise, so we're not completely matching the variance properties of the low-coverage dataset.
+(You'd have to downsample and/or artificially introduce extra Poisson noise to get them to match, which sounds unappealing.) 
+The important thing is the log-fold change between subpopulations, and even though we sacrifice accuracy when we scale down, at least they're consistent between datasets.
+
+Size factors << 1 also inflate the biases due to log-transformation, while size factors >> 1 shrink towards zero and avoid this (see equations in Lun 2018).
+So scaling down also reduces inconsistencies between datasets due to differences in the transformation bias at different size factors.
+--->
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" tabindex="-1"></a>sce.norm.brain <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(</span>
+<span id="cb66-2"><a href="#cb66-2" tabindex="-1"></a>    sce.qc.brain, </span>
+<span id="cb66-3"><a href="#cb66-3" tabindex="-1"></a>    <span class="at">size.factors=</span>sce.qc.brain<span class="sc">$</span>sum,</span>
+<span id="cb66-4"><a href="#cb66-4" tabindex="-1"></a>    <span class="at">block=</span>sce.qc.brain<span class="sc">$</span>study</span>
+<span id="cb66-5"><a href="#cb66-5" tabindex="-1"></a>)</span>
+<span id="cb66-6"><a href="#cb66-6" tabindex="-1"></a></span>
+<span id="cb66-7"><a href="#cb66-7" tabindex="-1"></a><span class="fu">plotColData</span>(sce.norm.brain, <span class="at">x=</span><span class="st">'study'</span>, <span class="at">y=</span><span class="st">'sizeFactor'</span>) <span class="sc">+</span> </span>
+<span id="cb66-8"><a href="#cb66-8" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept=</span><span class="dv">1</span>, <span class="at">linetype=</span><span class="st">"dashed"</span>, <span class="at">color=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb66-9"><a href="#cb66-9" tabindex="-1"></a>    <span class="fu">scale_y_log10</span>()</span></code></pre></div>
+<div class="figure"><span id="fig:norm-batch-sf" style="display:block;"></span>
+<img alt="Distribution of block-centered size factors for the Tasic and Zeisel brain datasets. Each point represents a cell, separated by the study of origin." src="assets/scrapbook/normalization_files/figure-html/norm-batch-sf-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.4: Distribution of block-centered size factors for the Tasic and Zeisel brain datasets. Each point represents a cell, separated by the study of origin.
+</span><span class="chinese" lang="zh-Hans">图 2.4。Tasic 和 Zeisel 脑数据集按分组中心化后得到的尺寸因子分布。每个点代表一个细胞，按其来源研究分组。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Note that our batch-aware normalization is not the same as batch correction.
+The former will only remove scaling biases between cells whereas the latter considers more potential axes of uninteresting variation between batches.
+For example, differences in processing of one batch may result in more or less activity in certain pathways that cannot be removed with per-cell scaling factors.
+Normalization with <code>block=</code> is still helpful as it eliminates one of the differences between batches,
+but it usually needs to be followed by more sophisticated methods (Chapter <a href="scrapbook-batch-correction.html#batch-correction">8</a>) to avoid batch effects in later analysis steps.</span><span class="chinese" lang="zh-Hans">这种考虑批次的归一化只消除细胞间的比例缩放偏差。批次校正还会处理批次之间其他维度的非目标变异。例如，某个批次采用不同的处理方式，可能改变特定通路的活性，单靠每个细胞的缩放系数无法消除这种变化。用 <code>block=</code> 指定分组仍有用处，因为它消除了批次间的一类差异。通常还需要接着应用更复杂的方法（第 <a href="scrapbook-batch-correction.html#batch-correction">8</a> 章），以免批次效应影响后续分析。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="normalization-by-spike-ins" number="2.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.5</span> Normalization by spike-ins<a aria-label="Anchor link to header" class="anchor-section" href="#normalization-by-spike-ins"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.5</span> 用外源加标归一化</span></h2>
+<p class="parallel"><span class="english" lang="en">Occasionally, we might come across an scRNA-seq dataset with spike-in counts, which gives us the opportunity to perform spike-in normalization <span class="citation">(<a href="#ref-lun2017assessing">A. T. L. Lun et al. 2017</a>)</span><a class="footnote-ref" href="#fn6" id="fnref6"><sup>6</sup></a>.
+This assumes that (i) the same amount of spike-in RNA was added to each cell and (ii) the spike-in transcripts respond to experimental biases in the same relative manner as endogenous genes.
+Thus, any systematic difference in the coverage of the spike-in transcripts can attributed to cell-specific biases, e.g., in capture efficiency or sequencing depth.
+To remove these biases, we equalize spike-in coverage across cells by scaling with “spike-in size factors”.</span><span class="chinese" lang="zh-Hans">偶尔会遇到含外源加标计数的 scRNA-seq 数据集，这时可以做外源加标归一化<span class="citation">（<a href="#ref-lun2017assessing">A. T. L. Lun et al. 2017</a>）</span><a class="footnote-ref" href="#fn6"><sup>6</sup></a>。该方法假定每个细胞加入了同等数量的外源加标 RNA，而且实验偏差对外源加标转录本和内源基因的相对影响相同。因此，外源加标转录本覆盖度的系统性差异可归因于细胞间的偏差，例如捕获效率或测序深度不同。用「外源加标尺寸因子」缩放，可以让细胞之间的外源加标覆盖度相等，从而去除偏差。</span></p>
+<p class="parallel"><span class="english" lang="en">Let’s demonstrate on a scRNA-seq dataset of T cells after stimulation with T cell receptor ligands of varying affinity <span class="citation">(<a href="#ref-richard2018tcell">Richard et al. 2018</a>)</span>.
+We compute the total count across all spike-in transcripts in each cell and center them to a mean of 1 across all cells (see Section <a href="#norm-centering">2.3.2</a>) to obtain spike-in size factors.
+We scale each cell’s counts by its corresponding spike-in size factor to generate normalized expression values.
+For convenience, this entire process is handled by the <code>normalizeRnaCountsWithSpikeIns.se()</code> function.</span><span class="chinese" lang="zh-Hans">这里用一个 T 细胞 scRNA-seq 数据集演示，其中细胞由亲和力不同的 T 细胞受体配体刺激<span class="citation">（<a href="#ref-richard2018tcell">Richard et al. 2018</a>）</span>。先计算每个细胞所有外源加标转录本的总计数，在所有细胞中中心化使均值为 1（见第 <a href="#norm-centering">2.3.2</a> 节），得到外源加标尺寸因子。用各细胞相应的尺寸因子缩放计数，就得到归一化表达值。为方便起见，这一整套过程由 <code>normalizeRnaCountsWithSpikeIns.se()</code> 函数完成。</span></p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb67-2"><a href="#cb67-2" tabindex="-1"></a>sce.richard <span class="ot">&lt;-</span> <span class="fu">RichardTCellData</span>()</span>
+<span id="cb67-3"><a href="#cb67-3" tabindex="-1"></a></span>
+<span id="cb67-4"><a href="#cb67-4" tabindex="-1"></a><span class="co"># For brevity, we'll just re-use the authors' QC calls.</span></span>
+<span id="cb67-5"><a href="#cb67-5" tabindex="-1"></a>sce.qc.richard <span class="ot">&lt;-</span> sce.richard[,sce.richard<span class="sc">$</span><span class="st">`</span><span class="at">single cell quality</span><span class="st">`</span><span class="sc">==</span><span class="st">"OK"</span>]</span>
+<span id="cb67-6"><a href="#cb67-6" tabindex="-1"></a>sce.qc.richard</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 46603 528 
+## metadata(0):
+## assays(1): counts
+## rownames(46603): ENSMUSG00000102693 ENSMUSG00000064842 ...
+##   ENSMUSG00000096730 ENSMUSG00000095742
+## rowData names(0):
+## colnames(528): SLX-12611.N701_S502. SLX-12611.N702_S502. ...
+##   SLX-12612.i712_i522. SLX-12612.i714_i522.
+## colData names(13): age individual ... stimulus time
+## reducedDimNames(0):
+## mainExpName: endogenous
+## altExpNames(1): ERCC</code></pre>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a><span class="co"># The spike-in counts are stored in an alternative experiment.</span></span>
+<span id="cb69-2"><a href="#cb69-2" tabindex="-1"></a><span class="fu">altExp</span>(sce.qc.richard, <span class="st">"ERCC"</span>)</span></code></pre></div>
+<pre><code>## class: SingleCellExperiment 
+## dim: 92 528 
+## metadata(0):
+## assays(1): counts
+## rownames(92): ERCC-00002 ERCC-00003 ... ERCC-00170 ERCC-00171
+## rowData names(3): subgroup concentration molecules
+## colnames(528): SLX-12611.N701_S502. SLX-12611.N702_S502. ...
+##   SLX-12612.i712_i522. SLX-12612.i714_i522.
+## colData names(0):
+## reducedDimNames(0):
+## mainExpName: NULL
+## altExpNames(0):</code></pre>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb71-2"><a href="#cb71-2" tabindex="-1"></a>sce.spikenorm.richard <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCountsWithSpikeIns.se</span>(</span>
+<span id="cb71-3"><a href="#cb71-3" tabindex="-1"></a>    sce.qc.richard,</span>
+<span id="cb71-4"><a href="#cb71-4" tabindex="-1"></a>    <span class="at">spike.altexps=</span><span class="st">"ERCC"</span>, <span class="co"># compute spike-in factors with the ERCC counts.</span></span>
+<span id="cb71-5"><a href="#cb71-5" tabindex="-1"></a>    <span class="at">use.spike.ins.for.endogenous=</span><span class="cn">TRUE</span> <span class="co"># use spike-in factors on the endogenous genes.</span></span>
+<span id="cb71-6"><a href="#cb71-6" tabindex="-1"></a>)</span>
+<span id="cb71-7"><a href="#cb71-7" tabindex="-1"></a></span>
+<span id="cb71-8"><a href="#cb71-8" tabindex="-1"></a>spike.factor.richard <span class="ot">&lt;-</span> sce.spikenorm.richard<span class="sc">$</span>sizeFactor</span>
+<span id="cb71-9"><a href="#cb71-9" tabindex="-1"></a><span class="fu">summary</span>(spike.factor.richard)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  0.1247  0.4282  0.6274  1.0000  1.0699 23.3161</code></pre>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" tabindex="-1"></a><span class="fu">hist</span>(<span class="fu">log10</span>(spike.factor.richard), <span class="at">xlab=</span><span class="fu">expression</span>(<span class="st">'Log'</span>[<span class="dv">10</span>]<span class="sc">*</span><span class="st">'(Size factor)'</span>), <span class="at">col=</span><span class="st">'grey80'</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:norm-histlib-spike" style="display:block;"></span>
+<img alt="Distribution of size factors derived from the library size in the Richard T cell dataset." src="assets/scrapbook/normalization_files/figure-html/norm-histlib-spike-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.5: Distribution of size factors derived from the library size in the Richard T cell dataset.
+</span><span class="chinese" lang="zh-Hans">图 2.5。Richard T 细胞数据集中，外源加标尺寸因子的分布。</span></p><p class="translator-note"><strong>译注</strong>　图 2.5 的直方图使用 <code>spike.factor.richard</code>，画的是外源加标尺寸因子。</p>
+</div>
+<p class="parallel"><span class="english" lang="en">Practically, spike-in normalization should be used if differences in the total RNA content between cells are of interest and must be preserved in downstream analyses.
+For a given cell, an increase in its overall amount of endogenous RNA will not increase its spike-in size factor.
+This ensures that the effects of total RNA content on expression across the population will not be removed upon scaling.
+By comparison, library size normalization will consider any change in total RNA content as part of the bias and remove it.</span><span class="chinese" lang="zh-Hans">如果关注细胞间总 RNA 含量的差异，并希望下游分析保留这种差异，应采用外源加标归一化。给定细胞的内源 RNA 总量增加时，其外源加标尺寸因子不会随之增大，缩放时因而可以保留总 RNA 含量对群体表达的影响。按文库大小归一化时，总 RNA 含量的变化会计入偏差并被消除。</span></p>
+<p class="parallel"><span class="english" lang="en">The differences between these two normalization strategies are illustrated in Figure <a href="#fig:norm-spike-t">2.6</a>.
+The spike-in and library size factors are positively correlated within each treatment condition,
+indicating that they are capturing similar technical biases in sequencing depth and capture efficiency.
+However, increasing stimulation of the T cell receptor (in terms of increasing affinity or time) results in a decrease in the spike-in factors relative to the library size factors.
+This is consistent with an increase in total RNA content during stimulation, which increases the coverage of endogenous genes at the expense of the spike-in transcripts.</span><span class="chinese" lang="zh-Hans">图 <a href="#fig:norm-spike-t">2.6</a> 展示了两种归一化策略的差异。在每种处理条件内，外源加标尺寸因子与基于文库大小的尺寸因子呈正相关，表明两种因子捕捉到了相近的测序深度和捕获效率偏差。但当 T 细胞受体所受刺激增强时，例如提高配体亲和力或延长刺激时间，外源加标尺寸因子会相对于基于文库大小的尺寸因子减小。这与刺激期间总 RNA 含量增长的解释相符。内源基因覆盖度上升，外源加标转录本所占的测序份额随之降低。</span></p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" tabindex="-1"></a><span class="co"># Performing library size normalization for comparison. </span></span>
+<span id="cb74-2"><a href="#cb74-2" tabindex="-1"></a>sce.libnorm.richard <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc.richard)</span>
+<span id="cb74-3"><a href="#cb74-3" tabindex="-1"></a>lib.factor.richard <span class="ot">&lt;-</span> sce.libnorm.richard<span class="sc">$</span>sizeFactor</span>
+<span id="cb74-4"><a href="#cb74-4" tabindex="-1"></a>to.plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb74-5"><a href="#cb74-5" tabindex="-1"></a>    <span class="at">LibFactor=</span>lib.factor.richard,</span>
+<span id="cb74-6"><a href="#cb74-6" tabindex="-1"></a>    <span class="at">SpikeFactor=</span>spike.factor.richard,</span>
+<span id="cb74-7"><a href="#cb74-7" tabindex="-1"></a>    <span class="at">Stimulus=</span>sce.qc.richard<span class="sc">$</span>stimulus, </span>
+<span id="cb74-8"><a href="#cb74-8" tabindex="-1"></a>    <span class="at">Time=</span>sce.qc.richard<span class="sc">$</span>time</span>
+<span id="cb74-9"><a href="#cb74-9" tabindex="-1"></a>)</span>
+<span id="cb74-10"><a href="#cb74-10" tabindex="-1"></a></span>
+<span id="cb74-11"><a href="#cb74-11" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb74-12"><a href="#cb74-12" tabindex="-1"></a><span class="fu">ggplot</span>(to.plot, <span class="fu">aes</span>(<span class="at">x=</span>LibFactor, <span class="at">y=</span>SpikeFactor, <span class="at">color=</span>Time)) <span class="sc">+</span></span>
+<span id="cb74-13"><a href="#cb74-13" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb74-14"><a href="#cb74-14" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Stimulus) <span class="sc">+</span></span>
+<span id="cb74-15"><a href="#cb74-15" tabindex="-1"></a>    <span class="fu">scale_x_log10</span>() <span class="sc">+</span> </span>
+<span id="cb74-16"><a href="#cb74-16" tabindex="-1"></a>    <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb74-17"><a href="#cb74-17" tabindex="-1"></a>    <span class="fu">geom_abline</span>(<span class="at">intercept=</span><span class="dv">0</span>, <span class="at">slope=</span><span class="dv">1</span>, <span class="at">color=</span><span class="st">"red"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:norm-spike-t" style="display:block;"></span>
+<img alt="Size factors from spike-in normalization, plotted against the library size factors for all cells in the T cell dataset. Each plot represents a different ligand treatment and each point is a cell coloured according by time from stimulation." src="assets/scrapbook/normalization_files/figure-html/norm-spike-t-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.6: Size factors from spike-in normalization, plotted against the library size factors for all cells in the T cell dataset. Each plot represents a different ligand treatment and each point is a cell coloured according by time from stimulation.
+</span><span class="chinese" lang="zh-Hans">图 2.6。T 细胞数据集中各细胞的外源加标尺寸因子与基于文库大小的尺寸因子的关系。每幅图对应一种配体处理，每个点代表一个细胞，颜色对应刺激后的时间。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">The differences between the factors have real consequences for downstream interpretation.
+If the spike-in size factors were applied to the counts, the expression values in unstimulated cells would be scaled up while expression in stimulated cells would be scaled down.
+However, the opposite would occur if the deconvolution size factors were used.
+This can manifest as shifts in the magnitude and direction of DE between conditions when we switch between normalization strategies,
+as shown below for our most beloved gene <em>Malat1</em> (Figure <a href="#fig:norm-effect-malat">2.7</a>).</span><span class="chinese" lang="zh-Hans">两种因子的差异会实实在在地影响下游解读。用外源加标尺寸因子缩放计数时，未受刺激的细胞表达值会放大，受刺激的细胞表达值会缩小。用基于文库大小的尺寸因子时，方向则相反。因此，更换归一化策略可能改变条件间差异表达的大小和方向。下面以我们最喜欢的基因 <em>Malat1</em> 为例，见图 <a href="#fig:norm-effect-malat">2.7</a>。</span></p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb75-2"><a href="#cb75-2" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(</span>
+<span id="cb75-3"><a href="#cb75-3" tabindex="-1"></a>    <span class="fu">plotExpression</span>(sce.libnorm.richard, <span class="at">x=</span><span class="st">"stimulus"</span>, <span class="at">colour_by=</span><span class="st">"time"</span>, <span class="at">features=</span><span class="st">"ENSMUSG00000092341"</span>) <span class="sc">+</span> </span>
+<span id="cb75-4"><a href="#cb75-4" tabindex="-1"></a>        <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">70</span>)) <span class="sc">+</span></span>
+<span id="cb75-5"><a href="#cb75-5" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"After library size normalization"</span>),</span>
+<span id="cb75-6"><a href="#cb75-6" tabindex="-1"></a>    <span class="fu">plotExpression</span>(sce.spikenorm.richard, <span class="at">x=</span><span class="st">"stimulus"</span>, <span class="at">colour_by=</span><span class="st">"time"</span>, <span class="at">features=</span><span class="st">"ENSMUSG00000092341"</span>) <span class="sc">+</span> </span>
+<span id="cb75-7"><a href="#cb75-7" tabindex="-1"></a>        <span class="fu">scale_x_discrete</span>(<span class="at">guide =</span> <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">70</span>)) <span class="sc">+</span></span>
+<span id="cb75-8"><a href="#cb75-8" tabindex="-1"></a>        <span class="fu">ggtitle</span>(<span class="st">"After spike-in normalization"</span>),</span>
+<span id="cb75-9"><a href="#cb75-9" tabindex="-1"></a>    <span class="at">ncol=</span><span class="dv">2</span></span>
+<span id="cb75-10"><a href="#cb75-10" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:norm-effect-malat" style="display:block;"></span>
+<img alt="Distribution of log-normalized expression values for _Malat1_ after normalization with the deconvolution size factors (left) or spike-in size factors (right). Cells are stratified by the ligand affinity and colored by the time after stimulation." src="assets/scrapbook/normalization_files/figure-html/norm-effect-malat-1.png" width="960"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.7: Distribution of log-normalized expression values for <em>Malat1</em> after normalization with the deconvolution size factors (left) or spike-in size factors (right). Cells are stratified by the ligand affinity and colored by the time after stimulation.
+</span><span class="chinese" lang="zh-Hans">图 2.7。使用基于文库大小的尺寸因子（左）或外源加标尺寸因子（右）归一化后，<em>Malat1</em> 的对数归一化表达值分布。细胞按配体亲和力分层，颜色对应刺激后的时间。</span></p><p class="translator-note"><strong>译注</strong>　本节正文及图注中的 <em>deconvolution</em> 指图左一组。绘图代码实际使用 <code>normalizeRnaCounts.se()</code> 得到的文库大小归一化结果。</p>
+</div>
+<p class="parallel"><span class="english" lang="en">Whether or not total RNA content is relevant – and thus, the choice of normalization strategy – depends on the biological hypothesis.
+In most cases, changes in total RNA content are not interesting and can be normalized out with the library size factors.
+However, this may not always be appropriate if differences in total RNA are associated with a biological process of interest, e.g., cell cycle activity or T cell activation.
+Spike-in normalization will preserve these differences such that any changes in expression between biological groups have the correct sign.</span><span class="chinese" lang="zh-Hans">总 RNA 含量是否相关、应采用哪种归一化策略，取决于生物学假设。大多数情况下，我们不关注总 RNA 含量的变化，可以使用基于文库大小的尺寸因子将其去除。如果总 RNA 的差异与关注的生物学过程相关，例如细胞周期活动或 T 细胞激活，就可能需要保留。外源加标归一化会保留这些差异，使生物学分组之间的表达变化方向得以正确反映。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-1">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-1"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] ensembldb_2.38.0            AnnotationFilter_1.38.0    
+##  [3] GenomicFeatures_1.66.0      AnnotationDbi_1.76.0       
+##  [5] scater_1.42.0               ggplot2_4.0.4              
+##  [7] scuttle_1.24.0              scrapper_1.8.0             
+##  [9] scRNAseq_2.27.0             SingleCellExperiment_1.36.0
+## [11] SummarizedExperiment_1.44.0 Biobase_2.74.0             
+## [13] GenomicRanges_1.66.0        Seqinfo_1.4.0              
+## [15] IRanges_2.48.0              S4Vectors_0.52.0           
+## [17] BiocGenerics_0.60.0         generics_0.1.4             
+## [19] MatrixGenerics_1.26.0       matrixStats_1.5.0          
+## [21] BiocStyle_2.42.0           
+## 
+## loaded via a namespace (and not attached):
+##   [1] RColorBrewer_1.1-3       jsonlite_2.0.0           magrittr_2.0.5          
+##   [4] ggbeeswarm_0.7.3         gypsum_1.10.0            farver_2.1.2            
+##   [7] rmarkdown_2.32           BiocIO_1.24.0            vctrs_0.7.3             
+##  [10] memoise_2.0.1            Rsamtools_2.30.0         RCurl_1.98-1.20         
+##  [13] htmltools_0.5.9          S4Arrays_1.14.0          BiocBaseUtils_1.16.0    
+##  [16] AnnotationHub_4.4.0      curl_8.2.0               BiocNeighbors_2.8.0     
+##  [19] Rhdf5lib_2.2.0           SparseArray_1.14.0       rhdf5_2.58.0            
+##  [22] sass_0.5.0               alabaster.base_1.14.0    bslib_0.12.0            
+##  [25] alabaster.sce_1.14.0     httr2_1.3.0              cachem_1.1.0            
+##  [28] GenomicAlignments_1.50.0 lifecycle_1.0.5          pkgconfig_2.0.3         
+##  [31] rsvd_2.0.0               Matrix_1.7-6             R6_2.6.1                
+##  [34] fastmap_1.2.0            digest_0.6.39            irlba_2.4.1             
+##  [37] ExperimentHub_3.4.0      RSQLite_3.53.3           beachmat_2.30.0         
+##  [40] labeling_0.4.3           filelock_1.0.3           httr_1.4.9              
+##  [43] abind_1.4-8              compiler_4.6.1           bit64_4.8.6             
+##  [46] withr_3.0.3              S7_1.0.0                 BiocParallel_1.48.0     
+##  [49] viridis_0.6.5            DBI_1.3.0                HDF5Array_1.42.1        
+##  [52] alabaster.ranges_1.14.0  alabaster.schemas_1.14.0 rappdirs_0.3.4          
+##  [55] DelayedArray_0.40.0      rjson_0.2.23             tools_4.6.1             
+##  [58] vipor_0.4.7              otel_0.3.0               beeswarm_0.4.0          
+##  [61] glue_1.8.1               h5mread_1.6.0            restfulr_0.0.17         
+##  [64] rhdf5filters_1.26.0      grid_4.6.1               gtable_0.3.6            
+##  [67] BiocSingular_1.30.0      ScaledMatrix_1.22.0      XVector_0.54.0          
+##  [70] ggrepel_0.9.8            BiocVersion_3.24.0       pillar_1.11.1           
+##  [73] dplyr_1.2.1              BiocFileCache_3.4.0      lattice_0.23-1          
+##  [76] rtracklayer_1.74.0       bit_4.6.0                tidyselect_1.2.1        
+##  [79] Biostrings_2.82.0        knitr_1.52               gridExtra_2.3.1         
+##  [82] bookdown_0.48            ProtGenerics_1.46.0      xfun_0.62               
+##  [85] UCSC.utils_1.10.0        lazyeval_0.2.3           yaml_2.3.12             
+##  [88] evaluate_1.0.5           codetools_0.2-20         cigarillo_1.4.0         
+##  [91] tibble_3.3.1             alabaster.matrix_1.14.0  BiocManager_1.30.27     
+##  [94] cli_3.6.6                jquerylib_0.1.4          dichromat_2.0-1         
+##  [97] Rcpp_1.1.2               GenomeInfoDb_1.50.0      dbplyr_2.6.0            
+## [100] png_0.1-9                XML_3.99-0.25            parallel_4.6.1          
+## [103] blob_1.3.0               bitops_1.1-0             viridisLite_0.4.3       
+## [106] alabaster.se_1.14.0      scales_1.4.0             purrr_1.2.2             
+## [109] crayon_1.5.3             rlang_1.3.0              cowplot_1.2.0           
+## [112] KEGGREST_1.54.0</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-anders2010differential">
+Anders, S., and W. Huber. 2010. <span>“<span class="nocase"><span>D</span>ifferential expression analysis for sequence count data</span>.”</span> <em>Genome Biol.</em> 11 (10): R106.
+</div>
+<div class="csl-entry" id="ref-lun2018overcoming">
+Lun, A. 2018. <span>“Overcoming Systematic Errors Caused by Log-Transformation of Normalized Single-Cell RNA Sequencing Data.”</span> <em>bioRxiv</em>.
+</div>
+<div class="csl-entry" id="ref-lun2017assessing">
+Lun, A. T. L., F. J. Calero-Nieto, L. Haim-Vilmovsky, B. Gottgens, and J. C. Marioni. 2017. <span>“<span class="nocase"><span>A</span>ssessing the reliability of spike-in normalization for analyses of single-cell <span>R</span><span>N</span><span>A</span> sequencing data</span>.”</span> <em>Genome Res.</em> 27 (11): 1795–1806.
+</div>
+<div class="csl-entry" id="ref-lun2016pooling">
+Lun, A. T., K. Bach, and J. C. Marioni. 2016. <span>“<span class="nocase"><span>P</span>ooling across cells to normalize single-cell <span>R</span><span>N</span><span>A</span> sequencing data with many zero counts</span>.”</span> <em>Genome Biol.</em> 17 (April): 75.
+</div>
+<div class="csl-entry" id="ref-marioni2008rnaseq">
+Marioni, J. C., C. E. Mason, S. M. Mane, M. Stephens, and Y. Gilad. 2008. <span>“<span class="nocase"><span>R</span><span>N</span><span>A</span>-seq: an assessment of technical reproducibility and comparison with gene expression arrays</span>.”</span> <em>Genome Res.</em> 18 (9): 1509–17.
+</div>
+<div class="csl-entry" id="ref-richard2018tcell">
+Richard, A. C., A. T. L. Lun, W. W. Y. Lau, B. Gottgens, J. C. Marioni, and G. M. Griffiths. 2018. <span>“<span class="nocase"><span>T</span> cell cytolytic capacity is independent of initial stimulation strength</span>.”</span> <em>Nat. Immunol.</em> 19 (8): 849–58.
+</div>
+<div class="csl-entry" id="ref-robinson2010scaling">
+Robinson, M. D., and A. Oshlack. 2010. <span>“<span class="nocase"><span>A</span> scaling normalization method for differential expression analysis of <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Genome Biol.</em> 11 (3): R25.
+</div>
+<div class="csl-entry" id="ref-stegle2015computational">
+Stegle, O., S. A. Teichmann, and J. C. Marioni. 2015. <span>“<span class="nocase"><span>C</span>omputational and analytical challenges in single-cell transcriptomics</span>.”</span> <em>Nat. Rev. Genet.</em> 16 (3): 133–45.
+</div>
+<div class="csl-entry" id="ref-tasic2016adult">
+Tasic, B., V. Menon, T. N. Nguyen, T. K. Kim, T. Jarsky, Z. Yao, B. Levi, et al. 2016. <span>“<span class="nocase"><span>A</span>dult mouse cortical cell taxonomy revealed by single cell transcriptomics</span>.”</span> <em>Nat. Neurosci.</em> 19 (2): 335–46.
+</div>
+<div class="csl-entry" id="ref-zeisel2015brain">
+Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. <span>“<span class="nocase"><span>B</span>rain structure. <span>C</span>ell types in the mouse cortex and hippocampus revealed by single-cell <span>R</span><span>N</span><span>A</span>-seq</span>.”</span> <em>Science</em> 347 (6226): 1138–42.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="3">
+<li id="fn3"><p class="parallel"><span class="english" lang="en">And maybe even our favorite gene, <em>MALAT1</em><a class="footnote-back" href="#fnref3">↩︎</a></span><span class="chinese" lang="zh-Hans">也许还有我们最喜欢的基因 <em>MALAT1</em>。<a class="footnote-back" href="#fnref3">↩︎</a></span></p></li>
+<li id="fn4"><p class="parallel"><span class="english" lang="en">
+As much as it pains me to admit it.
+Accurate normalization goes into the bin of “things we thought were important at the time”, next to all those zero-inflated models.<a class="footnote-back" href="#fnref4">↩︎</a></span><span class="chinese" lang="zh-Hans">虽然很不情愿承认，精确归一化也和那些零膨胀模型一样，进了「当年以为很重要」的那一栏。<a class="footnote-back" href="#fnref4">↩︎</a></span></p></li>
+<li id="fn5"><p class="parallel"><span class="english" lang="en">Technically also a single-cell technology, but no one gets hyped up about it anymore.<a class="footnote-back" href="#fnref5">↩︎</a></span><span class="chinese" lang="zh-Hans">从技术上说，流式细胞术也是单细胞技术，只是现在没人为此兴奋了。<a class="footnote-back" href="#fnref5">↩︎</a></span></p></li>
+<li id="fn6"><p class="parallel"><span class="english" lang="en">
+And to shamelessly rack up some self-citations to boost our <span class="math inline">\(h\)</span>-index.<a class="footnote-back" href="#fnref6">↩︎</a></span><span class="chinese" lang="zh-Hans">也顺便厚着脸皮多攒点自引，提高我们的 <span class="math inline">\(h\)</span> 指数。<a class="footnote-back" href="#fnref6">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-quality-control.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-feature-selection.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/normalization.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/normalization.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/normalization.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

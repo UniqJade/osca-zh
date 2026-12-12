@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>参考文献 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="参考文献 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="参考文献 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-closing-remarks.html" rel="prev"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/references.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 unnumbered hasAnchor" id="references">
+<h1 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h1>
+<div class="references csl-bib-body hanging-indent" id="session-references-1">
+<div class="csl-entry">
+Amezquita, R. A., A. T. L. Lun, E. Becht, V. J. Carey, L. N. Carpp, L. Geistlinger, F. Marini, et al. 2020. <span>“<span class="nocase"><span>O</span>rchestrating single-cell analysis with <span>B</span>ioconductor</span>.”</span> <em>Nat. Methods</em> 17 (2): 137–45.
+</div>
+<div class="csl-entry">
+Anders, S., and W. Huber. 2010. <span>“<span class="nocase"><span>D</span>ifferential expression analysis for sequence count data</span>.”</span> <em>Genome Biol.</em> 11 (10): R106.
+</div>
+<div class="csl-entry">
+Ashburner, M., C. A. Ball, J. A. Blake, D. Botstein, H. Butler, J. M. Cherry, A. P. Davis, et al. 2000. <span>“<span class="nocase"><span>G</span>ene ontology: tool for the unification of biology</span>.”</span> <em>Nat. Genet.</em> 25 (1): 25–29.
+</div>
+<div class="csl-entry">
+Bakken, T. E., R. D. Hodge, J. A. Miller, Z. Yao, T. N. Nguyen, B. Aevermann, E. Barkan, et al. 2018. <span>“<span class="nocase"><span>S</span>ingle-nucleus and single-cell transcriptomes compared in matched cortical cell types</span>.”</span> <em>PLoS ONE</em> 13 (12): e0209648.
+</div>
+<div class="csl-entry">
+Brennecke, P., S. Anders, J. K. Kim, A. A. Kołodziejczyk, X. Zhang, V. Proserpio, B. Baying, et al. 2013. <span>“<span class="nocase"><span>A</span>ccounting for technical noise in single-cell <span>R</span><span>N</span><span>A</span>-seq experiments</span>.”</span> <em>Nat. Methods</em> 10 (11): 1093–95.
+</div>
+<div class="csl-entry">
+Bueno, R., E. W. Stawiski, L. D. Goldstein, S. Durinck, A. De Rienzo, Z. Modrusan, F. Gnad, et al. 2016. <span>“<span class="nocase"><span>C</span>omprehensive genomic analysis of malignant pleural mesothelioma identifies recurrent mutations, gene fusions and splicing alterations</span>.”</span> <em>Nat. Genet.</em> 48 (4): 407–16.
+</div>
+<div class="csl-entry">
+Butler, A., P. Hoffman, P. Smibert, E. Papalexi, and R. Satija. 2018. <span>“<span class="nocase"><span>I</span>ntegrating single-cell transcriptomic data across different conditions, technologies, and species</span>.”</span> <em>Nat. Biotechnol.</em> 36 (5): 411–20.
+</div>
+<div class="csl-entry">
+Cleveland, W. S. 1979. <span>“Robust Locally Weighted Regression and Smoothing Scatterplots.”</span> <em>J. Am. Stat. Assoc.</em> 74 (368): 829–36.
+</div>
+<div class="csl-entry">
+Crowell, H. L., C. Soneson, P.-L. Germain, D. Calini, L. Collin, C. Raposo, D. Malhotra, and M. D. Robinson. 2020. <span>“<span class="nocase">muscat detects subpopulation-specific state transitions from multi-sample multi-condition single-cell transcriptomics data</span>.”</span> <em>Nat. Commun.</em> 11: 6077.
+</div>
+<div class="csl-entry">
+Gavish, M., and D. L. Donoho. 2014. <span>“<span class="nocase"><span>T</span>he optimal hard threshold for singular values is <span class="math inline">\(4/\sqrt {3}\)</span></span>.”</span> <em>IEEE Trans. Inf. Theory</em> 60 (8): 5040–53.
+</div>
+<div class="csl-entry">
+Germain, P.-L., A. Sonrel, and M. D. Robinson. 2020. <span>“<span class="nocase">pipe<span>C</span>omp, a general framework for the evaluation of computational pipelines, reveals performant single cell <span>R</span><span>N</span><span>A</span>-seq preprocessing tools</span>.”</span> <em>Genome Biol.</em> 21 (1): 227.
+</div>
+<div class="csl-entry">
+Grun, D., M. J. Muraro, J. C. Boisset, K. Wiebrands, A. Lyubimova, G. Dharmadhikari, M. van den Born, et al. 2016. <span>“<span class="nocase"><span>D</span>e novo prediction of stem cell identity using single-cell transcriptome data</span>.”</span> <em>Cell Stem Cell</em> 19 (2): 266–77.
+</div>
+<div class="csl-entry">
+Haghverdi, L., A. T. L. Lun, M. D. Morgan, and J. C. Marioni. 2018. <span>“<span class="nocase"><span>B</span>atch effects in single-cell <span>R</span><span>N</span><span>A</span>-sequencing data are corrected by matching mutual nearest neighbors</span>.”</span> <em>Nat. Biotechnol.</em> 36 (5): 421–27.
+</div>
+<div class="csl-entry">
+Horn, J. L. 1965. <span>“A Rationale and Test for the Number of Factors in Factor Analysis.”</span> <em>Psychometrika</em> 30 (2): 179–85.
+</div>
+<div class="csl-entry">
+Huber, W., V. J. Carey, R. Gentleman, S. Anders, M. Carlson, B. S. Carvalho, H. C. Bravo, et al. 2015. <span>“<span class="nocase"><span>O</span>rchestrating high-throughput genomic analysis with <span>B</span>ioconductor</span>.”</span> <em>Nat. Methods</em> 12 (2): 115–21.
+</div>
+<div class="csl-entry">
+Ilicic, T., J. K. Kim, A. A. Kołodziejczyk, F. O. Bagger, D. J. McCarthy, J. C. Marioni, and S. A. Teichmann. 2016. <span>“<span class="nocase"><span>C</span>lassification of low quality cells from single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Genome Biol.</em> 17 (1): 29.
+</div>
+<div class="csl-entry">
+Islam, S., A. Zeisel, S. Joost, G. La Manno, P. Zajac, M. Kasper, P. Lonnerberg, and S. Linnarsson. 2014. <span>“<span class="nocase"><span>Q</span>uantitative single-cell <span>R</span><span>N</span><span>A</span>-seq with unique molecular identifiers</span>.”</span> <em>Nat. Methods</em> 11 (2): 163–66.
+</div>
+<div class="csl-entry">
+Jaitin, D. A., E. Kenigsberg, H. Keren-Shaul, N. Elefant, F. Paul, I. Zaretsky, A. Mildner, et al. 2014. <span>“<span class="nocase"><span>M</span>assively parallel single-cell <span>R</span><span>N</span><span>A</span>-seq for marker-free decomposition of tissues into cell types</span>.”</span> <em>Science</em> 343 (6172): 776–79.
+</div>
+<div class="csl-entry">
+Johnstone, I. M., and A. Y. Lu. 2009. <span>“<span class="nocase"><span>O</span>n consistency and sparsity for principal components analysis in high dimensions</span>.”</span> <em>J. Am. Stat. Assoc.</em> 104 (486): 682–93.
+</div>
+<div class="csl-entry">
+Kim, J. K., A. A. Kołodziejczyk, T. Illicic, S. A. Teichmann, and J. C. Marioni. 2015. <span>“<span class="nocase"><span>C</span>haracterizing noise structure in single-cell <span>R</span><span>N</span><span>A</span>-seq distinguishes genuine from technical stochastic allelic expression</span>.”</span> <em>Nat. Commun.</em> 6: 8687.
+</div>
+<div class="csl-entry">
+Klein, A. M., L. Mazutis, I. Akartuna, N. Tallapragada, A. Veres, V. Li, L. Peshkin, D. A. Weitz, and M. W. Kirschner. 2015. <span>“<span class="nocase"><span>D</span>roplet barcoding for single-cell transcriptomics applied to embryonic stem cells</span>.”</span> <em>Cell</em> 161 (5): 1187–1201.
+</div>
+<div class="csl-entry">
+Kobak, D., and G. C. Linderman. 2021. <span>“<span>I</span>nitialization Is Critical for Preserving Global Data Structure in Both <span class="math inline">\(t\)</span>-<span>S</span><span>N</span><span>E</span> and <span>U</span><span>M</span><span>A</span><span>P</span>.”</span> <em>Nat. Biotechnol.</em> 39 (2): 156–57.
+</div>
+<div class="csl-entry">
+Kołodziejczyk, A. A., J. K. Kim, V. Svensson, J. C. Marioni, and S. A. Teichmann. 2015. <span>“<span class="nocase"><span>T</span>he technology and biology of single-cell <span>R</span><span>N</span><span>A</span> sequencing</span>.”</span> <em>Mol. Cell</em> 58 (4): 610–20.
+</div>
+<div class="csl-entry">
+Langfelder, P., and S. Horvath. 2007. <span>“<span class="nocase"><span>E</span>igengene networks for studying the relationships between co-expression modules</span>.”</span> <em>BMC Syst. Biol.</em> 1 (November): 54.
+</div>
+<div class="csl-entry">
+Law, C. W., Y. Chen, W. Shi, and G. K. Smyth. 2014. <span>“<span class="nocase">voom: <span>P</span>recision weights unlock linear model analysis tools for <span>R</span><span>N</span><span>A</span>-seq read counts</span>.”</span> <em>Genome Biol.</em> 15 (2): R29.
+</div>
+<div class="csl-entry">
+Leek, J. T., W. E. Johnson, H. S. Parker, A. E. Jaffe, and J. D. Storey. 2012. <span>“<span class="nocase"><span>T</span>he sva package for removing batch effects and other unwanted variation in high-throughput experiments</span>.”</span> <em>Bioinformatics</em> 28 (6): 882–83.
+</div>
+<div class="csl-entry">
+Liberzon, A., C. Birger, H. Thorvaldsdóttir, M. Ghandi, J. P. Mesirov, and P. Tamayo. 2015. <span>“<span class="nocase"><span>T</span>he <span>M</span>olecular <span>S</span>ignatures <span>D</span>atabase (<span>M</span><span>S</span>ig<span>D</span><span>B</span>) hallmark gene set collection</span>.”</span> <em>Cell. Syst.</em> 1 (6): 417–25.
+</div>
+<div class="csl-entry">
+Lin, Y., S. Ghazanfar, K. Y. X. Wang, J. A. Gagnon-Bartsch, K. K. Lo, X. Su, Z. G. Han, et al. 2019. <span>“<span class="nocase">sc<span>M</span>erge leverages factor analysis, stable expression, and pseudoreplication to merge multiple single-cell <span>R</span><span>N</span><span>A</span>-seq datasets</span>.”</span> <em>Proc. Natl. Acad. Sci. U.S.A.</em> 116 (20): 9775–84.
+</div>
+<div class="csl-entry">
+Linderman, G. C., M. Rachh, J. G. Hoskins, S. Steinerberger, and Y. Kluger. 2019. <span>“<span class="nocase"><span>F</span>ast interpolation-based t-<span>S</span><span>N</span><span>E</span> for improved visualization of single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Nat. Methods</em> 16 (3): 243–45.
+</div>
+<div class="csl-entry">
+Liu, R., A. Z. Holik, S. Su, N. Jansz, K. Chen, H. S. Leong, M. E. Blewitt, M.-L. Asselin-Labat, G. K. Smyth, and M. E. Ritchie. 2015. <span>“Why Weight? Modelling Sample and Observational Level Variability Improves Power in RNA-Seq Analyses.”</span> <em>Nucleic Acids</em> 43 (15): e97–97.
+</div>
+<div class="csl-entry">
+Lun, A. 2018. <span>“Overcoming Systematic Errors Caused by Log-Transformation of Normalized Single-Cell RNA Sequencing Data.”</span> <em>bioRxiv</em>.
+</div>
+<div class="csl-entry">
+Lun, A. T. L., F. J. Calero-Nieto, L. Haim-Vilmovsky, B. Gottgens, and J. C. Marioni. 2017. <span>“<span class="nocase"><span>A</span>ssessing the reliability of spike-in normalization for analyses of single-cell <span>R</span><span>N</span><span>A</span> sequencing data</span>.”</span> <em>Genome Res.</em> 27 (11): 1795–1806.
+</div>
+<div class="csl-entry">
+Lun, A. T. L., and J. C. Marioni. 2017. <span>“<span class="nocase"><span>O</span>vercoming confounding plate effects in differential expression analyses of single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Biostatistics</em> 18 (3): 451–64.
+</div>
+<div class="csl-entry">
+Lun, A. T. L., D. J. McCarthy, and J. C. Marioni. 2016. <span>“<span class="nocase"><span>A</span> step-by-step workflow for low-level analysis of single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>F1000Res.</em> 5 (August).
+</div>
+<div class="csl-entry">
+Lun, A. T., K. Bach, and J. C. Marioni. 2016. <span>“<span class="nocase"><span>P</span>ooling across cells to normalize single-cell <span>R</span><span>N</span><span>A</span> sequencing data with many zero counts</span>.”</span> <em>Genome Biol.</em> 17 (April): 75.
+</div>
+<div class="csl-entry">
+Lun, A., S. Riesenfeld, T. Andrews, T. P. Dao, T. Gomes, participants in the 1st Human Cell Atlas Jamboree, and J. Marioni. 2019. <span>“<span class="nocase"><span>E</span>mpty<span>D</span>rops: distinguishing cells from empty droplets in droplet-based single-cell <span>R</span><span>N</span><span>A</span> sequencing data</span>.”</span> <em>Genome Biol.</em> 20 (1): 63.
+</div>
+<div class="csl-entry">
+Macosko, E. Z., A. Basu, R. Satija, J. Nemesh, K. Shekhar, M. Goldman, I. Tirosh, et al. 2015. <span>“<span class="nocase"><span>H</span>ighly parallel genome-wide expression profiling of individual cells using nanoliter droplets</span>.”</span> <em>Cell</em> 161 (5): 1202–14.
+</div>
+<div class="csl-entry">
+Marioni, J. C., C. E. Mason, S. M. Mane, M. Stephens, and Y. Gilad. 2008. <span>“<span class="nocase"><span>R</span><span>N</span><span>A</span>-seq: an assessment of technical reproducibility and comparison with gene expression arrays</span>.”</span> <em>Genome Res.</em> 18 (9): 1509–17.
+</div>
+<div class="csl-entry">
+McCarthy, D. J., K. R. Campbell, A. T. Lun, and Q. F. Wills. 2017. <span>“<span class="nocase"><span>S</span>cater: pre-processing, quality control, normalization and visualization of single-cell <span>R</span><span>N</span><span>A</span>-seq data in <span>R</span></span>.”</span> <em>Bioinformatics</em> 33 (8): 1179–86.
+</div>
+<div class="csl-entry">
+McCarthy, D. J., and G. K. Smyth. 2009. <span>“<span class="nocase"><span>T</span>esting significance relative to a fold-change threshold is a <span>T</span><span>R</span><span>E</span><span>A</span><span>T</span></span>.”</span> <em>Bioinformatics</em> 25 (6): 765–71.
+</div>
+<div class="csl-entry">
+McInnes, L., and J. Healy. 2018. <span>“<span class="nocase"><span>U</span><span>M</span><span>A</span><span>P</span>: <span>U</span>niform <span>M</span>anifold <span>A</span>pproximation and <span>P</span>rojection for dimension reduction</span>.”</span> <em>arXiv</em>, February, 1802.03426.
+</div>
+<div class="csl-entry">
+Messmer, T., F. von Meyenn, A. Savino, F. Santos, H. Mohammed, A. T. L. Lun, J. C. Marioni, and W. Reik. 2019. <span>“<span class="nocase"><span>T</span>ranscriptional heterogeneity in naive and primed human pluripotent stem cells at single-cell resolution</span>.”</span> <em>Cell. Rep.</em> 26 (4): 815–24.
+</div>
+<div class="csl-entry">
+Muraro, M. J., G. Dharmadhikari, D. Grun, N. Groen, T. Dielen, E. Jansen, L. van Gurp, et al. 2016. <span>“<span class="nocase"><span>A</span> single-cell transcriptome atlas of the human pancreas</span>.”</span> <em>Cell Syst</em> 3 (4): 385–94.
+</div>
+<div class="csl-entry">
+Narayan, A., B. Berger, and H. Cho. 2021. <span>“<span class="nocase"><span>A</span>ssessing single-cell transcriptomic variability through density-preserving data visualization</span>.”</span> <em>Nat. Biotechnol.</em>, 19.
+</div>
+<div class="csl-entry">
+Pearson, K. 1901. <span>“<span class="nocase"><span>O</span>n lines and planes of closest fit to systems of points in space</span>.”</span> <em>Lond. Edinb. Dubl. Phil. Mag.</em> 2 (11): 559–72.
+</div>
+<div class="csl-entry">
+Phipson, B., S. Lee, I. J. Majewski, W. S. Alexander, and G. K. Smyth. 2016. <span>“Robust Hyperparameter Estimation Protects Against Hypervariable Genes and Improves Power to Detect Differential Expression.”</span> <em>Ann. Appl. Stat.</em> 10 (2): 946–63.
+</div>
+<div class="csl-entry">
+Picelli, S., O. R. Faridani, A. K. Bjorklund, G. Winberg, S. Sagasser, and R. Sandberg. 2014. <span>“<span class="nocase"><span>F</span>ull-length <span>R</span><span>N</span><span>A</span>-seq from single cells using <span>S</span>mart-seq2</span>.”</span> <em>Nat. Protoc.</em> 9 (1): 171–81.
+</div>
+<div class="csl-entry">
+Pijuan-Sala, B., J. A. Griffiths, C. Guibentif, T. W. Hiscock, W. Jawaid, F. J. Calero-Nieto, C. Mulas, et al. 2019. <span>“A Single-Cell Molecular Map of Mouse Gastrulation and Early Organogenesis.”</span> <em>Nature</em> 566 (7745): 490–95.
+</div>
+<div class="csl-entry">
+Richard, A. C., A. T. L. Lun, W. W. Y. Lau, B. Gottgens, J. C. Marioni, and G. M. Griffiths. 2018. <span>“<span class="nocase"><span>T</span> cell cytolytic capacity is independent of initial stimulation strength</span>.”</span> <em>Nat. Immunol.</em> 19 (8): 849–58.
+</div>
+<div class="csl-entry">
+Ritchie, M. E., B. Phipson, D. Wu, Y. Hu, C. W. Law, W. Shi, and G. K. Smyth. 2015. <span>“<span class="nocase">limma powers differential expression analyses for <span>R</span><span>N</span><span>A</span>-sequencing and microarray studies</span>.”</span> <em>Nucleic Acids Res.</em> 43 (7): e47.
+</div>
+<div class="csl-entry">
+Robinson, M. D., D. J. McCarthy, and G. K. Smyth. 2010. <span>“<span class="nocase">edge<span>R</span>: a <span>B</span>ioconductor package for differential expression analysis of digital gene expression data</span>.”</span> <em>Bioinformatics</em> 26 (1): 139–40.
+</div>
+<div class="csl-entry">
+Robinson, M. D., and A. Oshlack. 2010. <span>“<span class="nocase"><span>A</span> scaling normalization method for differential expression analysis of <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Genome Biol.</em> 11 (3): R25.
+</div>
+<div class="csl-entry">
+Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. <span>“<span class="nocase"><span>S</span>ingle-cell transcriptome profiling of human pancreatic islets in health and type 2 diabetes</span>.”</span> <em>Cell Metab.</em> 24 (4): 593–607.
+</div>
+<div class="csl-entry">
+Shekhar, K., S. W. Lapan, I. E. Whitney, N. M. Tran, E. Z. Macosko, M. Kowalczyk, X. Adiconis, et al. 2016. <span>“<span class="nocase"><span>C</span>omprehensive classification of retinal bipolar neurons by single-cell transcriptomics</span>.”</span> <em>Cell</em> 166 (5): 1308–23.
+</div>
+<div class="csl-entry">
+Stegle, O., S. A. Teichmann, and J. C. Marioni. 2015. <span>“<span class="nocase"><span>C</span>omputational and analytical challenges in single-cell transcriptomics</span>.”</span> <em>Nat. Rev. Genet.</em> 16 (3): 133–45.
+</div>
+<div class="csl-entry">
+Stoeckius, M., C. Hafemeister, W. Stephenson, B. Houck-Loomis, P. K. Chattopadhyay, H. Swerdlow, R. Satija, and P. Smibert. 2017. <span>“<span class="nocase"><span>S</span>imultaneous epitope and transcriptome measurement in single cells</span>.”</span> <em>Nat. Methods</em> 14 (9): 865–68.
+</div>
+<div class="csl-entry">
+Su, T., and J. G. Dy. 2007. <span>“<span class="nocase"><span>I</span>n search of deterministic methods for initializing <span>K</span>-means and <span>G</span>aussian mixture clustering</span>.”</span> <em>Intell. Data Anal.</em> 11 (4): 319–38.
+</div>
+<div class="csl-entry">
+Tasic, B., V. Menon, T. N. Nguyen, T. K. Kim, T. Jarsky, Z. Yao, B. Levi, et al. 2016. <span>“<span class="nocase"><span>A</span>dult mouse cortical cell taxonomy revealed by single cell transcriptomics</span>.”</span> <em>Nat. Neurosci.</em> 19 (2): 335–46.
+</div>
+<div class="csl-entry">
+Tibshirani, R., G. Walther, and T. Hastie. 2001. <span>“<span class="nocase"><span>E</span>stimating the number of clusters in a data set via the gap statistic</span>.”</span> <em>J. R. Stat. Soc. Ser. B</em> 63 (2): 411–23.
+</div>
+<div class="csl-entry">
+Tung, P. Y., J. D. Blischak, C. J. Hsiao, D. A. Knowles, J. E. Burnett, J. K. Pritchard, and Y. Gilad. 2017. <span>“<span class="nocase"><span>B</span>atch effects and the effective design of single-cell gene expression studies</span>.”</span> <em>Sci. Rep.</em> 7 (January): 39921.
+</div>
+<div class="csl-entry">
+Vallejos, C. A., J. C. Marioni, and S. Richardson. 2015. <span>“<span class="nocase"><span>B</span><span>A</span><span>S</span>i<span>C</span><span>S</span>: Bayesian analysis of single-cell sequencing data</span>.”</span> <em>PLoS Comput. Biol.</em> 11 (6): e1004333.
+</div>
+<div class="csl-entry">
+Van der Maaten, L., and G. Hinton. 2008. <span>“<span class="nocase">Visualizing data using t-<span>S</span><span>N</span><span>E</span></span>.”</span> <em>J. Mach. Learn. Res.</em> 9: 2579–2605.
+</div>
+<div class="csl-entry">
+Von Luxburg, U. 2010. <span>“<span class="nocase">Clustering stability: an overview</span>.”</span> <em>Found. Trends Mach. Learn.</em> 2 (3): 235–74.
+</div>
+<div class="csl-entry">
+Wu, H., Y. Kirita, E. L. Donnelly, and B. D. Humphreys. 2019. <span>“<span class="nocase"><span>A</span>dvantages of <span>S</span>ingle-<span>N</span>ucleus over <span>S</span>ingle-<span>C</span>ell <span>R</span><span>N</span><span>A</span> <span>S</span>equencing of <span>A</span>dult <span>K</span>idney: <span>R</span>are <span>C</span>ell <span>T</span>ypes and <span>N</span>ovel <span>C</span>ell <span>S</span>tates <span>R</span>evealed in <span>F</span>ibrosis</span>.”</span> <em>J. Am. Soc. Nephrol.</em> 30 (1): 23–32.
+</div>
+<div class="csl-entry">
+Xu, C., and Z. Su. 2015. <span>“<span class="nocase"><span>I</span>dentification of cell types from single-cell transcriptomes using a novel clustering method</span>.”</span> <em>Bioinformatics</em> 31 (12): 1974–80.
+</div>
+<div class="csl-entry">
+Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. <span>“<span class="nocase"><span>B</span>rain structure. <span>C</span>ell types in the mouse cortex and hippocampus revealed by single-cell <span>R</span><span>N</span><span>A</span>-seq</span>.”</span> <em>Science</em> 347 (6226): 1138–42.
+</div>
+<div class="csl-entry">
+Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. <span>“<span class="nocase"><span>M</span>assively parallel digital transcriptional profiling of single cells</span>.”</span> <em>Nat. Commun.</em> 8 (January): 14049.
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev navigation-unique" href="scrapbook-closing-remarks.html"><i class="fa fa-angle-left"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/epilogue.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/epilogue.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/epilogue.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

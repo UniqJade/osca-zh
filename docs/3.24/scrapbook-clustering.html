@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>聚类 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="聚类 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="聚类 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-visualization.html" rel="prev"/>
+<link href="scrapbook-marker-detection.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/clustering.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="clustering" number="6">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 6</span> Clustering<a aria-label="Anchor link to header" class="anchor-section" href="#clustering"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 6 章</span> 聚类</span></h1>
+<div class="section level2 hasAnchor" id="motivation-4" number="6.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">6.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-4"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">6.1</span> 为什么要聚类</span></h2>
+<p class="parallel"><span class="english" lang="en">Clustering is an unsupervised learning technique that partitions a dataset into groups (clusters) based on the similarities between observations.
+In the context of scRNA-seq, cells in the same cluster will have similar expression profiles while cells in different clusters will be less similar.
+By assigning cells into clusters, we summarize our complex scRNA-seq data into discrete categories for easier human interpretation.
+The idea is to attribute some biological meaning to each cluster, typically based on its upregulated marker genes (Chapter <a href="scrapbook-marker-detection.html#marker-detection">7</a>).
+We can then treat the clusters as proxies for actual cell types/states in the rest of the analysis,
+which is more intuitive than describing population heterogeneity as some high-dimensional distribution.</span><span class="chinese" lang="zh-Hans">聚类是一种无监督学习方法，按观测值之间的相似程度把数据分成若干组，即簇。在 scRNA-seq 数据中，同一簇的细胞具有相近的表达谱，不同簇的细胞相似程度较低。把细胞归到不同簇后，复杂的 scRNA-seq 数据就能概括成离散类别，便于解读。我们通常根据上调的标记基因为各细胞簇赋予生物学含义（第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章），然后在后续分析中用这些簇代表实际的细胞类型或状态。这比用某个高维分布描述群体异质性直观得多。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="clustering-graph" number="6.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">6.2</span> Graph-based clustering<a aria-label="Anchor link to header" class="anchor-section" href="#clustering-graph"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">6.2</span> 基于图的聚类</span></h2>
+<p class="parallel"><span class="english" lang="en">Popularized by its use in <em><a href="https://CRAN.R-project.org/package=Seurat">Seurat</a></em>, graph-based clustering is a flexible and scalable technique for clustering large scRNA-seq datasets.
+We build a graph where each node is a cell that is connected to its nearest neighbors in the high-dimensional space.
+Edges are weighted based on the similarity between the cells involved, with higher weight given to cells that are more closely related.
+Clusters are then identified as “communities” of nodes that are more strongly interconnected in the graph, i.e., edges are concentrated between cells in the same cluster.
+To demonstrate, let’s use the PBMC dataset from 10X Genomics <span class="citation">(<a href="#ref-zheng2017massively">Zheng et al. 2017</a>)</span>:</span><span class="chinese" lang="zh-Hans">基于图的聚类因 <em><a href="https://CRAN.R-project.org/package=Seurat">Seurat</a></em> 的使用而普及，是一种灵活、适用于大型 scRNA-seq 数据的方法。构建的图中，每个节点是一个细胞，与高维空间中的最近邻相连。边权重取决于相连细胞的相似度，相似度越高，权重越大。接着在图中寻找联系更紧密的节点「社群」作为簇，也就是让边更多地分布在同一簇的细胞之间。以下用 10X Genomics 的 PBMC 数据集演示<span class="citation">（<a href="#ref-zheng2017massively">Zheng et al. 2017</a>）</span>。</span></p>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="#cb151-1" tabindex="-1"></a><span class="co"># Loading in raw data from the 10X output files.</span></span>
+<span id="cb151-2"><a href="#cb151-2" tabindex="-1"></a><span class="fu">library</span>(DropletTestFiles)</span>
+<span id="cb151-3"><a href="#cb151-3" tabindex="-1"></a>raw.path<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">getTestFile</span>(<span class="st">"tenx-2.1.0-pbmc4k/1.0.0/filtered.tar.gz"</span>)</span>
+<span id="cb151-4"><a href="#cb151-4" tabindex="-1"></a>dir.path<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">"pbmc4k"</span>)</span>
+<span id="cb151-5"><a href="#cb151-5" tabindex="-1"></a><span class="fu">untar</span>(raw.path<span class="fl">.10</span>x, <span class="at">exdir=</span>dir.path<span class="fl">.10</span>x)</span>
+<span id="cb151-6"><a href="#cb151-6" tabindex="-1"></a></span>
+<span id="cb151-7"><a href="#cb151-7" tabindex="-1"></a><span class="fu">library</span>(DropletUtils)</span>
+<span id="cb151-8"><a href="#cb151-8" tabindex="-1"></a>fname<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">file.path</span>(dir.path<span class="fl">.10</span>x, <span class="st">"filtered_gene_bc_matrices/GRCh38"</span>)</span>
+<span id="cb151-9"><a href="#cb151-9" tabindex="-1"></a>sce<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">read10xCounts</span>(fname<span class="fl">.10</span>x, <span class="at">col.names=</span><span class="cn">TRUE</span>)</span>
+<span id="cb151-10"><a href="#cb151-10" tabindex="-1"></a></span>
+<span id="cb151-11"><a href="#cb151-11" tabindex="-1"></a><span class="co"># Applying our default QC with outlier-based thresholds.</span></span>
+<span id="cb151-12"><a href="#cb151-12" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb151-13"><a href="#cb151-13" tabindex="-1"></a>is.mito<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">"^MT-"</span>, <span class="fu">rowData</span>(sce<span class="fl">.10</span>x)<span class="sc">$</span>Symbol)</span>
+<span id="cb151-14"><a href="#cb151-14" tabindex="-1"></a>sce.qc<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">quickRnaQc.se</span>(sce<span class="fl">.10</span>x, <span class="at">subsets=</span><span class="fu">list</span>(<span class="at">MT=</span>is.mito<span class="fl">.10</span>x)) </span>
+<span id="cb151-15"><a href="#cb151-15" tabindex="-1"></a>sce.qc<span class="fl">.10</span>x <span class="ot">&lt;-</span> sce.qc<span class="fl">.10</span>x[,sce.qc<span class="fl">.10</span>x<span class="sc">$</span>keep]</span>
+<span id="cb151-16"><a href="#cb151-16" tabindex="-1"></a></span>
+<span id="cb151-17"><a href="#cb151-17" tabindex="-1"></a><span class="co"># Computing log-normalized expression values.</span></span>
+<span id="cb151-18"><a href="#cb151-18" tabindex="-1"></a>sce.norm<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">normalizeRnaCounts.se</span>(sce.qc<span class="fl">.10</span>x, <span class="at">size.factors=</span>sce.qc<span class="fl">.10</span>x<span class="sc">$</span>sum)</span>
+<span id="cb151-19"><a href="#cb151-19" tabindex="-1"></a></span>
+<span id="cb151-20"><a href="#cb151-20" tabindex="-1"></a><span class="co"># We now choose the top HVGs.</span></span>
+<span id="cb151-21"><a href="#cb151-21" tabindex="-1"></a>sce.var<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(sce.norm<span class="fl">.10</span>x)</span>
+<span id="cb151-22"><a href="#cb151-22" tabindex="-1"></a></span>
+<span id="cb151-23"><a href="#cb151-23" tabindex="-1"></a><span class="co"># Running the PCA on the HVG submatrix.</span></span>
+<span id="cb151-24"><a href="#cb151-24" tabindex="-1"></a>sce.pca<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(sce.var<span class="fl">.10</span>x, <span class="at">features=</span><span class="fu">rowData</span>(sce.var<span class="fl">.10</span>x)<span class="sc">$</span>hvg)</span>
+<span id="cb151-25"><a href="#cb151-25" tabindex="-1"></a></span>
+<span id="cb151-26"><a href="#cb151-26" tabindex="-1"></a><span class="co"># Running a t-SNE for visualization purposes.</span></span>
+<span id="cb151-27"><a href="#cb151-27" tabindex="-1"></a>sce.tsne<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.pca<span class="fl">.10</span>x)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We build a “shared nearest neighbor” (SNN) graph where the cells are the nodes.
+Each cell’s set of nearest neighbors is identified based on distances in the low-dimensional PC space,
+taking advantage of the compaction and denoising of the PCA (Chapter <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a>.
+Two cells are connected by an edge if they share any of their nearest neighbors,
+where the weight of the edge is defined from the number/rank of the shared neighbors <span class="citation">(<a href="#ref-xu2015identification">Xu and Su 2015</a>)</span>.
+We then apply a community detection algorithm on the SNN graph - in this case, the “multi-level” algorithm, also known as Louvain clustering.
+Each node in the graph becomes a member of a community, giving us a cluster assignment for each cell (Figure <a href="#fig:tsne-clust-graph">6.1</a>).</span><span class="chinese" lang="zh-Hans">构建「共享最近邻」（SNN）图，每个细胞对应一个节点。利用 PCA 的压缩与降噪效果，按低维主成分空间中的距离确定各细胞的最近邻集合（第 <a href="scrapbook-principal-components-analysis.html#principal-components-analysis">4</a> 章）。两个细胞只要有共同的最近邻，就在它们之间连一条边。边权重由共享近邻的数量或排名确定<span class="citation">（<a href="#ref-xu2015identification">Xu 和 Su 2015</a>）</span>。接着在 SNN 图上运行社群检测算法，本例用的是「多层级」算法，也称 Louvain 聚类。每个节点都会归入一个社群，进而得到各细胞的簇归属（图 <a href="#fig:tsne-clust-graph">6.1</a>）。</span></p>
+<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="#cb152-1" tabindex="-1"></a>sce.louvain<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">method=</span><span class="st">"multilevel"</span>)</span>
+<span id="cb152-2"><a href="#cb152-2" tabindex="-1"></a><span class="fu">table</span>(sce.louvain<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12 
+## 794 550 658 124 385 347 531 220 196  36 182 124</code></pre>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="#cb154-1" tabindex="-1"></a><span class="fu">library</span>(scater)</span>
+<span id="cb154-2"><a href="#cb154-2" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.louvain<span class="fl">.10</span>x, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"clusters"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-clust-graph" style="display:block;"></span>
+<img alt="$t$-SNE plot of the 10X PBMC dataset, where each point represents a cell and is coloured according to the identity of the assigned cluster from graph-based clustering." src="assets/scrapbook/clustering_files/figure-html/tsne-clust-graph-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 6.1: <var>t</var>-SNE plot of the 10X PBMC dataset, where each point represents a cell and is coloured according to the identity of the assigned cluster from graph-based clustering.
+</span><span class="chinese" lang="zh-Hans">图 6.1。10X PBMC 数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，按基于图的聚类所得的簇着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">If we’re not satisfied with this clustering, we can fiddle with a large variety of parameters until we get what we want.
+(Also see discussion in Section <a href="#choosing-the-clustering-parameters">6.4</a>.)
+This includes:</span><span class="chinese" lang="zh-Hans">如果对聚类结果不满意，可以尝试调整多种参数，见第 <a href="#choosing-the-clustering-parameters">6.4</a> 节。可调整的选项包括以下几项。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">The number of neighbors used in SNN graph construction (<code>num.neighbors=</code>).
+More neighbors increases the connectivity of the graph, resulting in broader clusters.</span><span class="chinese" lang="zh-Hans">构建 SNN 图使用的近邻数（<code>num.neighbors=</code>）。近邻数越多，图的连通性越高，得到的簇越大。</span></li>
+<li class="parallel"><span class="english" lang="en">The edge weighting scheme used in SNN graph construction.
+For example, we could mimic <em><a href="https://CRAN.R-project.org/package=seurat">seurat</a></em>’s behavior by using the Jaccard index to weight the edges.</span><span class="chinese" lang="zh-Hans">构建 SNN 图时的边加权方案。例如，可以用 Jaccard 指数给边加权，复现 <em><a href="https://CRAN.R-project.org/package=seurat">Seurat</a></em> 的做法。</span></li>
+<li class="parallel"><span class="english" lang="en">The resolution used by the community detection algorithm.
+Higher values will favor the creation of smaller, finer clusters.</span><span class="chinese" lang="zh-Hans">社群检测算法的分辨率。取值越高，往往越容易得到更小、更细的簇。</span></li>
+<li class="parallel"><span class="english" lang="en">The community detection algorithm itself.
+For example, we could switch to the Leiden algorithm, which typically results in finer clusters.</span><span class="chinese" lang="zh-Hans">社群检测算法本身。例如，可以换用 Leiden 算法，通常会得到更细的簇。</span></li>
+</ul>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="#cb155-1" tabindex="-1"></a>sce.louvain20<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">num.neighbors=</span><span class="dv">20</span>, <span class="at">method=</span><span class="st">"multilevel"</span>)</span>
+<span id="cb155-2"><a href="#cb155-2" tabindex="-1"></a><span class="fu">table</span>(sce.louvain20<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5    6    7    8    9   10 
+##  828  505 1026  124  604  545   36  185   90  204</code></pre>
+<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="#cb157-1" tabindex="-1"></a>sce.jaccard<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">more.build.args=</span><span class="fu">list</span>(<span class="at">weight.scheme=</span><span class="st">"jaccard"</span>))</span>
+<span id="cb157-2"><a href="#cb157-2" tabindex="-1"></a><span class="fu">table</span>(sce.jaccard<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5    6    7    8    9   10   11   12 
+##  787  549 1009  125  373  513  242  200   36  183   83   47</code></pre>
+<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1" tabindex="-1"></a>sce.lowres<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">method=</span><span class="st">"multilevel"</span>, <span class="at">resolution=</span><span class="fl">0.1</span>)</span>
+<span id="cb159-2"><a href="#cb159-2" tabindex="-1"></a><span class="fu">table</span>(sce.lowres<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5 
+## 1042 2282  605   36  182</code></pre>
+<div class="sourceCode" id="cb161"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="#cb161-1" tabindex="-1"></a>sce.leiden<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">method=</span><span class="st">"leiden"</span>, <span class="at">more.cluster.args=</span><span class="fu">list</span>(<span class="at">leiden.objective=</span><span class="st">"cpm"</span>))</span>
+<span id="cb161-2"><a href="#cb161-2" tabindex="-1"></a><span class="fu">table</span>(sce.leiden<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20 
+## 157 122 126  62  63  74  16 186 234 177 140  61 138 126  15  88  83  36 150 118 
+##  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38  39  40 
+##   4  42  83 105   2  74  55  71  51  78 182  75  15 110  10  44 105 109  35  66 
+##  41  42  43  44  45  46  47  48  49  50  51  52  53  54  55  56  57  58  59  60 
+##  82  75  40  94  34  10  13  98  42  12  46  21  37   9  16   8   8   3   3   1 
+##  61  62  63  64  65 
+##   2   1   1   1   2</code></pre>
+<p class="parallel"><span class="english" lang="en">Graph-based clustering has several appealing features that contribute to its popularity.
+It only requires a nearest neighbor search and is relatively efficient compared to, say, hierachical clustering methods that need a full distance matrix.
+Each cell is always connected to some neighbors in the graph, reducing the risk of generating many uninformative clusters consisting of one or two outlier cells.
+Community detection does not need <em>a priori</em> specification of the number of clusters,
+making it more robust for use across multiple datasets with different numbers of cell subpopulations.
+(Note that the number of clusters is still dependent on an arbitrary resolution parameter, so this shouldn’t be treated as an objective truth;
+but at least we avoid egregious cases of over- or underclustering that we might encounter with other methods like <var>k</var>-means.)</span><span class="chinese" lang="zh-Hans">基于图的聚类之所以流行，有几个原因。它只需要搜索最近邻，与需要完整距离矩阵的层次聚类等方法相比，计算效率较高。每个细胞在图上总会与一些近邻相连，从而降低产生许多仅含一两个离群细胞、难以提供信息的小簇的风险。社群检测无需<em>事先</em>指定簇数，在具有不同亚群数量的多个数据集中更容易适用。簇数仍依赖人为设定的分辨率，因此仍需结合数据解读，但至少能避免 <var>k</var> 均值等方法可能产生的严重过度聚类或聚类不足。</span></p>
+<p class="parallel"><span class="english" lang="en">One drawback of graph-based methods is that, after graph construction, no information is retained about relationships beyond the neighboring cells<a class="footnote-ref" href="#fn19" id="fnref19"><sup>19</sup></a>.
+This has some practical consequences in datasets that exhibit differences in cell density.
+More steps through the graph are required to traverse through a region of higher cell density.
+During community detection, this effect “inflates” the high-density regions such that any internal substructure is more likely to cause formation of subclusters.
+Thus, the resolution of the clustering becomes dependent on the density of cells, which can occasionally be misleading if it overstates the heterogeneity in the data.</span><span class="chinese" lang="zh-Hans">基于图的方法也有一个缺点。图建好后，只保留相邻细胞之间的关系<a class="footnote-ref" href="#fn19"><sup>19</sup></a>。实际应用中，这会影响细胞密度不同的数据集。穿过细胞较密集的区域，需要在图上走更多步。社群检测会因而「放大」高密度区域，使任何内部结构更容易形成子簇。聚类分辨率因而依赖细胞密度，有时会夸大数据的异质性。</span></p>
+<p class="parallel"><span class="english" lang="en">On a practical note, the <code>runAllNeighborSteps.se()</code> function performs graph-based clustering alongside the <var>t</var>-SNE and UMAP.
+This is more efficient than calling each function separately, though results may be slightly different due to how the neighbor search results are shared across steps.
+We can sacrifice some speed for exact equality to the <code>clusterGraph.se()</code> results by setting <code>collapse.search=FALSE</code>.</span><span class="chinese" lang="zh-Hans">实际操作中，<code>runAllNeighborSteps.se()</code> 会在计算 <var>t</var>-SNE 和 UMAP 的同时完成基于图的聚类。这样比分别调用函数更高效，但步骤之间复用近邻搜索结果的方式可能使结果略有不同。若要得到与 <code>clusterGraph.se()</code> 完全相同的结果，可以设置 <code>collapse.search=FALSE</code>，代价是牺牲部分速度。</span></p>
+<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="#cb163-1" tabindex="-1"></a>sce.nn<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runAllNeighborSteps.se</span>(sce.pca<span class="fl">.10</span>x)</span>
+<span id="cb163-2"><a href="#cb163-2" tabindex="-1"></a><span class="fu">table</span>(sce.nn<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12 
+## 793 537 655 357 135 386 529 219  36 184 124 192</code></pre>
+<div class="sourceCode" id="cb165"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb165-1"><a href="#cb165-1" tabindex="-1"></a><span class="fu">reducedDimNames</span>(sce.nn<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## [1] "PCA"  "TSNE" "UMAP"</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="clustering-kmeans" number="6.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">6.3</span> <var>k</var>-means clustering<a aria-label="Anchor link to header" class="anchor-section" href="#clustering-kmeans"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">6.3</span> <var>k</var> 均值聚类</span></h2>
+<p class="parallel"><span class="english" lang="en"><var>k</var>-means clustering is a classic technique for partitioning cells into a pre-specified number of clusters.
+Briefly, <var>k</var> cluster centroids are selected during initialization, each cell is assigned to its closest centroid,
+the centroids are then updated based on the means of its assigned cells, and this is repeated until convergence.
+This is simple, fast, and gives us exactly the desired number of clusters (Figure <a href="#fig:tsne-clust-kmeans">6.2</a>).
+Again, we use the per-cell PC scores for efficiency and denoising.</span><span class="chinese" lang="zh-Hans"><var>k</var> 均值聚类是把细胞分为预先指定数量的簇的经典方法。简而言之，先选取 <var>k</var> 个簇质心作为初始值，再把每个细胞分给最近的质心，按各簇内细胞的均值更新质心，如此重复直至收敛。这样做简单、快速，也能得到恰好指定数量的簇（图 <a href="#fig:tsne-clust-kmeans">6.2</a>）。这里同样用各细胞的主成分得分，提高效率并降低噪声。</span></p>
+<div class="sourceCode" id="cb167"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb167-1"><a href="#cb167-1" tabindex="-1"></a>sce.kmeans<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterKmeans.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">k=</span><span class="dv">10</span>)</span>
+<span id="cb167-2"><a href="#cb167-2" tabindex="-1"></a><span class="fu">table</span>(sce.kmeans<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5    6    7    8    9   10 
+##  244  604 1043  172  490  268  204  434  342  346</code></pre>
+<div class="sourceCode" id="cb169"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb169-1"><a href="#cb169-1" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.kmeans<span class="fl">.10</span>x, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"clusters"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-clust-kmeans" style="display:block;"></span>
+<img alt="$t$-SNE plot of the 10X PBMC dataset, where each point represents a cell and is coloured according to the identity of the assigned cluster from $k$-means clustering." src="assets/scrapbook/clustering_files/figure-html/tsne-clust-kmeans-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 6.2: <var>t</var>-SNE plot of the 10X PBMC dataset, where each point represents a cell and is coloured according to the identity of the assigned cluster from <var>k</var>-means clustering.
+</span><span class="chinese" lang="zh-Hans">图 6.2。10X PBMC 数据集的 <var>t</var>-SNE 图。每个点代表一个细胞，按 <var>k</var> 均值聚类分配的簇着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">If we’re not satisfied with the results, we can just tinker with the parameters.
+Most obviously, we could just increase <var>k</var> to obtain a greater number of smaller clusters.
+We could also alter the initialization and refinement strategies, though the effects of doing so are less clear.
+(By default, our initialization uses variance partitioning <span class="citation">(<a href="#ref-su2007search">Su and Dy 2007</a>)</span>, which avoids the randomness of other approaches.)</span><span class="chinese" lang="zh-Hans">如果对结果不满意，可以尝试调整参数。最直接的办法是增大 <var>k</var>，获得更多、更小的簇。也可以调整初始化和后续优化策略，但影响较难预料。这里默认使用方差划分法初始化<span class="citation">（<a href="#ref-su2007search">Su 和 Dy 2007</a>）</span>，可以避免其他方法所含的随机性。</span></p>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1" tabindex="-1"></a>sce.kmeans20<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterKmeans.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">k=</span><span class="dv">20</span>)</span>
+<span id="cb170-2"><a href="#cb170-2" tabindex="-1"></a><span class="fu">table</span>(sce.kmeans20<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20 
+## 120 266 486  36 289 210 124 298 100  55 153 115 417 162 561 136 143 186 142 148</code></pre>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="#cb172-1" tabindex="-1"></a>sce.kpp<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterKmeans.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">k=</span><span class="dv">10</span>, <span class="at">more.kmeans.args=</span><span class="fu">list</span>(<span class="at">init.method=</span><span class="st">"kmeans++"</span>))</span>
+<span id="cb172-2"><a href="#cb172-2" tabindex="-1"></a><span class="fu">table</span>(sce.kpp<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10 
+## 714 415 510 179 512 326 604 259 592  36</code></pre>
+<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="#cb174-1" tabindex="-1"></a>sce.lloyd<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterKmeans.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">k=</span><span class="dv">10</span>, <span class="at">more.kmeans.args=</span><span class="fu">list</span>(<span class="at">refine.method=</span><span class="st">"lloyd"</span>))</span>
+<span id="cb174-2"><a href="#cb174-2" tabindex="-1"></a><span class="fu">table</span>(sce.lloyd<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##    1    2    3    4    5    6    7    8    9   10 
+##  245  605 1047  174  472  264  312  438  357  233</code></pre>
+<p class="parallel"><span class="english" lang="en">The major drawback of <var>k</var>-means clustering is that we need to specify <var>k</var> in advance.
+It is difficult to select a default value that works well for a variety of datasets.
+If <var>k</var> is larger than the number of distinct subpopulations, we will overcluster, i.e., split subpopulations into smaller clusters;
+but if <var>k</var> is smaller than the number of subpopulations, we will undercluster, i.e., group multiple subpopulations into a single cluster.
+We might consider some methods to automatically determine a “suitable” value for <var>k</var>, e.g., by maximizing the gap statistic <span class="citation">(<a href="#ref-tibshirani2001estimating">Tibshirani, Walther, and Hastie 2001</a>)</span>.
+This can be computationally intensive as it involves repeated clusterings at a variety of possible <var>k</var>.</span><span class="chinese" lang="zh-Hans"><var>k</var> 均值聚类的主要缺点是需要预先指定 <var>k</var>。很难选出对各种数据集都适用的默认值。如果 <var>k</var> 大于实际亚群数量，就会过度聚类，把亚群进一步拆开。如果 <var>k</var> 小于亚群数量，就会聚类不足，把多个亚群合到同一个簇。可以考虑自动寻找合适的 <var>k</var>，例如最大化间隙统计量<span class="citation">（<a href="#ref-tibshirani2001estimating">Tibshirani、Walther 和 Hastie 2001</a>）</span>。这样计算量可能较大，因为需要尝试多种 <var>k</var> 并重复聚类。</span></p>
+<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="#cb176-1" tabindex="-1"></a><span class="co"># Gap statistic involves the random generation of a simulated dataset,</span></span>
+<span id="cb176-2"><a href="#cb176-2" tabindex="-1"></a><span class="co"># so we need to set the seed to get a reproducible result.</span></span>
+<span id="cb176-3"><a href="#cb176-3" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">999</span>)</span>
+<span id="cb176-4"><a href="#cb176-4" tabindex="-1"></a></span>
+<span id="cb176-5"><a href="#cb176-5" tabindex="-1"></a><span class="fu">library</span>(cluster)</span>
+<span id="cb176-6"><a href="#cb176-6" tabindex="-1"></a>gap<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusGap</span>(</span>
+<span id="cb176-7"><a href="#cb176-7" tabindex="-1"></a>    <span class="fu">reducedDim</span>(sce.tsne<span class="fl">.10</span>x, <span class="st">"PCA"</span>),</span>
+<span id="cb176-8"><a href="#cb176-8" tabindex="-1"></a>    <span class="at">FUNcluster=</span><span class="cf">function</span>(x, k) {</span>
+<span id="cb176-9"><a href="#cb176-9" tabindex="-1"></a>        <span class="co"># clusterKmeans() is the low-level function used by clusterKmeans.se().</span></span>
+<span id="cb176-10"><a href="#cb176-10" tabindex="-1"></a>        <span class="co"># We transpose the input as lusterKmeans expects cells in the columns.</span></span>
+<span id="cb176-11"><a href="#cb176-11" tabindex="-1"></a>        <span class="fu">list</span>(<span class="at">cluster=</span><span class="fu">as.integer</span>(<span class="fu">clusterKmeans</span>(<span class="fu">t</span>(x), k)<span class="sc">$</span>clusters))</span>
+<span id="cb176-12"><a href="#cb176-12" tabindex="-1"></a>    },</span>
+<span id="cb176-13"><a href="#cb176-13" tabindex="-1"></a>    <span class="at">K.max=</span><span class="dv">50</span>,</span>
+<span id="cb176-14"><a href="#cb176-14" tabindex="-1"></a>    <span class="at">B=</span><span class="dv">5</span>,</span>
+<span id="cb176-15"><a href="#cb176-15" tabindex="-1"></a>    <span class="at">verbose=</span><span class="cn">FALSE</span></span>
+<span id="cb176-16"><a href="#cb176-16" tabindex="-1"></a>)</span>
+<span id="cb176-17"><a href="#cb176-17" tabindex="-1"></a></span>
+<span id="cb176-18"><a href="#cb176-18" tabindex="-1"></a><span class="co"># Choosing the number of clusters that maximizes the gap statistic.</span></span>
+<span id="cb176-19"><a href="#cb176-19" tabindex="-1"></a><span class="fu">maxSE</span>(<span class="at">f =</span> gap<span class="fl">.10</span>x<span class="sc">$</span>Tab[,<span class="st">"gap"</span>], <span class="at">SE.f =</span> gap<span class="fl">.10</span>x<span class="sc">$</span>Tab[,<span class="st">"SE.sim"</span>])</span></code></pre></div>
+<pre><code>## [1] 29</code></pre>
+<p class="parallel"><span class="english" lang="en">In practice, we mostly use <var>k</var>-means clustering for vector quantization.
+Instead of attempting to interpret the clusters, we treat each centroid as a “pseudo-cell” that represents all of its assigned cells.
+These representatives are used as the input data of computationally intensive procedures, which is more efficient than operating on the per-cell data.
+We usually set <var>k</var> to a large value such as the square root of the number of cells.
+This yields a set of fine-grained clusters that approximates the underlying distribution of cells in downstream steps, e.g., hierarchical clustering (Figure <a href="#fig:hclust-kmeans-10x">6.3</a>).
+A similar approach is used in <em><a href="https://bioconductor.org/packages/3.24/SingleR">SingleR</a></em> to compact large references prior to cell type annotation.</span><span class="chinese" lang="zh-Hans">实践中我们主要用 <var>k</var> 均值做向量量化。将每个质心作为代表其簇内全部细胞的「伪细胞」，用作高计算量流程的输入，可比直接在逐细胞数据上计算更高效。我们通常把 <var>k</var> 设得较大，例如取细胞数的平方根。得到的一组细粒度簇可以在层次聚类等下游步骤中近似原始细胞分布（图 <a href="#fig:hclust-kmeans-10x">6.3</a>）。<em><a href="https://bioconductor.org/packages/3.24/SingleR">SingleR</a></em> 也采用类似方法，在细胞类型注释之前压缩大型参考数据。</span></p>
+<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="#cb178-1" tabindex="-1"></a>sce.vq<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterKmeans.se</span>(sce.tsne<span class="fl">.10</span>x, <span class="at">k=</span><span class="fu">sqrt</span>(<span class="fu">ncol</span>(sce.tsne<span class="fl">.10</span>x)), <span class="at">meta.name=</span><span class="st">"kmeans"</span>)</span>
+<span id="cb178-2"><a href="#cb178-2" tabindex="-1"></a><span class="fu">table</span>(sce.vq<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20 
+##  59  62 142  14 106  71  62  84   4  14  89  45  72  31  53  92  26  73  93  76 
+##  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38  39  40 
+##  62 129  50  74 111  67 178  11  24   4  45  64  42  53  50  57  72  26  18  30 
+##  41  42  43  44  45  46  47  48  49  50  51  52  53  54  55  56  57  58  59  60 
+##  69  45  77 120  78  37  89  57  92  45  95  61 110  32  81  48 116  36  79  56 
+##  61  62  63  64 
+##  90  98  55  46</code></pre>
+<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="#cb180-1" tabindex="-1"></a>vq.centers<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">metadata</span>(sce.vq<span class="fl">.10</span>x)<span class="sc">$</span>kmeans<span class="sc">$</span>centers</span>
+<span id="cb180-2"><a href="#cb180-2" tabindex="-1"></a><span class="fu">dim</span>(vq.centers<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## [1] 25 64</code></pre>
+<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="#cb182-1" tabindex="-1"></a><span class="co"># Using centroids for something expensive, e.g., hierarchical clustering. This</span></span>
+<span id="cb182-2"><a href="#cb182-2" tabindex="-1"></a><span class="co"># involves creating a distance matrix that would be too large if we did it for</span></span>
+<span id="cb182-3"><a href="#cb182-3" tabindex="-1"></a><span class="co"># each pair of cells; so instead we do it between pairs of k-means centroids.</span></span>
+<span id="cb182-4"><a href="#cb182-4" tabindex="-1"></a>dist.vq<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">dist</span>(<span class="fu">t</span>(vq.centers<span class="fl">.10</span>x))</span>
+<span id="cb182-5"><a href="#cb182-5" tabindex="-1"></a>hclust.vq<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">hclust</span>(dist.vq<span class="fl">.10</span>x, <span class="at">method=</span><span class="st">"ward.D2"</span>)</span>
+<span id="cb182-6"><a href="#cb182-6" tabindex="-1"></a><span class="fu">plot</span>(hclust.vq<span class="fl">.10</span>x, <span class="at">xlab=</span><span class="st">""</span>, <span class="at">sub=</span><span class="st">""</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:hclust-kmeans-10x" style="display:block;"></span>
+<img alt="Dendrogram of the $k$-means cluster centroids from the PBMC dataset. Each leaf represents a centroid from $k$-means clustering." src="assets/scrapbook/clustering_files/figure-html/hclust-kmeans-10x-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 6.3: Dendrogram of the <var>k</var>-means cluster centroids from the PBMC dataset. Each leaf represents a centroid from <var>k</var>-means clustering.
+</span><span class="chinese" lang="zh-Hans">图 6.3。PBMC 数据集对 <var>k</var> 均值聚类的质心进行层次聚类所得的树状图。每个叶节点对应一个 <var>k</var> 均值聚类的质心。</span></p>
+</div>
+<div class="sourceCode" id="cb183"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb183-1"><a href="#cb183-1" tabindex="-1"></a><span class="co"># Cutting the dendrogram at a dynamic height to cluster our centroids. </span></span>
+<span id="cb183-2"><a href="#cb183-2" tabindex="-1"></a><span class="fu">library</span>(dynamicTreeCut)</span>
+<span id="cb183-3"><a href="#cb183-3" tabindex="-1"></a>cutree.vq<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">cutreeDynamic</span>(</span>
+<span id="cb183-4"><a href="#cb183-4" tabindex="-1"></a>    hclust.vq<span class="fl">.10</span>x,</span>
+<span id="cb183-5"><a href="#cb183-5" tabindex="-1"></a>    <span class="at">distM=</span><span class="fu">as.matrix</span>(dist.vq<span class="fl">.10</span>x),</span>
+<span id="cb183-6"><a href="#cb183-6" tabindex="-1"></a>    <span class="at">minClusterSize=</span><span class="dv">1</span>,</span>
+<span id="cb183-7"><a href="#cb183-7" tabindex="-1"></a>    <span class="at">verbose=</span><span class="dv">0</span></span>
+<span id="cb183-8"><a href="#cb183-8" tabindex="-1"></a>)</span>
+<span id="cb183-9"><a href="#cb183-9" tabindex="-1"></a><span class="fu">table</span>(cutree.vq<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## cutree.vq.10x
+##  1  2  3  4  5  6 
+## 19 15 14  9  4  3</code></pre>
+<div class="sourceCode" id="cb185"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb185-1"><a href="#cb185-1" tabindex="-1"></a><span class="co"># Now extrapolating to all cells assigned to each k-means cluster.</span></span>
+<span id="cb185-2"><a href="#cb185-2" tabindex="-1"></a>hclust.full<span class="fl">.10</span>x <span class="ot">&lt;-</span> cutree.vq<span class="fl">.10</span>x[sce.vq<span class="fl">.10</span>x<span class="sc">$</span>clusters]</span>
+<span id="cb185-3"><a href="#cb185-3" tabindex="-1"></a><span class="fu">table</span>(hclust.full<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## hclust.full.10x
+##    1    2    3    4    5    6 
+## 1702 1038  581  602  188   36</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="choosing-the-clustering-parameters" number="6.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">6.4</span> Choosing the clustering parameters<a aria-label="Anchor link to header" class="anchor-section" href="#choosing-the-clustering-parameters"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">6.4</span> 选择聚类参数</span></h2>
+<p class="parallel"><span class="english" lang="en">What is the “right” number of clusters?
+Which clustering algorithm is “correct”?
+These thoughts have haunted us ever since we did our first scRNA-seq analysis<a class="footnote-ref" href="#fn20" id="fnref20"><sup>20</sup></a>.
+But with a decade of experience under our belt, our advice is to not worry too much about an “optimal” clustering.
+Just proceed with the rest of the analysis and attempt to assign biological meaning to each cluster (Chapter <a href="scrapbook-marker-detection.html#marker-detection">7</a>).
+If the clusters represent our cell types/states of interest, great; if not, we can always come back here and fiddle with the parameters.</span><span class="chinese" lang="zh-Hans">多少个簇才「合适」？哪种聚类算法才「正确」？从我们第一次做 scRNA-seq 分析起，就一直在琢磨这些问题<a class="footnote-ref" href="#fn20"><sup>20</sup></a>。十年经验下来，我们的建议是无需太纠结「最优」聚类。可以先继续其余分析，试着赋予各簇生物学含义（第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章）。如果这些簇对应关心的细胞类型或状态，就可以沿用。否则，随时可以回来调整参数。</span></p>
+<p class="parallel"><span class="english" lang="en">It is helpful to realize that clustering, like a microscope, is simply a tool to explore the data.
+We can zoom in and out by changing the resolution-related clustering parameters,
+and we can experiment with different clustering algorithms to obtain alternative perspectives.
+Perhaps we just want to resolve the major cell types, in which case a lower resolution would be appropriate;
+or maybe we want to distinguish finer subtypes or cell states (e.g., metabolic activity, stress), which would require higher resolution.
+The best clustering really depends on the scientific aims, which are difficult to translate into an <em>a priori</em> choice of parameters or algorithms.
+So, we can just try again if we don’t get what we want on the first pass<a class="footnote-ref" href="#fn21" id="fnref21"><sup>21</sup></a>.</span><span class="chinese" lang="zh-Hans">聚类就像显微镜，是探索数据的一种工具。调整控制分辨率的参数，就可以在粗粒度和细粒度间切换。尝试不同的算法，也能获得观察数据的新角度。只想分清主要细胞类型时，较低分辨率可能合适。要区分更细的亚型或状态，例如不同代谢活性或应激状态，通常需要提高分辨率。最合适的聚类取决于研究目标，而研究目标往往难以转换成对参数或算法的<em>先验</em>选择。第一次没有得到需要的结果，就可以再试<a class="footnote-ref" href="#fn21"><sup>21</sup></a>。</span></p>
+<p class="parallel"><span class="english" lang="en">For what it’s worth, there exist many more clustering algorithms that we have not discussed here.
+Off the top of our head, we could suggest hierarchical clustering, a classic technique that builds a dendrogram to summarize relationships between clusters;
+density-based clustering, which adapts to unusual cluster shapes and can ignore outlier points;
+and affinity propagation, which identifies exemplars based on similarities between points.
+All of these methods have been applied successfully to scRNA-seq data and might be worth considering if graph-based clustering isn’t satisfactory.
+For larger datasets, any scalability issues for these methods can be overcome by clustering on <var>k</var>-means centroids instead (Section <a href="#clustering-kmeans">6.3</a>).</span><span class="chinese" lang="zh-Hans">还有很多聚类算法这里没有展开。例如，经典的层次聚类用树状图概括簇之间的关系。基于密度的聚类能适应不规则形状的簇，也能忽略离群点。近邻传播则根据点之间的相似度找出代表点。这些方法都成功用于 scRNA-seq 数据，基于图的聚类效果欠佳时可以考虑。对于较大的数据集，可以对 <var>k</var> 均值质心聚类来减轻这些方法的计算负担（第 <a href="#clustering-kmeans">6.3</a> 节）。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="clustering-diagnostics" number="6.5">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">6.5</span> Clustering diagnostics<a aria-label="Anchor link to header" class="anchor-section" href="#clustering-diagnostics"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">6.5</span> 聚类诊断</span></h2>
+<p class="parallel"><span class="english" lang="en">If we really need some “objective” metric of cluster quality<a class="footnote-ref" href="#fn22" id="fnref22"><sup>22</sup></a>,
+we can evaluate the stability of each cluster using bootstrap replicates.
+Ideally, the clustering should be stable to perturbations to the input data <span class="citation">(<a href="#ref-luxburg2010clustering">Von Luxburg 2010</a>)</span>, which increases the likelihood that they can be reproduced in an independent study.
+To quantify stability, we create a “bootstrap replicate” dataset by sampling cells with replacement from the original dataset.
+The same clustering procedure is applied to this replicate to determine if the clusters from the original dataset can be reproduced.
+In Figure <a href="#fig:bootstrap-matrix">6.4</a>, a diagonal entry near 1 indicates that the corresponding cluster is not split apart in the bootstrap replicates,
+while an off-diagonal entry near 1 indicates that the corresponding pair of clusters are always separated.
+Unstable clusters or unstable separation between pairs of clusters warrant some caution during interpretation.</span><span class="chinese" lang="zh-Hans">如果确实需要某种「客观」的聚类质量指标<a class="footnote-ref" href="#fn22"><sup>22</sup></a>，可以利用自助抽样重复评估各簇的稳定性。理想情况下，聚类结果面对输入数据扰动时应保持稳定<span class="citation">（<a href="#ref-luxburg2010clustering">von Luxburg 2010</a>）</span>，这样更可能在独立研究中复现。为量化稳定性，从原始数据集中有放回地抽取细胞，生成自助抽样重复数据集。对该数据应用同一聚类流程，检查原始数据中的簇能否重现。图 <a href="#fig:bootstrap-matrix">6.4</a> 中，对角线数值接近 1 表示相应的簇在重复抽样中很少被拆开，非对角线数值接近 1 表示对应的两簇总是分开。解读不稳定的簇或分隔不稳定的簇对时，需要更加谨慎。</span></p>
+<div class="sourceCode" id="cb187"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb187-1"><a href="#cb187-1" tabindex="-1"></a><span class="co"># Bootstrapping involves random sampling so we need to set</span></span>
+<span id="cb187-2"><a href="#cb187-2" tabindex="-1"></a><span class="co"># the seed to get a reproducible result.</span></span>
+<span id="cb187-3"><a href="#cb187-3" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">888</span>)</span>
+<span id="cb187-4"><a href="#cb187-4" tabindex="-1"></a></span>
+<span id="cb187-5"><a href="#cb187-5" tabindex="-1"></a><span class="fu">library</span>(bluster)</span>
+<span id="cb187-6"><a href="#cb187-6" tabindex="-1"></a>bootstrap<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">bootstrapStability</span>(</span>
+<span id="cb187-7"><a href="#cb187-7" tabindex="-1"></a>    <span class="fu">reducedDim</span>(sce.louvain<span class="fl">.10</span>x, <span class="st">"PCA"</span>),</span>
+<span id="cb187-8"><a href="#cb187-8" tabindex="-1"></a>    <span class="at">FUN=</span><span class="cf">function</span>(x) {</span>
+<span id="cb187-9"><a href="#cb187-9" tabindex="-1"></a>        <span class="co"># i.e., our clustering procedure. These are the low-level functions</span></span>
+<span id="cb187-10"><a href="#cb187-10" tabindex="-1"></a>        <span class="co"># that are called by clusterGraph.se(). Note that we transpose the</span></span>
+<span id="cb187-11"><a href="#cb187-11" tabindex="-1"></a>        <span class="co"># input as buildSnnGraph expects the cells to be in the columns. </span></span>
+<span id="cb187-12"><a href="#cb187-12" tabindex="-1"></a>        g <span class="ot">&lt;-</span> <span class="fu">buildSnnGraph</span>(<span class="fu">t</span>(x))</span>
+<span id="cb187-13"><a href="#cb187-13" tabindex="-1"></a>        <span class="fu">clusterGraph</span>(g, <span class="at">method=</span><span class="st">"multilevel"</span>)<span class="sc">$</span>membership</span>
+<span id="cb187-14"><a href="#cb187-14" tabindex="-1"></a>    },</span>
+<span id="cb187-15"><a href="#cb187-15" tabindex="-1"></a>    <span class="at">clusters=</span>sce.louvain<span class="fl">.10</span>x<span class="sc">$</span>clusters,</span>
+<span id="cb187-16"><a href="#cb187-16" tabindex="-1"></a>    <span class="at">adjusted=</span><span class="cn">FALSE</span></span>
+<span id="cb187-17"><a href="#cb187-17" tabindex="-1"></a>)</span>
+<span id="cb187-18"><a href="#cb187-18" tabindex="-1"></a></span>
+<span id="cb187-19"><a href="#cb187-19" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span>
+<span id="cb187-20"><a href="#cb187-20" tabindex="-1"></a><span class="fu">pheatmap</span>(</span>
+<span id="cb187-21"><a href="#cb187-21" tabindex="-1"></a>    bootstrap<span class="fl">.10</span>x,</span>
+<span id="cb187-22"><a href="#cb187-22" tabindex="-1"></a>    <span class="at">cluster_row=</span><span class="cn">FALSE</span>,</span>
+<span id="cb187-23"><a href="#cb187-23" tabindex="-1"></a>    <span class="at">cluster_col=</span><span class="cn">FALSE</span>,</span>
+<span id="cb187-24"><a href="#cb187-24" tabindex="-1"></a>    <span class="at">color=</span>viridis<span class="sc">::</span><span class="fu">magma</span>(<span class="dv">100</span>),</span>
+<span id="cb187-25"><a href="#cb187-25" tabindex="-1"></a>    <span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out=</span><span class="dv">101</span>)</span>
+<span id="cb187-26"><a href="#cb187-26" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:bootstrap-matrix" style="display:block;"></span>
+<img alt="Heatmap of probabilities of co-clustering from bootstrapping of graph-based clustering in the PBMC dataset. Each row and column represents an original cluster and each entry is colored according to the probability that two cells from their respective row/column clusters are clustered together (diagonal) or separated (off-diagonal) in the bootstrap replicates." src="assets/scrapbook/clustering_files/figure-html/bootstrap-matrix-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 6.4: Heatmap of probabilities of co-clustering from bootstrapping of graph-based clustering in the PBMC dataset. Each row and column represents an original cluster and each entry is colored according to the probability that two cells from their respective row/column clusters are clustered together (diagonal) or separated (off-diagonal) in the bootstrap replicates.
+</span><span class="chinese" lang="zh-Hans">图 6.4。对 PBMC 数据集基于图的聚类进行自助抽样所得的概率热图。每行和每列对应一个原始簇。各单元格的颜色表示在重复抽样中，分别来自行簇和列簇的两个细胞聚在一起（对角线）或彼此分开（非对角线）的概率。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">If even more clustering diagnostics are required, we can choose from a variety of measures of cluster “quality” in the <em><a href="https://bioconductor.org/packages/3.24/bluster">bluster</a></em> package:</span><span class="chinese" lang="zh-Hans">如果还需要其他诊断指标，可从 <em><a href="https://bioconductor.org/packages/3.24/bluster">bluster</a></em> 包中选择多种聚类质量指标。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">The silhouette width, as implemented in the <code>approxSilhouette()</code> function.
+For each cell, we compute the average distance to all cells in the same cluster.
+We also find the minimum of the average distances to all cells in any other cluster.
+The silhouette width for each cell is defined as the difference between these two values divided by their maximum.
+Cells with large positive silhouette widths are closer to other cells in the same cluster than to cells in the nearest other cluster.
+Thus, clusters with large positive silhouette widths are well-separated from other clusters.</span><span class="chinese" lang="zh-Hans">轮廓宽度，由 <code>approxSilhouette()</code> 函数实现。对每个细胞，计算它到本簇所有其他细胞的平均距离，再计算它到其他各簇所有细胞的平均距离，并取其中最小值。用后者减去前者，再除以两值中的较大者，得到该细胞的轮廓宽度。轮廓宽度为较大的正值，表示该细胞更接近同簇细胞，离最近的其他簇更远。因此，轮廓宽度通常较大的簇与其他簇分隔得较好。</span></li>
+<li class="parallel"><span class="english" lang="en">The clustering purity, as implemented in the <code>clusterPurity()</code> function.
+The purity is defined for each cell as the proportion of neighboring cells that are assigned to the same cluster,
+after some weighting to adjust for differences in the number of cells between clusters.
+This quantifies the degree to which cells from multiple clusters intermingle in expression space.
+Well-separated clusters should exhibit little intermingling and thus high purity values for all member cells.</span><span class="chinese" lang="zh-Hans">聚类纯度，由 <code>clusterPurity()</code> 函数实现。对每个细胞，计算其近邻中同簇细胞的比例，并借助加权调整各簇的细胞数差异。这个指标量化了不同簇的细胞在表达空间中相互混合的程度。分隔良好的簇很少混合，因此其成员细胞的纯度较高。</span></li>
+<li class="parallel"><span class="english" lang="en">The root mean-squared deviation (RMSD), as implemented in the <code>clusterRSMD()</code> function.
+This is root of the mean of the squared differences from the cluster centroid across across all cells in the cluster.
+It is closely related to the within-cluster sum of squares (WCSS) and is a natural diagnostic for <var>k</var>-means clustering.
+A large RMSD suggests that a cluster has some internal structure and should be prioritized for further subclustering.</span><span class="chinese" lang="zh-Hans">均方根偏差（RMSD），由 <code>clusterRSMD()</code> 函数实现。对簇内各细胞到簇质心的偏差取平方，求均值后再开平方。这与簇内平方和（WCSS）密切相关，适合诊断 <var>k</var> 均值聚类结果。RMSD 较大提示该簇可能具有内部结构，可优先考虑进一步划分子簇。</span></li>
+<li class="parallel"><span class="english" lang="en">The modularity scores of the communities in the graph, as implemented in the <code>pairwiseModularity()</code> function.
+For each community,tThis is defined as the difference between the observed and expected number of edges between cells in that community.
+The expected number of edges is computed from a null model where edges are randomly distributed among cells.
+Communities with high modularity scores are mostly disconnected from other communities in the graph.</span><span class="chinese" lang="zh-Hans">图中社群的模块度分数，由 <code>pairwiseModularity()</code> 函数实现。对每个社群，计算社群内部观测到的边数与期望边数之差。期望边数根据边在细胞之间随机分布的零模型求得。模块度高的社群与图中其他社群的连接通常较少。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">In general, we find these diagnostics to be more helpful for understanding the properties of each cluster than to identify “good” or “bad” clusters.
+For example, a low average silhouette width indicates that the cluster is weakly separated from its nearest neighboring clusters.
+This is not necessarily a bad thing if we’re looking at subtypes or states that exhibit relatively subtle changes in expression<a class="footnote-ref" href="#fn23" id="fnref23"><sup>23</sup></a>.
+One might be tempted to objectively define a “best” clustering by adjusting the clustering parameters to optimize one of these metrics, e.g., maximum silhouette width.
+While there’s nothing wrong with this approach, it may not yield clusters that correspond to our cell types/states of interest.
+Anecdotally, we have observed that these optimal clusterings only separate broad cell types as any attempt to define weakly-separated clusters will be penalized.</span><span class="chinese" lang="zh-Hans">总体而言，这些指标更适合用来理解各簇的性质。比如，平均轮廓宽度低意味着该簇与最近的其他簇分隔较弱。如果关心的是表达变化相对细微的亚型或状态，这种结果也可能有价值<a class="footnote-ref" href="#fn23"><sup>23</sup></a>。有人会调整聚类参数，优化某项指标，例如最大化轮廓宽度，以便尽可能客观地选出「最佳」聚类。这种方法可以尝试，但得到的簇未必对应关注的细胞类型或状态。经验上这样优化时往往只能区分较粗的细胞类型，因为试图划分边界较弱的簇会降低指标表现。</span></p><p class="translator-note"><strong>译注</strong>　若要运行本节的诊断，<code>bluster</code> 中计算近邻纯度和均方根偏差的函数分别是 <code>neighborPurity()</code> 与 <code>clusterRMSD()</code>。<a href="https://bioconductor.org/packages/3.24/bioc/vignettes/bluster/inst/doc/diagnostics.html">bluster 聚类诊断文档</a></p>
+<!---
+
+-->
+</div>
+<div class="section level2 hasAnchor" id="subclustering" number="6.6">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">6.6</span> Subclustering<a aria-label="Anchor link to header" class="anchor-section" href="#subclustering"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">6.6</span> 划分子簇</span></h2>
+<p class="parallel"><span class="english" lang="en">On occasion, we may want to investigate internal structure within a particular cluster, e.g., to find fine-grained cell subtypes.
+We could just increase the resolution of our clustering algorithm but (i) this is not guaranteed to split our cluster of interest
+and (ii) it could alter the distribution of cells in other clusters that we did not want to change.
+In such cases, a simple alternative is to repeat the feature selection and clustering within the cluster of interest.
+This selects HVGs and PCs that are more relevant to the cluster’s internal variation, improving resolution by avoiding noise from unnecessary features.
+The absence of distinct subpopulations also encourages clustering methods to separate cells according to more modest intra-cluster heterogeneity.
+Let’s demonstrate on cluster 2 of our PBMC dataset:</span><span class="chinese" lang="zh-Hans">有时我们想研究某个簇的内部结构，例如寻找细粒度的细胞亚型。可以提高聚类分辨率，但关心的簇未必会被拆开，原本想保留的其他簇也可能重新分配细胞。这时，一个简单的办法是在目标簇内重新做特征选择和聚类。这样可以挑出更能体现该簇内部变异的高变基因和主成分，减少无关特征的噪声，提高分辨率。缺少差异显著的亚群时，聚类也更容易依据幅度较小的簇内异质性分开细胞。下面用 PBMC 数据集的簇 2 演示。</span></p>
+<div class="sourceCode" id="cb188"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb188-1"><a href="#cb188-1" tabindex="-1"></a>chosen.cluster <span class="ot">&lt;-</span> <span class="st">"2"</span></span>
+<span id="cb188-2"><a href="#cb188-2" tabindex="-1"></a>sce.sub<span class="fl">.10</span>x <span class="ot">&lt;-</span> sce.louvain<span class="fl">.10</span>x[,sce.louvain<span class="fl">.10</span>x<span class="sc">$</span>clusters <span class="sc">==</span> chosen.cluster]</span>
+<span id="cb188-3"><a href="#cb188-3" tabindex="-1"></a><span class="fu">dim</span>(sce.sub<span class="fl">.10</span>x)</span></code></pre></div>
+<pre><code>## [1] 33694   550</code></pre>
+<div class="sourceCode" id="cb190"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb190-1"><a href="#cb190-1" tabindex="-1"></a>sce.subvar<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">chooseRnaHvgs.se</span>(sce.sub<span class="fl">.10</span>x)</span>
+<span id="cb190-2"><a href="#cb190-2" tabindex="-1"></a>sce.subpca<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runPca.se</span>(sce.subvar<span class="fl">.10</span>x, <span class="at">features=</span><span class="fu">rowData</span>(sce.subvar<span class="fl">.10</span>x)<span class="sc">$</span>hvg)</span>
+<span id="cb190-3"><a href="#cb190-3" tabindex="-1"></a>sce.subtsne<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">runTsne.se</span>(sce.subpca<span class="fl">.10</span>x)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We perform a new round of clustering on all of the cells in this subset of the data (Figure <a href="#fig:tsne-subclust-graph">6.5</a>).
+This effectively increases our resolution of cluster 2 by breaking it into further subclusters.
+Importantly, we can increase resolution without changing the parameters of the parent clustering, which is convenient if we’re already satisfied with those clusters.</span><span class="chinese" lang="zh-Hans">对该数据子集的所有细胞做新一轮聚类（图 <a href="#fig:tsne-subclust-graph">6.5</a>）。把簇 2 进一步分成多个子簇，相当于提升了这个簇的分辨率。如果对原来的簇已满意，这样可以沿用上层聚类的参数。</span></p>
+<div class="sourceCode" id="cb191"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb191-1"><a href="#cb191-1" tabindex="-1"></a><span class="co"># We don't necessarily have to use the same parameters that we used to cluster</span></span>
+<span id="cb191-2"><a href="#cb191-2" tabindex="-1"></a><span class="co"># the full dataset, but there's no reason to change either, so whatever.</span></span>
+<span id="cb191-3"><a href="#cb191-3" tabindex="-1"></a>sce.subgraph<span class="fl">.10</span>x <span class="ot">&lt;-</span> <span class="fu">clusterGraph.se</span>(sce.subtsne<span class="fl">.10</span>x)</span>
+<span id="cb191-4"><a href="#cb191-4" tabindex="-1"></a><span class="fu">table</span>(sce.subgraph<span class="fl">.10</span>x<span class="sc">$</span>clusters)</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6 
+## 101  86 115  77  37 134</code></pre>
+<div class="sourceCode" id="cb193"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb193-1"><a href="#cb193-1" tabindex="-1"></a><span class="fu">plotReducedDim</span>(sce.subgraph<span class="fl">.10</span>x, <span class="st">"TSNE"</span>, <span class="at">colour_by=</span><span class="st">"clusters"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:tsne-subclust-graph" style="display:block;"></span>
+<img alt="$t$-SNE plot of cells in cluster 2 of the 10X PBMC dataset, where each point represents a cell and is coloured according to the identity of the assigned subcluster from graph-based clustering." src="assets/scrapbook/clustering_files/figure-html/tsne-subclust-graph-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 6.5: <var>t</var>-SNE plot of cells in cluster 2 of the 10X PBMC dataset, where each point represents a cell and is coloured according to the identity of the assigned subcluster from graph-based clustering.
+</span><span class="chinese" lang="zh-Hans">图 6.5。10X PBMC 数据集簇 2 中细胞的 <var>t</var>-SNE 图。每个点代表一个细胞，按基于图的聚类划分的子簇着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">Subclustering can simplify the interpretation of the subclusters, as these only need to be considered in the context of the parent cluster’s biological identity.
+For example, if we knew that the parent cluster contained T cells, we could treat all of the subclusters as T cell subtypes.
+However, this requires some care if there is any uncertainty in the identification for the parent cluster.
+If the underlying cell types/states span cluster boundaries, conditioning on the putative identity of the parent cluster may be premature,
+e.g., a subcluster actually represents contamination from a cell type in a neighboring parent cluster.</span><span class="chinese" lang="zh-Hans">划分子簇还有助于解读，因为可以在上层簇的生物学身份这一背景下理解子簇。比如，如果已知上层簇是 T 细胞，就可将各子簇视为 T 细胞亚型。但上层簇的鉴定有不确定性时，需要留意。如果实际的细胞类型或状态跨越了簇的边界，依据上层簇的推测身份解读会有些草率。比如，一个子簇可能实际来自邻近上层簇中的某种细胞类型。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-5">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-5"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb194"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb194-1"><a href="#cb194-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] pheatmap_1.0.13             bluster_1.24.0             
+##  [3] dynamicTreeCut_1.63-1       cluster_2.1.8.3            
+##  [5] scater_1.42.0               ggplot2_4.0.4              
+##  [7] scuttle_1.24.0              scrapper_1.8.0             
+##  [9] DropletUtils_1.34.0         SingleCellExperiment_1.36.0
+## [11] SummarizedExperiment_1.44.0 Biobase_2.74.0             
+## [13] GenomicRanges_1.66.0        Seqinfo_1.4.0              
+## [15] IRanges_2.48.0              S4Vectors_0.52.0           
+## [17] BiocGenerics_0.60.0         generics_0.1.4             
+## [19] MatrixGenerics_1.26.0       matrixStats_1.5.0          
+## [21] DropletTestFiles_1.23.0     BiocStyle_2.42.0           
+## 
+## loaded via a namespace (and not attached):
+##   [1] DBI_1.3.0                 gridExtra_2.3.1          
+##   [3] httr2_1.3.0               rlang_1.3.0              
+##   [5] magrittr_2.0.5            otel_0.3.0               
+##   [7] compiler_4.6.1            RSQLite_3.53.3           
+##   [9] DelayedMatrixStats_1.36.0 png_0.1-9                
+##  [11] vctrs_0.7.3               pkgconfig_2.0.3          
+##  [13] crayon_1.5.3              fastmap_1.2.0            
+##  [15] dbplyr_2.6.0              XVector_0.54.0           
+##  [17] labeling_0.4.3            rmarkdown_2.32           
+##  [19] ggbeeswarm_0.7.3          purrr_1.2.2              
+##  [21] bit_4.6.0                 xfun_0.62                
+##  [23] cachem_1.1.0              beachmat_2.30.0          
+##  [25] jsonlite_2.0.0            blob_1.3.0               
+##  [27] rhdf5filters_1.26.0       DelayedArray_0.40.0      
+##  [29] Rhdf5lib_2.2.0            BiocParallel_1.48.0      
+##  [31] irlba_2.4.1               parallel_4.6.1           
+##  [33] R6_2.6.1                  bslib_0.12.0             
+##  [35] RColorBrewer_1.1-3        limma_4.0.0              
+##  [37] jquerylib_0.1.4           Rcpp_1.1.2               
+##  [39] bookdown_0.48             knitr_1.52               
+##  [41] R.utils_2.13.0            BiocBaseUtils_1.16.0     
+##  [43] igraph_2.3.4              Matrix_1.7-6             
+##  [45] tidyselect_1.2.1          viridis_0.6.5            
+##  [47] dichromat_2.0-1           abind_1.4-8              
+##  [49] yaml_2.3.12               codetools_0.2-20         
+##  [51] curl_8.2.0                lattice_0.23-1           
+##  [53] tibble_3.3.1              withr_3.0.3              
+##  [55] KEGGREST_1.54.0           S7_1.0.0                 
+##  [57] evaluate_1.0.5            BiocFileCache_3.4.0      
+##  [59] ExperimentHub_3.4.0       Biostrings_2.82.0        
+##  [61] pillar_1.11.1             BiocManager_1.30.27      
+##  [63] filelock_1.0.3            BiocVersion_3.24.0       
+##  [65] sparseMatrixStats_1.26.0  scales_1.4.0             
+##  [67] glue_1.8.1                tools_4.6.1              
+##  [69] AnnotationHub_4.4.0       BiocNeighbors_2.8.0      
+##  [71] ScaledMatrix_1.22.0       cowplot_1.2.0            
+##  [73] rhdf5_2.58.0              grid_4.6.1               
+##  [75] AnnotationDbi_1.76.0      edgeR_5.0.0              
+##  [77] beeswarm_0.4.0            BiocSingular_1.30.0      
+##  [79] HDF5Array_1.42.1          vipor_0.4.7              
+##  [81] rsvd_2.0.0                cli_3.6.6                
+##  [83] rappdirs_0.3.4            viridisLite_0.4.3        
+##  [85] S4Arrays_1.14.0           dplyr_1.2.1              
+##  [87] gtable_0.3.6              R.methodsS3_1.8.2        
+##  [89] sass_0.5.0                digest_0.6.39            
+##  [91] ggrepel_0.9.8             SparseArray_1.14.0       
+##  [93] dqrng_0.4.1               farver_2.1.2             
+##  [95] memoise_2.0.1             htmltools_0.5.9          
+##  [97] R.oo_1.27.1               lifecycle_1.0.5          
+##  [99] h5mread_1.6.0             httr_1.4.9               
+## [101] statmod_1.5.2             bit64_4.8.6</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-su2007search">
+Su, T., and J. G. Dy. 2007. <span>“<span class="nocase"><span>I</span>n search of deterministic methods for initializing <span>K</span>-means and <span>G</span>aussian mixture clustering</span>.”</span> <em>Intell. Data Anal.</em> 11 (4): 319–38.
+</div>
+<div class="csl-entry" id="ref-tibshirani2001estimating">
+Tibshirani, R., G. Walther, and T. Hastie. 2001. <span>“<span class="nocase"><span>E</span>stimating the number of clusters in a data set via the gap statistic</span>.”</span> <em>J. R. Stat. Soc. Ser. B</em> 63 (2): 411–23.
+</div>
+<div class="csl-entry" id="ref-luxburg2010clustering">
+Von Luxburg, U. 2010. <span>“<span class="nocase">Clustering stability: an overview</span>.”</span> <em>Found. Trends Mach. Learn.</em> 2 (3): 235–74.
+</div>
+<div class="csl-entry" id="ref-xu2015identification">
+Xu, C., and Z. Su. 2015. <span>“<span class="nocase"><span>I</span>dentification of cell types from single-cell transcriptomes using a novel clustering method</span>.”</span> <em>Bioinformatics</em> 31 (12): 1974–80.
+</div>
+<div class="csl-entry" id="ref-zheng2017massively">
+Zheng, G. X., J. M. Terry, P. Belgrader, P. Ryvkin, Z. W. Bent, R. Wilson, S. B. Ziraldo, et al. 2017. <span>“<span class="nocase"><span>M</span>assively parallel digital transcriptional profiling of single cells</span>.”</span> <em>Nat. Commun.</em> 8 (January): 14049.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="19">
+<li id="fn19"><p class="parallel"><span class="english" lang="en">
+Sten Linarrsson talked about this at the SCG2018 conference, but I don’t know where that work ended up.
+So this is what passes as a reference for the time being.<a class="footnote-back" href="#fnref19">↩︎</a></span><span class="chinese" lang="zh-Hans">Sten Linarrsson 在 SCG2018 会议上谈到过这一点，但我不知道那项研究后来发表在哪里，眼下只能先这样引用。<a class="footnote-back" href="#fnref19">↩︎</a></span></p></li>
+<li id="fn20"><p class="parallel"><span class="english" lang="en">
+Indeed, it’s a staple question for reviewers who don’t have anything better to complain about.<a class="footnote-back" href="#fnref20">↩︎</a></span><span class="chinese" lang="zh-Hans">确实，这是审稿人没别的可挑时常问的问题。<a class="footnote-back" href="#fnref20">↩︎</a></span></p></li>
+<li id="fn21"><p class="parallel"><span class="english" lang="en">
+This sounds pretty subjective but is pretty much par for the course in data exploration when we don’t know much about anything.
+If you want rigorous statistical analyses with formal hypothesis testing… single-cell genomics might not be the right field for you.<a class="footnote-back" href="#fnref21">↩︎</a></span><span class="chinese" lang="zh-Hans">这听起来很主观，但在所知有限、需要探索数据时，这是常态。如果一心想做带正式假设检验的严格统计分析，单细胞基因组学也许不太适合你。<a class="footnote-back" href="#fnref21">↩︎</a></span></p></li>
+<li id="fn22"><p class="parallel"><span class="english" lang="en">
+Because of reviewer 2. Yeah, that’s right, you know who you are.<a class="footnote-back" href="#fnref22">↩︎</a></span><span class="chinese" lang="zh-Hans">因为二号审稿人。没错，你自己知道是谁。<a class="footnote-back" href="#fnref22">↩︎</a></span></p></li>
+<li id="fn23"><p class="parallel"><span class="english" lang="en">
+In fact, I’d argue that this is where most of the novel biology is, given that any major differences between cell types would be old news.<a class="footnote-back" href="#fnref23">↩︎</a></span><span class="chinese" lang="zh-Hans">我甚至认为，大多数新的生物学发现就在这里，因为不同细胞类型之间的显著差异大概早就研究过了。<a class="footnote-back" href="#fnref23">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-visualization.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-marker-detection.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/clustering.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/clustering.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/clustering.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

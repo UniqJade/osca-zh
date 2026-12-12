@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>Zeisel 小鼠脑（STRT-Seq） | OSCA 中文社区译本</title>
+<meta content="Chapter 2 Zeisel mouse brain (STRT-Seq) | Single-Cell Analysis Workflows with Bioconductor" name="description"/>
+<meta content="bookdown 0.46 and GitBook 2.6.7" name="generator"/>
+<meta content="Zeisel 小鼠脑（STRT-Seq） | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="OSCA-source/OSCA.workflows" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Zeisel 小鼠脑（STRT-Seq） | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="lun-416b-cell-line-smart-seq2.html" rel="prev"/>
+<link href="unfiltered-human-pbmcs-10x-genomics.html" rel="next"/>
+<script src="assets/web/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/web/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/web/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<script src="assets/web/libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/web/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/web/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+code.sourceCode > span { display: inline-block; line-height: 1.25; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<link href="assets/OSCA.workflows/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="workflows.html">OSCA Workflows</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="workflows.html"><a href="workflows.html"><i class="fa fa-check"></i>欢迎阅读</a></li>
+<li class="part"><span><b>I Workflows</b></span></li>
+<li class="chapter" data-level="1" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html"><i class="fa fa-check"></i><b>1</b> Lun 416B 细胞系（Smart-seq2）</a><ul>
+<li class="chapter" data-level="1.1" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#introduction"><i class="fa fa-check"></i><b>1.1</b> 简介</a></li>
+<li class="chapter" data-level="1.2" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#data-loading"><i class="fa fa-check"></i><b>1.2</b> 加载数据</a></li>
+<li class="chapter" data-level="1.3" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#quality-control"><i class="fa fa-check"></i><b>1.3</b> 质量控制</a></li>
+<li class="chapter" data-level="1.4" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#normalization"><i class="fa fa-check"></i><b>1.4</b> 归一化</a></li>
+<li class="chapter" data-level="1.5" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#variance-modelling"><i class="fa fa-check"></i><b>1.5</b> 方差建模</a></li>
+<li class="chapter" data-level="1.6" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#batch-correction"><i class="fa fa-check"></i><b>1.6</b> 批次校正</a></li>
+<li class="chapter" data-level="1.7" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#dimensionality-reduction"><i class="fa fa-check"></i><b>1.7</b> 降维</a></li>
+<li class="chapter" data-level="1.8" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#clustering"><i class="fa fa-check"></i><b>1.8</b> 聚类</a></li>
+<li class="chapter" data-level="1.9" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#interpretation"><i class="fa fa-check"></i><b>1.9</b> 结果解释</a></li>
+<li class="chapter" data-level="" data-path="lun-416b-cell-line-smart-seq2.html"><a href="lun-416b-cell-line-smart-seq2.html#session-info"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html"><i class="fa fa-check"></i><b>2</b> Zeisel 小鼠脑（STRT-Seq）</a><ul>
+<li class="chapter" data-level="2.1" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#introduction-1"><i class="fa fa-check"></i><b>2.1</b> 简介</a></li>
+<li class="chapter" data-level="2.2" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#data-loading-1"><i class="fa fa-check"></i><b>2.2</b> 加载数据</a></li>
+<li class="chapter" data-level="2.3" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#quality-control-1"><i class="fa fa-check"></i><b>2.3</b> 质量控制</a></li>
+<li class="chapter" data-level="2.4" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#normalization-1"><i class="fa fa-check"></i><b>2.4</b> 归一化</a></li>
+<li class="chapter" data-level="2.5" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#variance-modelling-1"><i class="fa fa-check"></i><b>2.5</b> 方差建模</a></li>
+<li class="chapter" data-level="2.6" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#dimensionality-reduction-1"><i class="fa fa-check"></i><b>2.6</b> 降维</a></li>
+<li class="chapter" data-level="2.7" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#clustering-1"><i class="fa fa-check"></i><b>2.7</b> 聚类</a></li>
+<li class="chapter" data-level="2.8" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#interpretation-1"><i class="fa fa-check"></i><b>2.8</b> 结果解释</a></li>
+<li class="chapter" data-level="" data-path="zeisel-mouse-brain-strt-seq.html"><a href="zeisel-mouse-brain-strt-seq.html#session-info-1"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html"><i class="fa fa-check"></i><b>3</b> 未过滤的人外周血单个核细胞（10X Genomics）</a><ul>
+<li class="chapter" data-level="3.1" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#introduction-2"><i class="fa fa-check"></i><b>3.1</b> 简介</a></li>
+<li class="chapter" data-level="3.2" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#data-loading-2"><i class="fa fa-check"></i><b>3.2</b> 加载数据</a></li>
+<li class="chapter" data-level="3.3" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#quality-control-2"><i class="fa fa-check"></i><b>3.3</b> 质量控制</a></li>
+<li class="chapter" data-level="3.4" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#normalization-2"><i class="fa fa-check"></i><b>3.4</b> 归一化</a></li>
+<li class="chapter" data-level="3.5" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#variance-modelling-2"><i class="fa fa-check"></i><b>3.5</b> 方差建模</a></li>
+<li class="chapter" data-level="3.6" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#dimensionality-reduction-2"><i class="fa fa-check"></i><b>3.6</b> 降维</a></li>
+<li class="chapter" data-level="3.7" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#clustering-2"><i class="fa fa-check"></i><b>3.7</b> 聚类</a></li>
+<li class="chapter" data-level="3.8" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#interpretation-2"><i class="fa fa-check"></i><b>3.8</b> 结果解释</a></li>
+<li class="chapter" data-level="" data-path="unfiltered-human-pbmcs-10x-genomics.html"><a href="unfiltered-human-pbmcs-10x-genomics.html#session-info-2"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html"><i class="fa fa-check"></i><b>4</b> 含表面蛋白测量的人外周血单个核细胞（10X Genomics）</a><ul>
+<li class="chapter" data-level="4.1" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#introduction-3"><i class="fa fa-check"></i><b>4.1</b> 简介</a></li>
+<li class="chapter" data-level="4.2" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#data-loading-3"><i class="fa fa-check"></i><b>4.2</b> 加载数据</a></li>
+<li class="chapter" data-level="4.3" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#quality-control-3"><i class="fa fa-check"></i><b>4.3</b> 质量控制</a></li>
+<li class="chapter" data-level="4.4" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#normalization-3"><i class="fa fa-check"></i><b>4.4</b> 归一化</a></li>
+<li class="chapter" data-level="4.5" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#dimensionality-reduction-3"><i class="fa fa-check"></i><b>4.5</b> 降维</a></li>
+<li class="chapter" data-level="4.6" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#clustering-3"><i class="fa fa-check"></i><b>4.6</b> 聚类</a></li>
+<li class="chapter" data-level="" data-path="human-pbmc-with-surface-proteins-10x-genomics.html"><a href="human-pbmc-with-surface-proteins-10x-genomics.html#session-info-3"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html"><i class="fa fa-check"></i><b>5</b> Grun 人胰腺（CEL-seq2）</a><ul>
+<li class="chapter" data-level="5.1" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#introduction-4"><i class="fa fa-check"></i><b>5.1</b> 简介</a></li>
+<li class="chapter" data-level="5.2" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#data-loading-4"><i class="fa fa-check"></i><b>5.2</b> 加载数据</a></li>
+<li class="chapter" data-level="5.3" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#quality-control-4"><i class="fa fa-check"></i><b>5.3</b> 质量控制</a></li>
+<li class="chapter" data-level="5.4" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#normalization-4"><i class="fa fa-check"></i><b>5.4</b> 归一化</a></li>
+<li class="chapter" data-level="5.5" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#variance-modelling-3"><i class="fa fa-check"></i><b>5.5</b> 方差建模</a></li>
+<li class="chapter" data-level="5.6" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#data-integration"><i class="fa fa-check"></i><b>5.6</b> 数据整合</a></li>
+<li class="chapter" data-level="5.7" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#dimensionality-reduction-4"><i class="fa fa-check"></i><b>5.7</b> 降维</a></li>
+<li class="chapter" data-level="5.8" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#clustering-4"><i class="fa fa-check"></i><b>5.8</b> 聚类</a></li>
+<li class="chapter" data-level="" data-path="grun-human-pancreas-cel-seq2.html"><a href="grun-human-pancreas-cel-seq2.html#session-info-4"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html"><i class="fa fa-check"></i><b>6</b> Muraro 人胰腺（CEL-seq）</a><ul>
+<li class="chapter" data-level="6.1" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#introduction-5"><i class="fa fa-check"></i><b>6.1</b> 简介</a></li>
+<li class="chapter" data-level="6.2" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#data-loading-5"><i class="fa fa-check"></i><b>6.2</b> 加载数据</a></li>
+<li class="chapter" data-level="6.3" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#quality-control-5"><i class="fa fa-check"></i><b>6.3</b> 质量控制</a></li>
+<li class="chapter" data-level="6.4" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#normalization-5"><i class="fa fa-check"></i><b>6.4</b> 归一化</a></li>
+<li class="chapter" data-level="6.5" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#variance-modelling-4"><i class="fa fa-check"></i><b>6.5</b> 方差建模</a></li>
+<li class="chapter" data-level="6.6" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#data-integration-1"><i class="fa fa-check"></i><b>6.6</b> 数据整合</a></li>
+<li class="chapter" data-level="6.7" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#dimensionality-reduction-5"><i class="fa fa-check"></i><b>6.7</b> 降维</a></li>
+<li class="chapter" data-level="6.8" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#clustering-5"><i class="fa fa-check"></i><b>6.8</b> 聚类</a></li>
+<li class="chapter" data-level="" data-path="muraro-human-pancreas-cel-seq.html"><a href="muraro-human-pancreas-cel-seq.html#session-info-5"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html"><i class="fa fa-check"></i><b>7</b> Lawlor 人胰腺（SMARTer）</a><ul>
+<li class="chapter" data-level="7.1" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#introduction-6"><i class="fa fa-check"></i><b>7.1</b> 简介</a></li>
+<li class="chapter" data-level="7.2" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#data-loading-6"><i class="fa fa-check"></i><b>7.2</b> 加载数据</a></li>
+<li class="chapter" data-level="7.3" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#quality-control-6"><i class="fa fa-check"></i><b>7.3</b> 质量控制</a></li>
+<li class="chapter" data-level="7.4" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#normalization-6"><i class="fa fa-check"></i><b>7.4</b> 归一化</a></li>
+<li class="chapter" data-level="7.5" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#variance-modelling-5"><i class="fa fa-check"></i><b>7.5</b> 方差建模</a></li>
+<li class="chapter" data-level="7.6" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#dimensionality-reduction-6"><i class="fa fa-check"></i><b>7.6</b> 降维</a></li>
+<li class="chapter" data-level="7.7" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#clustering-6"><i class="fa fa-check"></i><b>7.7</b> 聚类</a></li>
+<li class="chapter" data-level="" data-path="lawlor-human-pancreas-smarter.html"><a href="lawlor-human-pancreas-smarter.html#session-info-6"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html"><i class="fa fa-check"></i><b>8</b> Segerstolpe 人胰腺（Smart-seq2）</a><ul>
+<li class="chapter" data-level="8.1" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#introduction-7"><i class="fa fa-check"></i><b>8.1</b> 简介</a></li>
+<li class="chapter" data-level="8.2" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#data-loading-7"><i class="fa fa-check"></i><b>8.2</b> 加载数据</a></li>
+<li class="chapter" data-level="8.3" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#quality-control-7"><i class="fa fa-check"></i><b>8.3</b> 质量控制</a></li>
+<li class="chapter" data-level="8.4" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#normalization-7"><i class="fa fa-check"></i><b>8.4</b> 归一化</a></li>
+<li class="chapter" data-level="8.5" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#variance-modelling-6"><i class="fa fa-check"></i><b>8.5</b> 方差建模</a></li>
+<li class="chapter" data-level="8.6" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#dimensionality-reduction-7"><i class="fa fa-check"></i><b>8.6</b> 降维</a></li>
+<li class="chapter" data-level="8.7" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#clustering-7"><i class="fa fa-check"></i><b>8.7</b> 聚类</a></li>
+<li class="chapter" data-level="8.8" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#data-integration-2"><i class="fa fa-check"></i><b>8.8</b> 数据整合</a></li>
+<li class="chapter" data-level="8.9" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#segerstolpe-comparison"><i class="fa fa-check"></i><b>8.9</b> 多样本比较</a></li>
+<li class="chapter" data-level="" data-path="segerstolpe-human-pancreas-smart-seq2.html"><a href="segerstolpe-human-pancreas-smart-seq2.html#session-info-7"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html"><i class="fa fa-check"></i><b>9</b> Grun 小鼠造血干细胞（CEL-seq）</a><ul>
+<li class="chapter" data-level="9.1" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#introduction-8"><i class="fa fa-check"></i><b>9.1</b> 简介</a></li>
+<li class="chapter" data-level="9.2" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#data-loading-8"><i class="fa fa-check"></i><b>9.2</b> 加载数据</a></li>
+<li class="chapter" data-level="9.3" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#quality-control-8"><i class="fa fa-check"></i><b>9.3</b> 质量控制</a></li>
+<li class="chapter" data-level="9.4" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#normalization-8"><i class="fa fa-check"></i><b>9.4</b> 归一化</a></li>
+<li class="chapter" data-level="9.5" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#variance-modelling-7"><i class="fa fa-check"></i><b>9.5</b> 方差建模</a></li>
+<li class="chapter" data-level="9.6" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#dimensionality-reduction-8"><i class="fa fa-check"></i><b>9.6</b> 降维</a></li>
+<li class="chapter" data-level="9.7" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#clustering-8"><i class="fa fa-check"></i><b>9.7</b> 聚类</a></li>
+<li class="chapter" data-level="9.8" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#marker-gene-detection"><i class="fa fa-check"></i><b>9.8</b> 标记基因检测</a></li>
+<li class="chapter" data-level="" data-path="grun-mouse-hsc-cel-seq.html"><a href="grun-mouse-hsc-cel-seq.html#session-info-8"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html"><i class="fa fa-check"></i><b>10</b> Nestorowa 小鼠造血干细胞（Smart-seq2）</a><ul>
+<li class="chapter" data-level="10.1" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#introduction-9"><i class="fa fa-check"></i><b>10.1</b> 简介</a></li>
+<li class="chapter" data-level="10.2" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#data-loading-9"><i class="fa fa-check"></i><b>10.2</b> 加载数据</a></li>
+<li class="chapter" data-level="10.3" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#quality-control-9"><i class="fa fa-check"></i><b>10.3</b> 质量控制</a></li>
+<li class="chapter" data-level="10.4" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#normalization-9"><i class="fa fa-check"></i><b>10.4</b> 归一化</a></li>
+<li class="chapter" data-level="10.5" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#variance-modelling-8"><i class="fa fa-check"></i><b>10.5</b> 方差建模</a></li>
+<li class="chapter" data-level="10.6" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#dimensionality-reduction-9"><i class="fa fa-check"></i><b>10.6</b> 降维</a></li>
+<li class="chapter" data-level="10.7" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#clustering-9"><i class="fa fa-check"></i><b>10.7</b> 聚类</a></li>
+<li class="chapter" data-level="10.8" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#marker-gene-detection-1"><i class="fa fa-check"></i><b>10.8</b> 标记基因检测</a></li>
+<li class="chapter" data-level="10.9" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#cell-type-annotation"><i class="fa fa-check"></i><b>10.9</b> 细胞类型注释</a></li>
+<li class="chapter" data-level="10.10" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#miscellaneous-analyses"><i class="fa fa-check"></i><b>10.10</b> 其他分析</a></li>
+<li class="chapter" data-level="" data-path="nestorowa-mouse-hsc-smart-seq2.html"><a href="nestorowa-mouse-hsc-smart-seq2.html#session-info-9"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html"><i class="fa fa-check"></i><b>11</b> Paul 小鼠造血干细胞（MARS-seq）</a><ul>
+<li class="chapter" data-level="11.1" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#introduction-10"><i class="fa fa-check"></i><b>11.1</b> 简介</a></li>
+<li class="chapter" data-level="11.2" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#data-loading-10"><i class="fa fa-check"></i><b>11.2</b> 加载数据</a></li>
+<li class="chapter" data-level="11.3" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#quality-control-10"><i class="fa fa-check"></i><b>11.3</b> 质量控制</a></li>
+<li class="chapter" data-level="11.4" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#normalization-10"><i class="fa fa-check"></i><b>11.4</b> 归一化</a></li>
+<li class="chapter" data-level="11.5" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#variance-modelling-9"><i class="fa fa-check"></i><b>11.5</b> 方差建模</a></li>
+<li class="chapter" data-level="11.6" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#dimensionality-reduction-10"><i class="fa fa-check"></i><b>11.6</b> 降维</a></li>
+<li class="chapter" data-level="11.7" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#clustering-10"><i class="fa fa-check"></i><b>11.7</b> 聚类</a></li>
+<li class="chapter" data-level="" data-path="paul-mouse-hsc-mars-seq.html"><a href="paul-mouse-hsc-mars-seq.html#session-info-10"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html"><i class="fa fa-check"></i><b>12</b> Bach 小鼠乳腺（10X Genomics）</a><ul>
+<li class="chapter" data-level="12.1" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#introduction-11"><i class="fa fa-check"></i><b>12.1</b> 简介</a></li>
+<li class="chapter" data-level="12.2" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#data-loading-11"><i class="fa fa-check"></i><b>12.2</b> 加载数据</a></li>
+<li class="chapter" data-level="12.3" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#quality-control-11"><i class="fa fa-check"></i><b>12.3</b> 质量控制</a></li>
+<li class="chapter" data-level="12.4" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#normalization-11"><i class="fa fa-check"></i><b>12.4</b> 归一化</a></li>
+<li class="chapter" data-level="12.5" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#variance-modelling-10"><i class="fa fa-check"></i><b>12.5</b> 方差建模</a></li>
+<li class="chapter" data-level="12.6" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#dimensionality-reduction-11"><i class="fa fa-check"></i><b>12.6</b> 降维</a></li>
+<li class="chapter" data-level="12.7" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#clustering-11"><i class="fa fa-check"></i><b>12.7</b> 聚类</a></li>
+<li class="chapter" data-level="" data-path="bach-mouse-mammary-gland-10x-genomics.html"><a href="bach-mouse-mammary-gland-10x-genomics.html#session-info-11"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="messmer-hesc.html"><a href="messmer-hesc.html"><i class="fa fa-check"></i><b>13</b> Messmer 人胚胎干细胞（Smart-seq2）</a><ul>
+<li class="chapter" data-level="13.1" data-path="messmer-hesc.html"><a href="messmer-hesc.html#introduction-12"><i class="fa fa-check"></i><b>13.1</b> 简介</a></li>
+<li class="chapter" data-level="13.2" data-path="messmer-hesc.html"><a href="messmer-hesc.html#data-loading-12"><i class="fa fa-check"></i><b>13.2</b> 加载数据</a></li>
+<li class="chapter" data-level="13.3" data-path="messmer-hesc.html"><a href="messmer-hesc.html#quality-control-12"><i class="fa fa-check"></i><b>13.3</b> 质量控制</a></li>
+<li class="chapter" data-level="13.4" data-path="messmer-hesc.html"><a href="messmer-hesc.html#normalization-12"><i class="fa fa-check"></i><b>13.4</b> 归一化</a></li>
+<li class="chapter" data-level="13.5" data-path="messmer-hesc.html"><a href="messmer-hesc.html#cell-cycle-phase-assignment"><i class="fa fa-check"></i><b>13.5</b> 判定细胞周期阶段</a></li>
+<li class="chapter" data-level="13.6" data-path="messmer-hesc.html"><a href="messmer-hesc.html#feature-selection"><i class="fa fa-check"></i><b>13.6</b> 特征选择</a></li>
+<li class="chapter" data-level="13.7" data-path="messmer-hesc.html"><a href="messmer-hesc.html#batch-correction-1"><i class="fa fa-check"></i><b>13.7</b> 批次校正</a></li>
+<li class="chapter" data-level="13.8" data-path="messmer-hesc.html"><a href="messmer-hesc.html#dimensionality-reduction-12"><i class="fa fa-check"></i><b>13.8</b> 降维</a></li>
+<li class="chapter" data-level="" data-path="messmer-hesc.html"><a href="messmer-hesc.html#session-info-12"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html"><i class="fa fa-check"></i><b>14</b> HCA 人骨髓（10X Genomics）</a><ul>
+<li class="chapter" data-level="14.1" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#introduction-13"><i class="fa fa-check"></i><b>14.1</b> 简介</a></li>
+<li class="chapter" data-level="14.2" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#data-loading-13"><i class="fa fa-check"></i><b>14.2</b> 加载数据</a></li>
+<li class="chapter" data-level="14.3" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#quality-control-13"><i class="fa fa-check"></i><b>14.3</b> 质量控制</a></li>
+<li class="chapter" data-level="14.4" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#normalization-13"><i class="fa fa-check"></i><b>14.4</b> 归一化</a></li>
+<li class="chapter" data-level="14.5" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#variance-modeling"><i class="fa fa-check"></i><b>14.5</b> 方差建模</a></li>
+<li class="chapter" data-level="14.6" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#data-integration-3"><i class="fa fa-check"></i><b>14.6</b> 数据整合</a></li>
+<li class="chapter" data-level="14.7" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#dimensionality-reduction-13"><i class="fa fa-check"></i><b>14.7</b> 降维</a></li>
+<li class="chapter" data-level="14.8" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#clustering-12"><i class="fa fa-check"></i><b>14.8</b> 聚类</a></li>
+<li class="chapter" data-level="14.9" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#differential-expression"><i class="fa fa-check"></i><b>14.9</b> 差异表达</a></li>
+<li class="chapter" data-level="14.10" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#cell-type-classification"><i class="fa fa-check"></i><b>14.10</b> 细胞类型分类</a></li>
+<li class="chapter" data-level="" data-path="hca-human-bone-marrow-10x-genomics.html"><a href="hca-human-bone-marrow-10x-genomics.html#session-info-13"><i class="fa fa-check"></i>R 会话信息</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li class="chapter"><a href="scrapbook.html">导言</a></li><li><a href="https://bioconductor.org/books/3.24/OSCA.workflows/zeisel-mouse-brain-strt-seq.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="workflows.html">Single-Cell Analysis Workflows with Bioconductor</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="zeisel-mouse-brain-strt-seq">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 2</span> Zeisel mouse brain (STRT-Seq)<a aria-label="Anchor link to header" class="anchor-section" href="#zeisel-mouse-brain-strt-seq"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 2 章</span> Zeisel 小鼠脑（STRT-Seq）</span></h1>
+<script>
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".rebook-collapse");
+    if (toggle && !event.target.closest("a")) {
+        toggle.classList.toggle("active");
+        var content = toggle.nextElementSibling;
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+})
+</script>
+<style>
+.rebook-collapse {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.rebook-content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+</style>
+<div class="section level2 hasAnchor" id="introduction-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.1</span> Introduction<a aria-label="Anchor link to header" class="anchor-section" href="#introduction-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.1</span> 简介</span></h2>
+<p class="parallel"><span class="english" lang="en">Here, we examine a heterogeneous dataset from a study of cell types in the mouse brain <span class="citation">(Zeisel et al. <a href="#ref-zeisel2015brain" role="doc-biblioref">2015</a>)</span>.
+This contains approximately 3000 cells of varying types such as oligodendrocytes, microglia and neurons.
+Individual cells were isolated using the Fluidigm C1 microfluidics system <span class="citation">(Pollen et al. <a href="#ref-pollen2014lowcoverage" role="doc-biblioref">2014</a>)</span> and library preparation was performed on each cell using a UMI-based protocol.
+After sequencing, expression was quantified by counting the number of unique molecular identifiers (UMIs) mapped to each gene.</span><span class="chinese" lang="zh-Hans">这里分析小鼠脑细胞类型研究中的一套异质性较高的数据<span class="citation">（Zeisel 等，<a href="#ref-zeisel2015brain" role="doc-biblioref">2015</a>）</span>。它包含约 3,000 个细胞，覆盖少突胶质细胞、小胶质细胞、神经元等多种类型。原研究用 Fluidigm C1 微流控系统分离单个细胞<span class="citation">（Pollen 等，<a href="#ref-pollen2014lowcoverage" role="doc-biblioref">2014</a>）</span>，再采用基于 UMI 的流程制备每个细胞的文库。测序后，以比对到各基因的唯一分子标识符（UMI）数定量表达量。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="data-loading-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.2</span> Data loading<a aria-label="Anchor link to header" class="anchor-section" href="#data-loading-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.2</span> 加载数据</span></h2>
+<p class="parallel"><span class="english" lang="en">We obtain a <code>SingleCellExperiment</code> object for this dataset using the relevant function from the <em><a href="https://bioconductor.org/packages/3.24/scRNAseq">scRNAseq</a></em> package.
+The idiosyncrasies of the published dataset means that we need to do some extra work to merge together redundant rows corresponding to alternative genomic locations for the same gene.</span><span class="chinese" lang="zh-Hans">用 <em><a href="https://bioconductor.org/packages/3.24/scRNAseq">scRNAseq</a></em> 包中对应的函数获得这个数据集的 <code>SingleCellExperiment</code> 对象。原始数据有些特殊，同一基因在不同基因组位置可能有多行记录，因此需先合并这些冗余行。</span></p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1"></a><span class="kw">library</span>(scRNAseq)</span>
+<span id="cb28-2"><a href="#cb28-2"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">ZeiselBrainData</span>()</span>
+<span id="cb28-3"><a href="#cb28-3"></a></span>
+<span id="cb28-4"><a href="#cb28-4"></a><span class="kw">library</span>(scater)</span>
+<span id="cb28-5"><a href="#cb28-5"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">aggregateAcrossFeatures</span>(sce.zeisel, </span>
+<span id="cb28-6"><a href="#cb28-6"></a>    <span class="dt">id=</span><span class="kw">sub</span>(<span class="st">"_loc[0-9]+$"</span>, <span class="st">""</span>, <span class="kw">rownames</span>(sce.zeisel)))</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We also fetch the Ensembl gene IDs, just in case we need them later.</span><span class="chinese" lang="zh-Hans">还可一并获取 Ensembl 基因标识符，供后面可能的分析使用。</span></p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a><span class="kw">library</span>(org.Mm.eg.db)</span>
+<span id="cb29-2"><a href="#cb29-2"></a><span class="kw">rowData</span>(sce.zeisel)<span class="op">$</span>Ensembl &lt;-<span class="st"> </span><span class="kw">mapIds</span>(org.Mm.eg.db, </span>
+<span id="cb29-3"><a href="#cb29-3"></a>    <span class="dt">keys=</span><span class="kw">rownames</span>(sce.zeisel), <span class="dt">keytype=</span><span class="st">"SYMBOL"</span>, <span class="dt">column=</span><span class="st">"ENSEMBL"</span>)</span></code></pre></div>
+</div>
+<div class="section level2 hasAnchor" id="quality-control-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.3</span> Quality control<a aria-label="Anchor link to header" class="anchor-section" href="#quality-control-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.3</span> 质量控制</span></h2>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1"></a>unfiltered &lt;-<span class="st"> </span>sce.zeisel</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">The original authors of the study have already removed low-quality cells prior to data publication.
+Nonetheless, we compute some quality control metrics to check whether the remaining cells are satisfactory.</span><span class="chinese" lang="zh-Hans">原作者在发布数据前已剔除低质量细胞。我们仍计算若干质量控制指标，查看保留下来的细胞是否符合要求。</span></p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1"></a>stats &lt;-<span class="st"> </span><span class="kw">perCellQCMetrics</span>(sce.zeisel, <span class="dt">subsets=</span><span class="kw">list</span>(</span>
+<span id="cb31-2"><a href="#cb31-2"></a>    <span class="dt">Mt=</span><span class="kw">rowData</span>(sce.zeisel)<span class="op">$</span>featureType<span class="op">==</span><span class="st">"mito"</span>))</span>
+<span id="cb31-3"><a href="#cb31-3"></a>qc &lt;-<span class="st"> </span><span class="kw">quickPerCellQC</span>(stats, <span class="dt">percent_subsets=</span><span class="kw">c</span>(<span class="st">"altexps_ERCC_percent"</span>, </span>
+<span id="cb31-4"><a href="#cb31-4"></a>    <span class="st">"subsets_Mt_percent"</span>))</span>
+<span id="cb31-5"><a href="#cb31-5"></a>sce.zeisel &lt;-<span class="st"> </span>sce.zeisel[,<span class="op">!</span>qc<span class="op">$</span>discard]</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1"></a><span class="kw">colData</span>(unfiltered) &lt;-<span class="st"> </span><span class="kw">cbind</span>(<span class="kw">colData</span>(unfiltered), stats)</span>
+<span id="cb32-2"><a href="#cb32-2"></a>unfiltered<span class="op">$</span>discard &lt;-<span class="st"> </span>qc<span class="op">$</span>discard</span>
+<span id="cb32-3"><a href="#cb32-3"></a></span>
+<span id="cb32-4"><a href="#cb32-4"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb32-5"><a href="#cb32-5"></a>    <span class="kw">plotColData</span>(unfiltered, <span class="dt">y=</span><span class="st">"sum"</span>, <span class="dt">colour_by=</span><span class="st">"discard"</span>) <span class="op">+</span></span>
+<span id="cb32-6"><a href="#cb32-6"></a><span class="st">        </span><span class="kw">scale_y_log10</span>() <span class="op">+</span><span class="st"> </span><span class="kw">ggtitle</span>(<span class="st">"Total count"</span>),</span>
+<span id="cb32-7"><a href="#cb32-7"></a>    <span class="kw">plotColData</span>(unfiltered, <span class="dt">y=</span><span class="st">"detected"</span>, <span class="dt">colour_by=</span><span class="st">"discard"</span>) <span class="op">+</span></span>
+<span id="cb32-8"><a href="#cb32-8"></a><span class="st">        </span><span class="kw">scale_y_log10</span>() <span class="op">+</span><span class="st"> </span><span class="kw">ggtitle</span>(<span class="st">"Detected features"</span>),</span>
+<span id="cb32-9"><a href="#cb32-9"></a>    <span class="kw">plotColData</span>(unfiltered, <span class="dt">y=</span><span class="st">"altexps_ERCC_percent"</span>,</span>
+<span id="cb32-10"><a href="#cb32-10"></a>        <span class="dt">colour_by=</span><span class="st">"discard"</span>) <span class="op">+</span><span class="st"> </span><span class="kw">ggtitle</span>(<span class="st">"ERCC percent"</span>),</span>
+<span id="cb32-11"><a href="#cb32-11"></a>    <span class="kw">plotColData</span>(unfiltered, <span class="dt">y=</span><span class="st">"subsets_Mt_percent"</span>,</span>
+<span id="cb32-12"><a href="#cb32-12"></a>        <span class="dt">colour_by=</span><span class="st">"discard"</span>) <span class="op">+</span><span class="st"> </span><span class="kw">ggtitle</span>(<span class="st">"Mito percent"</span>),</span>
+<span id="cb32-13"><a href="#cb32-13"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb32-14"><a href="#cb32-14"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-qc-dist" style="display:block;"></span>
+<img alt="Distribution of each QC metric across cells in the Zeisel brain dataset. Each point represents a cell and is colored according to whether that cell was discarded." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-qc-dist-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.1: Distribution of each QC metric across cells in the Zeisel brain dataset. Each point represents a cell and is colored according to whether that cell was discarded.
+</span><span class="chinese" lang="zh-Hans">图 2.1　Zeisel 脑数据中各项质控指标在细胞间的分布。每个点代表一个细胞，按其是否被标记为剔除着色。</span></p>
+</div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a>gridExtra<span class="op">::</span><span class="kw">grid.arrange</span>(</span>
+<span id="cb33-2"><a href="#cb33-2"></a>    <span class="kw">plotColData</span>(unfiltered, <span class="dt">x=</span><span class="st">"sum"</span>, <span class="dt">y=</span><span class="st">"subsets_Mt_percent"</span>,</span>
+<span id="cb33-3"><a href="#cb33-3"></a>        <span class="dt">colour_by=</span><span class="st">"discard"</span>) <span class="op">+</span><span class="st"> </span><span class="kw">scale_x_log10</span>(),</span>
+<span id="cb33-4"><a href="#cb33-4"></a>    <span class="kw">plotColData</span>(unfiltered, <span class="dt">x=</span><span class="st">"altexps_ERCC_percent"</span>, <span class="dt">y=</span><span class="st">"subsets_Mt_percent"</span>,</span>
+<span id="cb33-5"><a href="#cb33-5"></a>        <span class="dt">colour_by=</span><span class="st">"discard"</span>),</span>
+<span id="cb33-6"><a href="#cb33-6"></a>    <span class="dt">ncol=</span><span class="dv">2</span></span>
+<span id="cb33-7"><a href="#cb33-7"></a>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-qc-comp" style="display:block;"></span>
+<img alt="Percentage of mitochondrial reads in each cell in the Zeisel brain dataset, compared to the total count (left) or the percentage of spike-in reads (right). Each point represents a cell and is colored according to whether that cell was discarded." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-qc-comp-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.2: Percentage of mitochondrial reads in each cell in the Zeisel brain dataset, compared to the total count (left) or the percentage of spike-in reads (right). Each point represents a cell and is colored according to whether that cell was discarded.
+</span><span class="chinese" lang="zh-Hans">图 2.2　Zeisel 脑数据中各细胞的线粒体 UMI 占比与 UMI 总数（左）或外源加标 UMI 占比（右）的关系。每个点代表一个细胞，按其是否被标记为剔除着色。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">We also examine the number of cells removed for each reason.</span><span class="chinese" lang="zh-Hans">还可查看各项规则分别标记了多少待剔除细胞。</span></p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1"></a><span class="kw">colSums</span>(<span class="kw">as.matrix</span>(qc))</span></code></pre></div>
+<pre><code>##              low_lib_size            low_n_features high_altexps_ERCC_percent 
+##                         0                         3                        65 
+##   high_subsets_Mt_percent                   discard 
+##                       128                       189</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="normalization-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.4</span> Normalization<a aria-label="Anchor link to header" class="anchor-section" href="#normalization-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.4</span> 归一化</span></h2>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1"></a><span class="kw">library</span>(scran)</span>
+<span id="cb36-2"><a href="#cb36-2"></a><span class="kw">set.seed</span>(<span class="dv">1000</span>)</span>
+<span id="cb36-3"><a href="#cb36-3"></a>clusters &lt;-<span class="st"> </span><span class="kw">quickCluster</span>(sce.zeisel)</span>
+<span id="cb36-4"><a href="#cb36-4"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">computeSumFactors</span>(sce.zeisel, <span class="dt">cluster=</span>clusters) </span>
+<span id="cb36-5"><a href="#cb36-5"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">logNormCounts</span>(sce.zeisel)</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1"></a><span class="kw">summary</span>(<span class="kw">sizeFactors</span>(sce.zeisel))</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##   0.119   0.486   0.831   1.000   1.321   4.509</code></pre>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1"></a><span class="kw">plot</span>(<span class="kw">librarySizeFactors</span>(sce.zeisel), <span class="kw">sizeFactors</span>(sce.zeisel), <span class="dt">pch=</span><span class="dv">16</span>,</span>
+<span id="cb39-2"><a href="#cb39-2"></a>    <span class="dt">xlab=</span><span class="st">"Library size factors"</span>, <span class="dt">ylab=</span><span class="st">"Deconvolution factors"</span>, <span class="dt">log=</span><span class="st">"xy"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-norm" style="display:block;"></span>
+<img alt="Relationship between the library size factors and the deconvolution size factors in the Zeisel brain dataset." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-norm-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.3: Relationship between the library size factors and the deconvolution size factors in the Zeisel brain dataset.
+</span><span class="chinese" lang="zh-Hans">图 2.3　Zeisel 脑数据集中基于文库大小的尺寸因子与解卷积所得尺寸因子的关系。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="variance-modelling-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.5</span> Variance modelling<a aria-label="Anchor link to header" class="anchor-section" href="#variance-modelling-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.5</span> 方差建模</span></h2>
+<p class="parallel"><span class="english" lang="en">In theory, we should block on the plate of origin for each cell.
+However, only 20-40 cells are available on each plate, and the population is also highly heterogeneous.
+This means that we cannot assume that the distribution of sampled cell types on each plate is the same.
+Thus, to avoid regressing out potential biology, we will not block on any factors in this analysis.</span><span class="chinese" lang="zh-Hans">理论上可按每个细胞的来源孔板分块。但每块板只有 20–40 个细胞，且总体异质性很高，难以假定各板采到的细胞类型组成相同。为免在回归中去掉潜在的生物学信号，本分析不按任何因素分块。</span></p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1"></a>dec.zeisel &lt;-<span class="st"> </span><span class="kw">modelGeneVarWithSpikes</span>(sce.zeisel, <span class="st">"ERCC"</span>)</span>
+<span id="cb40-2"><a href="#cb40-2"></a>top.hvgs &lt;-<span class="st"> </span><span class="kw">getTopHVGs</span>(dec.zeisel, <span class="dt">prop=</span><span class="fl">0.1</span>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We see from Figure <a href="#fig:unref-zeisel-var">2.4</a> that the technical and total variances are much smaller than those in the read-based datasets.
+This is due to the use of UMIs, which reduces the noise caused by variable PCR amplification.
+Furthermore, the spike-in trend is consistently lower than the variances of the endogenous gene, which reflects the heterogeneity in gene expression across cells of different types.</span><span class="chinese" lang="zh-Hans">图 <a href="#fig:unref-zeisel-var">2.4</a> 显示，与采用读段计数的数据相比，此处的技术方差和总方差都小得多。这是因为 UMI 减少了 PCR 扩增程度不一致产生的噪声。此外，外源加标拟合的趋势一贯低于内源基因的方差，反映了不同细胞类型之间的基因表达异质性。</span></p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1"></a><span class="kw">plot</span>(dec.zeisel<span class="op">$</span>mean, dec.zeisel<span class="op">$</span>total, <span class="dt">pch=</span><span class="dv">16</span>, <span class="dt">cex=</span><span class="fl">0.5</span>,</span>
+<span id="cb41-2"><a href="#cb41-2"></a>    <span class="dt">xlab=</span><span class="st">"Mean of log-expression"</span>, <span class="dt">ylab=</span><span class="st">"Variance of log-expression"</span>)</span>
+<span id="cb41-3"><a href="#cb41-3"></a>curfit &lt;-<span class="st"> </span><span class="kw">metadata</span>(dec.zeisel)</span>
+<span id="cb41-4"><a href="#cb41-4"></a><span class="kw">points</span>(curfit<span class="op">$</span>mean, curfit<span class="op">$</span>var, <span class="dt">col=</span><span class="st">"red"</span>, <span class="dt">pch=</span><span class="dv">16</span>)</span>
+<span id="cb41-5"><a href="#cb41-5"></a><span class="kw">curve</span>(curfit<span class="op">$</span><span class="kw">trend</span>(x), <span class="dt">col=</span><span class="st">'dodgerblue'</span>, <span class="dt">add=</span><span class="ot">TRUE</span>, <span class="dt">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-var" style="display:block;"></span>
+<img alt="Per-gene variance as a function of the mean for the log-expression values in the Zeisel brain dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the spike-in transcripts (red)." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-var-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.4: Per-gene variance as a function of the mean for the log-expression values in the Zeisel brain dataset. Each point represents a gene (black) with the mean-variance trend (blue) fitted to the spike-in transcripts (red).
+</span><span class="chinese" lang="zh-Hans">图 2.4　Zeisel 脑数据中每个基因的对数表达方差与均值的关系。每个黑点代表一个基因，用外源加标转录本（红点）拟合均值–方差趋势（蓝线）。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="dimensionality-reduction-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.6</span> Dimensionality reduction<a aria-label="Anchor link to header" class="anchor-section" href="#dimensionality-reduction-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.6</span> 降维</span></h2>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1"></a><span class="kw">library</span>(BiocSingular)</span>
+<span id="cb42-2"><a href="#cb42-2"></a><span class="kw">set.seed</span>(<span class="dv">101011001</span>)</span>
+<span id="cb42-3"><a href="#cb42-3"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">denoisePCA</span>(sce.zeisel, <span class="dt">technical=</span>dec.zeisel, <span class="dt">subset.row=</span>top.hvgs)</span>
+<span id="cb42-4"><a href="#cb42-4"></a>sce.zeisel &lt;-<span class="st"> </span><span class="kw">runTSNE</span>(sce.zeisel, <span class="dt">dimred=</span><span class="st">"PCA"</span>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">We have a look at the number of PCs retained by <code>denoisePCA()</code>.</span><span class="chinese" lang="zh-Hans">查看 <code>denoisePCA()</code> 保留的主成分数。</span></p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1"></a><span class="kw">ncol</span>(<span class="kw">reducedDim</span>(sce.zeisel, <span class="st">"PCA"</span>))</span></code></pre></div>
+<pre><code>## [1] 50</code></pre>
+</div>
+<div class="section level2 hasAnchor" id="clustering-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.7</span> Clustering<a aria-label="Anchor link to header" class="anchor-section" href="#clustering-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.7</span> 聚类</span></h2>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1"></a>snn.gr &lt;-<span class="st"> </span><span class="kw">buildSNNGraph</span>(sce.zeisel, <span class="dt">use.dimred=</span><span class="st">"PCA"</span>)</span>
+<span id="cb45-2"><a href="#cb45-2"></a><span class="kw">colLabels</span>(sce.zeisel) &lt;-<span class="st"> </span><span class="kw">factor</span>(igraph<span class="op">::</span><span class="kw">cluster_walktrap</span>(snn.gr)<span class="op">$</span>membership)</span></code></pre></div>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1"></a><span class="kw">table</span>(<span class="kw">colLabels</span>(sce.zeisel))</span></code></pre></div>
+<pre><code>## 
+##   1   2   3   4   5   6   7   8   9  10  11  12  13  14 
+## 283 451 114 143 599 167 191 128 350  70 199  58  39  24</code></pre>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1"></a><span class="kw">plotTSNE</span>(sce.zeisel, <span class="dt">colour_by=</span><span class="st">"label"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-tsne" style="display:block;"></span>
+<img alt="Obligatory $t$-SNE plot of the Zeisel brain dataset, where each point represents a cell and is colored according to the assigned cluster." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-tsne-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.5: Obligatory <var>t</var>-SNE plot of the Zeisel brain dataset, where each point represents a cell and is colored according to the assigned cluster.
+</span><span class="chinese" lang="zh-Hans">图 2.5　Zeisel 脑数据的 <var>t</var>-SNE 图。每个点代表一个细胞，按其所属群着色。</span></p>
+</div>
+</div>
+<div class="section level2 hasAnchor" id="interpretation-1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">2.8</span> Interpretation<a aria-label="Anchor link to header" class="anchor-section" href="#interpretation-1"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">2.8</span> 结果解释</span></h2>
+<p class="parallel"><span class="english" lang="en">We focus on upregulated marker genes as these can quickly provide positive identification of cell type in a heterogeneous population.
+We examine the table for cluster 1, in which log-fold changes are reported between cluster 1 and every other cluster.
+The same output is provided for each cluster in order to identify genes that discriminate between clusters.</span><span class="chinese" lang="zh-Hans">这里重点看上调的标记基因，便于在异质性细胞群体中快速识别细胞类型。先查看群 1 的结果表，其中列出群 1 与其余各群之间的对数倍数变化。每个群都有同样的输出，以找出能区分群体的基因。</span></p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1"></a>markers &lt;-<span class="st"> </span><span class="kw">findMarkers</span>(sce.zeisel, <span class="dt">direction=</span><span class="st">"up"</span>)</span>
+<span id="cb49-2"><a href="#cb49-2"></a>marker.set &lt;-<span class="st"> </span>markers[[<span class="st">"1"</span>]]</span>
+<span id="cb49-3"><a href="#cb49-3"></a><span class="kw">head</span>(marker.set[,<span class="dv">1</span><span class="op">:</span><span class="dv">8</span>], <span class="dv">10</span>) <span class="co"># only first 8 columns, for brevity</span></span></code></pre></div>
+<pre><code>## DataFrame with 10 rows and 8 columns
+##                Top      p.value          FDR summary.logFC   logFC.2   logFC.3
+##          &lt;integer&gt;    &lt;numeric&gt;    &lt;numeric&gt;     &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
+## Atp1a3           1 1.45982e-282 7.24035e-279       3.45669 0.0398568 0.0893943
+## Celf4            1 2.27030e-246 4.50404e-243       3.10465 0.3886716 0.6145023
+## Gad1             1 7.44925e-232 1.34351e-228       4.57719 4.5392751 4.3003280
+## Gad2             1 2.88086e-207 3.57208e-204       4.25393 4.2322487 3.8884654
+## Mllt11           1 1.72982e-249 3.81309e-246       2.88363 0.5782719 1.4933128
+## Ndrg4            1  0.00000e+00  0.00000e+00       3.84337 0.8887239 1.0183408
+## Slc32a1          1 2.38276e-110 4.04030e-108       1.92859 1.9196173 1.8252062
+## Syngr3           1 3.68257e-143 1.30462e-140       2.55531 1.0981258 1.1994793
+## Atp6v1g2         2 3.04451e-204 3.55295e-201       2.50875 0.0981706 0.5203760
+## Napb             2 1.10402e-231 1.82522e-228       2.81533 0.1774508 0.3046901
+##            logFC.4   logFC.5
+##          &lt;numeric&gt; &lt;numeric&gt;
+## Atp1a3    1.241388   3.45669
+## Celf4     0.869334   3.10465
+## Gad1      4.050305   4.47236
+## Gad2      3.769556   4.16902
+## Mllt11    0.951649   2.88363
+## Ndrg4     1.140041   3.84337
+## Slc32a1   1.804311   1.92426
+## Syngr3    1.188856   2.47696
+## Atp6v1g2  0.616391   2.50875
+## Napb      0.673772   2.81533</code></pre>
+<p class="parallel"><span class="english" lang="en">Figure <a href="#fig:unref-zeisel-heat-cell">2.6</a> indicates that most of the top markers are strongly DE in cells of cluster 1 compared to some or all of the other clusters.
+We can use these markers to identify cells from cluster 1 in validation studies with an independent population of cells.
+A quick look at the markers suggest that cluster 1 represents interneurons based on expression of <em>Gad1</em> and <em>Slc6a1</em> <span class="citation">(Zeng et al. <a href="#ref-zeng2012largescale" role="doc-biblioref">2012</a>)</span>.</span><span class="chinese" lang="zh-Hans">图 <a href="#fig:unref-zeisel-heat-cell">2.6</a> 显示，多数靠前的标记基因在群 1 与部分或全部其他群之间的表达差异较大。可用这些标记在独立的细胞群体中验证群 1 的识别结果。初步查看发现，其 <em>Gad1</em> 和 <em>Slc6a1</em> 的表达提示群 1 可能代表中间神经元<span class="citation">（Zeng 等，<a href="#ref-zeng2012largescale" role="doc-biblioref">2012</a>）</span>。</span></p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1"></a>top.markers &lt;-<span class="st"> </span><span class="kw">rownames</span>(marker.set)[marker.set<span class="op">$</span>Top <span class="op">&lt;=</span><span class="st"> </span><span class="dv">10</span>]</span>
+<span id="cb51-2"><a href="#cb51-2"></a><span class="kw">plotHeatmap</span>(sce.zeisel, <span class="dt">features=</span>top.markers, <span class="dt">order_columns_by=</span><span class="st">"label"</span>)</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-heat-cell" style="display:block;"></span>
+<img alt="Heatmap of the log-expression of the top markers for cluster 1 compared to each other cluster. Cells are ordered by cluster and the color is scaled to the log-expression of each gene in each cell." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-heat-cell-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.6: Heatmap of the log-expression of the top markers for cluster 1 compared to each other cluster. Cells are ordered by cluster and the color is scaled to the log-expression of each gene in each cell.
+</span><span class="chinese" lang="zh-Hans">图 2.6　与其余各群相比，群 1 排名靠前的标记基因对数表达热图。细胞按群排列，颜色显示各细胞中每个基因的对数表达值。</span></p>
+</div>
+<p class="parallel"><span class="english" lang="en">An alternative visualization approach is to plot the log-fold changes to all other clusters directly (Figure <a href="#fig:unref-zeisel-heat-lfc">2.7</a>).
+This is more concise and is useful in situations involving many clusters that contain different numbers of cells.</span><span class="chinese" lang="zh-Hans">另一种可视化方式是直接绘制与其他各群的对数倍数变化（图 <a href="#fig:unref-zeisel-heat-lfc">2.7</a>）。这种画法更简洁，尤其适用于群数较多且各群细胞数不等的情形。</span></p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1"></a><span class="kw">library</span>(pheatmap)</span>
+<span id="cb52-2"><a href="#cb52-2"></a>logFCs &lt;-<span class="st"> </span><span class="kw">getMarkerEffects</span>(marker.set[<span class="dv">1</span><span class="op">:</span><span class="dv">50</span>,])</span>
+<span id="cb52-3"><a href="#cb52-3"></a><span class="kw">pheatmap</span>(logFCs, <span class="dt">breaks=</span><span class="kw">seq</span>(<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="dt">length.out=</span><span class="dv">101</span>))</span></code></pre></div>
+<div class="figure"><span id="fig:unref-zeisel-heat-lfc" style="display:block;"></span>
+<img alt="Heatmap of the log-fold changes of the top markers for cluster 1 compared to each other cluster." src="assets/OSCA.workflows/zeisel-brain_files/figure-html/unref-zeisel-heat-lfc-1.png" width="672"/>
+<p class="caption parallel"><span class="english" lang="en">
+Figure 2.7: Heatmap of the log-fold changes of the top markers for cluster 1 compared to each other cluster.
+</span><span class="chinese" lang="zh-Hans">图 2.7　群 1 排名靠前的标记基因相对于其他各群的对数倍数变化热图。</span></p>
+</div>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-info-1">
+<h2 class="parallel"><span class="english" lang="en">Session Info<a aria-label="Anchor link to header" class="anchor-section" href="#session-info-1"></a></span><span class="chinese" lang="zh-Hans">R 会话信息</span></h2>
+<button class="rebook-collapse parallel"><span class="english" lang="en">
+View session info
+</span><span class="chinese" lang="zh-Hans">查看 R 会话信息</span></button>
+<div class="rebook-content">
+<pre><code>R version 4.6.0 RC (2026-04-17 r89917)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=C              
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] pheatmap_1.0.13             BiocSingular_1.29.0        
+ [3] scran_1.41.0                org.Mm.eg.db_3.23.0        
+ [5] AnnotationDbi_1.75.0        scater_1.41.1              
+ [7] ggplot2_4.0.3               scuttle_1.23.0             
+ [9] scRNAseq_2.27.0             SingleCellExperiment_1.35.0
+[11] SummarizedExperiment_1.43.0 Biobase_2.73.1             
+[13] GenomicRanges_1.65.0        Seqinfo_1.3.0              
+[15] IRanges_2.47.0              S4Vectors_0.51.1           
+[17] BiocGenerics_0.59.0         generics_0.1.4             
+[19] MatrixGenerics_1.25.0       matrixStats_1.5.0          
+[21] BiocStyle_2.41.0            rebook_1.23.0              
+
+loaded via a namespace (and not attached):
+  [1] RColorBrewer_1.1-3       jsonlite_2.0.0           CodeDepends_0.6.7       
+  [4] magrittr_2.0.5           ggbeeswarm_0.7.3         GenomicFeatures_1.65.0  
+  [7] gypsum_1.9.0             farver_2.1.2             rmarkdown_2.31          
+ [10] BiocIO_1.23.3            vctrs_0.7.3              memoise_2.0.1           
+ [13] Rsamtools_2.29.0         RCurl_1.98-1.18          htmltools_0.5.9         
+ [16] S4Arrays_1.13.0          BiocBaseUtils_1.15.0     AnnotationHub_4.3.0     
+ [19] curl_7.1.0               BiocNeighbors_2.7.0      Rhdf5lib_2.1.0          
+ [22] SparseArray_1.13.2       rhdf5_2.57.0             sass_0.4.10             
+ [25] alabaster.base_1.13.0    bslib_0.10.0             alabaster.sce_1.13.0    
+ [28] httr2_1.2.2              cachem_1.1.0             GenomicAlignments_1.49.0
+ [31] igraph_2.3.1             lifecycle_1.0.5          pkgconfig_2.0.3         
+ [34] rsvd_1.0.5               Matrix_1.7-5             R6_2.6.1                
+ [37] fastmap_1.2.0            digest_0.6.39            dqrng_0.4.1             
+ [40] irlba_2.3.7              ExperimentHub_3.3.0      RSQLite_2.4.6           
+ [43] beachmat_2.29.0          labeling_0.4.3           filelock_1.0.3          
+ [46] httr_1.4.8               abind_1.4-8              compiler_4.6.0          
+ [49] bit64_4.8.0              withr_3.0.2              S7_0.2.2                
+ [52] BiocParallel_1.47.0      viridis_0.6.5            DBI_1.3.0               
+ [55] HDF5Array_1.41.0         alabaster.ranges_1.13.0  alabaster.schemas_1.13.0
+ [58] rappdirs_0.3.4           DelayedArray_0.39.1      bluster_1.23.0          
+ [61] rjson_0.2.23             tools_4.6.0              vipor_0.4.7             
+ [64] otel_0.2.0               beeswarm_0.4.0           glue_1.8.1              
+ [67] h5mread_1.5.0            restfulr_0.0.16          rhdf5filters_1.25.0     
+ [70] grid_4.6.0               Rtsne_0.17               cluster_2.1.8.2         
+ [73] gtable_0.3.6             ensembldb_2.37.0         metapod_1.21.0          
+ [76] ScaledMatrix_1.21.0      XVector_0.53.0           ggrepel_0.9.8           
+ [79] BiocVersion_3.24.0       pillar_1.11.1            limma_3.69.0            
+ [82] dplyr_1.2.1              BiocFileCache_3.3.0      lattice_0.22-9          
+ [85] rtracklayer_1.73.0       bit_4.6.0                tidyselect_1.2.1        
+ [88] locfit_1.5-9.12          Biostrings_2.81.1        knitr_1.51              
+ [91] gridExtra_2.3            bookdown_0.46            ProtGenerics_1.45.0     
+ [94] edgeR_4.11.0             xfun_0.57                statmod_1.5.1           
+ [97] UCSC.utils_1.9.0         lazyeval_0.2.3           yaml_2.3.12             
+[100] evaluate_1.0.5           codetools_0.2-20         cigarillo_1.3.0         
+[103] tibble_3.3.1             alabaster.matrix_1.13.0  BiocManager_1.30.27     
+[106] graph_1.91.0             cli_3.6.6                jquerylib_0.1.4         
+[109] dichromat_2.0-0.1        Rcpp_1.1.1-1.1           GenomeInfoDb_1.49.0     
+[112] dir.expiry_1.21.0        dbplyr_2.5.2             png_0.1-9               
+[115] XML_3.99-0.23            parallel_4.6.0           blob_1.3.0              
+[118] AnnotationFilter_1.37.0  bitops_1.0-9             viridisLite_0.4.3       
+[121] alabaster.se_1.13.0      scales_1.4.0             crayon_1.5.3            
+[124] rlang_1.2.0              cowplot_1.2.0            KEGGREST_1.53.0         </code></pre>
+</div>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References</span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references" id="refs">
+<div id="ref-pollen2014lowcoverage">
+<p>Pollen, A. A., T. J. Nowakowski, J. Shuga, X. Wang, A. A. Leyrat, J. H. Lui, N. Li, et al. 2014. “Low-coverage single-cell mRNA sequencing reveals cellular heterogeneity and activated signaling pathways in developing cerebral cortex.” <em>Nat. Biotechnol.</em> 32 (10): 1053–8.</p>
+</div>
+<div id="ref-zeisel2015brain">
+<p>Zeisel, A., A. B. Munoz-Manchado, S. Codeluppi, P. Lonnerberg, G. La Manno, A. Jureus, S. Marques, et al. 2015. “Brain structure. Cell types in the mouse cortex and hippocampus revealed by single-cell RNA-seq.” <em>Science</em> 347 (6226): 1138–42.</p>
+</div>
+<div id="ref-zeng2012largescale">
+<p>Zeng, H., E. H. Shen, J. G. Hohmann, S. W. Oh, A. Bernard, J. J. Royall, K. J. Glattfelder, et al. 2012. “Large-scale cellular-resolution gene profiling in human neocortex reveals species-specific molecular signatures.” <em>Cell</em> 149 (2): 483–96.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="lun-416b-cell-line-smart-seq2.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="unfiltered-human-pbmcs-10x-genomics.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/web/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/web/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": true,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/OSCA-source/OSCA.workflows/edit/master/inst/book/zeisel-brain.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/OSCA-source/OSCA.workflows/commits/master/inst/book/zeisel-brain.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/OSCA-source/OSCA.workflows/blob/master/inst/book/zeisel-brain.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans" xml:lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<title>多条件分析 | OSCA 中文社区译本</title>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="description"/>
+<meta content="bookdown 0.48 and GitBook 2.6.7" name="generator"/>
+<meta content="多条件分析 | OSCA 中文社区译本" property="og:title"/>
+<meta content="book" property="og:type"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" property="og:image"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." property="og:description"/>
+<meta content="libscran/scrapbook" name="github-repo"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="多条件分析 | OSCA 中文社区译本" name="twitter:title"/>
+<meta content="Or: how I learned to stop worrying and love the t-SNEs." name="twitter:description"/>
+<meta content="https://github.com/Bioconductor/BiocStickers/raw/devel/Bioconductor/Bioconductor-serial.gif" name="twitter:image"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+
+<link href="scrapbook-batch-correction.html" rel="prev"/>
+<link href="scrapbook-ambient-contamination.html" rel="next"/>
+<script src="assets/scrapbook/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="assets/web/fuse-6.4.6/fuse.min.js"></script>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/style.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet"/>
+<link href="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet"/>
+<script src="assets/scrapbook/libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+<link href="assets/scrapbook/style.css" rel="stylesheet" type="text/css"/>
+<link href="bilingual.css" rel="stylesheet"/></head>
+<body>
+<div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+<div class="book-summary">
+<nav role="navigation">
+<ul class="summary">
+<li><a href="scrapbook.html">Single-cell analyses with scrapper</a></li>
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="scrapbook.html"><a href="scrapbook.html"><i class="fa fa-check"></i>导言</a></li>
+<li class="chapter" data-level="1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html"><i class="fa fa-check"></i><b>1</b> 质量控制</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-motivation"><i class="fa fa-check"></i><b>1.1</b> 为什么要做质量控制</a></li>
+<li class="chapter" data-level="1.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#common-choices-of-qc-metrics"><i class="fa fa-check"></i><b>1.2</b> 常用质控指标</a></li>
+<li class="chapter" data-level="1.3" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#identifying-low-quality-cells"><i class="fa fa-check"></i><b>1.3</b> 识别低质量细胞</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-outlier"><i class="fa fa-check"></i><b>1.3.1</b> 使用自适应阈值</a></li>
+<li class="chapter" data-level="1.3.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-fixed"><i class="fa fa-check"></i><b>1.3.2</b> 使用固定阈值</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-plots"><i class="fa fa-check"></i><b>1.4</b> 绘制诊断图</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#examining-qc-metric-distributions"><i class="fa fa-check"></i><b>1.4.1</b> 检查质控指标分布</a></li>
+<li class="chapter" data-level="1.4.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#checking-the-discarded-cells"><i class="fa fa-check"></i><b>1.4.2</b> 检查被剔除的细胞</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-block"><i class="fa fa-check"></i><b>1.5</b> 按实验因素分组</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#computing-block-specific-thresholds"><i class="fa fa-check"></i><b>1.5.1</b> 分组计算阈值</a></li>
+<li class="chapter" data-level="1.5.2" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#dealing-with-bad-blocks"><i class="fa fa-check"></i><b>1.5.2</b> 处理质量较差的分组</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#qc-skip"><i class="fa fa-check"></i><b>1.6</b> 跳过质量控制过滤</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-quality-control.html"><a href="scrapbook-quality-control.html#session-information"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html"><i class="fa fa-check"></i><b>2</b> 归一化</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#motivation"><i class="fa fa-check"></i><b>2.1</b> 为什么要归一化</a></li>
+<li class="chapter" data-level="2.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#library-size-factors"><i class="fa fa-check"></i><b>2.2</b> 基于文库大小的尺寸因子</a></li>
+<li class="chapter" data-level="2.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalized-expression-values"><i class="fa fa-check"></i><b>2.3</b> 归一化表达值</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-transformation"><i class="fa fa-check"></i><b>2.3.1</b> 缩放和对数变换</a></li>
+<li class="chapter" data-level="2.3.2" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#norm-centering"><i class="fa fa-check"></i><b>2.3.2</b> 为什么要中心化尺寸因子？</a></li>
+<li class="chapter" data-level="2.3.3" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#comments-on-other-transformations"><i class="fa fa-check"></i><b>2.3.3</b> 其他变换</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#blocking-on-experimental-batches"><i class="fa fa-check"></i><b>2.4</b> 按实验批次分组</a></li>
+<li class="chapter" data-level="2.5" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#normalization-by-spike-ins"><i class="fa fa-check"></i><b>2.5</b> 用外源加标归一化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-normalization.html"><a href="scrapbook-normalization.html#session-information-1"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html"><i class="fa fa-check"></i><b>3</b> 特征选择</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#motivation-1"><i class="fa fa-check"></i><b>3.1</b> 为什么要做特征选择</a></li>
+<li class="chapter" data-level="3.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-highly-variable-genes"><i class="fa fa-check"></i><b>3.2</b> 选择高变基因</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#modelling-the-mean-variance-trend"><i class="fa fa-check"></i><b>3.2.1</b> 拟合均值与方差的趋势</a></li>
+<li class="chapter" data-level="3.2.2" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#choosing-the-number-of-hvgs"><i class="fa fa-check"></i><b>3.2.2</b> 确定高变基因的数量</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#variance-block"><i class="fa fa-check"></i><b>3.3</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="3.4" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#customizing-the-trend-fit"><i class="fa fa-check"></i><b>3.4</b> 调整趋势拟合</a></li>
+<li class="chapter" data-level="3.5" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#selecting-a-priori-genes-of-interest"><i class="fa fa-check"></i><b>3.5</b> 按先验知识选择关注的基因</a></li>
+<li class="chapter" data-level="3.6" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#technical-variance"><i class="fa fa-check"></i><b>3.6</b> 量化技术噪声</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-feature-selection.html"><a href="scrapbook-feature-selection.html#session-information-2"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html"><i class="fa fa-check"></i><b>4</b> 主成分分析</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#motivation-2"><i class="fa fa-check"></i><b>4.1</b> 为什么要做主成分分析</a></li>
+<li class="chapter" data-level="4.2" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#getting-the-top-pcs"><i class="fa fa-check"></i><b>4.2</b> 提取排名靠前的主成分</a></li>
+<li class="chapter" data-level="4.3" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#how-many-pcs"><i class="fa fa-check"></i><b>4.3</b> 保留多少个主成分？</a></li>
+<li class="chapter" data-level="4.4" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#pca-block"><i class="fa fa-check"></i><b>4.4</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="4.5" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#visualizing-the-pcs"><i class="fa fa-check"></i><b>4.5</b> 主成分可视化</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-principal-components-analysis.html"><a href="scrapbook-principal-components-analysis.html#session-information-3"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html"><i class="fa fa-check"></i><b>5</b> 可视化</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#motivation-3"><i class="fa fa-check"></i><b>5.1</b> 为什么要做可视化</a></li>
+<li class="chapter" data-level="5.2" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#t-stochastic-neighbor-embedding"><i class="fa fa-check"></i><b>5.2</b> t 分布随机近邻嵌入</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#uniform-manifold-approximation-and-projection"><i class="fa fa-check"></i><b>5.2.1</b> 统一流形近似与投影</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#more-comments-on-interpretation"><i class="fa fa-check"></i><b>5.3</b> 如何解读降维图</a></li>
+<li class="chapter" data-level="5.4" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#other-visualization-methods"><i class="fa fa-check"></i><b>5.4</b> 其他可视化方法</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-visualization.html"><a href="scrapbook-visualization.html#session-information-4"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html"><i class="fa fa-check"></i><b>6</b> 聚类</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#motivation-4"><i class="fa fa-check"></i><b>6.1</b> 为什么要聚类</a></li>
+<li class="chapter" data-level="6.2" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-graph"><i class="fa fa-check"></i><b>6.2</b> 基于图的聚类</a></li>
+<li class="chapter" data-level="6.3" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-kmeans"><i class="fa fa-check"></i><b>6.3</b> k 均值聚类</a></li>
+<li class="chapter" data-level="6.4" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#choosing-the-clustering-parameters"><i class="fa fa-check"></i><b>6.4</b> 选择聚类参数</a></li>
+<li class="chapter" data-level="6.5" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#clustering-diagnostics"><i class="fa fa-check"></i><b>6.5</b> 聚类诊断</a></li>
+<li class="chapter" data-level="6.6" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#subclustering"><i class="fa fa-check"></i><b>6.6</b> 划分子簇</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-clustering.html"><a href="scrapbook-clustering.html#session-information-5"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html"><i class="fa fa-check"></i><b>7</b> 标记基因检测</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#motivation-5"><i class="fa fa-check"></i><b>7.1</b> 为什么要找标记基因</a></li>
+<li class="chapter" data-level="7.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#scoring-marker-genes"><i class="fa fa-check"></i><b>7.2</b> 为标记基因评分</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#comparing-pairs-of-clusters"><i class="fa fa-check"></i><b>7.2.1</b> 两两比较细胞簇</a></li>
+<li class="chapter" data-level="7.2.2" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-sizes"><i class="fa fa-check"></i><b>7.2.2</b> 选择效应量</a></li>
+<li class="chapter" data-level="7.2.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-effect-summaries"><i class="fa fa-check"></i><b>7.2.3</b> 汇总两两比较的效应量</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#visualizing-marker-genes"><i class="fa fa-check"></i><b>7.3</b> 标记基因可视化</a></li>
+<li class="chapter" data-level="7.4" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#using-a-log-fold-change-threshold"><i class="fa fa-check"></i><b>7.4</b> 使用对数倍数变化阈值</a></li>
+<li class="chapter" data-level="7.5" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-block"><i class="fa fa-check"></i><b>7.5</b> 按非目标因素分组</a></li>
+<li class="chapter" data-level="7.6" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#more-uses-for-the-marker-scores"><i class="fa fa-check"></i><b>7.6</b> 标记基因评分的其他用途</a></li>
+<li class="chapter" data-level="7.7" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#marker-p-value-invalidity"><i class="fa fa-check"></i><b>7.7</b> \(p\) 值的统计解释为何失效</a></li>
+<li class="chapter" data-level="7.8" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#gene-set-enrichment"><i class="fa fa-check"></i><b>7.8</b> 基因集富集</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-marker-detection.html"><a href="scrapbook-marker-detection.html#session-information-6"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html"><i class="fa fa-check"></i><b>8</b> 批次校正</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#motivation-6"><i class="fa fa-check"></i><b>8.1</b> 为什么要做批次校正</a></li>
+<li class="chapter" data-level="8.2" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#correction-with-mutual-nearest-neighbors"><i class="fa fa-check"></i><b>8.2</b> 基于互为最近邻的校正</a></li>
+<li class="chapter" data-level="8.3" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#assumptions-of-mnn-correction"><i class="fa fa-check"></i><b>8.3</b> MNN 校正的假设</a></li>
+<li class="chapter" data-level="8.4" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#what-is-a-batch-effect-anyway"><i class="fa fa-check"></i><b>8.4</b> 什么算是批次效应？</a></li>
+<li class="chapter" data-level="8.5" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#obtaining-corrected-gene-expression-values"><i class="fa fa-check"></i><b>8.5</b> 获取校正后的基因表达值</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-batch-correction.html"><a href="scrapbook-batch-correction.html#session-information-7"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html"><i class="fa fa-check"></i><b>9</b> 多条件分析</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#motivation-7"><i class="fa fa-check"></i><b>9.1</b> 为什么要比较不同条件</a></li>
+<li class="chapter" data-level="9.2" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-expression"><i class="fa fa-check"></i><b>9.2</b> 差异表达</a></li>
+<li class="chapter" data-level="9.3" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#differential-abundance"><i class="fa fa-check"></i><b>9.3</b> 差异丰度</a></li>
+<li class="chapter" data-level="9.4" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#regrets"><i class="fa fa-check"></i><b>9.4</b> 进一步考虑统计严谨性</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-multi-condition-analysis.html"><a href="scrapbook-multi-condition-analysis.html#session-information-8"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html"><i class="fa fa-check"></i><b>10</b> 环境 RNA 污染</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#motivation-8"><i class="fa fa-check"></i><b>10.1</b> 为什么要关注环境 RNA 污染</a></li>
+<li class="chapter" data-level="10.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#spurious-de-from-contamination"><i class="fa fa-check"></i><b>10.2</b> 污染造成的虚假差异表达</a></li>
+<li class="chapter" data-level="10.3" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#estimating-the-ambient-profile"><i class="fa fa-check"></i><b>10.3</b> 估计环境 RNA 表达谱</a></li>
+<li class="chapter" data-level="10.4" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#dealing-with-ambient-de"><i class="fa fa-check"></i><b>10.4</b> 处理环境 RNA 的差异表达</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#removing-ambient-de-genes"><i class="fa fa-check"></i><b>10.4.1</b> 剔除环境 RNA 中差异表达的基因</a></li>
+<li class="chapter" data-level="10.4.2" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#more-extreme-log-fold-changes"><i class="fa fa-check"></i><b>10.4.2</b> 检验更极端的对数倍数变化</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#further-comments"><i class="fa fa-check"></i><b>10.5</b> 补充说明</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-ambient-contamination.html"><a href="scrapbook-ambient-contamination.html#session-information-9"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html"><i class="fa fa-check"></i><b>11</b> 蛋白质多组学</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#motivation-9"><i class="fa fa-check"></i><b>11.1</b> 为什么联合分析 RNA 和蛋白质</a></li>
+<li class="chapter" data-level="11.2" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#quality-control-1"><i class="fa fa-check"></i><b>11.2</b> 质量控制</a></li>
+<li class="chapter" data-level="11.3" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#normalization-1"><i class="fa fa-check"></i><b>11.3</b> 归一化</a></li>
+<li class="chapter" data-level="11.4" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#feature-selection-and-pca"><i class="fa fa-check"></i><b>11.4</b> 特征选择和主成分分析</a></li>
+<li class="chapter" data-level="11.5" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#cite-rest"><i class="fa fa-check"></i><b>11.5</b> 后续分析</a></li>
+<li class="chapter" data-level="11.6" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#combining-modalities"><i class="fa fa-check"></i><b>11.6</b> 合并多个模态</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-protein-multiomics.html"><a href="scrapbook-protein-multiomics.html#session-information-10"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html"><i class="fa fa-check"></i><b>12</b> 单核 RNA-seq 分析</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#motivation-10"><i class="fa fa-check"></i><b>12.1</b> 为什么分析细胞核</a></li>
+<li class="chapter" data-level="12.2" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#quality-control-for-stripped-nuclei"><i class="fa fa-check"></i><b>12.2</b> 去除细胞质后的质控</a></li>
+<li class="chapter" data-level="12.3" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#comments-on-downstream-analyses"><i class="fa fa-check"></i><b>12.3</b> 下游分析</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-nuclei-only-analysis.html"><a href="scrapbook-nuclei-only-analysis.html#session-information-11"><i class="fa fa-check"></i>会话信息</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="scrapbook-closing-remarks.html"><a href="scrapbook-closing-remarks.html"><i class="fa fa-check"></i>结语</a></li>
+<li class="chapter" data-level="" data-path="scrapbook-references.html"><a href="scrapbook-references.html"><i class="fa fa-check"></i>参考文献</a></li>
+<li class="divider"></li>
+<li><a href="https://bioconductor.org" target="blank">Published by Bioconductor</a></li>
+<li><a href="index.html">OSCA 中文译本首页</a></li><li><a href="https://bioconductor.org/books/3.24/scrapbook/multi-condition-analysis.html">英文原文</a></li><li class="chapter" data-path="migration-guide.html"><a href="migration-guide.html">3.24 分册迁移导读</a></li><li class="chapter" data-path="about.html"><a href="about.html">关于译本</a></li></ul>
+</nav>
+</div>
+<div class="book-body">
+<div class="body-inner">
+<div class="book-header" role="navigation">
+<h1>
+<i class="fa fa-circle-o-notch fa-spin"></i><a href="scrapbook.html">Single-cell RNA-seq analysis with scrapper</a>
+</h1>
+</div>
+<div class="page-wrapper" role="main" tabindex="-1">
+<div class="page-inner">
+<section class="normal" id="section-">
+<div class="section level1 hasAnchor" id="multi-condition-analysis" number="9">
+<h1 class="parallel"><span class="english" lang="en"><span class="header-section-number">Chapter 9</span> Multi-condition analysis<a aria-label="Anchor link to header" class="anchor-section" href="#multi-condition-analysis"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">第 9 章</span> 多条件分析</span></h1>
+<div class="section level2 hasAnchor" id="motivation-7" number="9.1">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">9.1</span> Motivation<a aria-label="Anchor link to header" class="anchor-section" href="#motivation-7"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">9.1</span> 为什么要比较不同条件</span></h2>
+<p class="parallel"><span class="english" lang="en">Some of our most interesting scRNA-seq datasets consist of multiple samples collected across different experimental conditions.
+The idea is to partition cells into putative cell types or states as previously described (Chapters <a href="scrapbook-clustering.html#clustering">6</a>, <a href="scrapbook-batch-correction.html#batch-correction">8</a>),
+and then identify changes in gene expression or abundance between conditions for each cell type/state.
+This can yield some useful insights on the differences between the conditions, which is a nice change from the descriptive nature of most single-cell analyses.
+In fact, a multi-condition analysis represents one of the rare cases where we will actually do some formal hypothesis testing.
+So, this chapter is our chance to claw our way back towards some semblance of statistical rigor.</span><span class="chinese" lang="zh-Hans">一些很有研究价值的 scRNA-seq 数据集包含在不同实验条件下采集的多个样本。先按前面的方法（第 <a href="scrapbook-clustering.html#clustering">6</a> 章和第 <a href="scrapbook-batch-correction.html#batch-correction">8</a> 章）将细胞划分为推定的细胞类型或状态，再针对各类细胞寻找条件间基因表达或细胞丰度的变化。这有助于理解实验条件之间的差异，为以描述为主的单细胞分析带来另一种思路。多条件分析是少数会实际进行正式假设检验的情形。这一章总算有机会回到稍微严格一点的统计分析。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="differential-expression" number="9.2">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">9.2</span> Differential expression<a aria-label="Anchor link to header" class="anchor-section" href="#differential-expression"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">9.2</span> 差异表达</span></h2>
+<p class="parallel"><span class="english" lang="en">Differential expression (DE) is an obvious low-hanging fruit when it comes to detecting differences between conditions.
+Specifically, our goal is to test for DE between conditions within each cell type/state identified from the single-cell data.
+This resolves changes in expression to specific subpopulations, which is more informative than the corresponding bulk RNA-seq analysis<a class="footnote-ref" href="#fn32" id="fnref32"><sup>32</sup></a>.
+To illustrate, let’s pull out some pancreas data generated from normal donors and patients with type II diabetes <span class="citation">(<a href="#ref-segerstolpe2016singlecell">Segerstolpe et al. 2016</a>)</span>:</span><span class="chinese" lang="zh-Hans">寻找条件间变化时，差异表达（DE）是最容易想到的切入点。具体目标是，在单细胞数据中鉴定的每一种细胞类型或状态内，检验不同条件之间的表达差异。这样能将表达变化定位到特定亚群，比对应的 bulk RNA-seq 分析更有信息量<a class="footnote-ref" href="#fn32"><sup>32</sup></a>。下面用来自健康供体和 2 型糖尿病患者的胰腺数据演示<span class="citation">（<a href="#ref-segerstolpe2016singlecell">Segerstolpe et al. 2016</a>）</span>。</span></p>
+<div class="sourceCode" id="cb271"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb271-1"><a href="#cb271-1" tabindex="-1"></a><span class="fu">library</span>(scRNAseq)</span>
+<span id="cb271-2"><a href="#cb271-2" tabindex="-1"></a>sce.seger <span class="ot">&lt;-</span> <span class="fu">SegerstolpePancreasData</span>()</span>
+<span id="cb271-3"><a href="#cb271-3" tabindex="-1"></a><span class="fu">table</span>(sce.seger<span class="sc">$</span>individual, sce.seger<span class="sc">$</span>disease)</span></code></pre></div>
+<pre><code>##       
+##        normal type II diabetes mellitus
+##   H1       96                         0
+##   H2      352                         0
+##   H3      383                         0
+##   H4      383                         0
+##   H5      383                         0
+##   H6      383                         0
+##   T2D1      0                       383
+##   T2D2      0                       383
+##   T2D3      0                       384
+##   T2D4      0                       384</code></pre>
+<p class="parallel"><span class="english" lang="en">Typically, we would cluster the cells (possibly after batch correction) and then assign some biological interpretation to each cluster.
+Happily enough, the authors provided cell type labels so we’ll use those directly instead of defining clusters ourselves.</span><span class="chinese" lang="zh-Hans">通常，我们先给细胞聚类，必要时在聚类前做批次校正，再为每个簇赋予生物学含义。幸运的是，原作者已提供细胞类型标签，这里直接使用它们。</span></p>
+<div class="sourceCode" id="cb273"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb273-1"><a href="#cb273-1" tabindex="-1"></a><span class="co"># Remove cells with no assigned cell type.</span></span>
+<span id="cb273-2"><a href="#cb273-2" tabindex="-1"></a>sce.seger <span class="ot">&lt;-</span> sce.seger[,<span class="sc">!</span><span class="fu">is.na</span>(sce.seger<span class="sc">$</span><span class="st">`</span><span class="at">cell type</span><span class="st">`</span>)]</span>
+<span id="cb273-3"><a href="#cb273-3" tabindex="-1"></a><span class="fu">table</span>(sce.seger<span class="sc">$</span><span class="st">`</span><span class="at">cell type</span><span class="st">`</span>)</span></code></pre></div>
+<pre><code>## 
+##           MHC class II cell                    PSC cell 
+##                           5                          54 
+##                 acinar cell                  alpha cell 
+##                         185                         886 
+##                   beta cell          co-expression cell 
+##                         270                          39 
+##                  delta cell                 ductal cell 
+##                         114                         386 
+##            endothelial cell                epsilon cell 
+##                          16                           7 
+##                  gamma cell                   mast cell 
+##                         197                           7 
+##           unclassified cell unclassified endocrine cell 
+##                           2                          41</code></pre>
+<p class="parallel"><span class="english" lang="en">We compute “pseudo-bulk” expression profiles <span class="citation">(<a href="#ref-tung2017batch">Tung et al. 2017</a>)</span> by summing counts together for all cells with the same combination of cell type and sample.
+As their name suggests, these pseudo-bulk profiles are intended to mimic bulk RNA-seq data so that they can be analyzed with existing DE workflows, e.g., <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em>, <code>voom()</code>.
+We use the sum of counts for several reasons:</span><span class="chinese" lang="zh-Hans">对于每种细胞类型与生物学样本的组合，按基因把其中所有细胞的原始计数相加，得到「伪汇总」表达谱<span class="citation">（<a href="#ref-tung2017batch">Tung et al. 2017</a>）</span>。顾名思义，这些表达谱模拟 bulk RNA-seq 数据，因此可以使用 <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em>、<code>voom()</code> 等已有流程做差异表达分析。我们用计数之和有以下几个原因。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Larger counts are more amenable to analysis workflows designed for bulk RNA-seq data.
+Normalization is more straightforward and certain statistical approximations are more accurate,
+e.g., the saddlepoint approximation for quasi-likelihood methods or normality for linear models.</span><span class="chinese" lang="zh-Hans">汇总后较大的计数更适合为 bulk RNA-seq 数据设计的分析流程。归一化较直接，某些统计近似也更准确，例如准似然方法用到的鞍点近似，或线性模型中的正态近似。</span></li>
+<li class="parallel"><span class="english" lang="en">Collapsing cells into samples reflects the fact that our biological replication occurs at the sample level <span class="citation">(<a href="#ref-lun2017overcoming">A. T. L. Lun and Marioni 2017</a>)</span>.
+Each sample is represented no more than once for each condition, avoiding problems from unmodelled correlations between samples.
+Supplying the per-cell counts directly to a bulk RNA-seq workflow would imply that each cell is an independent biological replicate,
+which is not true from an experimental perspective.
+(A mixed effects model can handle this variance structure but involves <a href="https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html">extra complexity</a>,
+typically for little benefit - see <span class="citation">Crowell et al. (<a href="#ref-crowell2019discovery">2020</a>)</span>.)</span><span class="chinese" lang="zh-Hans">把同一样本的细胞汇总起来，反映了我们的生物学重复发生在样本层级<span class="citation">（<a href="#ref-lun2017overcoming">A. T. L. Lun 和 Marioni 2017</a>）</span>。对每类细胞，每个样本在相应条件下只贡献一份表达谱，避免因未建模的样本内相关性而产生问题。把逐细胞计数直接交给 bulk RNA-seq 流程，相当于把每个细胞视为一个独立的生物学重复，与实际实验设计不符。混合效应模型可以处理这种方差结构，但会<a href="https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html">增加复杂度</a>，收益往往有限，见 <span class="citation">Crowell et al.（<a href="#ref-crowell2019discovery">2020</a>）</span>。</span></li>
+<li class="parallel"><span class="english" lang="en">Variance across cells within each sample is ignored, provided it does not affect the variance across (replicate) samples.
+This is generally desirable for multi-condition analyses where the primary goal is to find consistent differences between conditions.
+Consider a gene with a strong and consistent change in expression upon treatment but only in a subset of the cells.
+We would happily consider this as a DE gene between conditions, despite the fact that the variance across cells in the treated samples would be inflated.
+By comparison, marker genes should be consistently up- or down-regulated in all cells between subpopulations,
+hence the use of the per-cell expression values in Chapter <a href="scrapbook-marker-detection.html#marker-detection">7</a>.</span><span class="chinese" lang="zh-Hans">只要样本内部的细胞间变异不改变重复样本之间的方差，就可以忽略它。多条件分析的主要目标，是找出条件之间一致的差异，因而这样处理通常合适。例如，一个基因在处理后有强而一致的表达变化，却只发生在部分细胞。即使处理样本中细胞间方差会增大，只要变化在样本间一致，我们仍会将它视为条件间差异表达的基因。相比之下，理想的标记基因在不同亚群间应当在各细胞中一致上调或下调，所以第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章用了逐细胞表达值。</span></li>
+</ul>
+<div class="sourceCode" id="cb275"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb275-1"><a href="#cb275-1" tabindex="-1"></a><span class="fu">library</span>(scrapper)</span>
+<span id="cb275-2"><a href="#cb275-2" tabindex="-1"></a>pseudo.bulk.seger <span class="ot">&lt;-</span> <span class="fu">aggregateAcrossCells.se</span>(</span>
+<span id="cb275-3"><a href="#cb275-3" tabindex="-1"></a>    sce.seger,</span>
+<span id="cb275-4"><a href="#cb275-4" tabindex="-1"></a>    <span class="fu">colData</span>(sce.seger)[,<span class="fu">c</span>(<span class="st">"individual"</span>,<span class="st">"cell type"</span>)]</span>
+<span id="cb275-5"><a href="#cb275-5" tabindex="-1"></a>)</span>
+<span id="cb275-6"><a href="#cb275-6" tabindex="-1"></a>pseudo.bulk.seger</span></code></pre></div>
+<pre><code>## class: RangedSummarizedExperiment 
+## dim: 26179 109 
+## metadata(1): aggregated
+## assays(2): sums detected
+## rownames(26179): SGIP1 AZIN2 ... BIVM-ERCC5 eGFP
+## rowData names(2): refseq symbol
+## colnames: NULL
+## colData names(12): factor.individual factor.cell type ... submitted
+##   single cell quality cell type</code></pre>
+<div class="sourceCode" id="cb277"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb277-1"><a href="#cb277-1" tabindex="-1"></a><span class="fu">colData</span>(pseudo.bulk.seger)[,<span class="fu">c</span>(<span class="st">"factor.individual"</span>, <span class="st">"factor.cell type"</span>, <span class="st">"counts"</span>)]</span></code></pre></div>
+<pre><code>## DataFrame with 109 rows and 3 columns
+##     factor.individual  factor.cell type    counts
+##           &lt;character&gt;       &lt;character&gt; &lt;integer&gt;
+## 1                  H1 MHC class II cell         1
+## 2                  H1          PSC cell         1
+## 3                  H1       acinar cell         4
+## 4                  H1        alpha cell        28
+## 5                  H1         beta cell        12
+## ...               ...               ...       ...
+## 105              T2D4        delta cell        35
+## 106              T2D4       ductal cell        47
+## 107              T2D4      epsilon cell         1
+## 108              T2D4        gamma cell        34
+## 109              T2D4         mast cell         1</code></pre>
+<div class="sourceCode" id="cb279"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb279-1"><a href="#cb279-1" tabindex="-1"></a><span class="fu">assay</span>(pseudo.bulk.seger)[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>] <span class="co"># sum of counts for each individual/cell-type combination</span></span></code></pre></div>
+<pre><code>##         [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
+## SGIP1      0  389    1    0    0    0    0    0    0   205
+## AZIN2      0    0    0  125    0    0    0    0    0    19
+## CLIC4      0   52  503  856  401  332    4  130  368     2
+## AGBL4      0    0    0  399    0    0    0    0    0     0
+## NECAP2    91    0  284 1835  491   28    3  354    0     0
+## SLC45A1    0    0    0  383   36    0    0    0    0     1
+## TGFBR3     0    0  341    1  232  262  541    0    0     1
+## DBT        0    0  113  274   12  164  333   56    0    76
+## RFWD2      0    0  162  340   91    9    6    0    0    32
+## C1orf21    0  138   27 2125    0  149  123  207    0   100</code></pre>
+<p class="parallel"><span class="english" lang="en">Once we’ve generated the pseudo-bulk count matrix, we test for differences between conditions - in this case, disease status - within each cell type.
+Any DE analysis method that works with bulk RNA-seq data can be used, provided that we have replicates within each condition.
+Here, we’ll be using the <code>voom</code> method from the <em><a href="https://bioconductor.org/packages/3.24/limma">limma</a></em> package <span class="citation">(<a href="#ref-law2014voom">Law et al. 2014</a>)</span>.
+We won’t go into too much detail as there is plentiful documentation elsewhere, e.g., in the <code>limmaUsersGuide()</code>,
+though there are a few pieces of advice that are specific to pseudo-bulk samples:</span><span class="chinese" lang="zh-Hans">构建伪汇总计数矩阵后，在每种细胞类型内检验条件间差异，本例的条件是疾病状态。只要各条件内有生物学重复，就可以使用任何适用于 bulk RNA-seq 数据的差异表达方法。这里用 <em><a href="https://bioconductor.org/packages/3.24/limma">limma</a></em> 包的 <code>voom</code> 方法<span class="citation">（<a href="#ref-law2014voom">Law et al. 2014</a>）</span>。<code>limmaUsersGuide()</code> 等资料已有详细说明，这里重点介绍几条适用于伪汇总样本的建议。</span></p>
+<ul>
+<li class="parallel"><span class="english" lang="en">Consider removing unreliable pseudo-bulk profiles with very few cells.
+The exact threshold depends on the dataset, the rarity of the cell type, the variance of the assay technology (e.g., UMIs versus reads),
+and whether the DE analysis supports downweighting of low-quality profiles.
+A good rule of thumb seems to be 10 cells <span class="citation">(<a href="#ref-crowell2019discovery">Crowell et al. 2020</a>)</span>.</span><span class="chinese" lang="zh-Hans">考虑移除只包含很少细胞、可靠性较低的伪汇总表达谱。具体阈值取决于数据集、该细胞类型的稀有程度、测定技术的方差（如 UMI 计数与读段计数的差别），以及差异表达方法能否降低低质量表达谱的权重。可把 10 个细胞作为经验上的起点<span class="citation">（<a href="#ref-crowell2019discovery">Crowell et al. 2020</a>）</span>。</span></li>
+<li class="parallel"><span class="english" lang="en">Perform a separate analysis for each cell type instead of cramming all cell types into the same design matrix.
+This protects against differences in the mean-variance relationship across cell types.
+It also ensures that any odd behavior for one cell type does not affect results for the other cell types.</span><span class="chinese" lang="zh-Hans">为每种细胞类型分别建模分析，避免把所有类型塞进同一个设计矩阵。这样可处理不同类型的均值与方差关系，并避免某一类型的异常结果影响其他类型。</span></li>
+<li class="parallel"><span class="english" lang="en">Get used to higher variances and fewer DE genes compared to actual bulk RNA-seq data.
+The number of cells contributing to each pseudo-bulk profile is often orders of magnitude less than that used in bulk RNA-seq,
+so the latter will be a more precise assay of the population transcriptome.</span><span class="chinese" lang="zh-Hans">与真正的 bulk RNA-seq 相比，要预期更大的方差和较少的差异表达基因。每份伪汇总表达谱所用的细胞数通常比 bulk RNA-seq 少几个数量级，后者测量群体转录组也就更精确。</span></li>
+</ul>
+<p class="parallel"><span class="english" lang="en">To demonstrate, let’s focus on beta cells given their obvious importance in pancreatic function.
+Each pseudo-bulk sample here is derived from a decent number of cells, but we could also apply some filtering if we wanted to use a more stringent threshold.</span><span class="chinese" lang="zh-Hans">考虑到 β 细胞对胰腺功能很重要，下面以它们为例。这里每份伪汇总样本都用了相当数量的细胞。如果希望采用更严格的阈值，也可以进一步过滤。</span></p>
+<div class="sourceCode" id="cb281"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb281-1"><a href="#cb281-1" tabindex="-1"></a>pseudo.beta.seger <span class="ot">&lt;-</span> pseudo.bulk.seger[,<span class="fu">which</span>(pseudo.bulk.seger<span class="sc">$</span><span class="st">`</span><span class="at">factor.cell type</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"beta cell"</span>)]</span>
+<span id="cb281-2"><a href="#cb281-2" tabindex="-1"></a>pseudo.beta.seger<span class="sc">$</span>counts</span></code></pre></div>
+<pre><code>##  [1] 12 48 32 34 10 35 10 14 11 64</code></pre>
+<p class="parallel"><span class="english" lang="en">We test for disease-associated DE genes in beta cells using the <code>voomLmFit()</code> function.
+We weight each sample based on its residuals <span class="citation">(<a href="#ref-liu2015weight">Liu et al. 2015</a>)</span> to reduce the influence of pseudo-bulk samples derived from few cells.
+We also use robust estimation of the empirical Bayes parameters <span class="citation">(<a href="#ref-phipson2016robust">Phipson et al. 2016</a>)</span> to protect against outlier genes with very low/high variances.
+Some readers may prefer to replace <code>eBayes()</code> with <code>treat()</code> to focus on genes with larger log-fold changes.</span><span class="chinese" lang="zh-Hans">用 <code>voomLmFit()</code> 函数检验 β 细胞中与疾病相关的差异表达基因。根据每个样本的残差对样本加权<span class="citation">（<a href="#ref-liu2015weight">Liu et al. 2015</a>）</span>，减小由少量细胞生成的伪汇总样本的影响。同时稳健地估计经验贝叶斯参数<span class="citation">（<a href="#ref-phipson2016robust">Phipson et al. 2016</a>）</span>，减少方差异常低或异常高的基因所造成的影响。有些读者也可用 <code>treat()</code> 代替 <code>eBayes()</code>，以关注对数倍数变化更大的基因。</span></p>
+<div class="sourceCode" id="cb283"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb283-1"><a href="#cb283-1" tabindex="-1"></a><span class="fu">library</span>(edgeR)</span>
+<span id="cb283-2"><a href="#cb283-2" tabindex="-1"></a>y.beta.seger <span class="ot">&lt;-</span> <span class="fu">DGEList</span>(<span class="fu">assay</span>(pseudo.beta.seger, <span class="st">"sums"</span>), <span class="at">samples=</span><span class="fu">as.data.frame</span>(<span class="fu">colData</span>(pseudo.beta.seger)))</span>
+<span id="cb283-3"><a href="#cb283-3" tabindex="-1"></a></span>
+<span id="cb283-4"><a href="#cb283-4" tabindex="-1"></a>keep.beta.seger <span class="ot">&lt;-</span> <span class="fu">filterByExpr</span>(y.beta.seger, <span class="at">group=</span>y.beta.seger<span class="sc">$</span>samples<span class="sc">$</span>disease)</span>
+<span id="cb283-5"><a href="#cb283-5" tabindex="-1"></a>y.beta.seger <span class="ot">&lt;-</span> y.beta.seger[keep.beta.seger,]</span>
+<span id="cb283-6"><a href="#cb283-6" tabindex="-1"></a>y.beta.seger <span class="ot">&lt;-</span> <span class="fu">normLibSizes</span>(y.beta.seger)</span>
+<span id="cb283-7"><a href="#cb283-7" tabindex="-1"></a></span>
+<span id="cb283-8"><a href="#cb283-8" tabindex="-1"></a><span class="fu">library</span>(limma)</span>
+<span id="cb283-9"><a href="#cb283-9" tabindex="-1"></a>design.beta.seger <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span>disease, y.beta.seger<span class="sc">$</span>samples)</span>
+<span id="cb283-10"><a href="#cb283-10" tabindex="-1"></a>v.beta.seger <span class="ot">&lt;-</span> <span class="fu">voomLmFit</span>(y.beta.seger, design.beta.seger, <span class="at">sample.weights=</span><span class="cn">TRUE</span>)</span>
+<span id="cb283-11"><a href="#cb283-11" tabindex="-1"></a>fit.beta.seger <span class="ot">&lt;-</span> <span class="fu">eBayes</span>(v.beta.seger, <span class="at">robust=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<p class="parallel"><span class="english" lang="en">Perhaps unsurprisingly, <em>INS</em> is one of the top DE genes that is downregulated in diseased beta cells<a class="footnote-ref" href="#fn33" id="fnref33"><sup>33</sup></a>.
+We could repeat this analysis on all available cell types, though for brevity’s sake, we won’t show that here.
+Check out other Bioconductor packages like <em><a href="https://bioconductor.org/packages/3.24/muscat">muscat</a></em>, which implement some convenient functions for iterative DE analyses within cell types.</span><span class="chinese" lang="zh-Hans">也许并不意外，<em>INS</em> 是患病 β 细胞中显著下调、排名靠前的差异表达基因之一<a class="footnote-ref" href="#fn33"><sup>33</sup></a>。可以在其余所有细胞类型上重复分析，为简洁起见这里略去。<em><a href="https://bioconductor.org/packages/3.24/muscat">muscat</a></em> 等 Bioconductor 软件包提供方便的函数，可逐一对各细胞类型做差异表达分析。</span></p>
+<div class="sourceCode" id="cb284"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb284-1"><a href="#cb284-1" tabindex="-1"></a>res.beta.seger <span class="ot">&lt;-</span> <span class="fu">topTable</span>(fit.beta.seger, <span class="at">sort.by=</span><span class="st">"p"</span>, <span class="at">n=</span><span class="cn">Inf</span>, <span class="at">coef=</span><span class="dv">2</span>)</span>
+<span id="cb284-2"><a href="#cb284-2" tabindex="-1"></a><span class="fu">head</span>(res.beta.seger)</span></code></pre></div>
+<pre><code>##            ID     logFC   AveExpr         t      P.Value  adj.P.Val        B
+## 7287      INS -2.761268 16.655021 -7.524944 3.941822e-06 0.04858645 4.689630
+## 7689    FXYD2 -3.519626  5.676002 -6.869627 1.044216e-05 0.04858645 2.543901
+## 7688    FXYD2 -2.589426  7.284994 -6.802703 1.157096e-05 0.04858645 3.383361
+## 8349  ARL6IP4 -1.726156  7.811593 -5.665919 7.263440e-05 0.11106538 1.878589
+## 11413     HPN -1.797728  6.132052 -5.656334 7.382430e-05 0.11106538 1.647492
+## 11187 TRAPPC5 -2.121987  7.037605 -5.649812 7.464575e-05 0.11106538 1.767903</code></pre>
+<p class="parallel"><span class="english" lang="en">In effect, we treat our scRNA-seq data analysis as a kind of super-powered <em>in silico</em> fluorescence-activated cell sorting (FACS).
+Here, experimental isolation of cell types based on a few surface markers is replaced by computational assignment of cell types based on their transcriptomic profiles.
+Our pseudo-bulk DE analysis is analogous to a FACS experiment followed by bulk RNA-seq on the isolated populations.</span><span class="chinese" lang="zh-Hans">实际上，这种 scRNA-seq 分析像是一种加强版的<em>计算机模拟</em>荧光激活细胞分选（FACS）。我们根据转录组表达谱在计算中给细胞指定类型，相当于在实验中根据少量表面标记分离细胞。伪汇总差异表达分析就类似先用 FACS 分选，再对分离的各个群体做 bulk RNA-seq。</span></p>
+<p class="parallel"><span class="english" lang="en">Also see Chapter <a href="scrapbook-ambient-contamination.html#ambient-contamination">10</a> for some discussion on how ambient contamination can affect the DE results.</span><span class="chinese" lang="zh-Hans">环境 RNA 污染可能怎样影响差异表达结果，见第 <a href="scrapbook-ambient-contamination.html#ambient-contamination">10</a> 章。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="differential-abundance" number="9.3">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">9.3</span> Differential abundance<a aria-label="Anchor link to header" class="anchor-section" href="#differential-abundance"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">9.3</span> 差异丰度</span></h2>
+<p class="parallel"><span class="english" lang="en">Speaking of FACS, we all know that immunologists love to create FACS plots showing some change in cell type percentages between treatments, e.g., Figure 1A of <span class="citation">Richard et al. (<a href="#ref-richard2018tcell">2018</a>)</span>.
+Now, we can do the same type of analysis with scRNA-seq data.
+Let’s use our pancreas dataset to create a count matrix of the number of cells assigned to each cell type in each sample.
+Our aim is to find significant differences in cell type abundance between conditions, i.e., differential abundance (DA).</span><span class="chinese" lang="zh-Hans">说到 FACS，免疫学家常用 FACS 图展示处理组间细胞类型比例的变化，例如 <span class="citation">Richard et al.（<a href="#ref-richard2018tcell">2018</a>）</span> 的图 1A。用 scRNA-seq 数据也能做同类分析。仍用胰腺数据集，构建一个计数矩阵，记录每个样本归到各细胞类型的细胞数。我们要检验各条件间不同细胞类型的丰度是否有显著差异，即差异丰度（DA）。</span></p>
+<div class="sourceCode" id="cb286"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb286-1"><a href="#cb286-1" tabindex="-1"></a>ab.count.seger <span class="ot">&lt;-</span> <span class="fu">countGroupsByBlock</span>(</span>
+<span id="cb286-2"><a href="#cb286-2" tabindex="-1"></a>    <span class="fu">colData</span>(sce.seger)[,<span class="st">"cell type"</span>],</span>
+<span id="cb286-3"><a href="#cb286-3" tabindex="-1"></a>    <span class="fu">colData</span>(sce.seger)<span class="sc">$</span>individual</span>
+<span id="cb286-4"><a href="#cb286-4" tabindex="-1"></a>)</span>
+<span id="cb286-5"><a href="#cb286-5" tabindex="-1"></a>ab.count.seger <span class="ot">&lt;-</span> <span class="fu">unclass</span>(ab.count.seger) <span class="co"># get rid of the weird table class.</span></span>
+<span id="cb286-6"><a href="#cb286-6" tabindex="-1"></a>ab.count.seger</span></code></pre></div>
+<pre><code>##                              block
+## groups                        H1  H2 H3  H4 H5 H6 T2D1 T2D2 T2D3 T2D4
+##   MHC class II cell            1   0  0   0  0  0    0    2    1    1
+##   PSC cell                     1   1  2   6  3 10    2   12   13    4
+##   acinar cell                  4  20 80   3  2  3    8   28   24   13
+##   alpha cell                  28 117 26 136 44 92  141  119   87   96
+##   beta cell                   12  48 32  34 10 35   10   14   11   64
+##   co-expression cell           3   3  5   6  3  6    1    5    1    6
+##   delta cell                   7  21  2   7 10 12    9    6    5   35
+##   ductal cell                  4  19 67   8 23 14    3   76  125   47
+##   endothelial cell             1   1  0   1  2  8    1    1    1    0
+##   epsilon cell                 0   1  1   0  0  3    1    0    0    1
+##   gamma cell                   7  19 15   2  1 31   70    8   10   34
+##   mast cell                    0   4  0   0  0  0    0    2    0    1
+##   unclassified cell            0   0  0   0  0  1    1    0    0    0
+##   unclassified endocrine cell  5  15  4   0  0  5    3    3    6    0</code></pre>
+<p class="parallel"><span class="english" lang="en">Testing for DA is bread-and-butter stuff in the microbiome field,
+so we’d recommend checking out some of their <a href="https://microbiome.github.io/OMA/docs/devel/pages/differential_abundance.html">best practices</a>.
+Alternatively, if we didn’t already have annotated cell types, we could instead consider using a tool like <em><a href="https://bioconductor.org/packages/3.24/miloR">miloR</a></em>,
+which performs a DA analysis without requiring explicit assignment of each cells to clusters.
+Right now, though, this book is hard enough to compile without adding extra dependencies,
+so we’ll just re-use <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em>’s statistical machinery to test for differences in the cell abundance matrix <span class="citation">(<a href="#ref-robinson2010edgeR">Robinson, McCarthy, and Smyth 2010</a>)</span><a class="footnote-ref" href="#fn34" id="fnref34"><sup>34</sup></a>.</span><span class="chinese" lang="zh-Hans">差异丰度检验在微生物组领域十分常见，可以参考该领域的一些<a href="https://microbiome.github.io/OMA/docs/devel/pages/differential_abundance.html">最佳实践</a>。如果还没有注释好的细胞类型，也可以考虑使用 <em><a href="https://bioconductor.org/packages/3.24/miloR">miloR</a></em> 等工具，无需把每个细胞明确分配到某个簇即可做差异丰度分析。为了减少书的构建依赖，这里直接使用 <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em> 的统计方法，在细胞丰度矩阵上检验差异<span class="citation">（<a href="#ref-robinson2010edgeR">Robinson、McCarthy 和 Smyth 2010</a>）</span><a class="footnote-ref" href="#fn34"><sup>34</sup></a>。</span></p>
+<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="#cb288-1" tabindex="-1"></a>y.ab.seger <span class="ot">&lt;-</span> <span class="fu">DGEList</span>(ab.count.seger)</span>
+<span id="cb288-2"><a href="#cb288-2" tabindex="-1"></a>y.ab.seger<span class="sc">$</span>samples<span class="sc">$</span>disease <span class="ot">&lt;-</span> sce.seger<span class="sc">$</span>disease[<span class="fu">match</span>(<span class="fu">colnames</span>(y.ab.seger), sce.seger<span class="sc">$</span>individual)]</span>
+<span id="cb288-3"><a href="#cb288-3" tabindex="-1"></a></span>
+<span id="cb288-4"><a href="#cb288-4" tabindex="-1"></a><span class="co"># Omit the filtering, we have so few subpopulations that we don't want to</span></span>
+<span id="cb288-5"><a href="#cb288-5" tabindex="-1"></a><span class="co"># remove any of them. We also don't call normLibSizes(), see explanation below.</span></span>
+<span id="cb288-6"><a href="#cb288-6" tabindex="-1"></a></span>
+<span id="cb288-7"><a href="#cb288-7" tabindex="-1"></a>design.ab.seger <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span>disease, y.ab.seger<span class="sc">$</span>samples)</span>
+<span id="cb288-8"><a href="#cb288-8" tabindex="-1"></a>fit.ab.seger <span class="ot">&lt;-</span> <span class="fu">glmQLFit</span>(y.ab.seger, design.ab.seger)</span>
+<span id="cb288-9"><a href="#cb288-9" tabindex="-1"></a>res.ab.seger <span class="ot">&lt;-</span> <span class="fu">glmQLFTest</span>(fit.ab.seger, <span class="at">coef=</span><span class="dv">2</span>)</span>
+<span id="cb288-10"><a href="#cb288-10" tabindex="-1"></a><span class="fu">topTags</span>(res.ab.seger)</span></code></pre></div>
+<pre><code>## Coefficient:  diseasetype II diabetes mellitus 
+##                                  logFC   logCPM         F     PValue       FDR
+## endothelial cell            -1.9862141 13.98399 3.5324823 0.06277655 0.5687385
+## unclassified endocrine cell -1.2247533 14.73732 2.0382351 0.15616987 0.5687385
+## co-expression cell          -1.1086693 14.70168 1.6843622 0.19701234 0.5687385
+## ductal cell                  0.8195745 17.40873 1.5525920 0.21535330 0.5687385
+## beta cell                   -0.8209702 16.98834 1.3570687 0.24652134 0.5687385
+## gamma cell                   0.7887476 16.53608 1.2028361 0.27510809 0.5687385
+## MHC class II cell            1.4139126 13.44115 1.1571497 0.28436926 0.5687385
+## epsilon cell                -1.0648313 13.55123 0.7851160 0.37747958 0.6605893
+## acinar cell                 -0.4493706 16.45058 0.3720378 0.54313116 0.8448707
+## PSC cell                     0.3397519 15.00618 0.1822520 0.67026450 0.8697769</code></pre>
+<p class="parallel"><span class="english" lang="en">The trickiest part of the DA analysis is the choice of normalization strategy.
+We did not call <code>normLibSizes()</code> in the code above, which causes <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em> to default to normalization by the total count.
+This assumes that any variation in the total number of cells between samples is not biologically interesting (e.g., differences in dissociation efficiency) and should be removed.
+If this assumption is not valid, our normalization could introduce spurious differences between samples due to composition bias.
+For example, if an experimental treatment induced a large expansion of a particular subpopulation in one condition, the total number of cells would be inflated in that condition.
+Normalization by the total count would then decrease the abundance of all other subpopulations, even if nothing about those other subpopulations changed between conditions.
+We might consider other methods like TMM normalization to explicitly remove composition biases,
+though these have their own assumptions (i.e., that most subpopulations are not DA) that may not always be appropriate.
+Unfortunately, there’s no universally good answer to this problem so some caution is required when interpreting the DA results.</span><span class="chinese" lang="zh-Hans">差异丰度分析最棘手的是选择归一化方法。上面的代码没有调用 <code>normLibSizes()</code>，因此 <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em> 默认按总计数归一化。它假定各样本细胞总数的差异与研究问题无关，例如差异来自解离效率，因而应消除。如果假设不成立，归一化可能因组成偏倚引入样本间的虚假差异。例如，某项处理若使一个条件下的特定亚群大量扩增，该条件下的细胞总数就会上升。按总计数归一化会拉低其余所有亚群的相对丰度，即使这些亚群本身没有变化。可以考虑用 TMM 等方法明确校正组成偏倚，但它们也有自己的假设，例如大多数亚群没有差异丰度，未必始终适用。归一化方法取决于实验情境，解读差异丰度结果时要结合这些假设。</span></p>
+<p class="parallel"><span class="english" lang="en">It’s worth noting that DA and DE are two sides of the same coin as they are both inferred from the per-cell expression profiles.
+Consider a scRNA-seq experiment involving two biological conditions with several shared cell types.
+We focus on a cell type <span class="math inline">\(X\)</span> that is present in both conditions but contains some DE genes between conditions.
+This leads to two possible outcomes:</span><span class="chinese" lang="zh-Hans">差异表达和差异丰度是同一个问题的两个侧面，两者都从逐细胞表达谱推断。设想一个包含两种生物学条件、并有多种共有细胞类型的 scRNA-seq 实验。关注两种条件下都存在的细胞类型 <span class="math inline">\(X\)</span>，其中一些基因在条件间差异表达。接下来可能出现两种结果。</span></p>
+<ol style="list-style-type: decimal">
+<li class="parallel"><span class="english" lang="en">The DE between conditions is strong enough to split <span class="math inline">\(X\)</span> into two separate clusters (say, <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span>) in expression space.
+This manifests as DA where <span class="math inline">\(X_1\)</span> is enriched in one condition and <span class="math inline">\(X_2\)</span> is enriched in the other condition.</span><span class="chinese" lang="zh-Hans">条件间差异表达足够强，将 <span class="math inline">\(X\)</span> 在表达空间中分为两个簇，例如 <span class="math inline">\(X_1\)</span> 和 <span class="math inline">\(X_2\)</span>。结果表现为差异丰度，即 <span class="math inline">\(X_1\)</span> 在一个条件中富集，<span class="math inline">\(X_2\)</span> 在另一个条件中富集。</span></li>
+<li class="parallel"><span class="english" lang="en">The DE between conditions is not sufficient to split <span class="math inline">\(X\)</span> into two separate clusters,
+e.g., because our batch correction algorithm identifies them as corresponding cell types and merges them together.
+Thus, the differences between conditions manifest as DE within the single cluster corresponding to <span class="math inline">\(X\)</span>.</span><span class="chinese" lang="zh-Hans">条件间差异表达不足以把 <span class="math inline">\(X\)</span> 分成两个簇，例如批次校正算法认定两者对应同一细胞类型并将其合并。此时条件间的差异表现为对应 <span class="math inline">\(X\)</span> 的同一个簇内部的差异表达。</span></li>
+</ol>
+<p class="parallel"><span class="english" lang="en">It is difficult to predict whether a difference between conditions will manifest as DE or DA.
+For example, we might see DE for coarser clusters but DA for finer clusters.
+We’d recommend performing both DE and DA analyses to ensure that we can detect either possibility.</span><span class="chinese" lang="zh-Hans">很难预知条件间变化会表现为差异表达还是差异丰度。例如，采用较粗的簇时可能看到差异表达，划分成较细的簇时则可能看到差异丰度。建议两种分析都做，以捕捉两种可能的结果。</span></p>
+</div>
+<div class="section level2 hasAnchor" id="regrets" number="9.4">
+<h2 class="parallel"><span class="english" lang="en"><span class="header-section-number">9.4</span> More thoughts on statistical rigor<a aria-label="Anchor link to header" class="anchor-section" href="#regrets"></a></span><span class="chinese" lang="zh-Hans"><span class="header-section-number">9.4</span> 进一步考虑统计严谨性</span></h2>
+<p class="parallel"><span class="english" lang="en">In the sections above, we were fortunate enough to use pre-existing cell type annotations from <span class="citation">Segerstolpe et al. (<a href="#ref-segerstolpe2016singlecell">2016</a>)</span>.
+For actual multi-condition analyses, we would first have to assign our own biological identities to our cell subpopulations.
+Typically, this involves some kind of correction to merge shared cell types across samples (Chapter <a href="scrapbook-batch-correction.html#batch-correction">8</a>),
+clustering on the corrected data (Chapters <a href="scrapbook-clustering.html#clustering">6</a>), and finally examination of each cluster’s marker genes (Chapter <a href="scrapbook-marker-detection.html#marker-detection">7</a>).
+Each cluster is used as a proxy for a cell state/type identity that is common across samples,
+serving as the basis for cell type-specific differential expression or abundance across conditions.</span><span class="chinese" lang="zh-Hans">前面几节借用了 <span class="citation">Segerstolpe et al.（<a href="#ref-segerstolpe2016singlecell">2016</a>）</span> 已有的细胞类型注释。实际做多条件分析时，需要先为细胞亚群判定生物学身份。通常先进行某种校正以合并各样本共有的细胞类型（第 <a href="scrapbook-batch-correction.html#batch-correction">8</a> 章），再在校正后数据上聚类（第 <a href="scrapbook-clustering.html#clustering">6</a> 章），最后查看各簇的标记基因（第 <a href="scrapbook-marker-detection.html#marker-detection">7</a> 章）。每个簇代表一种跨样本共有的细胞类型或状态，据此对不同条件做细胞类型特异的差异表达或差异丰度分析。</span></p>
+<p class="parallel"><span class="english" lang="en">The most obvious concern here is that the hypothesis testing is performed on the same data used to define the subpopulations.
+This represents a form of data snooping that complicates the interpretation of the DE/DA <span class="math inline">\(p\)</span>-values.
+For example, each cluster will consist of cells with similar expression profiles,
+which may (i) artificially deflate the variance across replicates but also (ii) understate the differences between conditions in a DE analysis.
+In most cases, though, it’s probably fine as the process of defining the cell types/states (clustering or otherwise) is blind to the condition label of each cell.
+Any arbitrary placement of cell type/state boundaries in high-dimensional expression space should be more-or-less independent of any differences between conditions.
+Of course, we can easily imagine exceptions to this rule but these seem slightly pathological<a class="footnote-ref" href="#fn35" id="fnref35"><sup>35</sup></a>.</span><span class="chinese" lang="zh-Hans">这里最明显的问题是，检验假设用的正是定义亚群的那批数据。这属于一种数据窥探，使差异表达或差异丰度的 <span class="math inline">\(p\)</span> 值更难解读。例如，各簇里的细胞表达谱相近，既可能人为减小重复之间的方差，也可能低估差异表达分析中的条件间差异。多数情况下大概问题不大，因为无论是否使用聚类，定义细胞类型或状态时通常不会使用各细胞的条件标签。在高维表达空间中划定的细胞类型或状态边界，应当大致独立于条件间差异。也有例外，不过往往是比较极端的情况<a class="footnote-ref" href="#fn35"><sup>35</sup></a>。</span></p>
+<p class="parallel"><span class="english" lang="en">In our opinion, the use of a common clustering is the real Achilles heel of this strategy in terms of statistical rigor.
+We fail to capture the uncertainty in the clustering and its biological interpretation, which reduces confidence in the reproducibility of the results.
+Say we discover significant DE/DA for a cell type in our dataset.
+If an independent party were to repeat our experiment and analysis, would they be able to reach the same conclusion?
+More specifically, would they be able to partition an equivalent cluster and assign the same cell type identity?
+Weakly separated cell subtypes might not manifest as separate clusters in a new dataset,
+or the ranking of markers might change in a manner that causes the analyst to assign a different biological identity.
+We wouldn’t know - we can’t evaluate the reproducibility of our cell type annotations because we only did the clustering and interpretation once.
+The same criticism applies to the interpretation of any common manifold, even if no explicit clustering is performed.</span><span class="chinese" lang="zh-Hans">在我们看来，各样本共用一套聚类是这一策略在统计严谨性上的主要弱点。我们没有量化聚类及其生物学解读的不确定性，结果能否复现就较难判断。假设在该数据集中发现某个细胞类型有显著差异表达或差异丰度，另一个团队独立重复实验和分析时，能得出同样的结论吗？具体来说，他们能划出相当的簇，并给它同一个细胞类型标签吗？边界不清的亚型在新数据中可能无法单独成簇。标记基因的排名也可能改变，使分析者给出不同的生物学身份。这些问题无法用一次聚类和解读来回答，因为无法据此评估细胞类型注释的可重复性。即使没有显式聚类，仅解读一个共有流形也有同样的问题。</span></p>
+<p class="parallel"><span class="english" lang="en">To perform multi-condition analyses “more correctly”, we need to process each sample independently to capture the variation in interpretation.
+Consider a dataset that has multiple replicate samples for each of multiple conditions.
+Our analysis strategy would look something like this:</span><span class="chinese" lang="zh-Hans">为了更严谨地做多条件分析，需要独立处理每个样本，以反映解读中的变异。假设数据集包含多个条件，而且每个条件都有多个重复样本，可以采用以下策略。</span></p>
+<ol style="list-style-type: decimal">
+<li class="parallel"><span class="english" lang="en">Analyze each sample independently, from quality control to identification of cell types/states from the clusters.
+Specifically, biological meaning should be assigned to cell subpopulations without any information from other samples.
+Indeed, if we were being very careful, we would blind and randomize samples across multiple analysts so that variances in human bias are also modelled during manual annotation<a class="footnote-ref" href="#fn36" id="fnref36"><sup>36</sup></a>.
+Alternatively, we could use automated cell type annotation tools like <em><a href="https://bioconductor.org/packages/3.24/SingleR">SingleR</a></em>;
+these do not require any clustering and can be applied to each sample independently, but assume that our cell types of interest exist in the reference annotation.</span><span class="chinese" lang="zh-Hans">从质控到根据聚类鉴定细胞类型或状态，独立分析每个样本。具体而言，给细胞亚群赋予生物学含义时，只使用本样本的信息。要做得更严谨，还可以在盲法下把样本随机分配给多个分析者，以便在人工注释时反映不同分析者偏好带来的变异<a class="footnote-ref" href="#fn36"><sup>36</sup></a>。也可以使用 <em><a href="https://bioconductor.org/packages/3.24/SingleR">SingleR</a></em> 等自动细胞类型注释工具，无需聚类即可对各样本分别注释，但要求目标细胞类型存在于参考注释中。</span></li>
+<li class="parallel"><span class="english" lang="en">Match corresponding cell types or states across samples.
+This is pretty straightforward if the per-sample cell type/state assignments use a controlled vocabulary, e.g, from the <a href="https://cell-ontology.github.io/">Cell Ontology</a>,
+where the biology of interest is explicitly defined for all samples (and analysts, if more than one person is involved).
+We avoid the use of batch correction to merge cells across samples, which means that we aren’t affected by the assumptions and errors of the correction algorithm.
+It’s usually at this point that people often start complaining about their favorite cell types/states not showing up consistently across samples.
+But frankly, if the biology is real, it had better be reproducible across your replicates<a class="footnote-ref" href="#fn37" id="fnref37"><sup>37</sup></a>, otherwise it’s just wishful thinking.</span><span class="chinese" lang="zh-Hans">跨样本匹配对应的细胞类型或状态。如果每个样本使用相同的受控词表，例如<a href="https://cell-ontology.github.io/">细胞本体（Cell Ontology）</a>，感兴趣的生物学身份在各样本间有明确定义，多人分析时也能统一标准，这一步就比较简单。逐样本分析省去了为合并细胞而做的批次校正，因而不受其算法假设与误差影响。这一步常有人发现，自己最关心的细胞类型或状态无法在各样本中稳定出现。不过，如果这个生物学现象真实存在，它也应能在重复样本中复现<a class="footnote-ref" href="#fn37"><sup>37</sup></a>，否则可能只是主观推测。</span></li>
+<li class="parallel"><span class="english" lang="en">Create a pseudo-bulk or cell abundance count matrix based on the annotated cell types/states from all samples.
+Any variability in the per-sample analysis will manifest as greater variance across replicates in these count matrices.
+For example, if a cell subtype is weakly defined, we may not be able to identify it consistently across replicates, increasing the variance in the cell type abundances.
+Similarly, if a subtype is poorly separated from its relatives, its cluster may occasionally include cells from neighboring subtypes, increasing the variance of the pseudo-bulk profiles.
+The increased variance is important as it properly reflects our uncertainty about the existence of the cell subtype itself.</span><span class="chinese" lang="zh-Hans">根据所有样本注释得到的细胞类型或状态，构建伪汇总计数矩阵或细胞丰度计数矩阵。逐样本分析中的不一致会增大这些计数矩阵中重复之间的方差。例如，如果某个细胞亚型不易定义，各重复中可能无法稳定识别它，使细胞类型丰度的方差增大。同理，如果某亚型与相近亚型分隔不清，它的簇有时会混入其他亚型的细胞，增大伪汇总表达谱的方差。方差的增加很重要，因为它如实反映了该细胞亚型是否存在的不确定性。</span></li>
+</ol>
+<p class="parallel"><span class="english" lang="en">In practice, this kind of analysis is pretty exhausting, especially for larger studies.
+We’ve only seen this approach used on a handful of occasions over the years because it’s just too inconvenient.
+Besides, the incentives for reproducibility don’t exist in most scientific environments<a class="footnote-ref" href="#fn38" id="fnref38"><sup>38</sup></a>.
+We typically settle on a compromise between convenience and rigor,
+where we still use a common clustering from corrected PCs but invest the extra time and resources into independent validation experiments
+(see also suggestions in Section <a href="scrapbook-marker-detection.html#marker-p-value-invalidity">7.7</a>).
+As long as our conclusions can be validated, we can say that our preceding analyses were “exploratory” and give ourselves a pass for any statistical impropriety.</span><span class="chinese" lang="zh-Hans">实际按这种方式做很费力，尤其对大型研究。流程实在不便，多年来我们只见过少数项目这样做。另外，多数科研环境也缺少鼓励可重复性的激励<a class="footnote-ref" href="#fn38"><sup>38</sup></a>。通常我们在便利与严谨之间折中，仍然用校正后的主成分得到共用聚类，把额外的时间和资源投入独立验证实验（也见第 <a href="scrapbook-marker-detection.html#marker-p-value-invalidity">7.7</a> 节的建议）。只要结论经得起验证，就可以把前面的分析视为「探索性」分析，先放过其中统计上不够严谨的地方。</span></p>
+</div>
+<div class="section level2 unnumbered hasAnchor" id="session-information-8">
+<h2 class="parallel"><span class="english" lang="en">Session information<a aria-label="Anchor link to header" class="anchor-section" href="#session-information-8"></a></span><span class="chinese" lang="zh-Hans">会话信息</span></h2>
+<div class="sourceCode" id="cb290"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb290-1"><a href="#cb290-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: x86_64-pc-linux-gnu
+## Running under: Ubuntu 24.04.5 LTS
+## 
+## Matrix products: default
+## BLAS:   /home/biocbuild/bbs-3.24-bioc/R/lib/libRblas.so 
+## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_GB              LC_COLLATE=C              
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## time zone: America/New_York
+## tzcode source: system (glibc)
+## 
+## attached base packages:
+## [1] stats4    stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
+## 
+## other attached packages:
+##  [1] edgeR_5.0.0                 limma_4.0.0                
+##  [3] scrapper_1.8.0              scRNAseq_2.27.0            
+##  [5] SingleCellExperiment_1.36.0 SummarizedExperiment_1.44.0
+##  [7] Biobase_2.74.0              GenomicRanges_1.66.0       
+##  [9] Seqinfo_1.4.0               IRanges_2.48.0             
+## [11] S4Vectors_0.52.0            BiocGenerics_0.60.0        
+## [13] generics_0.1.4              MatrixGenerics_1.26.0      
+## [15] matrixStats_1.5.0           BiocStyle_2.42.0           
+## 
+## loaded via a namespace (and not attached):
+##  [1] DBI_1.3.0                bitops_1.1-0             httr2_1.3.0             
+##  [4] rlang_1.3.0              magrittr_2.0.5           otel_0.3.0              
+##  [7] gypsum_1.10.0            compiler_4.6.1           RSQLite_3.53.3          
+## [10] GenomicFeatures_1.66.0   png_0.1-9                vctrs_0.7.3             
+## [13] ProtGenerics_1.46.0      pkgconfig_2.0.3          crayon_1.5.3            
+## [16] fastmap_1.2.0            dbplyr_2.6.0             XVector_0.54.0          
+## [19] Rsamtools_2.30.0         rmarkdown_2.32           UCSC.utils_1.10.0       
+## [22] bit_4.6.0                xfun_0.62                beachmat_2.30.0         
+## [25] cachem_1.1.0             cigarillo_1.4.0          GenomeInfoDb_1.50.0     
+## [28] jsonlite_2.0.0           blob_1.3.0               rhdf5filters_1.26.0     
+## [31] DelayedArray_0.40.0      Rhdf5lib_2.2.0           BiocParallel_1.48.0     
+## [34] parallel_4.6.1           R6_2.6.1                 bslib_0.12.0            
+## [37] rtracklayer_1.74.0       jquerylib_0.1.4          Rcpp_1.1.2              
+## [40] bookdown_0.48            knitr_1.52               BiocBaseUtils_1.16.0    
+## [43] Matrix_1.7-6             tidyselect_1.2.1         abind_1.4-8             
+## [46] yaml_2.3.12              codetools_0.2-20         curl_8.2.0              
+## [49] lattice_0.23-1           alabaster.sce_1.14.0     tibble_3.3.1            
+## [52] KEGGREST_1.54.0          evaluate_1.0.5           BiocFileCache_3.4.0     
+## [55] alabaster.schemas_1.14.0 ExperimentHub_3.4.0      Biostrings_2.82.0       
+## [58] pillar_1.11.1            BiocManager_1.30.27      filelock_1.0.3          
+## [61] RCurl_1.98-1.20          BiocVersion_3.24.0       ensembldb_2.38.0        
+## [64] alabaster.base_1.14.0    glue_1.8.1               alabaster.ranges_1.14.0 
+## [67] alabaster.matrix_1.14.0  lazyeval_0.2.3           tools_4.6.1             
+## [70] AnnotationHub_4.4.0      BiocIO_1.24.0            BiocNeighbors_2.8.0     
+## [73] GenomicAlignments_1.50.0 XML_3.99-0.25            rhdf5_2.58.0            
+## [76] grid_4.6.1               AnnotationDbi_1.76.0     HDF5Array_1.42.1        
+## [79] restfulr_0.0.17          cli_3.6.6                rappdirs_0.3.4          
+## [82] S4Arrays_1.14.0          dplyr_1.2.1              AnnotationFilter_1.38.0 
+## [85] alabaster.se_1.14.0      sass_0.5.0               digest_0.6.39           
+## [88] SparseArray_1.14.0       rjson_0.2.23             memoise_2.0.1           
+## [91] htmltools_0.5.9          lifecycle_1.0.5          h5mread_1.6.0           
+## [94] httr_1.4.9               statmod_1.5.2            bit64_4.8.6</code></pre>
+</div>
+</div>
+<h3 class="parallel"><span class="english" lang="en">References<a aria-label="Anchor link to header" class="anchor-section" href="scrapbook-references.html#references"></a></span><span class="chinese" lang="zh-Hans">参考文献</span></h3>
+<div class="references csl-bib-body hanging-indent" id="refs">
+<div class="csl-entry" id="ref-crowell2019discovery">
+Crowell, H. L., C. Soneson, P.-L. Germain, D. Calini, L. Collin, C. Raposo, D. Malhotra, and M. D. Robinson. 2020. <span>“<span class="nocase">muscat detects subpopulation-specific state transitions from multi-sample multi-condition single-cell transcriptomics data</span>.”</span> <em>Nat. Commun.</em> 11: 6077.
+</div>
+<div class="csl-entry" id="ref-law2014voom">
+Law, C. W., Y. Chen, W. Shi, and G. K. Smyth. 2014. <span>“<span class="nocase">voom: <span>P</span>recision weights unlock linear model analysis tools for <span>R</span><span>N</span><span>A</span>-seq read counts</span>.”</span> <em>Genome Biol.</em> 15 (2): R29.
+</div>
+<div class="csl-entry" id="ref-liu2015weight">
+Liu, R., A. Z. Holik, S. Su, N. Jansz, K. Chen, H. S. Leong, M. E. Blewitt, M.-L. Asselin-Labat, G. K. Smyth, and M. E. Ritchie. 2015. <span>“Why Weight? Modelling Sample and Observational Level Variability Improves Power in RNA-Seq Analyses.”</span> <em>Nucleic Acids</em> 43 (15): e97–97.
+</div>
+<div class="csl-entry" id="ref-lun2017overcoming">
+Lun, A. T. L., and J. C. Marioni. 2017. <span>“<span class="nocase"><span>O</span>vercoming confounding plate effects in differential expression analyses of single-cell <span>R</span><span>N</span><span>A</span>-seq data</span>.”</span> <em>Biostatistics</em> 18 (3): 451–64.
+</div>
+<div class="csl-entry" id="ref-phipson2016robust">
+Phipson, B., S. Lee, I. J. Majewski, W. S. Alexander, and G. K. Smyth. 2016. <span>“Robust Hyperparameter Estimation Protects Against Hypervariable Genes and Improves Power to Detect Differential Expression.”</span> <em>Ann. Appl. Stat.</em> 10 (2): 946–63.
+</div>
+<div class="csl-entry" id="ref-richard2018tcell">
+Richard, A. C., A. T. L. Lun, W. W. Y. Lau, B. Gottgens, J. C. Marioni, and G. M. Griffiths. 2018. <span>“<span class="nocase"><span>T</span> cell cytolytic capacity is independent of initial stimulation strength</span>.”</span> <em>Nat. Immunol.</em> 19 (8): 849–58.
+</div>
+<div class="csl-entry" id="ref-robinson2010edgeR">
+Robinson, M. D., D. J. McCarthy, and G. K. Smyth. 2010. <span>“<span class="nocase">edge<span>R</span>: a <span>B</span>ioconductor package for differential expression analysis of digital gene expression data</span>.”</span> <em>Bioinformatics</em> 26 (1): 139–40.
+</div>
+<div class="csl-entry" id="ref-segerstolpe2016singlecell">
+Segerstolpe, A., A. Palasantza, P. Eliasson, E. M. Andersson, A. C. Andreasson, X. Sun, S. Picelli, et al. 2016. <span>“<span class="nocase"><span>S</span>ingle-cell transcriptome profiling of human pancreatic islets in health and type 2 diabetes</span>.”</span> <em>Cell Metab.</em> 24 (4): 593–607.
+</div>
+<div class="csl-entry" id="ref-tung2017batch">
+Tung, P. Y., J. D. Blischak, C. J. Hsiao, D. A. Knowles, J. E. Burnett, J. K. Pritchard, and Y. Gilad. 2017. <span>“<span class="nocase"><span>B</span>atch effects and the effective design of single-cell gene expression studies</span>.”</span> <em>Sci. Rep.</em> 7 (January): 39921.
+</div>
+</div>
+<div class="footnotes">
+<hr/>
+<ol start="32">
+<li id="fn32"><p class="parallel"><span class="english" lang="en">Though also more expensive.<a class="footnote-back" href="#fnref32">↩︎</a></span><span class="chinese" lang="zh-Hans">不过成本也更高。<a class="footnote-back" href="#fnref32">↩︎</a></span></p></li>
+<li id="fn33"><p class="parallel"><span class="english" lang="en">
+Behold, the power of single-cell analysis to recapitulate known biology<a class="footnote-back" href="#fnref33">↩︎</a></span><span class="chinese" lang="zh-Hans">看，这就是单细胞分析重现已知生物学现象的能力。<a class="footnote-back" href="#fnref33">↩︎</a></span></p></li>
+<li id="fn34"><p class="parallel"><span class="english" lang="en">
+With a hammer like <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em>, everything kind of looks like a nail.<a class="footnote-back" href="#fnref34">↩︎</a></span><span class="chinese" lang="zh-Hans">手里有 <em><a href="https://bioconductor.org/packages/3.24/edgeR">edgeR</a></em> 这样的锤子，看什么都像钉子。<a class="footnote-back" href="#fnref34">↩︎</a></span></p></li>
+<li id="fn35"><p class="parallel"><span class="english" lang="en">
+For example, if one condition has many more cells than the other, it would dictate the definition of each subpopulation, which could bias the DA analysis.
+Or, at very fine clusterings, the distributional assumptions of some DE tools are violated due to underdispersion.<a class="footnote-back" href="#fnref35">↩︎</a></span><span class="chinese" lang="zh-Hans">例如，某个条件的细胞数远多于另一条件时，前者会主导各亚群的定义，使差异丰度分析产生偏差。又如，聚类过细时，数据可能因欠离散而违背某些差异表达工具的分布假设。<a class="footnote-back" href="#fnref35">↩︎</a></span></p></li>
+<li id="fn36"><p class="parallel"><span class="english" lang="en">
+Though this is so exceptionally laborious, it’s probably not worth doing anything less serious than a clinical trial.<a class="footnote-back" href="#fnref36">↩︎</a></span><span class="chinese" lang="zh-Hans">不过这实在太费工夫了，大概只有临床试验这样严肃的研究才值得做。<a class="footnote-back" href="#fnref36">↩︎</a></span></p></li>
+<li id="fn37"><p class="parallel"><span class="english" lang="en">
+If you cant’t even find your cell type in your own replicates, what chance is there of reproducing it in an independent study?<a class="footnote-back" href="#fnref37">↩︎</a></span><span class="chinese" lang="zh-Hans">如果连自己的重复样本都找不到这种细胞，独立研究还有多大机会复现？<a class="footnote-back" href="#fnref37">↩︎</a></span></p></li>
+<li id="fn38"><p class="parallel"><span class="english" lang="en">
+Why should we do more work to introduce more variance and reduce the number of significant hits?
+This is antithetical to the raison d’être of single-cell genomics, which is to create publishable results.<a class="footnote-back" href="#fnref38">↩︎</a></span><span class="chinese" lang="zh-Hans">何必多做这么多工作，只为增加方差并减少显著结果？这可有悖于单细胞基因组学的宗旨，也就是产出能发表的结果。<a class="footnote-back" href="#fnref38">↩︎</a></span></p></li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+<a aria-label="Previous page" class="navigation navigation-prev" href="scrapbook-batch-correction.html"><i class="fa fa-angle-left"></i></a>
+<a aria-label="Next page" class="navigation navigation-next" href="scrapbook-ambient-contamination.html"><i class="fa fa-angle-right"></i></a>
+</div>
+</div>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="assets/scrapbook/libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script src="local-search-index.js"></script><script src="reader.js"></script><script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/libscran/scrapbook/edit/master/multi-condition-analysis.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": "https://github.com/libscran/scrapbook/commits/master/multi-condition-analysis.Rmd",
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/libscran/scrapbook/blob/master/multi-condition-analysis.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"24e972610ef34a7f9c61ee3478dc90d6","r":1,"spa":2}' integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" type="module"></script>
+</body>
+</html>
